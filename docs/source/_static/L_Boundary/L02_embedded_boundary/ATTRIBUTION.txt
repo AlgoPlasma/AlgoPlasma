@@ -1,0 +1,13 @@
+L02 EB documentation
+
+Adapted from the two-lesson EB boundary methods reading edition dated 2026-10-26.
+The original teaching text and fixed examples have been reorganized for AlgoPlasma.
+See sources.json for source template and imported resource hashes.
+
+Paper figures retain their original authorship and source identification in the
+adjacent captions and references. Their inclusion does not alter the rights in
+the original publications. The figure descriptions identify the eight reproduced
+paper figures, the one diagram based on a paper algorithm and the six authored
+teaching diagrams.
+
+KaTeX styling and fonts retain their MIT license in vendor/LICENSE-katex.txt.

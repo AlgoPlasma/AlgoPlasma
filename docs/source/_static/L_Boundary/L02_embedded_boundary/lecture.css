@@ -1,0 +1,90 @@
+/* Supplements and the optional exercise share the native Sphinx article. */
+.ap-eb details.supplement {
+  margin: 1.4rem 0;
+  border: 1px solid #dce4e9;
+  border-radius: 4px;
+  background: #f7fafc;
+}
+.ap-eb details.supplement > summary {
+  padding: .85rem 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  line-height: 1.6;
+}
+.ap-eb details.supplement[open] > summary {
+  border-bottom: 1px solid #dce4e9;
+}
+.ap-eb .supplement-body { padding: 1rem; }
+.ap-eb .supplement-body > :last-child { margin-bottom: 0; }
+.ap-eb :is(figure, .figure) {
+  width: 100%;
+  max-width: 100%;
+  margin: 1.5rem auto;
+}
+.ap-eb :is(figure, .figure) > a {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto;
+}
+.ap-eb :is(figure, .figure) img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto;
+}
+.ap-eb .supplement-body figure { margin: 1rem auto; }
+.ap-eb :is(figcaption, .caption) { text-align: left; }
+.ap-eb figcaption, .ap-eb .ref-scope {
+  color: #59636b;
+  font-size: .88rem;
+  line-height: 1.75;
+}
+.ap-eb figcaption { margin-top: .65rem; }
+.ap-eb .equation { margin: 1.1rem 0; overflow-x: auto; }
+.ap-eb .eb-math-display {
+  display: block;
+  margin: .7rem 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+.ap-eb .eb-math-display .katex-display { margin: .4rem 0; }
+.ap-eb .eb-math-error { color: #a32b24; }
+.ap-eb .self-check {
+  padding: 1rem;
+  margin: 1.5rem 0;
+  background: #f1f7fb;
+  border-left: 4px solid #2980b9;
+}
+.ap-eb .check-options { display: flex; flex-wrap: wrap; gap: .65rem; }
+.ap-eb .check-options button {
+  padding: .5rem .8rem;
+  border: 1px solid #2980b9;
+  border-radius: 3px;
+  background: white;
+  color: #20638f;
+  font: inherit;
+  cursor: pointer;
+}
+.ap-eb .check-options button[aria-pressed="true"] { background: #dceef9; }
+.ap-eb :is(button, summary):focus-visible {
+  outline: 2px solid #2980b9;
+  outline-offset: 3px;
+}
+.ap-eb .is-correct { color: #23713c; }
+.ap-eb .try-again { color: #8d421c; }
+.ap-eb .self-check [role="status"] { margin: .7rem 0 0; min-height: 1.6em; }
+.ap-eb .plane-schematic {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+  margin: 1rem auto;
+  text-align: center;
+}
+.ap-eb .sample-grid { line-height: 1.8; letter-spacing: .4em; }
+@media (max-width: 600px) {
+  .ap-eb .supplement-body { padding: .75rem; }
+  .ap-eb .check-options button { flex: 1 1 auto; }
+}

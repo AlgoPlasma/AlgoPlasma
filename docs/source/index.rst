@@ -99,6 +99,7 @@ AlgoPlasma
          <a class="ap-module-card" style="--accent:#b7791f" href="rst_files/I_Initializer.html"><strong>I_Initializer</strong><span>初始化</span></a>
          <a class="ap-module-card" style="--accent:#4a78a6" href="rst_files/J_Fluid.html"><strong>J_Fluid</strong><span>流体算法</span></a>
          <a class="ap-module-card" style="--accent:#6b46a6" href="rst_files/K_Diagnostics.html"><strong>K_Diagnostics</strong><span>等离子体诊断算法</span></a>
+         <a class="ap-module-card" style="--accent:#356b63" href="rst_files/L_Boundary.html"><strong>L_Boundary</strong><span>边界算法与 EB 方法</span></a>
        </div>
      </section>
 
@@ -174,6 +175,7 @@ AlgoPlasma
          <a class="ap-module-card" style="--accent:#b7791f" href="rst_files/I_Initializer.html"><strong>I_Initializer</strong><span>Initialization</span></a>
          <a class="ap-module-card" style="--accent:#4a78a6" href="rst_files/J_Fluid.html"><strong>J_Fluid</strong><span>Fluid algorithms</span></a>
          <a class="ap-module-card" style="--accent:#6b46a6" href="rst_files/K_Diagnostics.html"><strong>K_Diagnostics</strong><span>Plasma diagnostics algorithms</span></a>
+         <a class="ap-module-card" style="--accent:#356b63" href="rst_files/L_Boundary.html"><strong>L_Boundary</strong><span>Boundary algorithms and EB methods</span></a>
        </div>
      </section>
 
