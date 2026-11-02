@@ -834,7 +834,9 @@ Lesson 2: Boundary Fluxes and Multigrid
 
 .. container:: ap-lang ap-lang-zh
 
-   前面已经组好电势方程。网格很细时，逐格迭代往往需要许多轮；多重网格让较粗的层帮助计算误差修正。对于 EB，首先要保证粗层仍知道 **哪些求解区域相通、哪些被固体隔开** 。下面按 Day 等（1998）的图 7、图 10 和算法 1，串起这三个环节  `[4, §2.2、§3] <#l02-l2-ref-day98>`__ 。
+   **图连接首先服务于离散模型的正确性：记录哪些控制体之间允许通过开放面交换通量。** 薄固体两侧即使位于同一个背景格，也要保留各自的未知量和连接关系。这样，后面的粗化与误差修正才能沿真实连通区域进行；跨固体增加连接会改变原离散方程的耦合关系。
+
+   前面已经组好电势方程。接下来，2.8 根据连通图建立辅助粗层，2.9 用这些层改善迭代误差的收敛并提高求解效率。下面按 Day 等（1998）的图 7、图 10 和算法 1 说明这一过程 `[4, §2.2、§3] <#l02-l2-ref-day98>`__ 。
 
    第一节默认每个背景格内只有一块求解区域。薄固体穿过格子时，同一格可能留下几块互不相通的部分，每块都要有自己的电势未知量。将这些控制体记为节点  :math:`v` ，通过开放网格面连接的两块之间记一条图边  :math:`e` ，便得到图  :math:`\mathcal G=(\mathcal V,\mathcal E)` ： :math:`\mathcal V` 是节点集合， :math:`\mathcal E` 是边集合。它记录的是 **通量可以在哪些控制体之间传递** 。
 
@@ -853,7 +855,9 @@ Lesson 2: Boundary Fluxes and Multigrid
 
 .. container:: ap-lang ap-lang-en
 
-   The potential equations are assembled. On fine grids, cell-by-cell iteration may need many sweeps; multigrid uses coarser levels to compute error corrections. For EB, coarse levels must retain **which solution regions communicate and which are separated by solid**. Figures 7 and 10 and Algorithm 1 in Day et al. (1998) connect these steps `[4, §2.2 and §3] <#l02-l2-ref-day98-en>`__.
+   **The graph's first purpose is to represent the open-face connectivity of the solution control volumes correctly.** Regions on opposite sides of a thin solid retain separate unknowns and connections, even within one background cell. Coarsening and error corrections can then follow the actual connected regions; adding a connection through solid would change the couplings in the original discrete problem.
+
+   The potential equations are already assembled. Section 2.8 uses the graph to build auxiliary coarse levels, and §2.9 uses those levels to improve convergence of iteration error and reduce solution cost. Figures 7 and 10 and Algorithm 1 in Day et al. (1998) illustrate this process `[4, §2.2 and §3] <#l02-l2-ref-day98-en>`__.
 
    Lesson 1 assumed one solution region per background cell. A thin solid can leave several disconnected pieces within one cell, each requiring its own potential unknown. Represent each control volume as a node :math:`v` and an open face between two volumes as an edge :math:`e`. This gives :math:`\mathcal G=(\mathcal V,\mathcal E)`, with node set :math:`\mathcal V` and edge set :math:`\mathcal E`, recording **where flux can pass between control volumes**.
 
@@ -879,6 +883,8 @@ Lesson 2: Boundary Fluxes and Multigrid
 
 .. container:: ap-lang ap-lang-zh
 
+   **粗化的目的是建立未知量更少、仍保留 EB 连通关系的辅助网格层。** 粗层用较低代价近似计算误差修正，再把修正传回细层；最终需要收敛的目标仍是同一个最细网格离散系统。
+
    二维将格宽从  :math:`h`  变为  :math:`2h` ，一个粗背景格覆盖  :math:`2\times2`  个细背景格。合并时先看这些细格部分是否通过开放面连通； **同一个粗背景格可以包含多个粗节点** 。图 10 沿用图 7 的几何：
 
    .. figure:: /_static/L_Boundary/L02_embedded_boundary/figures/lesson-02/coarsening.svg
@@ -902,11 +908,15 @@ Lesson 2: Boundary Fluxes and Multigrid
 
    求和只包含归并到这个粗节点或粗边的细层部分。连通关系决定“哪些可以合并”，体积与开放面积决定合并后的几何量；再用这些粗层数据构造该层的离散方程。静态几何的各层及粗细对应表可以预先生成，后续多次迭代共用。
 
+   这里从 :math:`h` 到 :math:`2h` 的粗化，是在求解器内部构造辅助层。若为检查空间离散精度而把最细格宽从 :math:`h` 改为 :math:`h/2`，则会生成另一个更细的离散问题。前者帮助求解当前系统，后者用来研究或改善空间离散误差。
+
    .. raw:: html
 
       <div class="self-check" id="l02-coarsen-check" data-check-id="coarsen" data-correct-answer="area" data-feedback-correct="正确。两块实际面积之和为 \(0.8h^2\)，完整粗格面积为 \((2h)^2=4h^2\)，因此 \(\kappa_{v^c}=(0.2+0.6)/4=0.2\)。求和只计入归并到该节点的部分。" role="group" aria-labelledby="l02-coarsen-question"><p id="l02-coarsen-question"><strong>自测：</strong>二维从 \(h\) 粗化到 \(2h\)，某粗节点只归并两块相连的细控制体，其保留比例为 0.2 和 0.6。这个粗节点的 \(\kappa_{v^c}\) 是多少？</p><div class="check-options"><button type="button" data-answer="mean" data-feedback="0.4 是两个细比例的平均值。粗比例需要除以完整粗格的面积基准 \(4h^2\)，而非按参与合并的块数取平均。">0.4</button><button type="button" data-answer="sum" data-feedback="0.8 是细比例之和；它对应面积 \(0.8h^2\)。粗节点的比例要再除以完整粗格面积 \(4h^2\)。">0.8</button><button type="button" data-answer="area">0.2</button></div><p id="l02-coarsen-feedback" role="status" aria-live="polite"></p></div>
 
 .. container:: ap-lang ap-lang-en
+
+   **Coarsening aims to build auxiliary levels with fewer unknowns while retaining EB connectivity.** Coarse levels approximate error corrections at lower cost and transfer them back to finer levels. The target remains the same discrete system on the finest mesh.
 
    In two dimensions, increasing the spacing from :math:`h` to :math:`2h` makes each coarse background cell cover :math:`2\times2` fine background cells. Group the fine pieces according to their connections through open faces. **One coarse background cell can contain several coarse nodes.** Figure 10 uses the geometry of Figure 7:
 
@@ -931,6 +941,8 @@ Lesson 2: Boundary Fluxes and Multigrid
 
    Each sum includes only pieces mapped to that coarse node or edge. Connectivity determines which pieces can merge; volume and open area determine the merged geometry. Construct the discrete equations from these coarse data. For static geometry, levels and fine-to-coarse maps can be prepared once and reused.
 
+   Coarsening from :math:`h` to :math:`2h` here constructs auxiliary levels inside the solver. Refining the finest spacing from :math:`h` to :math:`h/2` instead creates a different, finer discrete problem for assessing or improving spatial accuracy. The former helps solve the current system; the latter studies spatial discretization error.
+
    .. raw:: html
 
       <div class="self-check" id="l02-coarsen-check-en" data-check-id="coarsen" data-correct-answer="area" data-feedback-correct="Correct. Their actual areas sum to \(0.8h^2\); the full coarse-cell area is \((2h)^2=4h^2\). Thus \(\kappa_{v^c}=(0.2+0.6)/4=0.2\). Include only pieces mapped to this node." role="group" aria-labelledby="l02-coarsen-question-en"><p id="l02-coarsen-question-en"><strong>Check:</strong> In two dimensions, coarsen from \(h\) to \(2h\). One coarse node merges only two connected fine control volumes, with retained fractions 0.2 and 0.6. What is its \(\kappa_{v^c}\)?</p><div class="check-options"><button type="button" data-answer="mean" data-feedback="0.4 averages the two fine fractions. The coarse fraction uses the full coarse-cell reference area \(4h^2\), rather than the number of merged pieces.">0.4</button><button type="button" data-answer="sum" data-feedback="0.8 is the sum of fine fractions, corresponding to area \(0.8h^2\). Divide by full coarse-cell area \(4h^2\) to obtain the coarse fraction.">0.8</button><button type="button" data-answer="area">0.2</button></div><p id="l02-coarsen-feedback-en" role="status" aria-live="polite"></p></div>
@@ -947,6 +959,8 @@ Coarse-Grid Correction
 
 .. container:: ap-lang ap-lang-zh
 
+   **MG（Multigrid，多重网格）的目的是促进不同空间尺度的迭代误差收敛，减少达到同一求解要求的计算工作。** “改善收敛”描述误差被更有效地消除，“加速”描述达到相同收敛目标时计算代价的减少。两者是作用机制与结果的关系。
+
    逐点松弛（例如 Gauss–Seidel）依次按每格方程更新该格电势，并使用刚更新的邻格值。做几轮这样的局部迭代称为 **平滑（Smooth）** ：它通常先削弱相邻格之间剧烈起伏的误差，剩下跨很多格缓慢变化的误差。放到粗网格上，同样的变化只跨较少的格子，因而可以更有效地处理。
 
    用层号 :math:`m` 表示网格层：:math:`m` 越大越细，:math:`m=0` 是最粗层。沿用本节电势记号，:math:`\phi^m` 表示该层的当前离散电势；:math:`L^m` 是该层离散算子，:math:`b^m` 是按相同通量符号和体积归一化装配的右端，包含源项与已知边界项。于是 :math:`L^m\phi^m=b^m` 与前文 :math:`A\boldsymbol\phi=\mathbf b` 使用同一组量的含义。残差 :math:`R^m` 是当前方程尚未平衡的量：
@@ -958,7 +972,11 @@ Coarse-Grid Correction
 
    这里  :math:`e^m`  是要加到当前电势上的修正，单位为  :math:`\mathrm V` 。因为  :math:`L^m`  是线性算子，将修正方程与当前电势的算子值相加，便有  :math:`L^m(\phi^m+e^m)=b^m` 。实际只近似求得修正，再重复迭代。若原壁面电势已固定，修正量在该壁面上取  :math:`e^B=0` ，使加回修正后仍满足给定电势。
 
+   残差表示离散方程尚未平衡的量，迭代误差表示当前解与该离散方程精确解之间的差；精确修正时两者通过 :math:`R^m=L^m e^m` 联系。残差范数与电势误差范数之间的关系还依赖离散算子和方程的归一化。
+
 .. container:: ap-lang ap-lang-en
+
+   **Multigrid (MG) aims to reduce the work needed to reach a given convergence target by treating iteration errors on different spatial scales.** Improved convergence describes more effective error reduction; acceleration describes the resulting reduction in solution cost for the same convergence target. These are a mechanism and its outcome.
 
    Point relaxation, such as Gauss–Seidel, updates each potential from its cell equation using the latest neighboring values. A few sweeps constitute **smoothing**: they usually reduce rapidly oscillating errors first, leaving errors that vary slowly across many cells. On a coarser grid the same variation spans fewer cells and can be treated more efficiently.
 
@@ -971,12 +989,59 @@ Coarse-Grid Correction
 
    :math:`e^m` is the correction to add to the current potential, in :math:`\mathrm V`. Linearity gives :math:`L^m(\phi^m+e^m)=b^m` when the correction equation is solved exactly. In practice the correction is approximate and the cycle is repeated. At a wall with fixed original potential, impose :math:`e^B=0` so that adding the correction preserves the boundary value.
 
+   The residual measures equation imbalance, whereas iteration error is the difference between the current potential and the exact solution of those discrete equations. For the exact correction they satisfy :math:`R^m=L^m e^m`. Relating residual norms to potential-error norms also depends on the discrete operator and equation normalization.
+
+.. _l02-l2-error-types:
+
+Iteration and Discretization Errors
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. container:: ap-lang ap-lang-zh
+
+   固定最细网格、EB 几何、通量离散、边界条件与电势参考，最细格宽记为 :math:`h`。为了区分求解误差与空间近似误差，比较以下三个量：
+
+   * :math:`\phi_h`：最细网格上的当前迭代电势，即前面的 :math:`\phi^{m_{\mathrm{hi}}}`；:math:`m_{\mathrm{hi}}` 为最细层号。
+   * :math:`\phi_h^\star`：这套最细网格离散方程的精确解，即理想情况下把该系统充分求解后得到的目标。
+   * :math:`\phi_{\mathrm{cont},h}`：连续问题的精确电势按同一数据定义表示到最细网格上的量。点值方法取对应点值，单元平均方法取对应保留区域的平均值。
+
+   .. math::
+
+      \phi_{\mathrm{cont},h}-\phi_h
+      =\underbrace{\phi_{\mathrm{cont},h}-\phi_h^\star}_{\text{空间离散误差}}
+      +\underbrace{\phi_h^\star-\phi_h}_{\text{迭代误差}}.
+
+   * **迭代误差** :math:`\phi_h^\star-\phi_h` 是当前迭代尚未消除的代数误差。平滑、粗层修正和反复 V-cycle 直接针对这部分误差，使当前解靠近同一个离散系统的精确解。
+   * **空间离散误差** :math:`\phi_{\mathrm{cont},h}-\phi_h^\star` 来自最细网格、EB 几何近似以及重建与通量积分等空间近似。减小这部分误差，需要改进最细网格、几何分辨率或离散构造，并检查空间收敛。
+
+   因此，减少迭代误差与提高空间精度要分别判断。监测残差用于判断离散方程解到什么程度；改变最细网格并对比相同物理量，或与解析解、制造解比较，用于评估空间离散误差。当迭代误差已远小于空间离散误差时，继续减小残差主要让代数求解更充分，总体空间精度通常仍由离散误差主导。
+
+.. container:: ap-lang ap-lang-en
+
+   Fix the finest mesh, EB geometry, flux discretization, boundary data and potential reference, and denote the finest spacing by :math:`h`. To distinguish solver error from spatial approximation error, compare three quantities:
+
+   * :math:`\phi_h`: the current iterate on the finest mesh, corresponding to :math:`\phi^{m_{\mathrm{hi}}}` above; :math:`m_{\mathrm{hi}}` is the finest-level index.
+   * :math:`\phi_h^\star`: the exact solution of these finest-mesh discrete equations, which the algebraic solve ideally approaches.
+   * :math:`\phi_{\mathrm{cont},h}`: the exact continuous potential represented on the finest mesh using the same data definition. A point-value method uses the corresponding point samples; a cell-average method uses averages over the corresponding retained regions.
+
+   .. math::
+
+      \phi_{\mathrm{cont},h}-\phi_h
+      =\underbrace{\phi_{\mathrm{cont},h}-\phi_h^\star}_{\text{spatial discretization error}}
+      +\underbrace{\phi_h^\star-\phi_h}_{\text{iteration error}}.
+
+   * **Iteration error**, :math:`\phi_h^\star-\phi_h`, is the algebraic error that remains in the current iterate. Smoothing, coarse corrections and repeated V-cycles target this error, moving the iterate toward the exact solution of the same discrete system.
+   * **Spatial discretization error**, :math:`\phi_{\mathrm{cont},h}-\phi_h^\star`, arises from the finest mesh, EB geometry approximation, reconstruction and flux integration. Reducing it requires improvements to the finest mesh, geometric resolution or discretization, together with a spatial convergence assessment.
+
+   Assess iteration error and spatial accuracy separately. Monitor residuals to judge progress in solving the discrete equations. Refine the finest mesh and compare the same physical quantities, or compare with an analytic or manufactured solution, to assess spatial discretization error. Once iteration error is much smaller than spatial discretization error, further residual reduction mainly improves algebraic convergence; overall spatial accuracy is then usually dominated by discretization error.
+
 .. _l02-l2-mg-vcycle:
 
 V-Cycle: Restriction and Prolongation
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 .. container:: ap-lang ap-lang-zh
+
+   **V-cycle 是 MG 的一次多层误差修正流程**，组织细层到粗层、再返回细层的操作。
 
    先在细层平滑几轮并重算残差，再用  **Coarsen（限制）** 把残差汇集到粗层作为修正方程的右端。粗层继续同样的过程，直到最粗层求解；返回时用  **Refine（延拓）** 把粗层修正传回细层并加到当前解上，再做几轮平滑：
 
@@ -995,13 +1060,15 @@ V-Cycle: Restriction and Prolongation
 
    Day 等采用体积加权的限制与分片常量的延拓：后者把一个粗节点的修正复制给它所对应的细节点。例如节点 2 的修正只传给  :math:`E,F,H,I` ，不会传给固体另一侧的  :math:`G,J` 。粗细对应表因此也决定误差修正该传到哪里。按前文积分方程存储的残差是通量总量的不平衡，可对所属细控制体相加；按单位体积存储时则需结合体积权重。论文的归一化定义见 §3.3。
 
-   回到最细层后重新检查残差  :math:`R^{m_{\mathrm{hi}}}` ，其中  :math:`m_{\mathrm{hi}}`  是最细层号；未达到收敛要求就再走一轮 V-cycle。 **多重网格主要减少同一离散方程的迭代误差。** 最细层网格、几何和通量离散仍决定空间离散误差；粗化、细网格加密与高阶重建承担不同的工作。
+   回到最细层后重新检查残差 :math:`R^{m_{\mathrm{hi}}}`；未达到收敛要求就再走一轮 V-cycle。残差的比较应采用一致的归一化与范数。这是在监测当前离散方程的求解进度；对连续问题的空间精度还需通过最细网格收敛检查或已知解来评估。
 
    .. raw:: html
 
-      <div class="self-check" id="l02-multigrid-check" data-check-id="multigrid" data-correct-answer="zero" data-feedback-correct="正确。修正加到当前电势上，因此已满足固定边界时取 \(e^B=0\)，使 \(\phi^B+e^B=1\,\mathrm V\)。粗层主要处理当前解尚未消除的误差。" role="group" aria-labelledby="l02-multigrid-question"><p id="l02-multigrid-question"><strong>自测：</strong>当前电势已经满足壁面条件 \(\phi^B=1\,\mathrm V\)。V-cycle 求修正时，壁面修正量 \(e^B\) 应取多少？</p><div class="check-options"><button type="button" data-answer="one" data-feedback="修正量会加回当前电势。若再给 \(e^B=1\,\mathrm V\)，壁面电势就会变成 2 V，破坏原边界条件。">1 V</button><button type="button" data-answer="zero">0 V</button><button type="button" data-answer="minus" data-feedback="把 \(-1\,\mathrm V\) 加回会将壁面电势变成 0 V。当前边界已经满足，需要保持其值。">−1 V</button></div><p id="l02-multigrid-feedback" role="status" aria-live="polite"></p></div>
+      <div class="self-check" id="l02-multigrid-check" data-check-id="multigrid" data-correct-answer="iteration" data-feedback-correct="正确。MG 主要减小迭代误差 \(\phi_h^\star-\phi_h\)，使当前解靠近同一个细网格离散系统的精确解。改善这部分误差的收敛，是加速求解的机制。" role="group" aria-labelledby="l02-multigrid-question"><p id="l02-multigrid-question"><strong>自测：</strong>保持最细网格、EB 几何和通量离散不变时，MG 循环直接针对的主要误差是什么？</p><div class="check-options"><button type="button" data-answer="iteration">迭代误差</button><button type="button" data-answer="spatial" data-feedback="空间离散误差取决于最细网格、几何近似和离散构造。保持这些条件不变时，MG 仍以同一离散系统的解为目标。">空间离散误差</button><button type="button" data-answer="both" data-feedback="V-cycle 近似计算并加回迭代误差修正。即使离散方程被精确求解，其解与连续问题的精确解仍可能存在空间离散误差。">两类误差都会随 V-cycle 一起归零</button></div><p id="l02-multigrid-feedback" role="status" aria-live="polite"></p></div>
 
 .. container:: ap-lang ap-lang-en
+
+   **A V-cycle is one multilevel correction schedule within MG**, organizing a trip from fine to coarse levels and back.
 
    Smooth on the fine level and recompute its residual. **Coarsen (restriction)** transfers the residual to the coarse correction equation. Recurse to the coarsest solve. On the return path, **Refine (prolongation)** transfers the coarse correction to the finer level, adds it to the current solution, and is followed by smoothing:
 
@@ -1020,11 +1087,11 @@ V-Cycle: Restriction and Prolongation
 
    Day et al. use volume-weighted restriction and piecewise-constant prolongation. Prolongation copies each coarse-node correction to its mapped fine nodes: node 2 corrects :math:`E,F,H,I`, but not :math:`G,J` across the solid. Fine-to-coarse maps therefore determine where corrections propagate. A residual stored as an integrated flux imbalance can be summed over fine control volumes. A residual stored per unit volume requires volume weights. See the paper's normalization in §3.3.
 
-   On returning to the finest level, check :math:`R^{m_{\mathrm{hi}}}`, where :math:`m_{\mathrm{hi}}` is the finest index. Repeat the V-cycle until the convergence criterion is met. **Multigrid primarily reduces iteration error for the same discrete equations.** The finest mesh, geometry and flux discretization still determine spatial error. Coarsening, mesh refinement and higher-order reconstruction serve different purposes.
+   On returning to the finest level, check :math:`R^{m_{\mathrm{hi}}}` and repeat the V-cycle until the convergence criterion is met. Compare residuals using consistent normalization and norms. This monitors progress in solving the current discrete equations; spatial accuracy relative to the continuous problem is assessed using finest-mesh convergence or a known solution.
 
    .. raw:: html
 
-      <div class="self-check" id="l02-multigrid-check-en" data-check-id="multigrid" data-correct-answer="zero" data-feedback-correct="Correct. The correction is added to the current potential, so use \(e^B=0\) at an already satisfied fixed wall, preserving \(\phi^B+e^B=1\,\mathrm V\). Coarse levels primarily treat the remaining error." role="group" aria-labelledby="l02-multigrid-question-en"><p id="l02-multigrid-question-en"><strong>Check:</strong> The current potential already satisfies the wall condition \(\phi^B=1\,\mathrm V\). What wall correction \(e^B\) should the V-cycle impose?</p><div class="check-options"><button type="button" data-answer="one" data-feedback="The correction is added back. Imposing another \(e^B=1\,\mathrm V\) would change the wall potential to 2 V and violate the prescribed boundary value.">1 V</button><button type="button" data-answer="zero">0 V</button><button type="button" data-answer="minus" data-feedback="Adding \(-1\,\mathrm V\) would change the wall potential to 0 V. Its current value already satisfies the prescribed boundary condition.">−1 V</button></div><p id="l02-multigrid-feedback-en" role="status" aria-live="polite"></p></div>
+      <div class="self-check" id="l02-multigrid-check-en" data-check-id="multigrid" data-correct-answer="iteration" data-feedback-correct="Correct. MG primarily reduces iteration error \(\phi_h^\star-\phi_h\), moving the iterate toward the exact solution of the same fine-grid discrete system. Improving this convergence is the mechanism behind faster solution." role="group" aria-labelledby="l02-multigrid-question-en"><p id="l02-multigrid-question-en"><strong>Check:</strong> With the finest mesh, EB geometry and flux discretization fixed, which error does MG primarily target?</p><div class="check-options"><button type="button" data-answer="iteration">Iteration error</button><button type="button" data-answer="spatial" data-feedback="Spatial error depends on the finest mesh, geometric approximation and discretization. With those fixed, MG still targets the same discrete solution.">Spatial discretization error</button><button type="button" data-answer="both" data-feedback="A V-cycle approximates and adds an iteration-error correction. Even an exact algebraic solution can differ from the exact continuous solution through spatial discretization error.">Both errors vanish through V-cycles</button></div><p id="l02-multigrid-feedback-en" role="status" aria-live="polite"></p></div>
 
 Material Interfaces
 ------------------------------------------------------------
