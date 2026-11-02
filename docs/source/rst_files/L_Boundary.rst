@@ -33,7 +33,7 @@ L_Boundary
 
       * - 模块
         - 内容
-      * - :doc:`L02 EB 嵌入边界 <L_Boundary/L02_embedded_boundary>`
+      * - :doc:`L02 Embedded Boundaries <L_Boundary/L02_embedded_boundary>`
         - 切格几何、守恒通量、泊松矩阵装配、法向重建，以及图结构与多重网格。
 
    EB 处理计算域内部的真实壁面；计算盒外边界仍需单独给定边界条件。

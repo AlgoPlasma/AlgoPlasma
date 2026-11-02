@@ -1,6 +1,6 @@
 .. rst-class:: ap-eb
 
-第二节：复杂边界通量与多重网格求解
+Lesson 2: Boundary Fluxes and Multigrid
 ============================================================
 
 .. raw:: html
@@ -24,7 +24,7 @@
 
 .. _l02-l2-balance:
 
-2.1 第一节已经解决了什么，还剩下什么？
+2.1 Setup and Notation
 ------------------------------------------------------------
 
 .. container:: ap-lang ap-lang-zh
@@ -169,7 +169,7 @@
 
 .. _l02-l2-face:
 
-2.2 开放面被切掉一部分，通量在哪儿算？
+2.2 Open-Face Flux Evaluation
 ------------------------------------------------------------
 
 .. container:: ap-lang ap-lang-zh
@@ -276,7 +276,7 @@
 
 .. _l02-l2-normal:
 
-2.3 壁面倾斜后，法向梯度怎样算？
+2.3 Wall-Normal Gradients
 ------------------------------------------------------------
 
 .. container:: ap-lang ap-lang-zh
@@ -526,7 +526,7 @@
 
 .. _l02-l2-moments:
 
-2.4 面积、质心和几何矩从哪里来？
+2.4 Geometry and Moments
 ------------------------------------------------------------
 
 .. container:: ap-lang ap-lang-zh
@@ -641,7 +641,7 @@
 
 .. _l02-l2-wls:
 
-2.5 从二阶到四阶，具体改进了什么？
+2.5 Fourth-Order Reconstruction
 ------------------------------------------------------------
 
 .. container:: ap-lang ap-lang-zh
@@ -758,7 +758,7 @@
 
 .. _l02-l2-assembly:
 
-2.6 算出的通量，怎样接回第一节？
+2.6 Flux-to-Matrix Assembly
 ------------------------------------------------------------
 
 .. container:: ap-lang ap-lang-zh
@@ -829,7 +829,7 @@
 
 .. _l02-l2-graph-connectivity:
 
-2.7 用图结构记录切格之间的连接
+2.7 Cut-Cell Connectivity
 ------------------------------------------------------------
 
 .. container:: ap-lang ap-lang-zh
@@ -874,7 +874,7 @@
 
 .. _l02-l2-graph-coarsen:
 
-2.8 按连通关系粗化网格
+2.8 Graph Coarsening
 ------------------------------------------------------------
 
 .. container:: ap-lang ap-lang-zh
@@ -937,12 +937,12 @@
 
 .. _l02-l2-multigrid:
 
-2.9 用多重网格迭代修正电势
+2.9 Multigrid Corrections
 ------------------------------------------------------------
 
 .. _l02-l2-mg-correction:
 
-粗层求什么：当前电势还需要补上的修正量
+Coarse-Grid Correction
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 .. container:: ap-lang ap-lang-zh
@@ -973,7 +973,7 @@
 
 .. _l02-l2-mg-vcycle:
 
-一次 V-cycle：残差下传，修正上送
+V-Cycle: Restriction and Prolongation
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 .. container:: ap-lang ap-lang-zh
@@ -1026,7 +1026,7 @@
 
       <div class="self-check" id="l02-multigrid-check-en" data-check-id="multigrid" data-correct-answer="zero" data-feedback-correct="Correct. The correction is added to the current potential, so use \(e^B=0\) at an already satisfied fixed wall, preserving \(\phi^B+e^B=1\,\mathrm V\). Coarse levels primarily treat the remaining error." role="group" aria-labelledby="l02-multigrid-question-en"><p id="l02-multigrid-question-en"><strong>Check:</strong> The current potential already satisfies the wall condition \(\phi^B=1\,\mathrm V\). What wall correction \(e^B\) should the V-cycle impose?</p><div class="check-options"><button type="button" data-answer="one" data-feedback="The correction is added back. Imposing another \(e^B=1\,\mathrm V\) would change the wall potential to 2 V and violate the prescribed boundary value.">1 V</button><button type="button" data-answer="zero">0 V</button><button type="button" data-answer="minus" data-feedback="Adding \(-1\,\mathrm V\) would change the wall potential to 0 V. Its current value already satisfies the prescribed boundary condition.">−1 V</button></div><p id="l02-multigrid-feedback-en" role="status" aria-live="polite"></p></div>
 
-延伸阅读：多材料界面
+Material Interfaces
 ------------------------------------------------------------
 
 .. container:: ap-lang ap-lang-zh
@@ -1071,7 +1071,7 @@
 
 .. _l02-l2-references:
 
-参考文献与本节对应内容
+References
 ------------------------------------------------------------
 
 .. container:: ap-lang ap-lang-zh

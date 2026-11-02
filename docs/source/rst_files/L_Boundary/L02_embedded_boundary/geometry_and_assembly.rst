@@ -1,6 +1,6 @@
 .. rst-class:: ap-eb
 
-第一节：EB 边界怎么进入泊松方程
+Lesson 1: Geometry and Poisson Assembly
 ============================================================
 
 .. raw:: html
@@ -24,7 +24,7 @@
 
 .. _l02-geometry:
 
-1.1 一格实际留下哪些量
+1.1 Cut-Cell Geometry
 ------------------------------------------------------------
 
 .. container:: ap-lang ap-lang-zh
@@ -121,7 +121,7 @@
 
 .. _l02-equation:
 
-1.2 把这一格写成一行方程
+1.2 Local Poisson Equation
 ------------------------------------------------------------
 
 .. container:: ap-lang ap-lang-zh
@@ -190,7 +190,7 @@
 
    The underbraces identify row :math:`i`: :math:`A_{ii}` multiplies its own potential, :math:`A_{ij}` a neighboring potential, and :math:`b_i` combines known terms. Including the diagonal in the sum gives :math:`\sum_j A_{ij}\phi_j=b_i`. The rows form matrix :math:`A`, the center potentials form :math:`\boldsymbol\phi`, and the known terms form :math:`\mathbf b`, giving :math:`A\boldsymbol\phi=\mathbf b`.
 
-把图中的数值代入一次
+Numerical Substitution
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 .. container:: ap-lang ap-lang-zh
@@ -253,7 +253,7 @@
 
 .. _l02-assembly:
 
-1.3 组装所有网格，再一起求解
+1.3 Global Assembly and Solution
 ------------------------------------------------------------
 
 .. container:: ap-lang ap-lang-zh
@@ -312,7 +312,7 @@
 
    “Add to” and :math:`\mathrel{+}=` both mean accumulation: after inserting this face's coefficients, other faces continue adding to the same entries.
 
-斜壁处，换成法向梯度重建
+Wall-Normal Reconstruction
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 .. container:: ap-lang ap-lang-zh
@@ -483,7 +483,7 @@
 
 .. _l02-geometry-input:
 
-1.4 怎样定义并生成 EB 边界
+1.4 EB Geometry Generation
 ------------------------------------------------------------
 
 .. container:: ap-lang ap-lang-zh
@@ -510,7 +510,7 @@
 
 .. _l02-geometry-function:
 
-方式一：用解析函数描述表面
+Option 1: Analytic Surfaces
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 .. container:: ap-lang ap-lang-zh
@@ -547,7 +547,7 @@
 
 .. _l02-geometry-primitives:
 
-方式二：用内置几何，再做组合
+Option 2: Built-in Geometry
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 .. container:: ap-lang ap-lang-zh
@@ -580,7 +580,7 @@
 
 .. _l02-geometry-stl:
 
-方式三：从 CAD 导入 STL 表面
+Option 3: STL Import
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 .. container:: ap-lang ap-lang-zh
@@ -623,7 +623,7 @@
       <p>Then call \(\texttt{amrex::EB2::Build(geom, 0, 0)}\). Both inputs let the EB geometry module generate cut-cell data. These are AMReX interface examples; geometry input must still be connected to the actual solver. See <a href="https://amrex-codes.github.io/amrex/docs_html/EB.html#initializing-the-geometric-database" rel="noopener noreferrer" target="_blank">AMReX geometry initialization</a>.</p>
       </div></details>
 
-最后一步：与背景网格求交
+Grid Intersections
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 .. container:: ap-lang ap-lang-zh
@@ -662,7 +662,7 @@
 
 .. _l02-boundary-extras:
 
-番外：其他边界条件与曲线 EB
+Other Boundary Conditions and Curved EB
 ------------------------------------------------------------
 
 .. container:: ap-lang ap-lang-zh
@@ -851,7 +851,7 @@
 
 .. _l02-references-heading:
 
-参考文献与本页对应内容
+References
 ------------------------------------------------------------
 
 .. container:: ap-lang ap-lang-zh
