@@ -35,28 +35,30 @@
 
    本页求解  :math:`-\nabla^2\phi=s` ，其中  :math:`\phi`  是电势，体源  :math:`s=\rho/\varepsilon`  为净电荷密度  :math:`\rho`  除以均匀介电常数  :math:`\varepsilon` ；EB 壁面给定电势  :math:`\phi_D` 。二维按单位出平面厚度计算，以下使用面积与边长。
 
+   先按图认符号：方框是这一格原来的范围；左下方的白色区域才是参与求解的保留控制体  :math:`v_{i,j}` ，右上方的网纹区域已被固体排除。左边和下面的网格线整段落在求解区域内，分别标为  :math:`f_{i-1/2,j}` 、 :math:`f_{i,j-1/2}` ；上边只剩靠左的一小段、右边只剩靠下的一小段仍与求解区域相接，它们同样是开放面。曲线  :math:`f^B_{i,j}`  是真实 EB 面，箭头  :math:`\hat{\mathbf n}_{i,j}`  从保留区域指向网纹一侧，即外法向。这里的  :math:`f` 、 :math:`v`  都是几何对象： :math:`|v|` （即后文的 :math:`|\Omega_i|` ）表示保留区域的面积， :math:`|f|`  表示开放边长（二维），这里采用几何测度记号。面符号  :math:`f`  与 1.4 的几何函数 :math:`f(\mathbf x)`  区分。
+
    .. figure:: /_static/L_Boundary/L02_embedded_boundary/figures/core-cell.svg
       :alt: 放大查看 Schwartz 2015 图 1
       :align: center
       :width: 430px
 
-      Schwartz 等（2015）图 1。阴影位于求解域外； :math:`v_{i,j}`  是留下的控制体，对应本节  :math:`\Omega_i` ； :math:`f_{i-1/2,j}` 、 :math:`f_{i,j-1/2}`  为开放网格面， :math:`f^B_{i,j}`  为真实 EB 面， :math:`\hat{\mathbf n}_{i,j}`  为外法向。图中的  :math:`f`  表示面，与 1.4 的几何函数区分。 `[7] <#l02-ref-eb-geometry-accuracy>`__
+      Schwartz 等（2015）图 1。曲线切格中的保留控制体、开放面、EB 面与外法向。 `[7] <#l02-ref-eb-geometry-accuracy>`__
 
-   保留区域  :math:`\Omega_i` ，面积  :math:`|\Omega_i|=\kappa_i h^2`
+   保留区域（控制体） :math:`\Omega_i=v_{i,j}` ，面积  :math:`|\Omega_i|=\kappa_i h^2`
 
    :math:`h`  是完整格宽， :math:`\kappa_i`  是留下的面积比例， :math:`s_i`  是本格的体源值。 :math:`|\Omega_i|`  在二维表示面积，在三维表示体积；乘  :math:`s_i`  得到源项总量。电压单位写为直立的  :math:`\mathrm V` 。
 
-   开放边长  :math:`\ell_f=\alpha_f h`
+   开放边长  :math:`\ell_f=|f|=\alpha_f h`
 
-   下标  :math:`f`  指一条开放网格边； :math:`\ell_f`  是两格共有网格边中落在求解区域内的长度， :math:`\alpha_f`  是开放比例。
+   下标  :math:`f`  指一条开放网格面。面是几何对象， :math:`\ell_f`  是两格共有网格边中落在求解区域内的长度， :math:`\alpha_f`  是开放比例。
 
    实际 EB 边长  :math:`\ell_{i,\mathrm{EB}}`
 
-   壁面在这一格内截出的长度，单独记录；后面水平壁面的手算例中，其长度为  :math:`h` 。
+   壁面在这一格内截出的长度，单独记录；1.2 节矩形切格手算例中，水平壁面的长度为  :math:`h` 。
 
    法向距离  :math:`d_{i,\mathrm{EB}}`  与壁面外法向  :math:`\mathbf n_{\mathrm{EB}}`
 
-   从网格中心电势点垂直量到壁面；外法向指向求解区域之外。后面手算例取  :math:`d_{i,\mathrm{EB}}=3\,\mathrm{mm}` 。
+   从网格中心电势点垂直量到壁面；外法向指向求解区域之外。1.2 节手算例取  :math:`d_{i,\mathrm{EB}}=3\,\mathrm{mm}` 。
 
    本页按保留区域决定是否分配未知量： :math:`\kappa_i>0`  的格子参与求解， :math:`\kappa_i=0`  的完全覆盖格不参与；切格的中心即使落在导体里，也仍可能需要保留。
 
@@ -79,28 +81,30 @@
 
    We solve :math:`-\nabla^2\phi=s`, where :math:`\phi` is electric potential and :math:`s=\rho/\varepsilon` is net charge density :math:`\rho` divided by uniform permittivity :math:`\varepsilon`. The EB wall has prescribed potential :math:`\phi_D`. Two-dimensional calculations use unit out-of-plane thickness, so the derivation uses areas and edge lengths.
 
+   Read the symbols from the figure first. The square is the original cell extent. Only the white lower-left region is the retained control volume :math:`v_{i,j}` that participates in the solve; the hatched upper-right region is excluded by solid. The left and bottom grid lines lie entirely in the solution region and are labeled :math:`f_{i-1/2,j}` and :math:`f_{i,j-1/2}`. The top edge keeps only a short segment near its left end, and the right edge only a short segment near its bottom end; both are still open faces. The curve :math:`f^B_{i,j}` is the physical EB face, and the arrow :math:`\hat{\mathbf n}_{i,j}` points from the retained region toward the hatched side, so it is the outward normal. Here :math:`f` and :math:`v` are geometric objects: :math:`|v|` (that is, :math:`|\Omega_i|` below) denotes the area of the retained region, and :math:`|f|` denotes open-edge length in two dimensions. The bars denote geometric measures. The face symbol :math:`f` is distinct from the geometry function :math:`f(\mathbf x)` in §1.4.
+
    .. figure:: /_static/L_Boundary/L02_embedded_boundary/figures/core-cell.svg
       :alt: Figure 1 from Schwartz et al. (2015)
       :align: center
       :width: 430px
 
-      Figure 1 from Schwartz et al. (2015). Shading is outside the solution domain. :math:`v_{i,j}` is the retained control volume, denoted here by :math:`\Omega_i`. :math:`f_{i-1/2,j}` and :math:`f_{i,j-1/2}` are open grid faces; :math:`f^B_{i,j}` is the EB face and :math:`\hat{\mathbf n}_{i,j}` its outward normal. Here :math:`f` labels a face, distinct from the geometry function in §1.4. `[7] <#l02-ref-eb-geometry-accuracy-en>`__
+      Figure 1 from Schwartz et al. (2015). Retained control volume, open faces, EB face and outward normal in a cut cell. `[7] <#l02-ref-eb-geometry-accuracy-en>`__
 
-   Retained region :math:`\Omega_i`, with area :math:`|\Omega_i|=\kappa_i h^2`
+   Retained region (control volume) :math:`\Omega_i=v_{i,j}`, with area :math:`|\Omega_i|=\kappa_i h^2`
 
    :math:`h` is the full-cell width, :math:`\kappa_i` the retained area fraction and :math:`s_i` the cell source value. :math:`|\Omega_i|` denotes area in two dimensions and volume in three; multiplying it by :math:`s_i` gives the total source. Voltage units use upright :math:`\mathrm V`.
 
-   Open edge length :math:`\ell_f=\alpha_f h`
+   Open edge length :math:`\ell_f=|f|=\alpha_f h`
 
-   Subscript :math:`f` identifies an open grid edge. :math:`\ell_f` is the length of the shared edge that lies in the solution region, and :math:`\alpha_f` is its open fraction.
+   Subscript :math:`f` identifies an open grid face. The face is a geometric object, and :math:`\ell_f` is the length of the shared edge that lies in the solution region; :math:`\alpha_f` is its open fraction.
 
    Actual EB length :math:`\ell_{i,\mathrm{EB}}`
 
-   The physical wall length within the cell is recorded separately. It equals :math:`h` in the horizontal-wall example below.
+   The physical wall length within the cell is recorded separately. It equals :math:`h` for the horizontal wall in the rectangular cut-cell example of §1.2.
 
    Normal distance :math:`d_{i,\mathrm{EB}}` and outward wall normal :math:`\mathbf n_{\mathrm{EB}}`
 
-   The distance is measured perpendicularly from the cell-center potential point to the wall. The outward normal points out of the solution region. The hand calculation uses :math:`d_{i,\mathrm{EB}}=3\,\mathrm{mm}`.
+   The distance is measured perpendicularly from the cell-center potential point to the wall. The outward normal points out of the solution region. The hand calculation in §1.2 uses :math:`d_{i,\mathrm{EB}}=3\,\mathrm{mm}`.
 
    Unknown allocation depends on the retained region: cells with :math:`\kappa_i>0` participate in the solve, while fully covered cells with :math:`\kappa_i=0` do not. A cut-cell center may lie inside the conductor and still need to be retained.
 
@@ -196,9 +200,9 @@
       :align: center
       :width: 420px
 
-      固定参数手算图。 净电荷密度  :math:`\rho=500\,\mathrm{nC/m^3}` ，介电常数取真空值  :math:`\varepsilon=\varepsilon_0` 。 手算取邻点电势  :math:`\phi_L=\phi_R=\phi_T=1\,\mathrm V` 。
+      手算图：矩形切格，绿色为保留区。
 
-   下标  :math:`L,R,T`  分别指左、右、上邻格。由左图边长和距离，得到对应共享面的几何系数：
+   本格中心电势记  :math:`\phi_i` ，壁面给定  :math:`\phi_D=1\,\mathrm V` 。背景格为  :math:`10\times10\,\mathrm{mm}` ，保留区是该格上方  :math:`10\times8\,\mathrm{mm}`  的矩形，因此  :math:`\kappa_i=0.8` ；中心到壁面的距离为  :math:`d_{i,\mathrm{EB}}=3\,\mathrm{mm}` 。开放边长取自图中： :math:`\ell_L=\ell_R=8\,\mathrm{mm}` 、 :math:`\ell_T=10\,\mathrm{mm}` 、 :math:`h=\ell_{i,\mathrm{EB}}=10\,\mathrm{mm}` 。净电荷密度  :math:`\rho=500\,\mathrm{nC/m^3}` ，介电常数取真空值  :math:`\varepsilon=\varepsilon_0` 。手算另给定左、右、上邻格电势  :math:`\phi_L=\phi_R=\phi_T=1\,\mathrm V` 。下标  :math:`L,R,T`  分别指左、右、上邻格。由此得到对应共享面和壁面的几何系数：
 
    :math:`T_L=T_R=0.8` ， :math:`T_T=1` ，  :math:`T_{i,\mathrm{EB}}=10/3` 。
 
@@ -214,7 +218,7 @@
       &\approx7.850970\,\mathrm V.
       \end{aligned}
 
-   代入左图给定的邻点电势，得到  :math:`\phi_i\approx 1.761399\,\mathrm V` 。
+   代入上文给定的邻点电势，得到  :math:`\phi_i\approx 1.761399\,\mathrm V` 。
 
    整张网格中，邻点电势也要与本格一起求解。
 
@@ -225,11 +229,11 @@
       :align: center
       :width: 420px
 
-      Hand-calculation diagram. Net charge density is :math:`\rho=500\,\mathrm{nC/m^3}` and permittivity is :math:`\varepsilon=\varepsilon_0`. For this calculation, neighboring values are :math:`\phi_L=\phi_R=\phi_T=1\,\mathrm V`.
+      Hand-calculation figure: a rectangular cut cell; green is the retained region.
 
-   Subscripts :math:`L,R,T` mean left, right and top neighbors. The illustrated lengths and distances give:
+   Let :math:`\phi_i` be the cell-center potential and :math:`\phi_D=1\,\mathrm V` the wall value. The background cell is :math:`10\times10\,\mathrm{mm}`; the retained region is the :math:`10\times8\,\mathrm{mm}` rectangle above the wall, so :math:`\kappa_i=0.8`. The center-to-wall distance is :math:`d_{i,\mathrm{EB}}=3\,\mathrm{mm}`. The open lengths read from the figure are :math:`\ell_L=\ell_R=8\,\mathrm{mm}`, :math:`\ell_T=10\,\mathrm{mm}`, and :math:`h=\ell_{i,\mathrm{EB}}=10\,\mathrm{mm}`. Net charge density is :math:`\rho=500\,\mathrm{nC/m^3}` and permittivity is :math:`\varepsilon=\varepsilon_0`. For this calculation, the left, right and top neighbor potentials are additionally prescribed as :math:`\phi_L=\phi_R=\phi_T=1\,\mathrm V`. Subscripts :math:`L,R,T` denote those neighbors. Hence the geometric coefficients are:
 
-   :math:`T_L=T_R=0.8` ， :math:`T_T=1` ，  :math:`T_{i,\mathrm{EB}}=10/3` 。
+   :math:`T_L=T_R=0.8`, :math:`T_T=1`, :math:`T_{i,\mathrm{EB}}=10/3`.
 
    The integrated source is :math:`s_i\kappa_i h^2\approx 4.517637\,\mathrm V`.
 
@@ -243,7 +247,7 @@
       &\approx7.850970\,\mathrm V.
       \end{aligned}
 
-   Using the prescribed neighboring values gives :math:`\phi_i\approx 1.761399\,\mathrm V`.
+   Using the neighboring values prescribed above gives :math:`\phi_i\approx 1.761399\,\mathrm V`.
 
    On a complete mesh, neighboring potentials are also solved together with this cell.
 
@@ -274,7 +278,7 @@
       * - 共享面  :math:`i\leftrightarrow j`
         - 写入第  :math:`j`  格方程： :math:`F_{j,f}\approx\underbrace{(-T_{ij})}_{\text{加到 }A_{ji}}\phi_i+\underbrace{T_{ij}}_{\text{加到 }A_{jj}}\phi_j`
         - —
-      * - 图中的正交 EB 壁面
+      * - 1.2 节手算图中的正交 EB 壁面
         - :math:`A_{ii}\mathrel{+}=T_{i,\mathrm{EB}}`
         - :math:`b_i\mathrel{+}=T_{i,\mathrm{EB}}\phi_D`
 
@@ -302,7 +306,7 @@
       * - Shared face :math:`i\leftrightarrow j`
         - Row :math:`j`: :math:`F_{j,f}\approx\underbrace{(-T_{ij})}_{\text{add to }A_{ji}}\phi_i+\underbrace{T_{ij}}_{\text{add to }A_{jj}}\phi_j`
         - —
-      * - Orthogonal EB wall in the figure
+      * - Orthogonal EB wall in the §1.2 hand-calculation figure
         - :math:`A_{ii}\mathrel{+}=T_{i,\mathrm{EB}}`
         - :math:`b_i\mathrel{+}=T_{i,\mathrm{EB}}\phi_D`
 

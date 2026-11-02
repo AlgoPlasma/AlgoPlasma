@@ -23,17 +23,20 @@
     "figures/covered-cell-centre.svg": "15baf48e7c09d55cb8fda80f277cceeb4a8773b757fceeccfc66dc2b84a0d797",
     "figures/en/covered-cell-centre.svg": "be0d3cf75ec9c002d00afd8ad345476db0a72e533442e64cb955c96a756da12e",
     "figures/en/geometry-inputs.svg": "6eebec7a037840386ffe34d5d713033d81972de66f645dfb374d537b87ca8212",
-    "figures/en/lesson-02/assembly.svg": "ed33a57a2f0147ad85eb8e8e4e599b5f1d38822899f9d09428abae3a6b0d77da",
+    "figures/en/lesson-02/assembly.svg": "c102634d8d3b7ac56ca61430df1ef878dfa59fb3e22705a73f1137a72040583f",
     "figures/en/lesson-02/materials.svg": "c7c5cf112b0aafd0a801c301c71aa49c85413c8223008bf9aba47123e8a7ff7c",
     "figures/en/lesson-02/v-cycle.svg": "c3a32ed4ca2a1d8ab9c080897ea30bfe7d71b0f3431952de79a23d98e60b0851",
     "figures/en/slanted-wall.svg": "e92c7a3ca970b1672702c1b937326aa85bb330d40eac98242af55d5c62a8a840",
     "figures/en/worked-cell.svg": "7e6d36391fd2e9d1e64d4a4229a26691a48459f51ec25be3f233e33693f3e184",
     "figures/geometry-inputs.svg": "cc4130f09d99439dcc7ee0cb3f728b914d1b949a067c8a8be93b56a58d1a46d7",
-    "figures/lesson-02/assembly.svg": "7b9a9873d26ccc31bd38a379305a1b3de03ba608583465a1719da3719a4b62a8",
+    "figures/lesson-02/assembly.svg": "1f024e9f17aed2fdab519a69b4d403b31e4b2168d4b1e7e37c380a3fe4cd381e",
     "figures/lesson-02/balance.svg": "602fd8cb964abee6b8f5aaa28a61c98bc0e4657114d343ed5f13adad9e8c9fbc",
     "figures/lesson-02/coarsening.svg": "0262955a983d3d25fdbc89f47fc3206c4b68c12269467cda842a78af7951e39e",
     "figures/lesson-02/eb-graph.svg": "d600d252cfda6c9667025c32c670b52b71acf25fa401fa0d8521fe89953ef032",
     "figures/lesson-02/face-centroid.svg": "b4446a723af5b730175dcd238e4005f9b719e504b6031f4057eeab8bd21ce2ba",
+    "figures/lesson-02/face-interpolation-plan-imagegen-v2.png": "5e65f4fc4d0b536232e424a12691e95546f3f5a704cfb25195911edc1fbb18e0",
+    "figures/lesson-02/face-interpolation-plan-imagegen.prompt.txt": "4efb2ee0cd100b9230af7fe43fc74728d1918c3e3401047dc37eca054638e7a2",
+    "figures/lesson-02/face-interpolation-plan-python.svg": "59d2a54c55bf87f99971171a477bfd22816cde65e1914b2a560786ec9c92d1b7",
     "figures/lesson-02/materials.svg": "c1c630f51676e9f8dd023aa5d4ce3be882d042d2d94b6db2417810e3970d9912",
     "figures/lesson-02/moments.svg": "fe344fd55d51e8b7960818415fcb55e9b3e7af174bb1bd568c2af3786aaaf678",
     "figures/lesson-02/normal-gradient.svg": "7a52f455474164deb063a687d42bcb9d2ab27675d8698fa4a57d15d12ed99bac",
@@ -41,8 +44,8 @@
     "figures/lesson-02/v-cycle.svg": "c980c34c8700cb007365f1a8077a14b3bad023053e57d64042b3b54902683b96",
     "figures/slanted-wall.svg": "062e34f092f75e306bda65803991ad90bf6b147b508b49d4aad63673a0b59674",
     "figures/worked-cell.svg": "11a49575d9fe09cc27b1f11a79333a0267c2513b9088aa06b293fcc53fe7aeb0",
-    "lecture.css": "4c3ddc646d116031f166e525d619ab37893e81df9961c7b35a16bdcb419bcb84",
-    "lecture.js": "c211e111afb9df2c041125b7855a4282572d556e621f3937b33809ac456b4369",
+    "lecture.css": "c591f748a9b13f350b4a72dec9c57585fd5358ccdcf75e123a7bd949d6d0c2e8",
+    "lecture.js": "1cdba9e51b90ad00e5d6d19d7d01cd2f33361b903310530217e3d42642bff5f2",
     "sphere-mm.stl": "311a285ef2121b151ea0bffae3fe999a75193ba7dd077b504022f7296ff4dc64",
     "titles.js": "18447208211306654eac72fb7b94bab91f3167e3d181973fe70b46677e6cdb84",
     "vendor/LICENSE-katex.txt": "766ccc1f306c885aa45542a9846bbd0a505b27a0374f146778171c2254ce18e3",
@@ -66,7 +69,14 @@
     "vendor/fonts/KaTeX_Size3-Regular.woff2": "73d591271b1604960cb10bb90fee021670af7297017e0e98480b332d11f51995",
     "vendor/fonts/KaTeX_Size4-Regular.woff2": "a4af7d414440a1c1790825cfb700cf9cf43b0f2c4b04f0ebc523011ad9853ec0",
     "vendor/fonts/KaTeX_Typewriter-Regular.woff2": "71d517d67827787cfabdf186914cc3358eda539e37931941f2b2fd4a21f68c0b",
-    "vendor/katex.min.css": "b075123b50e51a0a7819b49efa2a62bb05bc7dac04b0d65a9a3799c2211ea48f"
+    "vendor/katex.min.css": "b075123b50e51a0a7819b49efa2a62bb05bc7dac04b0d65a9a3799c2211ea48f",
+    "figures/lesson-02/known-field-example.svg": "f3983711c3dd0f590f826ee7990137790c66cef3d0371ff61cc17afb03dca834",
+    "figures/lesson-02/normal-gradient-example.svg": "0203932e7e790af5ef88a027d08c98f88760c860e37210a875d8551359bad472"
+  },
+  "figure_generators_sha256": {
+    "docs/scripts/generate_l02_face_plan.py": "016757b8c6d2a9ab7f926723cdff8a8e5a7338d09278f91e9270a457194fd7ef",
+    "docs/scripts/generate_l02_known_field.py": "b7132004148d9795bb627def137b12006a11d37dfcbd0b75513209e5bd285f8f",
+    "docs/scripts/generate_l02_normal_example.py": "72f79da03b647958ac41a1a4f69b877de70f2a1c6b04b9c62750acc24bf02a08"
   },
   "languages": [
     "zh",
@@ -80,5 +90,24 @@
     "figures/en/lesson-02/v-cycle.svg",
     "figures/en/slanted-wall.svg",
     "figures/en/worked-cell.svg"
-  ]
+  ],
+  "generated_figures": {
+    "face_interpolation_plan": {
+      "file": "figures/lesson-02/face-interpolation-plan-python.svg",
+      "generator": "docs/scripts/generate_l02_face_plan.py",
+      "preview": "docs/build/l02-figure-review/face-interpolation-plan-python.png",
+      "generation": "Python 3 + Matplotlib, deterministic SVG",
+      "version": "python-v4-arial-smaller",
+      "languages": "shared mathematical notation, with separate Chinese and English captions",
+      "previous": {
+        "file": "figures/lesson-02/face-interpolation-plan-imagegen-v2.png",
+        "prompt": "figures/lesson-02/face-interpolation-plan-imagegen.prompt.txt",
+        "generation": "built-in image generation and targeted image edit",
+        "reference": "prior generated perspective figure based on Day et al. (1998) figure 3"
+      },
+      "font": "Arial",
+      "text_scale": 2.1,
+      "text_scale_from_previous": 0.75
+    }
+  }
 }

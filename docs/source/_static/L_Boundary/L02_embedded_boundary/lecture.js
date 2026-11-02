@@ -51,26 +51,32 @@
     const root = document.querySelector('.ap-eb');
     if (!root) return;
     renderSupplements(root);
+    for (const link of root.querySelectorAll('a[data-open-supplement]')) {
+      const target = document.getElementById(link.dataset.openSupplement);
+      if (!target || target.tagName !== 'DETAILS' || !root.contains(target)) continue;
+      link.addEventListener('click', () => {
+        target.open = true;
+      });
+    }
     for (const exercise of root.querySelectorAll('.self-check')) {
       const options = Array.from(exercise.querySelectorAll('[data-answer]'));
       const status = exercise.querySelector('[role="status"]');
-      const english = Boolean(exercise.closest('.ap-lang-en'));
-      if (!status) continue;
+      const correctAnswer = exercise.dataset.correctAnswer;
+      const correctFeedback = exercise.dataset.feedbackCorrect || '';
+      if (!status || !correctAnswer) continue;
       for (const button of options) {
         button.setAttribute('aria-pressed', 'false');
+        if (status.id) button.setAttribute('aria-describedby', status.id);
         button.addEventListener('click', () => {
-          const correct = button.dataset.answer === 'rhs';
+          const correct = button.dataset.answer === correctAnswer;
           for (const option of options) {
             option.setAttribute('aria-pressed', String(option === button));
           }
-          status.textContent = english
-            ? (correct
-              ? 'Correct. The wall potential φᴮ is known. Moving its term to the right adds +(25/17)φᴮ; unknown-potential coefficients enter the matrix.'
-              : 'The wall potential φᴮ is known. Move its term to the right, adding +(25/17)φᴮ. Matrix columns correspond to unknown potentials.')
-            : (correct
-              ? '正确。壁面电势 φᴮ 已知，移项后在右端增加 +(25/17)φᴮ；未知电势前的系数进入矩阵。'
-              : 'φᴮ 是已知壁面电势，应移到右端，增加 +(25/17)φᴮ。矩阵列对应待求电势。');
+          status.textContent = correct
+            ? correctFeedback
+            : (button.dataset.feedback || '');
           status.className = correct ? 'is-correct' : 'try-again';
+          renderSupplements(status);
         });
       }
     }
