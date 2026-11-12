@@ -14,7 +14,7 @@
     "Local figure and STL paths; native download link",
     "Preserved paper captions, normal-distance clarification and main-text multigrid",
     "Complete paired Chinese and English text, captions, supplements and exercises",
-    "Shared chapter anchors and English native headings and navigation in both content languages",
+    "Shared chapter anchors, English navigation and localized body headings",
     "Centered, individually bounded figure widths and seven editable English SVG variants"
   ],
   "resources_sha256": {
@@ -47,7 +47,7 @@
     "lecture.css": "c591f748a9b13f350b4a72dec9c57585fd5358ccdcf75e123a7bd949d6d0c2e8",
     "lecture.js": "1cdba9e51b90ad00e5d6d19d7d01cd2f33361b903310530217e3d42642bff5f2",
     "sphere-mm.stl": "311a285ef2121b151ea0bffae3fe999a75193ba7dd077b504022f7296ff4dc64",
-    "titles.js": "e194f4e5d2b97b27f595b4047d5a096cc187c4a1943f612acb571871ba2f1394",
+    "titles.js": "2baf1bab7a1c694d10413eeab41d2211361f417a2d293c22c2a08bb6a9cc2830",
     "vendor/LICENSE-katex.txt": "766ccc1f306c885aa45542a9846bbd0a505b27a0374f146778171c2254ce18e3",
     "vendor/fonts/KaTeX_AMS-Regular.woff2": "0cdd387c9590a1a9f9794560022dbb59654a7d86f187aa0c81495ad42d3a7308",
     "vendor/fonts/KaTeX_Caligraphic-Bold.woff2": "de7701e42cf1f4cf0b766c03fb27977207eee2f4fd5d76fa82188406da43ea4c",

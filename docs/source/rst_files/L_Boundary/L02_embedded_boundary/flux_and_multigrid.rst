@@ -12,15 +12,11 @@ Lesson 2: Boundary Fluxes and Multigrid
 
 .. container:: ap-lang ap-lang-zh
 
-   从附近网格的电势构造面通量、读出矩阵系数，再用图结构组织粗层，以多重网格加快联立求解。
-
-   论文配图与固定算例 · 通量构造 → 图结构 → 粗化与多重网格
+   第一节给每个切格列了一行泊松方程。遇到斜壁或只剩一部分的网格面时，这一行里的通量该怎么算？等所有方程列齐了，又怎样求出各格的电势？前半页用同一个直线壁面算例讲装配，后半页从普通迭代为什么会变慢讲起。
 
 .. container:: ap-lang ap-lang-en
 
-   Construct face fluxes from nearby potentials, identify the matrix coefficients, organize coarse levels with a connectivity graph, and accelerate the coupled solve with multigrid.
-
-   Paper figures and fixed examples · Flux construction → Connectivity graph → Coarsening and multigrid
+   Lesson 1 wrote one row of the Poisson system for each cut cell. How do we compute the fluxes in that row when a wall is slanted or only part of a grid face is open? Once the rows are assembled, how do we find the potentials? The first half follows one straight-wall example through assembly. The second starts with why a basic iterative solve can slow down.
 
 .. _l02-l2-balance:
 
@@ -174,6 +170,8 @@ Lesson 2: Boundary Fluxes and Multigrid
 
 .. container:: ap-lang ap-lang-zh
 
+   两个邻格只通过还开着的那段面交换通量。要估算这段开口上的平均梯度，先找到它的中心，再用附近已有的梯度值插到那里。
+
    **网格中心** 存放第一节的电势点值  :math:`\phi_i` ； **完整面的中心** 是规则差分给出梯度的位置；实际开放面的质心  :math:`\mathbf x_f` 位于真正留下的那段面上。Day 等（1998）图 3 是透视示意：网格平面上的灰色为固体/排除区域；上方竖起的图形给出相邻两个完整面中心通量之间的线性插值，其上沿是一条直线，两端就是 Full edge-centered flux values，即两个输入通量，图形高度即通量。Center of Edge Fragment 是实际开放段中心，该处的竖向虚线标出它在面内的位置，虚线与上沿的交点高度就是插值得到的通量。
 
    .. container:: l02-figure-pair
@@ -224,6 +222,8 @@ Lesson 2: Boundary Fluxes and Multigrid
       <div class="self-check" id="l02-face-check" data-check-id="face" data-correct-answer="centroid" data-feedback-correct="正确。\(\eta=1-\Delta y/h=0.65\)，上一行权重为 \(1-\eta=0.35\)。质心位置决定插值权重，开放长度决定积分时乘的边长。" role="group" aria-labelledby="l02-face-question"><p id="l02-face-question"><strong>自测：</strong>若 \(h=10\,\mathrm{mm}\)，开放段质心相对本行完整面中心上移 \(\Delta y=3.5\,\mathrm{mm}\)，本行与上一行的插值权重分别是多少？</p><div class="check-options"><button type="button" data-answer="swap" data-feedback="两个权重反了。质心距本行中心更近，本行权重为 \(1-3.5/10=0.65\)。">本行 0.35，上一行 0.65</button><button type="button" data-answer="centroid">本行 0.65，上一行 0.35</button><button type="button" data-answer="aperture" data-feedback="0.30 是本例的开放长度比例，不能用作这里的插值权重。权重由质心偏移 \(\Delta y/h\) 决定。">本行 0.30，上一行 0.70</button></div><p id="l02-face-feedback" role="status" aria-live="polite"></p></div>
 
 .. container:: ap-lang ap-lang-en
+
+   Two neighboring cells exchange flux through the part of their shared face that remains open. To estimate the average gradient across that opening, locate its center and interpolate nearby gradient values to it.
 
    The **grid center** stores the point potential :math:`\phi_i` from Lesson 1. A regular difference gives the gradient at the **full-face center**. The **actual open-face centroid** :math:`\mathbf x_f` lies on the retained face fragment. Figure 3 of Day et al. (1998) is a perspective sketch: the gray grid plane is solid/excluded region; the raised shape gives the linear interpolation between fluxes at two adjacent full-face centers. Its upper edge is a straight line whose endpoints are the “Full edge-centered flux values,” the two input fluxes; the height of the shape is the flux. “Center of Edge Fragment” is the actual open-segment center; the vertical dashed line there marks its in-plane position, and the height where it meets the upper edge is the interpolated flux.
 
@@ -280,6 +280,8 @@ Lesson 2: Boundary Fluxes and Multigrid
 ------------------------------------------------------------
 
 .. container:: ap-lang ap-lang-zh
+
+   上一小节算的是格子之间的通量。现在看切格的另一条边，也就是真实壁面。给定壁面电势后，还要用壁面内侧的电势变化来估算电场，才能算出穿过壁面的通量。
 
    法向梯度就是 **沿着垂直壁面的方向，电势变化得有多快** 。先按左侧 Day 图读构造：灰色左下是固体/排除区域，白色右上是求解区域；黑方块是给定壁面值  :math:`\phi^B`  的位置，黑实心圆是网格中心，空心圆是斜虚线法线与两条竖向网格中心线的交点。 :math:`d_1,d_2`  分别是从黑方块沿斜虚线量到第一、第二个空心圆的距离。每条竖线用相邻三个黑圆值做一维二次插值，得到该线与法线交点（空心圆）处的  :math:`\phi_1^I,\phi_2^I` ；再由黑方块和两个空心圆沿法向拟合二次曲线。
 
@@ -402,6 +404,8 @@ Lesson 2: Boundary Fluxes and Multigrid
       <div class="self-check" id="l02-normal-check" data-check-id="normal" data-correct-answer="outward" data-feedback-correct="正确。走向求解区域是向内方向，外法向指向相反方向，因此 \(F_i^B=-100\,\mathrm{V/m}\)。这里判断的是方向与符号。" role="group" aria-labelledby="l02-normal-question"><p id="l02-normal-question"><strong>自测：</strong>从壁面沿法线走向求解区域时，电势的变化率为 \(+100\,\mathrm{V/m}\)。壁面外法向梯度 \(F_i^B\) 是多少？</p><div class="check-options"><button type="button" data-answer="inward" data-feedback="这是题目给出的向内变化率。外法向与向内方向相反，要改变符号。">+100 V/m</button><button type="button" data-answer="zero" data-feedback="题目已给出非零的向内变化率 \(+100\,\mathrm{V/m}\)。换成外法向时取负号，结果仍然非零。">0 V/m</button><button type="button" data-answer="outward">−100 V/m</button></div><p id="l02-normal-feedback" role="status" aria-live="polite"></p></div>
 
 .. container:: ap-lang ap-lang-en
+
+   The previous section computed flux between cells. Now consider the physical wall that also bounds a cut cell. The wall potential is given. To find the flux through the wall, estimate the electric field from how the potential changes on the solution side.
 
    The normal gradient measures **how quickly potential changes perpendicular to the wall**. Read the construction from the left-hand Day figure first: the gray lower-left region is solid/excluded, and the white upper-right region is the solution side. The black square marks the prescribed wall value :math:`\phi^B`, filled black circles are grid centers, and open circles are where the slanted dashed normal crosses two vertical grid-center lines. :math:`d_1,d_2` are the distances from the black square along that dashed line to the first and second open circles. Each vertical line uses three filled-circle values for one-dimensional quadratic interpolation, giving :math:`\phi_1^I,\phi_2^I` at its intersection with the normal (the open circle). The black square and the two open circles then determine a quadratic fit along the normal.
 
@@ -531,6 +535,8 @@ Lesson 2: Boundary Fluxes and Multigrid
 
 .. container:: ap-lang ap-lang-zh
 
+   前两小节都用到了开口或壁面的位置和尺寸。直线算例里这些量可以直接手算。壁面弯起来之后，程序怎样从实际形状算出面积和质心？
+
    先看这张图。粗实线方框是一个背景格；同一条曲线从下边进入、又从下边出去，并在格内向上拱起。若只看粗格顶点，或用一条直线概括这一格，就会漏掉格内这段弯曲结构。虚线把这一格局部细分；在细子区上分别计算几何矩，再统一参考点后相加，就能把这段形状计入面积、质心和更高阶矩。图中给出的是几何与细分关系；面积、质心和各阶矩由这些子区上的积分得到。
 
    .. figure:: /_static/L_Boundary/L02_embedded_boundary/figures/lesson-02/moments.svg
@@ -585,6 +591,8 @@ Lesson 2: Boundary Fluxes and Multigrid
       <div class="self-check" id="l02-moments-check" data-check-id="moments" data-correct-answer="ratio" data-feedback-correct="正确。零阶矩给出面积，质心坐标为 \(\bar x_i=m_v^{(1,0)}/m_v^{(0,0)}\)、\(\bar y_i=m_v^{(0,1)}/m_v^{(0,0)}\)，即各方向的一阶矩分别除以面积。" role="group" aria-labelledby="l02-moments-question"><p id="l02-moments-question"><strong>自测：</strong>已知保留区域的面积和各方向的一阶几何矩，应怎样得到质心坐标？</p><div class="check-options"><button type="button" data-answer="ratio">各方向的一阶矩分别除以面积</button><button type="button" data-answer="moment" data-feedback="一阶矩是位置与面积的积分，还需除以总面积，才能得到质心坐标。">直接将一阶矩作为质心坐标</button><button type="button" data-answer="inverse" data-feedback="分子与分母取反了。应以一阶矩为分子、面积为分母，这样才能得到长度单位。">面积分别除以各方向的一阶矩</button></div><p id="l02-moments-feedback" role="status" aria-live="polite"></p></div>
 
 .. container:: ap-lang ap-lang-en
+
+   The previous two sections used the locations and sizes of openings and wall segments. In the straight-wall example, we can find these by hand. How can a program find areas and centroids from a curved shape?
 
    Start with the figure. The thick solid box is one background cell. The same curve enters and leaves through the bottom edge and arches upward inside the cell. Looking only at coarse-cell vertices, or summarizing the cell by one straight line, can miss this curved structure. Dashed lines subdivide the cell locally. Compute geometric moments on the subregions, then sum them about a common reference point; this includes the curved shape in the area, centroid and higher moments. The figure shows the geometry and subdivision; areas, centroids and higher moments follow from integration over these subregions.
 
@@ -646,6 +654,8 @@ Lesson 2: Boundary Fluxes and Multigrid
 
 .. container:: ap-lang ap-lang-zh
 
+   有了切格的几何，通量仍取决于怎样用有限几个电势值描述附近的电势变化。若希望网格加密时空间误差降得更快，就要同时改进电势重建和通量积分。
+
    第一节的线性重建用于看清系数怎样产生。Schwartz 2006 给出了二阶方法的通量构造；Devendran 2017 则进一步用高阶多项式、加权最小二乘（WLS）与几何矩构造四阶离散  `[3, §2.2–2.3] <#l02-l2-ref-dev17>`__ 。
 
    先看这张图：黑色曲线是 EB，曲线下方粉色为排除区，上方白色为求解侧。绿、蓝、红三种轮廓分别标出三个不同目标面所用的有效邻域；颜色只区分目标面。目标面靠近曲面或外边界时，可用的完整单元数会不同，有的邻域只剩少数单元。重建要用这些有效单元的平均值和几何矩构造 WLS；若数量不够，就按 §2.3.3 扩大邻域。
@@ -701,6 +711,8 @@ Lesson 2: Boundary Fluxes and Multigrid
       <div class="self-check" id="l02-wls-check" data-check-id="wls" data-correct-answer="averages" data-feedback-correct="正确。该模板用 \(\Phi_j=\langle\phi\rangle_j\) 和归一化几何矩建立平均值方程。同一切格的中心点值与平均值一般不同，重建和通量积分都要使用配套定义。" role="group" aria-labelledby="l02-wls-question"><p id="l02-wls-question"><strong>自测：</strong>使用本节基于单元平均值的四阶 WLS 模板时，应怎样提供电势数据？</p><div class="check-options"><button type="button" data-answer="points" data-feedback="本例的中心点值约为 1.04672 V，切格平均值约为 1.36024 V。将两者混用会改变 WLS 方程的数据含义。">直接把中心点值当作单元平均值</button><button type="button" data-answer="averages">使用单元平均值及配套几何矩</button><button type="button" data-answer="tolerance" data-feedback="减小求解容差只能降低迭代误差，无法修正把点值当作平均值造成的数据定义错误。">沿用点值，只把线性求解容差调小</button></div><p id="l02-wls-feedback" role="status" aria-live="polite"></p></div>
 
 .. container:: ap-lang ap-lang-en
+
+   Even with the cut-cell geometry in hand, the flux depends on how we use a few potential values to describe the surrounding field. To make spatial error decrease faster as the mesh is refined, improve both the potential reconstruction and the flux integration.
 
    The linear reconstruction in Lesson 1 explains how coefficients arise. Schwartz (2006) constructs fluxes for a second-order method. Devendran (2017) combines higher-order polynomials, weighted least squares (WLS) and geometric moments for a fourth-order discretization `[3, §2.2–2.3] <#l02-l2-ref-dev17-en>`__.
 
@@ -827,6 +839,41 @@ Lesson 2: Boundary Fluxes and Multigrid
 
       <div class="self-check" id="l02-assembly-check-en" data-check-id="assembly" data-correct-answer="rhs" data-feedback-correct="Correct. \(\phi^B\) is known. Moving its term to the right adds \(+(25/17)\phi^B\); coefficients of unknown potentials enter the matrix." role="group" aria-labelledby="l02-assembly-question-en"><p id="l02-assembly-question-en"><strong>Check:</strong> How should the known wall term \(-\tfrac{25}{17}\phi^B\) in the flux be handled?</p><div class="check-options"><button type="button" data-answer="matrix" data-feedback="\(\phi^B\) is a known wall potential. Move its term to the right, adding \(+(25/17)\phi^B\). Matrix columns correspond to unknown potentials.">Add to matrix A</button><button type="button" data-answer="rhs">Move to right-hand side b</button></div><p id="l02-assembly-feedback-en" role="status" aria-live="polite"></p></div>
 
+.. _l02-l2-why-multigrid:
+
+Why Multigrid?
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. container:: ap-lang ap-lang-zh
+
+   把所有格子的方程放在一起，就得到 :math:`A\boldsymbol\phi=\mathbf b`。给每格一个初始电势，然后一轮轮用各格的方程更新电势，这就开始求解了。困难在于，一格的更新只看到附近的电势。即使每一格和邻居都差得很少，也可能还有一整片区域的电势偏低。仅靠局部更新，这种大范围的偏差消得很慢。
+
+   **为什么有的误差消得快，有的慢？** 先看一排等距网格上的一维泊松方程。正确网格解减去当前电势就是迭代误差，正值表示电势还需往上调。用权重为 :math:`2/3` 的 Jacobi 方法更新一次，每个点的新误差恰好等于它和左右邻点旧误差的平均值。下面只看中间点，三个数依次是左、中、右的误差，单位为 V。
+
+   * **一格高、一格低。** :math:`(-1,\,1,\,-1)` 的中间点从 :math:`1` 变为 :math:`-1/3`，误差的大小一下就小了很多。这种起伏叫高频误差。
+   * **一大片一起偏低。** :math:`(0.98,\,1,\,0.98)` 的中间点从 :math:`1` 变为约 :math:`0.987`。邻点也偏低，取平均几乎原地踏步。这种缓慢变化叫低频误差。
+
+   做几轮这样的局部更新会先压低短波起伏，这一步叫 **平滑**。剩下的大范围偏差可以交给更粗的网格。同样一段起伏，在格宽为 :math:`h` 时跨 16 格，在格宽为 :math:`2h` 时只跨 8 格。只要粗层还能表示这种变化，它就能用更少的未知量估计整片区域该往哪个方向、改多少。细层平滑和粗层修正配合起来，就是 **多重网格（Multigrid，MG）**。`规则网格上的平滑与粗层修正 <https://epubs.siam.org/doi/10.1137/1.9780898719505.ch3>`__
+
+   **粗细网格之间怎样来回？** 实际上不知道正确电势，只能把当前值代入各行方程，算出离平衡还差多少，也就是 **残差**。想象沿楼梯下去再回来。先在细层平滑，把剩余残差汇集到下一粗层（**限制**），一路到最粗层求修正。再把修正逐层传回（**延拓**）并加到当前值上，每次回到较细一层时再平滑。这样的路线叫 **V 循环（V-cycle）**。**W 循环（W-cycle）** 在每个需要递归求修正的层上调用下一粗层两次。一次循环花的工作更多，值不值得要看达到同一残差要求的总时间。`V 循环与 W 循环 <https://mathweb.ucsd.edu/~njw/Teaching/Su24_170A/Borgers_Book/Borgers_Chap27.pdf>`__
+
+   在普通方格纸上，可以拿一组小方格拼成大方格。回到 EB，薄墙可能把这个大方格切成互不相通的两块。如果直接把两边当成一个粗格的同一个未知量，传回的就是同一个修正。程序得先认清墙两侧各有哪些格子能真正相通。
+
+.. container:: ap-lang ap-lang-en
+
+   Putting the cell equations together gives :math:`A\boldsymbol\phi=\mathbf b`. Start with a guess for each potential, then use each cell's equation to update its value in repeated sweeps. A cell update only sees nearby potentials. Even if every cell is close to its neighbors, the potentials over a whole region may still be too low. Local updates are slow to remove this broad bias.
+
+   **Why do some errors disappear faster than others?** Consider the one-dimensional Poisson equation on an evenly spaced grid. Iteration error is the correct grid solution minus the current potential, so a positive error means the potential needs to rise. After one Jacobi update with weight :math:`2/3`, a point's new error is the average of its old error and those of its two neighbors. Watch the middle point in each triplet of errors, given in V from left to right.
+
+   * **High and low on alternating points.** For :math:`(-1,\,1,\,-1)`, the middle error goes from :math:`1` to :math:`-1/3`. Its magnitude drops sharply. This rapid variation is high-frequency error.
+   * **Too low across a broad region.** For :math:`(0.98,\,1,\,0.98)`, the middle error goes from :math:`1` to about :math:`0.987`. Both neighbors are also too low, so averaging changes little. This slow variation is low-frequency error.
+
+   A few local sweeps damp the short waves first. This step is called **smoothing**. A coarser grid can handle the remaining broad error. A wave spanning 16 cells at spacing :math:`h` spans only 8 cells at spacing :math:`2h`. As long as the coarse level still resolves the variation, it can estimate how much to correct the whole region and in which direction, using fewer unknowns. Combining fine-grid smoothing with coarse-grid correction gives **multigrid (MG)**. `Smoothing and coarse-grid correction on regular grids <https://epubs.siam.org/doi/10.1137/1.9780898719505.ch3>`__
+
+   **What travels between grids?** The correct potential is unknown. Substitute the current values into the equations and measure how far each row is from balance. That difference is the **residual**. Picture a trip down and back up a staircase. Smooth on the fine level and pass the remaining residual down to the next coarser level (**restriction**). Continue to the coarsest level and solve for a correction. On the way back, transfer each correction (**prolongation**), add it, and smooth again at that finer level. This route is called a **V-cycle**. A **W-cycle** calls the next coarser level twice at each recursive correction step. It does more work per cycle, so compare the total time to reach the same residual target. `V- and W-cycles <https://mathweb.ucsd.edu/~njw/Teaching/Su24_170A/Borgers_Book/Borgers_Chap27.pdf>`__
+
+   On regular grid paper, several small squares can be grouped into one large square. With an EB, a thin wall can divide that large square into two disconnected pieces. If the two sides share one coarse unknown, both get the same correction on the way back up. The program first needs to know which cells are actually connected on each side of the wall.
+
 .. _l02-l2-graph-connectivity:
 
 2.7 Cut-Cell Connectivity
@@ -834,11 +881,7 @@ Lesson 2: Boundary Fluxes and Multigrid
 
 .. container:: ap-lang ap-lang-zh
 
-   **图连接首先服务于离散模型的正确性：记录哪些控制体之间允许通过开放面交换通量。** 薄固体两侧即使位于同一个背景格，也要保留各自的未知量和连接关系。这样，后面的粗化与误差修正才能沿真实连通区域进行；跨固体增加连接会改变原离散方程的耦合关系。
-
-   前面已经组好电势方程。接下来，2.8 根据连通图建立辅助粗层，2.9 用这些层改善迭代误差的收敛并提高求解效率。下面按 Day 等（1998）的图 7、图 10 和算法 1 说明这一过程 `[4, §2.2、§3] <#l02-l2-ref-day98>`__ 。
-
-   第一节默认每个背景格内只有一块求解区域。薄固体穿过格子时，同一格可能留下几块互不相通的部分，每块都要有自己的电势未知量。将这些控制体记为节点  :math:`v` ，通过开放网格面连接的两块之间记一条图边  :math:`e` ，便得到图  :math:`\mathcal G=(\mathcal V,\mathcal E)` ： :math:`\mathcal V` 是节点集合， :math:`\mathcal E` 是边集合。它记录的是 **通量可以在哪些控制体之间传递** 。
+   先把方格纸变成一张通路图。每一块参与求解的区域是一个控制体，画成一个节点 :math:`v`，各有自己的电势未知量。两块区域共用开放面时，画一条图边 :math:`e`，表示这里可以交换通量。即使两块落在同一个背景格里，被固体隔开时也各占一个节点。这样得到连通图 :math:`\mathcal G=(\mathcal V,\mathcal E)`，其中 :math:`\mathcal V` 是节点集合，:math:`\mathcal E` 是边集合。粗化时就靠这些边判断哪些小块可以拼在一起。 `[4, §2.2] <#l02-l2-ref-day98>`__
 
    .. figure:: /_static/L_Boundary/L02_embedded_boundary/figures/lesson-02/eb-graph.svg
       :alt: 放大查看 Day 1998 图 7
@@ -855,11 +898,7 @@ Lesson 2: Boundary Fluxes and Multigrid
 
 .. container:: ap-lang ap-lang-en
 
-   **The graph's first purpose is to represent the open-face connectivity of the solution control volumes correctly.** Regions on opposite sides of a thin solid retain separate unknowns and connections, even within one background cell. Coarsening and error corrections can then follow the actual connected regions; adding a connection through solid would change the couplings in the original discrete problem.
-
-   The potential equations are already assembled. Section 2.8 uses the graph to build auxiliary coarse levels, and §2.9 uses those levels to improve convergence of iteration error and reduce solution cost. Figures 7 and 10 and Algorithm 1 in Day et al. (1998) illustrate this process `[4, §2.2 and §3] <#l02-l2-ref-day98-en>`__.
-
-   Lesson 1 assumed one solution region per background cell. A thin solid can leave several disconnected pieces within one cell, each requiring its own potential unknown. Represent each control volume as a node :math:`v` and an open face between two volumes as an edge :math:`e`. This gives :math:`\mathcal G=(\mathcal V,\mathcal E)`, with node set :math:`\mathcal V` and edge set :math:`\mathcal E`, recording **where flux can pass between control volumes**.
+   Turn the grid into a map of connections. Each piece of the solution region is a control volume. Draw it as a node :math:`v` with its own potential unknown. Draw an edge :math:`e` where two pieces share an open face and can exchange flux. Pieces separated by solid get separate nodes even if they lie in the same background cell. The resulting connectivity graph :math:`\mathcal G=(\mathcal V,\mathcal E)` has node set :math:`\mathcal V` and edge set :math:`\mathcal E`. Its edges tell us which fine pieces can be grouped during coarsening. `[4, §2.2] <#l02-l2-ref-day98-en>`__
 
    .. figure:: /_static/L_Boundary/L02_embedded_boundary/figures/lesson-02/eb-graph.svg
       :alt: Figure 7 from Day et al. (1998)
@@ -883,9 +922,7 @@ Lesson 2: Boundary Fluxes and Multigrid
 
 .. container:: ap-lang ap-lang-zh
 
-   **粗化的目的是建立未知量更少、仍保留 EB 连通关系的辅助网格层。** 粗层用较低代价近似计算误差修正，再把修正传回细层；最终需要收敛的目标仍是同一个最细网格离散系统。
-
-   二维将格宽从  :math:`h`  变为  :math:`2h` ，一个粗背景格覆盖  :math:`2\times2`  个细背景格。合并时先看这些细格部分是否通过开放面连通； **同一个粗背景格可以包含多个粗节点** 。图 10 沿用图 7 的几何：
+   二维中，格宽加倍后，一个粗背景格覆盖 :math:`2\times2` 个细背景格。先圈出这四格，再沿上一节画出的开放面连接，把圈内彼此能走到的细格部分归为一组。每组成为一个粗节点，给这一组估计一个共同的修正。遇到薄墙时，一个粗背景格便可能有多个粗节点。用图 10 和上一节相同的几何试一遍。 `[4, §3.2] <#l02-l2-ref-day98>`__
 
    .. figure:: /_static/L_Boundary/L02_embedded_boundary/figures/lesson-02/coarsening.svg
       :alt: 放大查看 Day 1998 图 10
@@ -908,7 +945,7 @@ Lesson 2: Boundary Fluxes and Multigrid
 
    求和只包含归并到这个粗节点或粗边的细层部分。连通关系决定“哪些可以合并”，体积与开放面积决定合并后的几何量；再用这些粗层数据构造该层的离散方程。静态几何的各层及粗细对应表可以预先生成，后续多次迭代共用。
 
-   这里从 :math:`h` 到 :math:`2h` 的粗化，是在求解器内部构造辅助层。若为检查空间离散精度而把最细格宽从 :math:`h` 改为 :math:`h/2`，则会生成另一个更细的离散问题。前者帮助求解当前系统，后者用来研究或改善空间离散误差。
+   现在程序有了两样东西：每个粗节点该解的方程，以及修正应传回哪些细节点的对应表。下一小节用这两样东西做一次 V 循环。
 
    .. raw:: html
 
@@ -916,9 +953,7 @@ Lesson 2: Boundary Fluxes and Multigrid
 
 .. container:: ap-lang ap-lang-en
 
-   **Coarsening aims to build auxiliary levels with fewer unknowns while retaining EB connectivity.** Coarse levels approximate error corrections at lower cost and transfer them back to finer levels. The target remains the same discrete system on the finest mesh.
-
-   In two dimensions, increasing the spacing from :math:`h` to :math:`2h` makes each coarse background cell cover :math:`2\times2` fine background cells. Group the fine pieces according to their connections through open faces. **One coarse background cell can contain several coarse nodes.** Figure 10 uses the geometry of Figure 7:
+   In two dimensions, doubling the spacing makes one coarse background cell cover :math:`2\times2` fine background cells. Draw a box around the four cells, then follow the open-face connections from the previous section. Group the fine pieces that can reach one another inside the box. Each group becomes a coarse node and gets one shared correction estimate. A thin wall can therefore leave several coarse nodes in one coarse background cell. Try it on Figure 10, which uses the same geometry as the previous section. `[4, §3.2] <#l02-l2-ref-day98-en>`__
 
    .. figure:: /_static/L_Boundary/L02_embedded_boundary/figures/lesson-02/coarsening.svg
       :alt: Figure 10 from Day et al. (1998)
@@ -941,7 +976,7 @@ Lesson 2: Boundary Fluxes and Multigrid
 
    Each sum includes only pieces mapped to that coarse node or edge. Connectivity determines which pieces can merge; volume and open area determine the merged geometry. Construct the discrete equations from these coarse data. For static geometry, levels and fine-to-coarse maps can be prepared once and reused.
 
-   Coarsening from :math:`h` to :math:`2h` here constructs auxiliary levels inside the solver. Refining the finest spacing from :math:`h` to :math:`h/2` instead creates a different, finer discrete problem for assessing or improving spatial accuracy. The former helps solve the current system; the latter studies spatial discretization error.
+   The program now has two things: the equations for the coarse nodes and a map showing where to send their corrections. The next section uses both to run a V-cycle.
 
    .. raw:: html
 
@@ -959,9 +994,7 @@ Coarse-Grid Correction
 
 .. container:: ap-lang ap-lang-zh
 
-   **MG（Multigrid，多重网格）的目的是促进不同空间尺度的迭代误差收敛，减少达到同一求解要求的计算工作。** “改善收敛”描述误差被更有效地消除，“加速”描述达到相同收敛目标时计算代价的减少。两者是作用机制与结果的关系。
-
-   逐点松弛（例如 Gauss–Seidel）依次按每格方程更新该格电势，并使用刚更新的邻格值。做几轮这样的局部迭代称为 **平滑（Smooth）** ：它通常先削弱相邻格之间剧烈起伏的误差，剩下跨很多格缓慢变化的误差。放到粗网格上，同样的变化只跨较少的格子，因而可以更有效地处理。
+   粗网格上的方程右端填什么？从细层想起。假设已经有一组近似电势，把它们代回原方程，就知道每一行还欠多少。要找的修正应刚好补上这个差额。这个差额就是残差，也就是修正方程的右端。
 
    用层号 :math:`m` 表示网格层：:math:`m` 越大越细，:math:`m=0` 是最粗层。沿用本节电势记号，:math:`\phi^m` 表示该层的当前离散电势；:math:`L^m` 是该层离散算子，:math:`b^m` 是按相同通量符号和体积归一化装配的右端，包含源项与已知边界项。于是 :math:`L^m\phi^m=b^m` 与前文 :math:`A\boldsymbol\phi=\mathbf b` 使用同一组量的含义。残差 :math:`R^m` 是当前方程尚未平衡的量：
 
@@ -976,9 +1009,7 @@ Coarse-Grid Correction
 
 .. container:: ap-lang ap-lang-en
 
-   **Multigrid (MG) aims to reduce the work needed to reach a given convergence target by treating iteration errors on different spatial scales.** Improved convergence describes more effective error reduction; acceleration describes the resulting reduction in solution cost for the same convergence target. These are a mechanism and its outcome.
-
-   Point relaxation, such as Gauss–Seidel, updates each potential from its cell equation using the latest neighboring values. A few sweeps constitute **smoothing**: they usually reduce rapidly oscillating errors first, leaving errors that vary slowly across many cells. On a coarser grid the same variation spans fewer cells and can be treated more efficiently.
+   What goes on the right-hand side of the coarse-grid equations? Start on the fine level. Substitute the approximate potentials into the original equations to see how far each row is from balance. The correction should make up exactly that difference. This difference is the residual, which becomes the right-hand side of the correction equation.
 
    Let :math:`m` index the grid levels: larger :math:`m` means finer grids, with :math:`m=0` coarsest. Keeping the potential notation of this lesson, :math:`\phi^m` is the current discrete potential on that level. :math:`L^m` is its discrete operator, and :math:`b^m` is the assembled right-hand side, including source and known boundary terms, with matching flux signs and volume normalization. Thus :math:`L^m\phi^m=b^m` uses the same meanings as :math:`A\boldsymbol\phi=\mathbf b` above. Residual :math:`R^m` is the remaining equation imbalance:
 
@@ -1013,7 +1044,7 @@ Iteration and Discretization Errors
    * **迭代误差** :math:`\phi_h^\star-\phi_h` 是当前迭代尚未消除的代数误差。平滑、粗层修正和反复 V-cycle 直接针对这部分误差，使当前解靠近同一个离散系统的精确解。
    * **空间离散误差** :math:`\phi_{\mathrm{cont},h}-\phi_h^\star` 来自最细网格、EB 几何近似以及重建与通量积分等空间近似。减小这部分误差，需要改进最细网格、几何分辨率或离散构造，并检查空间收敛。
 
-   因此，减少迭代误差与提高空间精度要分别判断。监测残差用于判断离散方程解到什么程度；改变最细网格并对比相同物理量，或与解析解、制造解比较，用于评估空间离散误差。当迭代误差已远小于空间离散误差时，继续减小残差主要让代数求解更充分，总体空间精度通常仍由离散误差主导。
+   监测残差可以判断当前离散方程解到了什么程度。要评估空间精度，可以把最细网格从 :math:`h` 加密到 :math:`h/2`，比较相同的物理量，也可以和解析解或制造解比较。MG 内部建立的 :math:`2h` 层只用来帮助求解 :math:`h` 层的方程。当迭代误差已经远小于空间离散误差时，继续做 V 循环对总体精度的影响通常很小。
 
 .. container:: ap-lang ap-lang-en
 
@@ -1032,7 +1063,7 @@ Iteration and Discretization Errors
    * **Iteration error**, :math:`\phi_h^\star-\phi_h`, is the algebraic error that remains in the current iterate. Smoothing, coarse corrections and repeated V-cycles target this error, moving the iterate toward the exact solution of the same discrete system.
    * **Spatial discretization error**, :math:`\phi_{\mathrm{cont},h}-\phi_h^\star`, arises from the finest mesh, EB geometry approximation, reconstruction and flux integration. Reducing it requires improvements to the finest mesh, geometric resolution or discretization, together with a spatial convergence assessment.
 
-   Assess iteration error and spatial accuracy separately. Monitor residuals to judge progress in solving the discrete equations. Refine the finest mesh and compare the same physical quantities, or compare with an analytic or manufactured solution, to assess spatial discretization error. Once iteration error is much smaller than spatial discretization error, further residual reduction mainly improves algebraic convergence; overall spatial accuracy is then usually dominated by discretization error.
+   Monitor the residual to see how well the current discrete equations are satisfied. To assess spatial accuracy, refine the finest mesh from :math:`h` to :math:`h/2` and compare the same physical quantities, or compare with an analytic or manufactured solution. The :math:`2h` level inside MG only helps solve the equations on the :math:`h` level. Once iteration error is much smaller than spatial discretization error, more V-cycles usually have little effect on overall accuracy.
 
 .. _l02-l2-mg-vcycle:
 
@@ -1041,9 +1072,7 @@ V-Cycle: Restriction and Prolongation
 
 .. container:: ap-lang ap-lang-zh
 
-   **V-cycle 是 MG 的一次多层误差修正流程**，组织细层到粗层、再返回细层的操作。
-
-   先在细层平滑几轮并重算残差，再用  **Coarsen（限制）** 把残差汇集到粗层作为修正方程的右端。粗层继续同样的过程，直到最粗层求解；返回时用  **Refine（延拓）** 把粗层修正传回细层并加到当前解上，再做几轮平滑：
+   有了修正方程和 2.8 的粗细对应表，就可以照图走一趟 V 循环。沿左边下楼时，**Coarsen（限制）** 把各组细格的残差汇集到对应粗节点。沿右边上楼时，**Refine（延拓）** 把粗节点求得的修正传回那组细格。图中的 **Smooth** 表示每层做几轮局部更新。
 
    .. figure:: /_static/L_Boundary/L02_embedded_boundary/figures/lesson-02/v-cycle.svg
       :alt: 放大查看三级多重网格 V-cycle 流程
@@ -1068,9 +1097,7 @@ V-Cycle: Restriction and Prolongation
 
 .. container:: ap-lang ap-lang-en
 
-   **A V-cycle is one multilevel correction schedule within MG**, organizing a trip from fine to coarse levels and back.
-
-   Smooth on the fine level and recompute its residual. **Coarsen (restriction)** transfers the residual to the coarse correction equation. Recurse to the coarsest solve. On the return path, **Refine (prolongation)** transfers the coarse correction to the finer level, adds it to the current solution, and is followed by smoothing:
+   With the correction equation and the fine-to-coarse map from §2.8, follow one V-cycle in the figure. On the way down the left side, **Coarsen (restriction)** gathers each group of fine residuals at its coarse node. On the way up the right side, **Refine (prolongation)** sends that node's correction back to its group of fine cells. **Smooth** marks a few local sweeps on that level.
 
    .. figure:: /_static/L_Boundary/L02_embedded_boundary/figures/en/lesson-02/v-cycle.svg
       :alt: Three-level multigrid V-cycle
