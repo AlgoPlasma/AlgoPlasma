@@ -19,6 +19,7 @@ AlgoPlasma
 ├── I_Initializer     # 初始化
 ├── J_Fluid           # 流体算法
 ├── K_Diagnostics     # 等离子体诊断算法
+├── L_Boundary        # 嵌入边界算法
 ├── docs              # Sphinx + Doxygen 文档
 └── tests             # 算法测试与验证案例
 ```
