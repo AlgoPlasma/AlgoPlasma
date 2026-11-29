@@ -1,0 +1,260 @@
+<svg role="img" aria-labelledby="slanted-wall-title slanted-wall-desc" xmlns:xlink="http://www.w3.org/1999/xlink" width="460.8pt" height="360pt" viewBox="0 0 460.8 360" xmlns="http://www.w3.org/2000/svg" version="1.1"><title id="slanted-wall-title">Normal-gradient reconstruction from nearby grid centers</title><desc id="slanted-wall-desc">Potential points stay at regular grid centers. The blue connecting line differs from the green outward wall normal; reconstruct the normal gradient from neighboring values.</desc><metadata>{"sampling": "cell-centered", "sample_points_mm": [[5, 15], [15, 15], [5, 25], [15, 25], [25, 25]], "wall_point_mm": [15, 12.5], "normal": [0.4472135954999579, -0.8944271909999159], "line_endpoints_mm": [[15, 12.5], [5, 15]], "line_length_mm": 10.307764064044152}</metadata>
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-10-26T10:56:05.763544</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.6.3, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 360
+L 460.8 360
+L 460.8 0
+L 0 0
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 69.552 328.581818
+L 364.097455 328.581818
+L 364.097455 34.036364
+L 69.552 34.036364
+z
+" clip-path="url(#p6810bc1f00)" style="fill: #eadfc9"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 69.552 279.490909
+L 364.097455 132.218182
+L 364.097455 34.036364
+L 69.552 34.036364
+z
+" clip-path="url(#p6810bc1f00)" style="fill: #dcebd0"/>
+   </g>
+   <g id="line2d_1">
+    <path d="M 69.552 328.581818
+L 69.552 34.036364
+" clip-path="url(#p6810bc1f00)" style="fill: none; stroke: #c0cdb7; stroke-width: 0.8; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_2">
+    <path d="M 69.552 328.581818
+L 364.097455 328.581818
+" clip-path="url(#p6810bc1f00)" style="fill: none; stroke: #c0cdb7; stroke-width: 0.8; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_3">
+    <path d="M 167.733818 328.581818
+L 167.733818 34.036364
+" clip-path="url(#p6810bc1f00)" style="fill: none; stroke: #c0cdb7; stroke-width: 0.8; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_4">
+    <path d="M 69.552 230.4
+L 364.097455 230.4
+" clip-path="url(#p6810bc1f00)" style="fill: none; stroke: #c0cdb7; stroke-width: 0.8; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_5">
+    <path d="M 265.915636 328.581818
+L 265.915636 34.036364
+" clip-path="url(#p6810bc1f00)" style="fill: none; stroke: #c0cdb7; stroke-width: 0.8; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_6">
+    <path d="M 69.552 132.218182
+L 364.097455 132.218182
+" clip-path="url(#p6810bc1f00)" style="fill: none; stroke: #c0cdb7; stroke-width: 0.8; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_7">
+    <path d="M 364.097455 328.581818
+L 364.097455 34.036364
+" clip-path="url(#p6810bc1f00)" style="fill: none; stroke: #c0cdb7; stroke-width: 0.8; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_8">
+    <path d="M 69.552 34.036364
+L 364.097455 34.036364
+" clip-path="url(#p6810bc1f00)" style="fill: none; stroke: #c0cdb7; stroke-width: 0.8; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_9">
+    <path d="M 69.552 279.490909
+L 364.097455 132.218182
+" clip-path="url(#p6810bc1f00)" style="fill: none; stroke: #ad773d; stroke-width: 2.6; stroke-linecap: square"/>
+   </g>
+   <g id="text_1">
+    <!-- $\phi_j$ -->
+    <g style="fill: #397b9c" transform="translate(125.515636 171.490909)">
+     <text>
+      <tspan style="font: oblique 12px 'DejaVu Sans'" x="0" y="-0.875">ϕ</tspan>
+      <tspan style="font: oblique 8.4px 'DejaVu Sans'" x="7.916016" y="1.09375">j</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_2">
+    <!-- $\phi_i$ -->
+    <g style="fill: #397b9c" transform="translate(223.697455 171.490909)">
+     <text>
+      <tspan style="font: oblique 12px 'DejaVu Sans'" x="0" y="-0.875">ϕ</tspan>
+      <tspan style="font: oblique 8.4px 'DejaVu Sans'" x="7.916016" y="1.09375">i</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_3">
+    <!-- $\phi_j$ -->
+    <g style="fill: #397b9c" transform="translate(125.515636 73.309091)">
+     <text>
+      <tspan style="font: oblique 12px 'DejaVu Sans'" x="0" y="-0.875">ϕ</tspan>
+      <tspan style="font: oblique 8.4px 'DejaVu Sans'" x="7.916016" y="1.09375">j</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_4">
+    <!-- $\phi_j$ -->
+    <g style="fill: #397b9c" transform="translate(223.697455 73.309091)">
+     <text>
+      <tspan style="font: oblique 12px 'DejaVu Sans'" x="0" y="-0.875">ϕ</tspan>
+      <tspan style="font: oblique 8.4px 'DejaVu Sans'" x="7.916016" y="1.09375">j</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_5">
+    <!-- $\phi_j$ -->
+    <g style="fill: #397b9c" transform="translate(321.879273 73.309091)">
+     <text>
+      <tspan style="font: oblique 12px 'DejaVu Sans'" x="0" y="-0.875">ϕ</tspan>
+      <tspan style="font: oblique 8.4px 'DejaVu Sans'" x="7.916016" y="1.09375">j</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="patch_4">
+    <path d="M 214.88614 205.369899
+Q 167.735239 193.582173 121.885922 182.119844
+" style="fill: none; stroke-dasharray: 3.6,3.6; stroke-dashoffset: 0; stroke: #397b9c; stroke-width: 1.2; stroke-linecap: round"/>
+    <path d="M 126.30007 185.9034
+L 121.885922 182.119844
+L 127.561255 180.858659
+" style="fill: none; stroke-dasharray: 3.6,3.6; stroke-dashoffset: 0; stroke: #397b9c; stroke-width: 1.2; stroke-linecap: round"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 217.720365 207.645822
+Q 229.998445 232.201981 241.426525 255.05814
+" style="fill: none; stroke: #486e49; stroke-width: 1.7; stroke-linecap: round"/>
+    <path d="M 241.426525 249.244364
+L 241.426525 255.05814
+L 236.775503 251.569874
+L 241.426525 249.244364
+z
+" style="fill: #486e49; stroke: #486e49; stroke-width: 1.7; stroke-linecap: round"/>
+   </g>
+   <g id="text_6">
+    <!-- $\mathbf{n}_{\mathrm{EB}}$ -->
+    <g style="fill: #486e49" transform="translate(275.733818 250.036364)">
+     <text>
+      <tspan style="font: 700 12px 'DejaVu Sans'" x="0" y="-0.28125">n</tspan>
+      <tspan style="font: 8.4px 'DejaVu Sans'" x="8.657813 13.965234" y="1.6875">EB</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_7">
+    <!-- $\phi_D$ -->
+    <g style="fill: #ad773d" transform="translate(236.461091 209.781818)">
+     <text>
+      <tspan style="font: oblique 12px 'DejaVu Sans'" x="0" y="-0.875">ϕ</tspan>
+      <tspan style="font: oblique 8.4px 'DejaVu Sans'" x="7.916016" y="1.09375">D</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_8">
+    <text style="fill: #66765f; font: 10px 'WenQuanYi Zen Hei'; text-anchor: middle" x="138.279273" y="294.218182" transform="rotate(-0 138.279273 294.218182)">Connecting line and wall normal differ</text>
+   </g>
+   <g id="PathCollection_1">
+    <defs>
+     <path id="m6fdffbb289" d="M 0 2.95804
+C 0.784481 2.95804 1.536938 2.646362 2.09165 2.09165
+C 2.646362 1.536938 2.95804 0.784481 2.95804 0
+C 2.95804 -0.784481 2.646362 -1.536938 2.09165 -2.09165
+C 1.536938 -2.646362 0.784481 -2.95804 0 -2.95804
+C -0.784481 -2.95804 -1.536938 -2.646362 -2.09165 -2.09165
+C -2.646362 -1.536938 -2.95804 -0.784481 -2.95804 0
+C -2.95804 0.784481 -2.646362 1.536938 -2.09165 2.09165
+C -1.536938 2.646362 -0.784481 2.95804 0 2.95804
+z
+" style="stroke: #397b9c"/>
+    </defs>
+    <g clip-path="url(#p6810bc1f00)">
+     <use xlink:href="#m6fdffbb289" x="118.642909" y="181.309091" style="fill: #397b9c; stroke: #397b9c"/>
+    </g>
+   </g>
+   <g id="PathCollection_2">
+    <g clip-path="url(#p6810bc1f00)">
+     <use xlink:href="#m6fdffbb289" x="216.824727" y="181.309091" style="fill: #397b9c; stroke: #397b9c"/>
+    </g>
+   </g>
+   <g id="PathCollection_3">
+    <g clip-path="url(#p6810bc1f00)">
+     <use xlink:href="#m6fdffbb289" x="118.642909" y="83.127273" style="fill: #397b9c; stroke: #397b9c"/>
+    </g>
+   </g>
+   <g id="PathCollection_4">
+    <g clip-path="url(#p6810bc1f00)">
+     <use xlink:href="#m6fdffbb289" x="216.824727" y="83.127273" style="fill: #397b9c; stroke: #397b9c"/>
+    </g>
+   </g>
+   <g id="PathCollection_5">
+    <g clip-path="url(#p6810bc1f00)">
+     <use xlink:href="#m6fdffbb289" x="315.006545" y="83.127273" style="fill: #397b9c; stroke: #397b9c"/>
+    </g>
+   </g>
+   <g id="PathCollection_6">
+    <defs>
+     <path id="m5fb6878eb6" d="M 0 3.354102
+C 0.889518 3.354102 1.742724 3.000693 2.371708 2.371708
+C 3.000693 1.742724 3.354102 0.889518 3.354102 0
+C 3.354102 -0.889518 3.000693 -1.742724 2.371708 -2.371708
+C 1.742724 -3.000693 0.889518 -3.354102 0 -3.354102
+C -0.889518 -3.354102 -1.742724 -3.000693 -2.371708 -2.371708
+C -3.000693 -1.742724 -3.354102 -0.889518 -3.354102 0
+C -3.354102 0.889518 -3.000693 1.742724 -2.371708 2.371708
+C -1.742724 3.000693 -0.889518 3.354102 0 3.354102
+z
+" style="stroke: #ad773d"/>
+    </defs>
+    <g clip-path="url(#p6810bc1f00)">
+     <use xlink:href="#m5fb6878eb6" x="216.824727" y="205.854545" style="fill: #ad773d; stroke: #ad773d"/>
+    </g>
+   </g>
+   <g id="text_9">
+    <g id="patch_6">
+     <path d="M 145.495636 214.745455
+L 170.335636 214.745455
+L 170.335636 201.785455
+L 145.495636 201.785455
+z
+" style="fill: #dcebd0"/>
+    </g>
+    <!-- $d_{\mathrm{line}}$ -->
+    <g style="fill: #397b9c" transform="translate(146.335636 211.745455)">
+     <text>
+      <tspan style="font: oblique 12px 'DejaVu Sans'" x="0" y="-0.875">d</tspan>
+      <tspan style="font: 8.4px 'DejaVu Sans'" x="7.617188 9.950977 12.284766 17.608594" y="1.09375">line</tspan>
+     </text>
+    </g>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p6810bc1f00">
+   <rect x="59.733818" y="14.4" width="343.636364" height="324"/>
+  </clipPath>
+ </defs>
+<!-- L02 contribution history (Git author dates; edit times include timezone).
+2026-10-26 12:19 +08:00 | Zhe Liu | git abf2349
+2026-11-29 14:20 +08:00 | Zhe Liu | edit (Codex-assisted)
+-->
+</svg>
