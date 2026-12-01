@@ -37,9 +37,78 @@ Afterglow electron scalar temperature · 关光余辉电子标量温度
 .. raw:: html
 
    <link rel="stylesheet" href="../../../../_static/L_Physics_Models/L01_EUV_mask_plasma_1Dz/derivations/map-reader.css">
-   <div class="l01-map-frame"><div class="l01-map-bar"><strong><span lang="zh-CN">AB 与 TS 推导思维导图</span><span lang="en">AB and TS derivation map</span></strong><button type="button" class="l01-zoom-out" aria-label="Zoom out">−</button><button type="button" class="l01-center"><span lang="zh-CN">回到起点</span><span lang="en">Center</span></button><button type="button" class="l01-zoom-in" aria-label="Zoom in">+</button></div><div class="l01-map-viewport" tabindex="0"><svg role="group" aria-label="AB and TS derivation branches"></svg></div><div class="l01-node-content"></div><a class="l01-read-formula"><span lang="zh-CN">完整节点</span><span lang="en">Original Chinese notes</span></a></div>
-   <script type="application/json" class="l01-map-data">{"note":"AB 随时间按同一曲线整体冷却。TS 从关光末理论能谱出发，分别计算能量选择性逃逸、碰撞能损及膨胀功。进入反馈时段后，每个高度的温度由当地势垒筛选后的中心热矩给出。","nodes":[{"id":"root","label":"电子标量温度","x":0,"y":0,"branch":"TS"},{"id":"a0","label":"AB · 余辉电子温度","x":-298,"y":0,"branch":"AB"},{"id":"a1","label":"热能经两个端面流失","x":-569,"y":-115,"branch":"AB"},{"id":"a2","label":"零电流热库的能量损失","x":-840,"y":-115,"branch":"AB"},{"id":"a3","label":"两个端面的温度方程","x":-569,"y":0,"branch":"AB"},{"id":"a4","label":"温度平方根的倒数","x":-840,"y":0,"branch":"AB"},{"id":"a5","label":"同高度、同口径的温度","x":-569,"y":115,"branch":"AB"},{"id":"p0","label":"TS · 局地势垒筛选后的标量温度","x":298,"y":0,"branch":"TS"},{"id":"p1","label":"损失锥中的方向和速度","x":569,"y":-115,"branch":"TS"},{"id":"p2","label":"关光时的理论能谱","x":840,"y":-172,"branch":"TS"},{"id":"p3","label":"超越势垒的电子优先逃逸","x":840,"y":-57,"branch":"TS"},{"id":"p4","label":"体区热库的能量收支","x":569,"y":57,"branch":"TS"},{"id":"p5","label":"离子响应前的温度接续","x":569,"y":172,"branch":"TS"}],"edges":[["root","a0"],["a0","a1"],["a1","a2"],["a0","a3"],["a3","a4"],["a0","a5"],["root","p0"],["p0","p1"],["p1","p2"],["p1","p3"],["p0","p4"],["p0","p5"]]}</script>
+   <section class="l01-map-frame" data-model="both">
+   <div class="l01-map-bar"><strong><span lang="zh-CN">公式推导</span><span lang="en">Formula derivation</span></strong>
+   <select aria-label="Show model"><option value="both">AB + TS</option><option>AB</option><option>TS</option></select>
+   <button class="l01-center" type="button"><span lang="zh-CN">回到起点</span><span lang="en">Start</span></button>
+   <button class="l01-to-result" type="button"><span lang="zh-CN">最终公式 ↓</span><span lang="en">Results ↓</span></button>
+   <button type="button" class="l01-zoom-out" aria-label="Zoom out">−</button><output>100%</output><button type="button" class="l01-zoom-in" aria-label="Zoom in">+</button>
+   <button class="l01-fullscreen" type="button"><span lang="zh-CN">全屏</span><span lang="en">Fullscreen</span></button></div>
+   <p class="l01-map-hint"><span lang="zh-CN">点击步骤展开演算。拖动平移，滚轮缩放。</span><span lang="en">Click a step to open its derivation. Drag to pan or use the wheel to zoom.</span></p>
+   <div class="l01-map-viewport" role="region" tabindex="0" aria-label="Scrollable derivation"><div class="l01-map-surface">
+   <div class="l01-start-chain">
+   <details class="l01-step" open>
+   <summary><span class="l01-role"><span lang="zh-CN">起点</span><span lang="en">Starting equation</span></span><span class="l01-node-title"><span lang="zh-CN">从三个方向的热运动定义温度</span><span lang="en">Define temperature from three velocity variances</span></span></summary>
+   <div class="l01-body"><span class="l01-equation">T_j=\frac{m_j}{3e}\sum_{d=x,y,z}\!\left(\langle v_d^2\rangle_j-\langle v_d\rangle_j^2\right),\quad n_j&gt;0</span><p><span lang="zh-CN">对同种粒子在同一位置的速度分布作数密度加权平均。每个方向分别扣除平均漂移，三个方向的方差相加，再除以三个自由度并换算成伏特。这里使用热电压 kBT/e。</span><span lang="en">Average with number weights for one species at one location. Subtract each directional drift, sum the three variances and divide by three degrees of freedom. The result is a thermal voltage kBT/e in volts.</span></p><div class="l01-paper"><span lang="zh-CN">论文依据</span><span lang="en">Manuscript</span> <a href="../formulas.html#l01-eq-momentstart">(17)</a></div><div class="l01-algebra"><span lang="zh-CN">展开原始演算</span><span lang="en">Algebra notes (Chinese)</span> <a href="#orig-a5"><span lang="zh-CN">同高度、同口径的温度</span><span lang="en">Common height and sampling volume</span></a></div></div>
+   </details>
+   </div>
+   <div class="l01-paths">
+   <div class="l01-path" data-model="AB"><span class="l01-path-name">AB · <span lang="zh-CN">解析基线</span><span lang="en">Analytical baseline</span></span>
+   <details class="l01-step">
+   <summary><span class="l01-role">AB</span><span class="l01-node-title"><span lang="zh-CN">由粒子流平衡求每粒子净热损失</span><span lang="en">Calculate the excess energy lost per escaping particle</span></span></summary>
+   <div class="l01-body"><span class="l01-equation">A_w=\frac12+\frac12\ln\!\left(\frac{m_2}{2\pi m_e}\right)</span><p><span lang="zh-CN">令 Maxwell 电子的越垒通量等于离子声速出流，得无量纲壁垒。电子穿越时带走的能量还包含两个热单位，扣去体区每粒子的 3/2 个热单位，得损失系数 Aw。</span><span lang="en">Equate Maxwellian electron transmission to ion outflow at sound speed to find the dimensionless barrier. Each lost electron carries two thermal units plus that barrier. Subtract the mean 3/2 thermal units already carried in the bulk inventory to obtain Aw.</span></p><div class="l01-paper"><span lang="zh-CN">论文依据</span><span lang="en">Manuscript</span> <a href="../formulas.html#l01-eq-heatclock">(10∗)</a></div><div class="l01-algebra"><span lang="zh-CN">展开原始演算</span><span lang="en">Algebra notes (Chinese)</span> <a href="#orig-a1"><span lang="zh-CN">热能经两个端面流失</span><span lang="en">Heat loss through both ends</span></a> <a href="#orig-a2"><span lang="zh-CN">零电流热库的能量损失</span><span lang="en">Energy loss from a zero-current reservoir</span></a></div></div>
+   </details>
+   <details class="l01-step">
+   <summary><span class="l01-role">AB</span><span class="l01-node-title"><span lang="zh-CN">从热库的能量收支求冷却时间</span><span lang="en">Integrate the reservoir energy loss</span></span></summary>
+   <div class="l01-body"><span class="l01-equation">\frac32\frac{dT_e}{d\tau}=-\frac{2A_w}{L}T_e\sqrt{eT_e/m_2},\qquad t_h=\frac{3L}{2A_w\sqrt{eT_0/m_2}}</span><p><span lang="zh-CN">取空间均匀电子热库，初始热电压 T₀=3 V。以声速穿过两个有效损失面的粒子带走热能，A_w 是每个流失粒子的无量纲能量损失系数，L 是柱长，m₂ 是氢分子离子质量。分离变量积分 Tₑ 的 −3/2 次幂得到冷却时间。</span><span lang="en">Start a uniform electron reservoir at T₀=3 V. Loss through two effective faces at the ion sound speed removes energy; A_w is a dimensionless energy-loss coefficient per lost particle, L is the column length and m₂ the molecular ion mass. Separating the equation gives an integral of Tₑ to the power −3/2.</span></p><div class="l01-paper"><span lang="zh-CN">论文依据</span><span lang="en">Manuscript</span> <a href="../formulas.html#l01-eq-heatclock">(10∗)</a></div><div class="l01-algebra"><span lang="zh-CN">展开原始演算</span><span lang="en">Algebra notes (Chinese)</span> <a href="#orig-a3"><span lang="zh-CN">两个端面的温度方程</span><span lang="en">Two-ended cooling equation</span></a></div></div>
+   </details>
+   </div>
+   <div class="l01-path" data-model="TS"><span class="l01-path-name">TS · <span lang="zh-CN">轨迹修正半解析模型</span><span lang="en">Trajectory-corrected model</span></span>
+   <details class="l01-step">
+   <summary><span class="l01-role">TS</span><span class="l01-node-title"><span lang="zh-CN">从关光时的能谱接续温度</span><span lang="en">Match the temperature from switch-off energy spectra</span></span></summary>
+   <div class="l01-body"><span class="l01-equation">T_{\rm sw}=(1-\eta)T_{\rm tr}+\eta g_{\rm rel}T_{\rm loc},\qquad 0&lt;\tau\le\tau_i</span><p><span lang="zh-CN">由气相与壁发射电子的关光能谱和局地能量矩初始化。Ttr 是按热库能量归一的开关瞬态，Tloc 为包含残余空间温差的局地热电压，grel 是冻结负鞘的谱形因子。翻转前 η=0，之后按电子混合时标增加。这是早期匹配近似。</span><span lang="en">Initialize with gas and emission spectra and local energy moments at extinction. Ttr is the energy-normalized switch transient, Tloc carries residual spatial temperature variations and grel is a frozen-sheath shape factor. The mixing weight η vanishes before reversal and grows thereafter. This is an early matching prescription.</span></p><div class="l01-algebra"><span lang="zh-CN">展开原始演算</span><span lang="en">Algebra notes (Chinese)</span> <a href="#orig-p2"><span lang="zh-CN">关光时的理论能谱</span><span lang="en">Theoretical spectrum at switch-off</span></a> <a href="#orig-p5"><span lang="zh-CN">离子响应前的温度接续</span><span lang="en">Temperature before ion response</span></a></div></div>
+   </details>
+   <details class="l01-step">
+   <summary><span class="l01-role">TS</span><span class="l01-node-title"><span lang="zh-CN">由壁势垒裁剪能量和方向</span><span lang="en">Restrict occupied energies and directions</span></span></summary>
+   <div class="l01-body"><span class="l01-equation">\mu_c=\min(1,\sqrt{(B-\psi)/x}),\quad a_0=(1+\mu_c)/2,\quad R_x=\sqrt{x}\,e^{-x-\psi-\ell(x+\psi)},\quad \mathcal N(\psi)=\int_0^\infty R_xa_0\,dx</span><p><span lang="zh-CN">反馈段内 ψ=−φ/A，x 是以 eA 为单位的局地动能，B 是壁面无量纲势垒。对角度余弦从 −1 到 μc 积分得占有比例 a₀，再对耗尽修正 ℓ 后的能谱积分，得相对粒子数。</span><span lang="en">In the feedback stage let ψ=−φ/A and x denote local kinetic energy in units of eA. B is the dimensionless wall barrier. Integrate direction cosine from −1 to μc for the occupied fraction a₀, then integrate the energy spectrum corrected by its logarithmic depletion ℓ.</span></p><div class="l01-paper"><span lang="zh-CN">论文依据</span><span lang="en">Manuscript</span> <a href="../formulas.html#l01-eq-spectrum">(13∗)</a> <a href="../formulas.html#l01-eq-angulart">(28∗)</a></div><div class="l01-algebra"><span lang="zh-CN">展开原始演算</span><span lang="en">Algebra notes (Chinese)</span> <a href="#orig-p1"><span lang="zh-CN">损失锥中的方向和速度</span><span lang="en">Directions and speeds in the loss cone</span></a> <a href="#orig-p3"><span lang="zh-CN">超越势垒的电子优先逃逸</span><span lang="en">Preferential escape over the barrier</span></a></div></div>
+   </details>
+   <details class="l01-step">
+   <summary><span class="l01-role">TS</span><span class="l01-node-title"><span lang="zh-CN">由能量损失更新热库温标</span><span lang="en">Update the reservoir by energy balance</span></span></summary>
+   <div class="l01-body"><span class="l01-equation">\frac32\dot T=-P_g-\frac{(\bar E_{\rm hit}-3T/2)G_e}{n_{\rm ref}L}-T\!\left[\nu_{\rm side}+\frac{c_s}{L_{\rm exp}+\int_0^\tau c_s(s)ds}\right]</span><p><span lang="zh-CN">Pg 为每电子碰撞损能率，第二项为越过壁垒电子相对平均热能的超额，按单向入壁率 Ge 加权。最后两项是横向及轴向膨胀损耗。按式（29）推进 T，再用热库矩归一局地谱温度。</span><span lang="en">Pg is the collisional loss per electron. Multiply the excess energy of escaping electrons over the mean by their hit rate Ge. Add transverse and axial expansion losses. Advance T with Eq. (29), then normalize the spectral energy scale at the reservoir.</span></p><div class="l01-paper"><span lang="zh-CN">论文依据</span><span lang="en">Manuscript</span> <a href="../formulas.html#l01-eq-energy">(29)</a></div><div class="l01-algebra"><span lang="zh-CN">展开原始演算</span><span lang="en">Algebra notes (Chinese)</span> <a href="#orig-p4"><span lang="zh-CN">体区热库的能量收支</span><span lang="en">Bulk reservoir energy balance</span></a></div></div>
+   </details>
+   <details class="l01-step">
+   <summary><span class="l01-role">TS</span><span class="l01-node-title"><span lang="zh-CN">在截断谱中扣除有向速度平方</span><span lang="en">Center the truncated spectral energy</span></span></summary>
+   <div class="l01-body"><span class="l01-equation">a_1=(\mu_c^2-1)/4,\quad U=\frac{\int_0^\infty R_x\sqrt{x}\,a_1\,dx}{\mathcal N},\quad \mathcal G=\frac23\left[\frac{\int_0^\infty R_x x a_0dx}{\mathcal N}-U^2\right]</span><p><span lang="zh-CN">对占有角域的一阶矩积分得到 a₁。先求无量纲有向均速 U，再从同谱平均动能扣去 U²，系数 2/3 给三自由度热电压。</span><span lang="en">The first angular integral on the occupied cone gives a₁. Compute its directed dimensionless speed U and subtract U² from the mean energy of the same spectrum. The factor 2/3 converts to three-dimensional thermal voltage.</span></p><div class="l01-paper"><span lang="zh-CN">论文依据</span><span lang="en">Manuscript</span> <a href="../formulas.html#l01-eq-angulart">(28∗)</a></div><div class="l01-algebra"><span lang="zh-CN">展开原始演算</span><span lang="en">Algebra notes (Chinese)</span> <a href="#orig-p1"><span lang="zh-CN">损失锥中的方向和速度</span><span lang="en">Directions and speeds in the loss cone</span></a></div></div>
+   </details>
+   </div>
+   </div>
+   <div class="l01-results"><strong><span lang="zh-CN">结果与论文对应</span><span lang="en">Results and manuscript correspondence</span></strong>
+   <div class="l01-end" data-model="AB">
+   <details>
+   <summary><span class="l01-role"><span lang="zh-CN">AB · 最终表达式</span><span lang="en">AB · Final expression</span></span><span class="l01-node-title"><span lang="zh-CN">代入关光温度得到均匀冷却律</span><span lang="en">Insert the switch-off temperature to obtain the cooling law</span></span><span class="l01-equation">T_e^{\rm AB}(z,t_L+\tau)=\frac{T_0}{(1+\tau/t_h)^2},\qquad T_0=3~\mathrm V,\quad t_h=679.178~\mathrm{ns}</span></summary>
+   <div class="l01-body"><p><span lang="zh-CN">积分得 √(T₀/Tₑ)=1+τ/tₕ，再平方取倒数即论文式（10）。数值为论文基准，温度无高度依赖。τ=0 返回关光初温，τ=tₕ 时为四分之一。</span><span lang="en">Integrating gives √(T₀/Tₑ)=1+τ/tₕ. Square and invert for paper Eq. (10). The quoted parameters are the benchmark values. The profile is uniform in height, returns T₀ at extinction and reaches T₀/4 at delay tₕ.</span></p><div class="l01-algebra"><span lang="zh-CN">展开原始演算</span><span lang="en">Algebra notes (Chinese)</span> <a href="#orig-a4"><span lang="zh-CN">温度平方根的倒数</span><span lang="en">Inverse square root of temperature</span></a> <a href="#orig-a5"><span lang="zh-CN">同高度、同口径的温度</span><span lang="en">Common height and sampling volume</span></a></div></div>
+   </details>
+   <div class="l01-paper"><span lang="zh-CN">论文依据</span><span lang="en">Manuscript</span> <a href="../formulas.html#l01-eq-heatclock">(10∗)</a><a class="l01-compare-link" href="#l01-off-e-temperature-comparison"><span lang="zh-CN">查看互动图 ↓</span><span lang="en">Compare with PIC ↓</span></a></div>
+   </div>
+   <div class="l01-end" data-model="TS">
+   <details>
+   <summary><span class="l01-role"><span lang="zh-CN">TS · 最终表达式</span><span lang="en">TS · Final expression</span></span><span class="l01-node-title"><span lang="zh-CN">由局地谱形和热库能标求电子温度</span><span lang="en">Recover local temperature from the spectrum and reservoir scale</span></span><span class="l01-equation">T_e^{\rm TS}=\begin{cases}T_{\rm sw},&amp;0&lt;\tau\le\tau_i,\\ T\mathcal G(\psi)/\mathcal G(0),&amp;\tau&gt;\tau_i,~0\le\psi\le B,\\ T,&amp;\tau&gt;\tau_i,~\phi&gt;0.\end{cases}</span></summary>
+   <div class="l01-body"><p><span lang="zh-CN">令 A=T/𝒢(0) 后，反馈时的热矩就是式（13）、（28）的 A𝒢(ψ)，热库处恰等于 T。正势区用正文的等温陷获近似，离子响应之前用早期接续。</span><span lang="en">Setting A=T/𝒢(0) gives the local feedback result A𝒢(ψ) of Eqs. (13) and (28) and recovers T at the reservoir. The text prescribes isothermal trapped electrons for positive pockets; before ion response use the early matched solution.</span></p><div class="l01-algebra"><span lang="zh-CN">展开原始演算</span><span lang="en">Algebra notes (Chinese)</span> <a href="#orig-p1"><span lang="zh-CN">损失锥中的方向和速度</span><span lang="en">Directions and speeds in the loss cone</span></a> <a href="#orig-p4"><span lang="zh-CN">体区热库的能量收支</span><span lang="en">Bulk reservoir energy balance</span></a> <a href="#orig-p5"><span lang="zh-CN">离子响应前的温度接续</span><span lang="en">Temperature before ion response</span></a></div></div>
+   </details>
+   <div class="l01-paper"><span lang="zh-CN">论文依据</span><span lang="en">Manuscript</span> <a href="../formulas.html#l01-eq-spectrum">(13∗)</a> <a href="../formulas.html#l01-eq-angulart">(28∗)</a> <a href="../formulas.html#l01-eq-energy">(29)</a><a class="l01-compare-link" href="#l01-off-e-temperature-comparison"><span lang="zh-CN">查看互动图 ↓</span><span lang="en">Compare with PIC ↓</span></a></div>
+   </div>
+   </div></div></div></section>
    <script defer src="../../../../_static/L_Physics_Models/L01_EUV_mask_plasma_1Dz/derivations/map-reader.js"></script>
+
+.. _l01-off-e-temperature-comparison:
+
+.. rubric:: PIC comparison · PIC 互动对比
+
+.. raw:: html
+
+   <link rel="stylesheet" href="../../../../_static/L_Physics_Models/L01_EUV_mask_plasma_1Dz/explorer.css">
+   <div id="l01-explorer" data-fields="Te" data-stage="off" data-window="full" data-time-ns="300" data-atlas="../formulas.html" data-diagnostics="../diagnostics.html"></div>
+   <script defer src="../../../../_static/L_Physics_Models/L01_EUV_mask_plasma_1Dz/explorer.js"></script>
 
 .. _l01-off-e-temperature-temp:
 
@@ -188,3 +257,4 @@ Explore the original branches · 展开原导图
 .. Contributor: OpenAI Codex 2026-12-01 09:07 +0800
 .. Contributor: OpenAI Codex 2026-12-01 11:29 +0800
 .. Contributor: OpenAI Codex 2026-12-01 13:58 +0800
+.. Contributor: OpenAI Codex 2026-12-01 20:21 +0800

@@ -37,9 +37,74 @@ Afterglow potential and normal field · 关光余辉电势与法向电场
 .. raw:: html
 
    <link rel="stylesheet" href="../../../../_static/L_Physics_Models/L01_EUV_mask_plasma_1Dz/derivations/map-reader.css">
-   <div class="l01-map-frame"><div class="l01-map-bar"><strong><span lang="zh-CN">AB 与 TS 推导思维导图</span><span lang="en">AB and TS derivation map</span></strong><button type="button" class="l01-zoom-out" aria-label="Zoom out">−</button><button type="button" class="l01-center"><span lang="zh-CN">回到起点</span><span lang="en">Center</span></button><button type="button" class="l01-zoom-in" aria-label="Zoom in">+</button></div><div class="l01-map-viewport" tabindex="0"><svg role="group" aria-label="AB and TS derivation branches"></svg></div><div class="l01-node-content"></div><a class="l01-read-formula"><span lang="zh-CN">完整节点</span><span lang="en">Original Chinese notes</span></a></div>
-   <script type="application/json" class="l01-map-data">{"note":"AB 由等温电子压力估计体区相对势。TS 先给定鞘翻转时的离子驱动场，再从约 126.08 ns 起使三种离子、电子能谱、法向场和局部表面充电相互反馈。","nodes":[{"id":"root","label":"余辉体区的电势与法向电场","x":0,"y":0,"branch":"TS"},{"id":"a0","label":"AB · 等温体区的电势和场","x":-298,"y":0,"branch":"AB"},{"id":"a1","label":"电子法向动量","x":-569,"y":-115,"branch":"AB"},{"id":"a2","label":"鞘内与关光最初阶段","x":-840,"y":-115,"branch":"AB"},{"id":"a3","label":"关光后的电子与三种正离子","x":-569,"y":0,"branch":"AB"},{"id":"a4","label":"AB 的余辉冷却","x":-840,"y":0,"branch":"AB"},{"id":"a5","label":"两个格心的势差","x":-569,"y":115,"branch":"AB"},{"id":"a6","label":"相邻格心平均电场","x":-840,"y":115,"branch":"AB"},{"id":"p0","label":"TS · 余辉电场与相对电势","x":298,"y":0,"branch":"TS"},{"id":"p1","label":"正反鞘消退与负鞘形成","x":569,"y":-57,"branch":"TS"},{"id":"p2","label":"物理格上的泊松方程","x":569,"y":57,"branch":"TS"},{"id":"p3","label":"局部浮置面充电","x":840,"y":57,"branch":"TS"},{"id":"p4","label":"迭代整段余辉历程","x":1112,"y":57,"branch":"TS"}],"edges":[["root","a0"],["a0","a1"],["a1","a2"],["a0","a3"],["a3","a4"],["a0","a5"],["a5","a6"],["root","p0"],["p0","p1"],["p0","p2"],["p2","p3"],["p3","p4"]]}</script>
+   <section class="l01-map-frame" data-model="both">
+   <div class="l01-map-bar"><strong><span lang="zh-CN">公式推导</span><span lang="en">Formula derivation</span></strong>
+   <select aria-label="Show model"><option value="both">AB + TS</option><option>AB</option><option>TS</option></select>
+   <button class="l01-center" type="button"><span lang="zh-CN">回到起点</span><span lang="en">Start</span></button>
+   <button class="l01-to-result" type="button"><span lang="zh-CN">最终公式 ↓</span><span lang="en">Results ↓</span></button>
+   <button type="button" class="l01-zoom-out" aria-label="Zoom out">−</button><output>100%</output><button type="button" class="l01-zoom-in" aria-label="Zoom in">+</button>
+   <button class="l01-fullscreen" type="button"><span lang="zh-CN">全屏</span><span lang="en">Fullscreen</span></button></div>
+   <p class="l01-map-hint"><span lang="zh-CN">点击步骤展开演算。拖动平移，滚轮缩放。</span><span lang="en">Click a step to open its derivation. Drag to pan or use the wheel to zoom.</span></p>
+   <div class="l01-map-viewport" role="region" tabindex="0" aria-label="Scrollable derivation"><div class="l01-map-surface">
+   <div class="l01-start-chain">
+   <details class="l01-step" open>
+   <summary><span class="l01-role"><span lang="zh-CN">起点</span><span lang="en">Starting equation</span></span><span class="l01-node-title"><span lang="zh-CN">选定电场方向与电势零点</span><span lang="en">Choose the field sign and potential reference</span></span></summary>
+   <div class="l01-body"><span class="l01-equation">E_z=-\partial_z\phi,\qquad \Delta\phi(z;z_r)=\phi(z)-\phi(z_r)</span><p><span lang="zh-CN">z 从金属向气体增加。相同高度、相同参考点才能比较势差；基准 PIC 剖面的参考格心约在 9.8416 mm，谱的密度归一位置为 10 mm。</span><span lang="en">Positive z points from the mask into the gas. Compare potential differences at a common reference cell, about 9.8416 mm for the benchmark. The spectral density normalization uses 10 mm.</span></p><div class="l01-paper"><span lang="zh-CN">论文依据</span><span lang="en">Manuscript</span> <a href="../formulas.html#l01-eq-feedback">(14∗)</a></div><div class="l01-algebra"><span lang="zh-CN">展开原始演算</span><span lang="en">Algebra notes (Chinese)</span> <a href="#orig-a5"><span lang="zh-CN">两个格心的势差</span><span lang="en">Potential between two cell centers</span></a></div></div>
+   </details>
+   </div>
+   <div class="l01-paths">
+   <div class="l01-path" data-model="AB"><span class="l01-path-name">AB · <span lang="zh-CN">解析基线</span><span lang="en">Analytical baseline</span></span>
+   <details class="l01-step">
+   <summary><span class="l01-role">AB</span><span class="l01-node-title"><span lang="zh-CN">以等温电子压强平衡电场力</span><span lang="en">Balance electric force with isothermal electron pressure</span></span></summary>
+   <div class="l01-body"><span class="l01-equation">0\simeq-e n_eE_z-\partial_zp_e,\qquad p_e=e n_e T_e(\tau)</span><p><span lang="zh-CN">电子快速响应、压强各向同性且每一时刻空间等温时，忽略惯性与碰撞动量项。这里 Tₑ 用伏特表示，因此压强中乘元电荷 e。</span><span lang="en">Assume rapid electron momentum response, isotropic pressure and a spatially uniform temperature at each instant. Neglect inertia and collisional momentum terms; multiply the thermal voltage by e to form pressure.</span></p><div class="l01-paper"><span lang="zh-CN">论文依据</span><span lang="en">Manuscript</span> <a href="../formulas.html#l01-eq-momentstart">(17)</a></div><div class="l01-algebra"><span lang="zh-CN">展开原始演算</span><span lang="en">Algebra notes (Chinese)</span> <a href="#orig-a1"><span lang="zh-CN">电子法向动量</span><span lang="en">Normal electron momentum</span></a> <a href="#orig-a2"><span lang="zh-CN">鞘内与关光最初阶段</span><span lang="en">Inside the sheath and just after switch-off</span></a></div></div>
+   </details>
+   <details class="l01-step">
+   <summary><span class="l01-role">AB</span><span class="l01-node-title"><span lang="zh-CN">以 AB 的离子和冷却律替换电子量</span><span lang="en">Insert the AB density and thermal voltage</span></span></summary>
+   <div class="l01-body"><span class="l01-equation">n_e\simeq n_i^{\rm AB},\quad T_e=\frac{T_0}{(1+\tau/t_h)^2},\quad \partial_z\phi=T_e\partial_z\ln n_i^{\rm AB}</span><p><span lang="zh-CN">从上一式消去压强，取 AB 三个单价离子的密度和。Tₑ 与 z 无关，可在空间积分时提出。适用条件包括体区密度为正，电子有足够时间达到压强平衡。</span><span lang="en">Eliminate pressure and insert the sum of the three singly charged ion densities. Since Tₑ is uniform across z it factors out of a spatial integral. The bulk density must be positive and electron momentum must have equilibrated.</span></p><div class="l01-paper"><span lang="zh-CN">论文依据</span><span lang="en">Manuscript</span> <a href="../formulas.html#l01-eq-heatclock">(10∗)</a> <a href="../formulas.html#l01-eq-abdarkne">(12∗)</a></div><div class="l01-algebra"><span lang="zh-CN">展开原始演算</span><span lang="en">Algebra notes (Chinese)</span> <a href="#orig-a3"><span lang="zh-CN">关光后的电子与三种正离子</span><span lang="en">Afterglow electrons and positive ions</span></a> <a href="#orig-a4"><span lang="zh-CN">AB 的余辉冷却</span><span lang="en">AB afterglow cooling</span></a></div></div>
+   </details>
+   </div>
+   <div class="l01-path" data-model="TS"><span class="l01-path-name">TS · <span lang="zh-CN">轨迹修正半解析模型</span><span lang="en">Trajectory-corrected model</span></span>
+   <details class="l01-step">
+   <summary><span class="l01-role">TS</span><span class="l01-node-title"><span lang="zh-CN">承接关光壁电荷并找到翻转时间</span><span lang="en">Inherit wall charge and locate reversal</span></span></summary>
+   <div class="l01-body"><span class="l01-equation">0=\sigma_L+e[(G_i^L-G_e^0)\tau_r-\mathcal F_{\rm ret}(\tau_r)],\quad \tau_i=\sqrt{\frac{\epsilon_0m_p}{e^2n_b}}</span><p><span lang="zh-CN">σL 是关光末的正面电荷。入壁离子增加面电荷，无势垒热库电子流和先前发射电子的返回通量使它下降。取电荷首个零点定义 τr。随后在质子响应时间 τi 前冻结离子背景。基准值分别为关光后 0.745 ns 和 26.084 ns；此匹配式见论文关光小节正文。</span><span lang="en">Balance the positive switch-off charge with ion hits, unimpeded reservoir-electron hits and the cumulative return of previously emitted electrons. Its first zero gives τr. Freeze the ion background until the proton response delay τi. The benchmark values are 0.745 and 26.084 ns after extinction; the matching condition is unnumbered in the switch-off section.</span></p><div class="l01-algebra"><span lang="zh-CN">展开原始演算</span><span lang="en">Algebra notes (Chinese)</span> <a href="#orig-p1"><span lang="zh-CN">正反鞘消退与负鞘形成</span><span lang="en">Inverse-sheath decay and negative sheath</span></a></div></div>
+   </details>
+   <details class="l01-step">
+   <summary><span class="l01-role">TS</span><span class="l01-node-title"><span lang="zh-CN">按充电阶段给早期离子驱动场</span><span lang="en">Build the early ion-driving field by charging stage</span></span></summary>
+   <div class="l01-body"><span class="l01-equation">E_z^+(z,\tau)=(1-\tau/\tau_r)E_z(z,0^+),\quad \phi-\phi_b=-V_s\psi_{\rm fr}\quad(\tau_r&lt;\tau\le\tau_i)</span><p><span lang="zh-CN">翻转前线性退去照光末的驱动场。翻转后，冻结离子背景与式（26）的截断电子给泊松源；由累计充电定壁势垒，再沿高度积分求无量纲势降 ψfr，Vs 是冻结阶段热电压。这是短时匹配，首纳秒电子另有局部轨道计算。</span><span lang="en">Before reversal, linearly withdraw the switch-off driving field. Then use frozen ions and the truncated electrons of Eq. (26) as the Poisson source. Charging sets the wall barrier and integration yields the dimensionless drop ψfr in units of the frozen thermal voltage Vs. Early near-wall electrons also have a local trajectory calculation.</span></p><div class="l01-paper"><span lang="zh-CN">论文依据</span><span lang="en">Manuscript</span> <a href="../formulas.html#l01-eq-mat">(26∗)</a></div><div class="l01-algebra"><span lang="zh-CN">展开原始演算</span><span lang="en">Algebra notes (Chinese)</span> <a href="#orig-p1"><span lang="zh-CN">正反鞘消退与负鞘形成</span><span lang="en">Inverse-sheath decay and negative sheath</span></a></div></div>
+   </details>
+   <details class="l01-step">
+   <summary><span class="l01-role">TS</span><span class="l01-node-title"><span lang="zh-CN">联立泊松方程与壁面充电</span><span lang="en">Couple the gas field to the charging wall</span></span></summary>
+   <div class="l01-body"><span class="l01-equation">\partial_z E_z=\frac e{\epsilon_0}(n_i-n_e),\quad E_z(L)=0,\quad \phi_w=-AB,\quad \epsilon_0\partial_t E_w=e(G_i-G_e)</span><p><span lang="zh-CN">令 L=20 mm，远端给零场；粒子仍可穿过这个高度。向壁为正的一向通量 Gᵢ、Gₑ 改变浮置壁面电荷。试探壁势垒 B，求得电子谱与泊松场，再用新场推进离子轨道，直到整段场与离子历史自洽。</span><span lang="en">Use zero outer field at L=20 mm while particles can cross that height. Positive one-way hit fluxes Gᵢ and Gₑ charge the floating surface. Vary B, solve Poisson with the spectrum, update ion trajectories in the new field and iterate the field and ion histories.</span></p><div class="l01-paper"><span lang="zh-CN">论文依据</span><span lang="en">Manuscript</span> <a href="../formulas.html#l01-eq-spectrum">(13∗)</a> <a href="../formulas.html#l01-eq-feedback">(14∗)</a></div><div class="l01-algebra"><span lang="zh-CN">展开原始演算</span><span lang="en">Algebra notes (Chinese)</span> <a href="#orig-p2"><span lang="zh-CN">物理格上的泊松方程</span><span lang="en">Poisson equation on the physical grid</span></a> <a href="#orig-p3"><span lang="zh-CN">局部浮置面充电</span><span lang="en">Local floating-surface charging</span></a> <a href="#orig-p4"><span lang="zh-CN">迭代整段余辉历程</span><span lang="en">Iterating the afterglow waveform</span></a></div></div>
+   </details>
+   </div>
+   </div>
+   <div class="l01-results"><strong><span lang="zh-CN">结果与论文对应</span><span lang="en">Results and manuscript correspondence</span></strong>
+   <div class="l01-end" data-model="AB">
+   <details>
+   <summary><span class="l01-role"><span lang="zh-CN">AB · 准中性体区估计</span><span lang="en">AB · Quasineutral bulk estimate</span></span><span class="l01-node-title"><span lang="zh-CN">由体区密度求相对势和场</span><span lang="en">Recover the bulk potential difference and field</span></span><span class="l01-equation">\Delta\phi_{\rm bulk}^{\rm AB}=T_e\ln\frac{n_i^{\rm AB}(z)}{n_i^{\rm AB}(z_r)},\quad E_{z,\rm bulk}^{\rm AB}=-T_e\partial_z\ln n_i^{\rm AB}</span></summary>
+   <div class="l01-body"><p><span lang="zh-CN">从参考点 zᵣ 积分到 z 得到附加的体区估算。论文式（12）给准中性密度，未给独立的负鞘壁势。吸收边界处密度趋零，对数表达式不提供有限金属电位。</span><span lang="en">Integrate from the reference zᵣ to z. This is an auxiliary bulk estimate based on Eq. (12) and the added isothermal momentum closure. AB supplies no resolved negative-sheath wall potential. The logarithm has no finite metal value when the absorbing-wall density vanishes.</span></p><div class="l01-algebra"><span lang="zh-CN">展开原始演算</span><span lang="en">Algebra notes (Chinese)</span> <a href="#orig-a2"><span lang="zh-CN">鞘内与关光最初阶段</span><span lang="en">Inside the sheath and just after switch-off</span></a> <a href="#orig-a5"><span lang="zh-CN">两个格心的势差</span><span lang="en">Potential between two cell centers</span></a> <a href="#orig-a6"><span lang="zh-CN">相邻格心平均电场</span><span lang="en">Mean field between adjacent centers</span></a></div></div>
+   </details>
+   <div class="l01-paper"><span lang="zh-CN">论文依据</span><span lang="en">Manuscript</span> <a href="../formulas.html#l01-eq-heatclock">(10∗)</a> <a href="../formulas.html#l01-eq-abdarkne">(12∗)</a> <a href="../formulas.html#l01-eq-momentstart">(17)</a><a class="l01-compare-link" href="#l01-off-field-comparison"><span lang="zh-CN">查看互动图 ↓</span><span lang="en">Compare with PIC ↓</span></a></div>
+   </div>
+   <div class="l01-end" data-model="TS">
+   <details>
+   <summary><span class="l01-role"><span lang="zh-CN">TS · 最终表达式</span><span lang="en">TS · Final expression</span></span><span class="l01-node-title"><span lang="zh-CN">从收敛电荷求法向场与参考势差</span><span lang="en">Integrate the converged charge to field and relative potential</span></span><span class="l01-equation">E_z(z)=-\frac e{\epsilon_0}\int_z^L(n_i^{\rm TS}-n_e^{\rm TS})\,d\xi,\quad \Delta\phi^{\rm TS}(z;z_r)=-\int_{z_r}^z E_z(\xi)\,d\xi</span></summary>
+   <div class="l01-body"><p><span lang="zh-CN">第一式将论文式（14）的高斯定律与 E(L)=0 从远端积分到 z，适用于 τ&gt;τᵢ。第二式对每个时刻均成立，早期代入上一阶段的规定场。电子与离子密度依赖电势，故反馈场需联立求解。</span><span lang="en">Integrate Gauss’s law in Eq. (14) inward from the boundary E(L)=0 after ion feedback begins. The second identity holds at every time using the prescribed field in the early stages. Both densities depend on potential, so the feedback field is implicit.</span></p><div class="l01-algebra"><span lang="zh-CN">展开原始演算</span><span lang="en">Algebra notes (Chinese)</span> <a href="#orig-p2"><span lang="zh-CN">物理格上的泊松方程</span><span lang="en">Poisson equation on the physical grid</span></a> <a href="#orig-p4"><span lang="zh-CN">迭代整段余辉历程</span><span lang="en">Iterating the afterglow waveform</span></a></div></div>
+   </details>
+   <div class="l01-paper"><span lang="zh-CN">论文依据</span><span lang="en">Manuscript</span> <a href="../formulas.html#l01-eq-feedback">(14∗)</a><a class="l01-compare-link" href="#l01-off-field-comparison"><span lang="zh-CN">查看互动图 ↓</span><span lang="en">Compare with PIC ↓</span></a></div>
+   </div>
+   </div></div></div></section>
    <script defer src="../../../../_static/L_Physics_Models/L01_EUV_mask_plasma_1Dz/derivations/map-reader.js"></script>
+
+.. _l01-off-field-comparison:
+
+.. rubric:: PIC comparison · PIC 互动对比
+
+.. raw:: html
+
+   <link rel="stylesheet" href="../../../../_static/L_Physics_Models/L01_EUV_mask_plasma_1Dz/explorer.css">
+   <div id="l01-explorer" data-fields="phi,Ez" data-stage="off" data-window="mask" data-time-ns="300" data-atlas="../formulas.html" data-diagnostics="../diagnostics.html"></div>
+   <script defer src="../../../../_static/L_Physics_Models/L01_EUV_mask_plasma_1Dz/explorer.js"></script>
 
 .. _l01-off-field-abquasi:
 
@@ -193,3 +258,4 @@ Explore the original branches · 展开原导图
 .. Contributor: OpenAI Codex 2026-12-01 09:13 +0800
 .. Contributor: OpenAI Codex 2026-12-01 11:29 +0800
 .. Contributor: OpenAI Codex 2026-12-01 13:58 +0800
+.. Contributor: OpenAI Codex 2026-12-01 20:21 +0800

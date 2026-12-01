@@ -37,9 +37,70 @@ Illuminated proton scalar temperature · 开光阶段质子标量温度
 .. raw:: html
 
    <link rel="stylesheet" href="../../../../_static/L_Physics_Models/L01_EUV_mask_plasma_1Dz/derivations/map-reader.css">
-   <div class="l01-map-frame"><div class="l01-map-bar"><strong><span lang="zh-CN">AB 与 TS 推导思维导图</span><span lang="en">AB and TS derivation map</span></strong><button type="button" class="l01-zoom-out" aria-label="Zoom out">−</button><button type="button" class="l01-center"><span lang="zh-CN">回到起点</span><span lang="en">Center</span></button><button type="button" class="l01-zoom-in" aria-label="Zoom in">+</button></div><div class="l01-map-viewport" tabindex="0"><svg role="group" aria-label="AB and TS derivation branches"></svg></div><div class="l01-node-content"></div><a class="l01-read-formula"><span lang="zh-CN">完整节点</span><span lang="en">Original Chinese notes</span></a></div>
-   <script type="application/json" class="l01-map-data">{"note":"开光质子温度沿用 AB 的独立出生速度矩闭合。两种空间取样的全部开光快照逐格相等；TS 用于密度和速度的反鞘特征线另行计算。","nodes":[{"id":"root","label":"质子标量温度","x":0,"y":0,"branch":"TS"},{"id":"a0","label":"AB · 共同的出生速度矩","x":-298,"y":0,"branch":"AB"},{"id":"a1","label":"直接光解离质子","x":-569,"y":-115,"branch":"AB"},{"id":"a2","label":"能到达观测点的年龄","x":-840,"y":-115,"branch":"AB"},{"id":"a3","label":"气相电子首次碰撞出生","x":-569,"y":0,"branch":"AB"},{"id":"a4","label":"允许的首碰年龄","x":-840,"y":0,"branch":"AB"},{"id":"a5","label":"三个方向的平均定向速度","x":-569,"y":115,"branch":"AB"},{"id":"a6","label":"PIC 标量温度","x":-840,"y":115,"branch":"AB"},{"id":"p0","label":"TS · 开光质子标量温度","x":298,"y":0,"branch":"TS"},{"id":"p1","label":"出生动能与慢源热能","x":569,"y":-57,"branch":"TS"},{"id":"p2","label":"反冲群的出生权重","x":840,"y":-57,"branch":"TS"},{"id":"p3","label":"共同的出生漂移","x":569,"y":57,"branch":"TS"}],"edges":[["root","a0"],["a0","a1"],["a1","a2"],["a0","a3"],["a3","a4"],["a0","a5"],["a5","a6"],["root","p0"],["p0","p1"],["p1","p2"],["p0","p3"]]}</script>
+   <section class="l01-map-frame" data-model="both">
+   <div class="l01-map-bar"><strong><span lang="zh-CN">公式推导</span><span lang="en">Formula derivation</span></strong>
+   <select aria-label="Show model"><option value="both">AB + TS</option><option>AB</option><option>TS</option></select>
+   <button class="l01-center" type="button"><span lang="zh-CN">回到起点</span><span lang="en">Start</span></button>
+   <button class="l01-to-result" type="button"><span lang="zh-CN">最终公式 ↓</span><span lang="en">Results ↓</span></button>
+   <button type="button" class="l01-zoom-out" aria-label="Zoom out">−</button><output>100%</output><button type="button" class="l01-zoom-in" aria-label="Zoom in">+</button>
+   <button class="l01-fullscreen" type="button"><span lang="zh-CN">全屏</span><span lang="en">Fullscreen</span></button></div>
+   <p class="l01-map-hint"><span lang="zh-CN">点击步骤展开演算。拖动平移，滚轮缩放。</span><span lang="en">Click a step to open its derivation. Drag to pan or use the wheel to zoom.</span></p>
+   <div class="l01-map-viewport" role="region" tabindex="0" aria-label="Scrollable derivation"><div class="l01-map-surface">
+   <div class="l01-start-chain">
+   <details class="l01-step" open>
+   <summary><span class="l01-role"><span lang="zh-CN">起点</span><span lang="en">Starting equation</span></span><span class="l01-node-title"><span lang="zh-CN">从三维速度方差定义温度</span><span lang="en">Define temperature by the velocity variance</span></span></summary>
+   <div class="l01-body"><span class="l01-equation">T_s=\frac{m_s}{3e}\left[\langle|\mathbf v|^2\rangle-|\langle\mathbf v\rangle|^2\right]</span><p><span lang="zh-CN">对同一群粒子取三向二阶矩并减去整体漂移动能。mₛ 为粒子质量，e 为元电荷，所得热电压单位为 V，数值等于以 eV 表示的热能。空格心的平均值无定义。</span><span lang="en">For one population, subtract the squared mean drift from the three-dimensional speed second moment. With species mass mₛ and elementary charge e this gives thermal voltage in V, numerically the thermal energy in eV. Empty cells have undefined averages.</span></p><div class="l01-paper"><span lang="zh-CN">论文依据</span><span lang="en">Manuscript</span> <a href="../formulas.html#l01-eq-momentstart">(17)</a></div><div class="l01-algebra"><span lang="zh-CN">展开原始演算</span><span lang="en">Algebra notes (Chinese)</span> <a href="#orig-a5"><span lang="zh-CN">三个方向的平均定向速度</span><span lang="en">Mean drift in three directions</span></a> <a href="#orig-p0"><span lang="zh-CN">TS · 开光质子标量温度</span><span lang="en">TS · Illuminated proton temperature</span></a></div></div>
+   </details>
+   </div>
+   <div class="l01-paths">
+   <div class="l01-path" data-model="AB"><span class="l01-path-name">AB · <span lang="zh-CN">解析基线</span><span lang="en">Analytical baseline</span></span>
+   <details class="l01-step">
+   <summary><span class="l01-role">AB</span><span class="l01-node-title"><span lang="zh-CN">计算反冲群的原始矩</span><span lang="en">Accumulate raw recoil moments</span></span></summary>
+   <div class="l01-body"><span class="l01-equation">n_r=\sum_b h_b,\quad \mathbf J_r=\sum_bh_b\mathbf v_b,\quad K_r=\tfrac23\sum_bh_bE_b</span><p><span lang="zh-CN">对可达的出生速度节点 b，以光生率乘可达年龄及谱权重得到 hᵦ。Eᵦ 是以 eV 表示的三维出生动能，Kᵣ 是未扣漂移的能量矩。</span><span lang="en">Weight each accessible birth-velocity node b by its optical birth rate, available age and spectral weight hᵦ. Eᵦ is the full birth kinetic energy in eV. Kᵣ is the uncentered energy moment.</span></p><div class="l01-paper"><span lang="zh-CN">论文依据</span><span lang="en">Manuscript</span> <a href="../formulas.html#l01-eq-birthkernel">(2)</a> <a href="../formulas.html#l01-eq-momentstart">(17)</a></div><div class="l01-algebra"><span lang="zh-CN">展开原始演算</span><span lang="en">Algebra notes (Chinese)</span> <a href="#orig-a1"><span lang="zh-CN">直接光解离质子</span><span lang="en">Direct photodissociation protons</span></a> <a href="#orig-a2"><span lang="zh-CN">能到达观测点的年龄</span><span lang="en">Ages reaching the observation point</span></a></div></div>
+   </details>
+   <details class="l01-step">
+   <summary><span class="l01-role">AB</span><span class="l01-node-title"><span lang="zh-CN">加入慢质子的热能</span><span lang="en">Add the thermal contribution of slow births</span></span></summary>
+   <div class="l01-body"><span class="l01-equation">n_s=Q\sigma_2b_pJ_0,\quad T_g^{(V)}=k_BT_g/e,\quad n=n_r+n_s</span><p><span lang="zh-CN">首碰源按零平均漂移、300 K 气体温度计入，因此能量矩增量为 nₛTg⁽ⱽ⁾，一阶矩仍为 Jᵣ。这里 nₛ 专指慢质子数密度。</span><span lang="en">Give slow first-impact protons zero mean drift and the gas temperature of 300 K. They add nₛTg⁽ⱽ⁾ to the energy moment and leave the first moment equal to Jᵣ. Here nₛ denotes the slow proton density.</span></p><div class="l01-paper"><span lang="zh-CN">论文依据</span><span lang="en">Manuscript</span> <a href="../formulas.html#l01-eq-birthkernel">(2)</a> <a href="../formulas.html#l01-eq-onions">(3∗)</a></div><div class="l01-algebra"><span lang="zh-CN">展开原始演算</span><span lang="en">Algebra notes (Chinese)</span> <a href="#orig-a3"><span lang="zh-CN">气相电子首次碰撞出生</span><span lang="en">Gas-electron first-impact source</span></a> <a href="#orig-a4"><span lang="zh-CN">允许的首碰年龄</span><span lang="en">Allowed first-collision ages</span></a></div></div>
+   </details>
+   </div>
+   <div class="l01-path" data-model="TS"><span class="l01-path-name">TS · <span lang="zh-CN">轨迹修正半解析模型</span><span lang="en">Trajectory-corrected model</span></span>
+   <details class="l01-step">
+   <summary><span class="l01-role">TS</span><span class="l01-node-title"><span lang="zh-CN">计算反冲群的原始矩</span><span lang="en">Accumulate raw recoil moments</span></span></summary>
+   <div class="l01-body"><span class="l01-equation">n_r=\sum_b h_b,\quad \mathbf J_r=\sum_bh_b\mathbf v_b,\quad K_r=\tfrac23\sum_bh_bE_b</span><p><span lang="zh-CN">对可达的出生速度节点 b，以光生率乘可达年龄及谱权重得到 hᵦ。Eᵦ 是以 eV 表示的三维出生动能，Kᵣ 是未扣漂移的能量矩。</span><span lang="en">Weight each accessible birth-velocity node b by its optical birth rate, available age and spectral weight hᵦ. Eᵦ is the full birth kinetic energy in eV. Kᵣ is the uncentered energy moment.</span></p><div class="l01-paper"><span lang="zh-CN">论文依据</span><span lang="en">Manuscript</span> <a href="../formulas.html#l01-eq-birthkernel">(2)</a> <a href="../formulas.html#l01-eq-momentstart">(17)</a></div><div class="l01-algebra"><span lang="zh-CN">展开原始演算</span><span lang="en">Algebra notes (Chinese)</span> <a href="#orig-p2"><span lang="zh-CN">反冲群的出生权重</span><span lang="en">Birth weights of recoil groups</span></a></div></div>
+   </details>
+   <details class="l01-step">
+   <summary><span class="l01-role">TS</span><span class="l01-node-title"><span lang="zh-CN">加入慢质子的热能</span><span lang="en">Add the thermal contribution of slow births</span></span></summary>
+   <div class="l01-body"><span class="l01-equation">n_s=Q\sigma_2b_pJ_0,\quad T_g^{(V)}=k_BT_g/e,\quad n=n_r+n_s</span><p><span lang="zh-CN">首碰源按零平均漂移、300 K 气体温度计入，因此能量矩增量为 nₛTg⁽ⱽ⁾，一阶矩仍为 Jᵣ。这里 nₛ 专指慢质子数密度。</span><span lang="en">Give slow first-impact protons zero mean drift and the gas temperature of 300 K. They add nₛTg⁽ⱽ⁾ to the energy moment and leave the first moment equal to Jᵣ. Here nₛ denotes the slow proton density.</span></p><div class="l01-paper"><span lang="zh-CN">论文依据</span><span lang="en">Manuscript</span> <a href="../formulas.html#l01-eq-birthkernel">(2)</a> <a href="../formulas.html#l01-eq-onions">(3∗)</a></div><div class="l01-algebra"><span lang="zh-CN">展开原始演算</span><span lang="en">Algebra notes (Chinese)</span> <a href="#orig-p1"><span lang="zh-CN">出生动能与慢源热能</span><span lang="en">Recoil energy and slow-source heat</span></a></div></div>
+   </details>
+   </div>
+   </div>
+   <div class="l01-results"><strong><span lang="zh-CN">结果与论文对应</span><span lang="en">Results and manuscript correspondence</span></strong>
+   <div class="l01-end" data-model="AB">
+   <details>
+   <summary><span class="l01-role"><span lang="zh-CN">AB · 派生诊断</span><span lang="en">AB · Derived diagnostic</span></span><span class="l01-node-title"><span lang="zh-CN">扣除反冲群的平均漂移</span><span lang="en">Subtract the population drift</span></span><span class="l01-equation">T_p=\frac{K_r+n_sT_g^{(V)}}{n_r+n_s}-\frac{m_p}{3e}\left|\frac{\mathbf J_r}{n_r+n_s}\right|^2</span></summary>
+   <div class="l01-body"><p><span lang="zh-CN">分母须包含两群质子。按同一权重扣除三向平均速度平方，得到开光出生矩温度。这是式 (17) 的辅助诊断，无独立论文式号。</span><span lang="en">Normalize by the combined density of both groups, then subtract the squared mean drift with the same weights. This illuminated birth-moment diagnostic follows the moment definition behind Eq. (17) and has no separate numbered formula.</span></p><div class="l01-algebra"><span lang="zh-CN">展开原始演算</span><span lang="en">Algebra notes (Chinese)</span> <a href="#orig-a0"><span lang="zh-CN">AB · 共同的出生速度矩</span><span lang="en">AB · Shared birth velocity moments</span></a></div></div>
+   </details>
+   <div class="l01-paper"><span lang="zh-CN">论文依据</span><span lang="en">Manuscript</span> <a href="../formulas.html#l01-eq-momentstart">(17)</a> <a href="../formulas.html#l01-eq-birthkernel">(2)</a><a class="l01-compare-link" href="#l01-on-p-temperature-comparison"><span lang="zh-CN">查看互动图 ↓</span><span lang="en">Compare with PIC ↓</span></a></div>
+   </div>
+   <div class="l01-end" data-model="TS">
+   <details>
+   <summary><span class="l01-role"><span lang="zh-CN">TS · 派生诊断</span><span lang="en">TS · Derived diagnostic</span></span><span class="l01-node-title"><span lang="zh-CN">得到 TS 的出生矩温度</span><span lang="en">Evaluate the TS birth-moment diagnostic</span></span><span class="l01-equation">T_p=\frac{K_r+n_sT_g^{(V)}}{n_r+n_s}-\frac{m_p}{3e}\left|\frac{\mathbf J_r}{n_r+n_s}\right|^2</span></summary>
+   <div class="l01-body"><p><span lang="zh-CN">TS 保存的质子温度沿用这些自由出生矩。温度支的 Jᵣ 与 nᵣ+nₛ 必须配套，不能换成加速轨道支的漂移或密度。补充诊断无独立论文式号。</span><span lang="en">The archived TS proton temperature uses these same free-birth moments. Keep Jᵣ and nᵣ+nₛ together in this diagnostic. Substituting the accelerated trajectory drift or density changes the quantity; there is no separate numbered result.</span></p><div class="l01-algebra"><span lang="zh-CN">展开原始演算</span><span lang="en">Algebra notes (Chinese)</span> <a href="#orig-p3"><span lang="zh-CN">共同的出生漂移</span><span lang="en">Shared birth drift</span></a> <a href="#orig-p0"><span lang="zh-CN">TS · 开光质子标量温度</span><span lang="en">TS · Illuminated proton temperature</span></a></div></div>
+   </details>
+   <div class="l01-paper"><span lang="zh-CN">论文依据</span><span lang="en">Manuscript</span> <a href="../formulas.html#l01-eq-momentstart">(17)</a> <a href="../formulas.html#l01-eq-birthkernel">(2)</a><a class="l01-compare-link" href="#l01-on-p-temperature-comparison"><span lang="zh-CN">查看互动图 ↓</span><span lang="en">Compare with PIC ↓</span></a></div>
+   </div>
+   </div></div></div></section>
    <script defer src="../../../../_static/L_Physics_Models/L01_EUV_mask_plasma_1Dz/derivations/map-reader.js"></script>
+
+.. _l01-on-p-temperature-comparison:
+
+.. rubric:: PIC comparison · PIC 互动对比
+
+.. raw:: html
+
+   <link rel="stylesheet" href="../../../../_static/L_Physics_Models/L01_EUV_mask_plasma_1Dz/explorer.css">
+   <div id="l01-explorer" data-fields="THp" data-stage="on" data-window="full" data-time-ns="100" data-atlas="../formulas.html" data-diagnostics="../diagnostics.html"></div>
+   <script defer src="../../../../_static/L_Physics_Models/L01_EUV_mask_plasma_1Dz/explorer.js"></script>
 
 .. _l01-on-p-temperature-age:
 
@@ -134,3 +195,4 @@ Explore the original branches · 展开原导图
 
 .. Contributor: OpenAI Codex 2026-12-01 09:07 +0800
 .. Contributor: OpenAI Codex 2026-12-01 13:58 +0800
+.. Contributor: OpenAI Codex 2026-12-01 20:21 +0800

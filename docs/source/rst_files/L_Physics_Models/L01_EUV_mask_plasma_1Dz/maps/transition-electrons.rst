@@ -37,9 +37,71 @@ Electron density as the sheath forms · 开光过渡电子密度
 .. raw:: html
 
    <link rel="stylesheet" href="../../../../_static/L_Physics_Models/L01_EUV_mask_plasma_1Dz/derivations/map-reader.css">
-   <div class="l01-map-frame"><div class="l01-map-bar"><strong><span lang="zh-CN">AB 与 TS 推导思维导图</span><span lang="en">AB and TS derivation map</span></strong><button type="button" class="l01-zoom-out" aria-label="Zoom out">−</button><button type="button" class="l01-center"><span lang="zh-CN">回到起点</span><span lang="en">Center</span></button><button type="button" class="l01-zoom-in" aria-label="Zoom in">+</button></div><div class="l01-map-viewport" tabindex="0"><svg role="group" aria-label="AB and TS derivation branches"></svg></div><div class="l01-node-content"></div><a class="l01-read-formula"><span lang="zh-CN">完整节点</span><span lang="en">Original Chinese notes</span></a></div>
-   <script type="application/json" class="l01-map-data">{"note":"中央窄条的六个过渡快照共 384 个格心。274 格沿用 AB，5 个近壁格由有限年龄轨道替代，105 个气相格采用截至两次碰撞的路径积分。","nodes":[{"id":"root","label":"电子密度","x":0,"y":0,"branch":"TS"},{"id":"a0","label":"AB · 开光过渡的电子密度","x":-298,"y":0,"branch":"AB"},{"id":"a1","label":"当地气相背景","x":-569,"y":-401,"branch":"AB"},{"id":"a2","label":"三个直接出生通道","x":-840,"y":-516,"branch":"AB"},{"id":"a3","label":"离子的出生可达域","x":-1112,"y":-574,"branch":"AB"},{"id":"a4","label":"气相光通量与靶密度","x":-1112,"y":-459,"branch":"AB"},{"id":"a5","label":"从脉冲能量到入射通量","x":-1383,"y":-459,"branch":"AB"},{"id":"a6","label":"快电子首次碰撞产生离子","x":-840,"y":-287,"branch":"AB"},{"id":"a7","label":"气相光通量与靶密度","x":-1112,"y":-344,"branch":"AB"},{"id":"a8","label":"从脉冲能量到入射通量","x":-1383,"y":-344,"branch":"AB"},{"id":"a9","label":"首碰分支与可达角","x":-1112,"y":-229,"branch":"AB"},{"id":"a10","label":"比较两种壁射增量","x":-569,"y":115,"branch":"AB"},{"id":"a11","label":"无场的壁射密度","x":-840,"y":-57,"branch":"AB"},{"id":"a12","label":"自由输运的特征线","x":-1112,"y":-115,"branch":"AB"},{"id":"a13","label":"半 Maxwell 发射边界","x":-1112,"y":0,"branch":"AB"},{"id":"a14","label":"准稳反鞘候选","x":-840,"y":229,"branch":"AB"},{"id":"a15","label":"由势形确定局部 y","x":-1112,"y":172,"branch":"AB"},{"id":"a16","label":"泊松方程与鞘缘条件","x":-1383,"y":115,"branch":"AB"},{"id":"a17","label":"壁面幅度与鞘缘匹配","x":-1383,"y":229,"branch":"AB"},{"id":"a18","label":"法向能量与折返速度","x":-1112,"y":344,"branch":"AB"},{"id":"a19","label":"过渡期的两个时间尺度","x":-569,"y":516,"branch":"AB"},{"id":"a20","label":"自由飞行的终点","x":-840,"y":459,"branch":"AB"},{"id":"a21","label":"准稳响应的起点","x":-840,"y":574,"branch":"AB"},{"id":"p0","label":"TS · 按位置选择电子密度支","x":298,"y":0,"branch":"TS"},{"id":"p1","label":"形成中的带电层","x":569,"y":-115,"branch":"TS"},{"id":"p2","label":"由未返回的电荷定壁场","x":840,"y":-115,"branch":"TS"},{"id":"p3","label":"未碰撞、一次与两次碰撞","x":569,"y":0,"branch":"TS"},{"id":"p4","label":"仍使用 AB 的格心","x":569,"y":115,"branch":"TS"}],"edges":[["root","a0"],["a0","a1"],["a1","a2"],["a2","a3"],["a2","a4"],["a4","a5"],["a1","a6"],["a6","a7"],["a7","a8"],["a6","a9"],["a0","a10"],["a10","a11"],["a11","a12"],["a11","a13"],["a10","a14"],["a14","a15"],["a15","a16"],["a15","a17"],["a14","a18"],["a0","a19"],["a19","a20"],["a19","a21"],["root","p0"],["p0","p1"],["p1","p2"],["p0","p3"],["p0","p4"]]}</script>
+   <section class="l01-map-frame" data-model="both">
+   <div class="l01-map-bar"><strong><span lang="zh-CN">公式推导</span><span lang="en">Formula derivation</span></strong>
+   <select aria-label="Show model"><option value="both">AB + TS</option><option>AB</option><option>TS</option></select>
+   <button class="l01-center" type="button"><span lang="zh-CN">回到起点</span><span lang="en">Start</span></button>
+   <button class="l01-to-result" type="button"><span lang="zh-CN">最终公式 ↓</span><span lang="en">Results ↓</span></button>
+   <button type="button" class="l01-zoom-out" aria-label="Zoom out">−</button><output>100%</output><button type="button" class="l01-zoom-in" aria-label="Zoom in">+</button>
+   <button class="l01-fullscreen" type="button"><span lang="zh-CN">全屏</span><span lang="en">Fullscreen</span></button></div>
+   <p class="l01-map-hint"><span lang="zh-CN">点击步骤展开演算。拖动平移，滚轮缩放。</span><span lang="en">Click a step to open its derivation. Drag to pan or use the wheel to zoom.</span></p>
+   <div class="l01-map-viewport" role="region" tabindex="0" aria-label="Scrollable derivation"><div class="l01-map-surface">
+   <div class="l01-start-chain">
+   <details class="l01-step" open>
+   <summary><span class="l01-role"><span lang="zh-CN">起点</span><span lang="en">Starting equation</span></span><span class="l01-node-title"><span lang="zh-CN">仅计能够抵达的出射电子</span><span lang="en">Count the reachable emission tail</span></span></summary>
+   <div class="l01-body"><span class="l01-equation">\eta=\frac{z}{\sqrt2v_Tt},\qquad n_{\rm ff}=n_w^+\operatorname{erfc}\eta,\quad \Gamma_{\rm ff}=\Gamma_0 e^{-\eta^2}</span><p><span lang="zh-CN">忽略初始电场偏转时，抵达 z 的电子必须有 v_z&gt;z/t。对高斯尾部分别以 1 和 v_z 积分，得到数密度和有号数通量。</span><span lang="en">During field-free transit an emitted electron must have v_z&gt;z/t to reach z. Integrate the Gaussian tail with weights 1 and v_z to obtain density and signed number flux.</span></p><div class="l01-paper"><span lang="zh-CN">论文依据</span><span lang="en">Manuscript</span> <a href="../formulas.html#l01-eq-early">(5∗)</a></div><div class="l01-algebra"><span lang="zh-CN">展开原始演算</span><span lang="en">Algebra notes (Chinese)</span> <a href="#orig-a11"><span lang="zh-CN">无场的壁射密度</span><span lang="en">Field-free wall-electron density</span></a> <a href="#orig-a12"><span lang="zh-CN">自由输运的特征线</span><span lang="en">Free-streaming characteristics</span></a></div></div>
+   </details>
+   </div>
+   <div class="l01-paths">
+   <div class="l01-path" data-model="AB"><span class="l01-path-name">AB · <span lang="zh-CN">解析基线</span><span lang="en">Analytical baseline</span></span>
+   <details class="l01-step">
+   <summary><span class="l01-role">AB</span><span class="l01-node-title"><span lang="zh-CN">识别出射与折返速度区间</span><span lang="en">Integrate outgoing and returning velocities</span></span></summary>
+   <div class="l01-body"><span class="l01-equation">y=(\phi-\phi_b)/V_s,\quad G_f(y)=e^y[1+(2f-1)\operatorname{erf}\sqrt y]-1</span><p><span lang="zh-CN">准稳轨道守恒法向能量。折返群仅占 |v_z|&lt;v_T√(2y)，其麦氏积分产生 erf√y。以鞘缘向外比例 f 合成两群并减去背景，得到超额密度 N_bG_f。</span><span lang="en">Steady orbits conserve normal energy. The returning interval |v_z|&lt;v_T√(2y) gives erf√y after Maxwellian integration. Combine edge populations with outward fraction f and subtract the background to obtain excess density N_bG_f.</span></p><div class="l01-paper"><span lang="zh-CN">论文依据</span><span lang="en">Manuscript</span> <a href="../formulas.html#l01-eq-inv">(6)</a></div><div class="l01-algebra"><span lang="zh-CN">展开原始演算</span><span lang="en">Algebra notes (Chinese)</span> <a href="#orig-a14"><span lang="zh-CN">准稳反鞘候选</span><span lang="en">Quasi-steady inverse-sheath candidate</span></a> <a href="#orig-a18"><span lang="zh-CN">法向能量与折返速度</span><span lang="en">Normal energy and turning speed</span></a></div></div>
+   </details>
+   <details class="l01-step">
+   <summary><span class="l01-role">AB</span><span class="l01-node-title"><span lang="zh-CN">用泊松一次积分求势</span><span lang="en">Invert the Poisson first integral</span></span></summary>
+   <div class="l01-body"><span class="l01-equation">\begin{gathered}H_f(y)=\int_0^y G_f(s)ds,\quad B_f=\ln[n_w^+/(fN_b)],\\z=\sqrt{\frac{\epsilon_0V_s}{2eN_b}}\int_{y_f(z)}^{B_f}\frac{ds}{\sqrt{H_f(s)}}.\end{gathered}</span><p><span lang="zh-CN">将泊松方程乘以 y 的空间导数，用鞘缘零电场定积分常数。壁面匹配给出 B_f；反演单调积分得到 y_f，到鞘缘后延拓为零。N_b 取 10 mm 处背景。</span><span lang="en">Multiply Poisson’s equation by the spatial slope and use zero edge field to fix the integration constant. The wall value is B_f. Invert the distance integral for y_f and continue it by zero outside. N_b is the background at 10 mm.</span></p><div class="l01-paper"><span lang="zh-CN">论文依据</span><span lang="en">Manuscript</span> <a href="../formulas.html#l01-eq-inv">(6)</a></div><div class="l01-algebra"><span lang="zh-CN">展开原始演算</span><span lang="en">Algebra notes (Chinese)</span> <a href="#orig-a15"><span lang="zh-CN">由势形确定局部 y</span><span lang="en">Local y from the potential profile</span></a> <a href="#orig-a16"><span lang="zh-CN">泊松方程与鞘缘条件</span><span lang="en">Poisson equation and sheath edge</span></a></div></div>
+   </details>
+   </div>
+   <div class="l01-path" data-model="TS"><span class="l01-path-name">TS · <span lang="zh-CN">轨迹修正半解析模型</span><span lang="en">Trajectory-corrected model</span></span>
+   <details class="l01-step">
+   <summary><span class="l01-role">TS</span><span class="l01-node-title"><span lang="zh-CN">先检验自由飞行终点</span><span lang="en">Locate the end of free flight</span></span></summary>
+   <div class="l01-body"><span class="l01-equation">t_{\rm ff}=\sqrt{\frac{2\epsilon_0m_ev_T}{e^2\Gamma_0}}</span><p><span lang="zh-CN">以壁场冲量达到电子的热动量界定自由飞行终点。过此时刻，TS 密度不再沿用初始未碰撞气相支，采用与 AB 相同的气相背景 N₀。</span><span lang="en">Set the early wall-field impulse equal to the electron thermal momentum. Beyond this instant the TS density switches from its uncollided gas branch to the same background N₀ as AB.</span></p><div class="l01-paper"><span lang="zh-CN">论文依据</span><span lang="en">Manuscript</span> <a href="../formulas.html#l01-eq-early">(5∗)</a></div><div class="l01-algebra"><span lang="zh-CN">展开原始演算</span><span lang="en">Algebra notes (Chinese)</span> <a href="#orig-a20"><span lang="zh-CN">自由飞行的终点</span><span lang="en">End of free flight</span></a> <a href="#orig-p4"><span lang="zh-CN">仍使用 AB 的格心</span><span lang="en">Cells retaining the AB branch</span></a></div></div>
+   </details>
+   <details class="l01-step">
+   <summary><span class="l01-role">TS</span><span class="l01-node-title"><span lang="zh-CN">比较两个候选增量</span><span lang="en">Compare the two candidate excesses</span></span></summary>
+   <div class="l01-body"><span class="l01-equation">\Delta n_{\rm ff}=n_{\rm ff},\qquad \Delta n_{\rm sh}=N_bG_1(y_1)</span><p><span lang="zh-CN">代入 f=1 的准稳轨道，反演式 (6) 得 y₁。过渡区的六个窄条采样均早于集体响应时刻，尚未达到双库密度所需的两次金属横穿。</span><span lang="en">Set f=1 and invert Eq. (6) for y₁. All six strip samples precede the collective-response time, and the two crossings required by the two-reservoir density have not yet occurred.</span></p><div class="l01-paper"><span lang="zh-CN">论文依据</span><span lang="en">Manuscript</span> <a href="../formulas.html#l01-eq-early">(5∗)</a> <a href="../formulas.html#l01-eq-inv">(6)</a> <a href="../formulas.html#l01-eq-floatwindow">(19)</a></div><div class="l01-algebra"><span lang="zh-CN">展开原始演算</span><span lang="en">Algebra notes (Chinese)</span> <a href="#orig-a10"><span lang="zh-CN">比较两种壁射增量</span><span lang="en">Two wall-emission increments</span></a> <a href="#orig-a14"><span lang="zh-CN">准稳反鞘候选</span><span lang="en">Quasi-steady inverse-sheath candidate</span></a></div></div>
+   </details>
+   </div>
+   </div>
+   <div class="l01-results"><strong><span lang="zh-CN">结果与论文对应</span><span lang="en">Results and manuscript correspondence</span></strong>
+   <div class="l01-end" data-model="AB">
+   <details>
+   <summary><span class="l01-role"><span lang="zh-CN">AB · 最终表达式</span><span lang="en">AB · Final expression</span></span><span class="l01-node-title"><span lang="zh-CN">用已抵达数限制鞘层增量</span><span lang="en">Cap the sheath excess by the reached population</span></span><span class="l01-equation">n_e^{\rm AB}=N_0+\min\!\left[n_{\rm ff},N_bG_1(y_1)\right]</span></summary>
+   <div class="l01-body"><p><span lang="zh-CN">在 t_ff 至集体响应时间 t_c，取弹道和准稳两个候选增量的较小者。t_c 由 t_cω_pe(N_b)=1 给定。此过渡约定衔接式 (5) 与 (7)，没有独立式号。</span><span lang="en">Between t_ff and t_c, choose the smaller free-flight and stationary excess. The collective time satisfies t_cω_pe(N_b)=1. This interpolation closure connects Eqs. (5) and (7) and has no separate equation number.</span></p><div class="l01-algebra"><span lang="zh-CN">展开原始演算</span><span lang="en">Algebra notes (Chinese)</span> <a href="#orig-a0"><span lang="zh-CN">AB · 开光过渡的电子密度</span><span lang="en">AB · Transitional electron density</span></a> <a href="#orig-a10"><span lang="zh-CN">比较两种壁射增量</span><span lang="en">Two wall-emission increments</span></a> <a href="#orig-a19"><span lang="zh-CN">过渡期的两个时间尺度</span><span lang="en">Two transition timescales</span></a></div></div>
+   </details>
+   <div class="l01-paper"><span lang="zh-CN">论文依据</span><span lang="en">Manuscript</span> <a href="../formulas.html#l01-eq-early">(5∗)</a> <a href="../formulas.html#l01-eq-inv">(6)</a> <a href="../formulas.html#l01-eq-ondensity">(7∗)</a><a class="l01-compare-link" href="#l01-transition-electrons-comparison"><span lang="zh-CN">查看互动图 ↓</span><span lang="en">Compare with PIC ↓</span></a></div>
+   </div>
+   <div class="l01-end" data-model="TS">
+   <details>
+   <summary><span class="l01-role"><span lang="zh-CN">TS · 最终表达式</span><span lang="en">TS · Final expression</span></span><span class="l01-node-title"><span lang="zh-CN">得到同一过渡密度</span><span lang="en">Recover the common formation density</span></span><span class="l01-equation">n_e^{\rm TS}(z,t)=n_e^{\rm AB}(z,t)=N_0+\min[n_{\rm ff},N_bG_1(y_1)]</span></summary>
+   <div class="l01-body"><p><span lang="zh-CN">在 t_ff&lt;t&lt;t_c，当前论文配套求解器的 TS 密度调用 AB 的形成期闭合。六个窄条 PIC 时刻的 64 个格心上两条模型曲线逐点重合。此处给的是衔接式 (5) 与 (7) 的分支。</span><span lang="en">For t_ff&lt;t&lt;t_c the paper’s TS density routine calls the AB formation closure. The predictions coincide cell by cell at all 64 heights at each of the six strip PIC times. This branch bridges Eqs. (5) and (7).</span></p><div class="l01-algebra"><span lang="zh-CN">展开原始演算</span><span lang="en">Algebra notes (Chinese)</span> <a href="#orig-a0"><span lang="zh-CN">AB · 开光过渡的电子密度</span><span lang="en">AB · Transitional electron density</span></a> <a href="#orig-p4"><span lang="zh-CN">仍使用 AB 的格心</span><span lang="en">Cells retaining the AB branch</span></a></div></div>
+   </details>
+   <div class="l01-paper"><span lang="zh-CN">论文依据</span><span lang="en">Manuscript</span> <a href="../formulas.html#l01-eq-early">(5∗)</a> <a href="../formulas.html#l01-eq-inv">(6)</a> <a href="../formulas.html#l01-eq-ondensity">(7∗)</a><a class="l01-compare-link" href="#l01-transition-electrons-comparison"><span lang="zh-CN">查看互动图 ↓</span><span lang="en">Compare with PIC ↓</span></a></div>
+   </div>
+   </div></div></div></section>
    <script defer src="../../../../_static/L_Physics_Models/L01_EUV_mask_plasma_1Dz/derivations/map-reader.js"></script>
+
+.. _l01-transition-electrons-comparison:
+
+.. rubric:: PIC comparison · PIC 互动对比
+
+.. raw:: html
+
+   <link rel="stylesheet" href="../../../../_static/L_Physics_Models/L01_EUV_mask_plasma_1Dz/explorer.css">
+   <script defer src="../../../../_static/L_Physics_Models/L01_EUV_mask_plasma_1Dz/derivations/topic-pic.js"></script>
+   <div id="l01-explorer" data-fields="ne" data-stage="transition" data-window="mask" data-time-ns="1" data-atlas="../formulas.html" data-diagnostics="../diagnostics.html"></div>
+   <script defer src="../../../../_static/L_Physics_Models/L01_EUV_mask_plasma_1Dz/explorer.js"></script>
 
 .. _l01-transition-electrons-free:
 
@@ -90,11 +152,11 @@ Electron density as the sheath forms · 开光过渡电子密度
 
 .. container:: ap-lang ap-lang-en
 
-   AB limits the stationary excess by the particles that have had time to arrive. The collective response time follows by equating elapsed time to the inverse plasma frequency at the reference density. TS can replace the capped value on its eligible near-wall trajectories and can integrate up to two gas collisions in the eligible outer cells. Elsewhere it retains the baseline for this stage.
+   AB limits the stationary excess by the particles that have had time to arrive. The collective response time follows by equating elapsed time to the inverse plasma frequency at the reference density. The TS solver accompanying the manuscript uses the same capped density throughout sheath formation. The central strip supplies six PIC snapshots in this interval. The full central column has none.
 
 .. container:: ap-lang ap-lang-zh
 
-   AB 用已经可以到达的弹道密度限制准稳增量。经过时间等于参考密度下等离子体频率倒数时，进入集体响应。TS 在适用的近壁区按有限年龄轨道计数，在适用气相区积分至两次碰撞；该阶段其余位置沿用基线。
+   AB 用已经可以到达的弹道密度限制准稳增量。经过时间等于参考密度下等离子体频率倒数时，进入集体响应。论文配套的 TS 求解器在反鞘形成期间沿用这一密度闭合。中央窄条有六个 PIC 采样时刻可作对照，完整中央柱在这段时间内没有快照。
 
 
 .. math::
@@ -117,11 +179,11 @@ Explore the original branches · 展开原导图
 
 .. container:: ap-lang ap-lang-en
 
-   Follow a branch to see the original dependencies, intermediate formulas and numerical examples in Chinese. Times or percentages quoted beside sample cells refer to the original preset. The numbered equations above use the current manuscript notation.
+   Follow a branch to see the original dependencies, intermediate formulas and numerical examples in Chinese. Times or percentages quoted beside sample cells refer to the original preset. The numbered equations above use the current manuscript notation. The historical TS nodes below explore local wall orbits and gas collisions. The manuscript solver uses the shared capped density in this interval.
 
 .. container:: ap-lang ap-lang-zh
 
-   展开分支可沿原中文导图追溯中间公式、假设和算例。节点中的特定时刻或格点统计取自原算例。若需对照当前论文符号，可用页首式号返回公式总览。
+   展开分支可沿原中文导图追溯中间公式、假设和算例。节点中的特定时刻或格点统计取自原算例。若需对照当前论文符号，可用页首式号返回公式总览。下方原导图的 TS 节点保留了近壁轨道和气相碰撞的试验性推导。论文求解器在此阶段采用上图给出的共同密度闭合。
 
 
 .. raw:: html
@@ -135,3 +197,4 @@ Explore the original branches · 展开原导图
 .. Contributor: OpenAI Codex 2026-12-01 09:07 +0800
 .. Contributor: OpenAI Codex 2026-12-01 11:29 +0800
 .. Contributor: OpenAI Codex 2026-12-01 13:58 +0800
+.. Contributor: OpenAI Codex 2026-12-01 20:21 +0800

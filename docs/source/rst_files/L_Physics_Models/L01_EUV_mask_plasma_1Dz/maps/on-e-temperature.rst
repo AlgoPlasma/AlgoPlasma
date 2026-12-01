@@ -37,9 +37,66 @@ Illuminated electron scalar temperature · 开光阶段电子标量温度
 .. raw:: html
 
    <link rel="stylesheet" href="../../../../_static/L_Physics_Models/L01_EUV_mask_plasma_1Dz/derivations/map-reader.css">
-   <div class="l01-map-frame"><div class="l01-map-bar"><strong><span lang="zh-CN">AB 与 TS 推导思维导图</span><span lang="en">AB and TS derivation map</span></strong><button type="button" class="l01-zoom-out" aria-label="Zoom out">−</button><button type="button" class="l01-center"><span lang="zh-CN">回到起点</span><span lang="en">Center</span></button><button type="button" class="l01-zoom-in" aria-label="Zoom in">+</button></div><div class="l01-map-viewport" tabindex="0"><svg role="group" aria-label="AB and TS derivation branches"></svg></div><div class="l01-node-content"></div><a class="l01-read-formula"><span lang="zh-CN">完整节点</span><span lang="en">Original Chinese notes</span></a></div>
-   <script type="application/json" class="l01-map-data">{"note":"AB 在各高度取 3 eV。TS 从气体光生和掩膜发射两群的三维速度矩求标量温度；反鞘形成以后，计入电子飞行所经历的时变电场，以及建立瞬间热量差的输运。","nodes":[{"id":"root","label":"电子标量温度","x":0,"y":0,"branch":"TS"},{"id":"a0","label":"AB · 开光电子温度","x":-298,"y":0,"branch":"AB"},{"id":"a1","label":"掩膜发射的热速度","x":-569,"y":-115,"branch":"AB"},{"id":"a2","label":"出射方向与谱宽","x":-840,"y":-115,"branch":"AB"},{"id":"a3","label":"同一尺度推广到所有高度","x":-569,"y":0,"branch":"AB"},{"id":"a4","label":"PIC 怎样读取标量温度","x":-569,"y":115,"branch":"AB"},{"id":"a5","label":"初始真空与统计阈值","x":-840,"y":115,"branch":"AB"},{"id":"p0","label":"TS · 两源热矩与建立期的热量差","x":298,"y":0,"branch":"TS"},{"id":"p1","label":"从速度矩扣除定向漂移","x":569,"y":-57,"branch":"TS"},{"id":"p2","label":"气相电子的速度矩","x":840,"y":-115,"branch":"TS"},{"id":"p3","label":"穿过时变反鞘的发射电子","x":840,"y":0,"branch":"TS"},{"id":"p4","label":"保留鞘建立时的热矩","x":569,"y":115,"branch":"TS"},{"id":"p5","label":"散射、逃出光斑与热量损失","x":840,"y":115,"branch":"TS"}],"edges":[["root","a0"],["a0","a1"],["a1","a2"],["a0","a3"],["a0","a4"],["a4","a5"],["root","p0"],["p0","p1"],["p1","p2"],["p1","p3"],["p0","p4"],["p4","p5"]]}</script>
+   <section class="l01-map-frame" data-model="both">
+   <div class="l01-map-bar"><strong><span lang="zh-CN">公式推导</span><span lang="en">Formula derivation</span></strong>
+   <select aria-label="Show model"><option value="both">AB + TS</option><option>AB</option><option>TS</option></select>
+   <button class="l01-center" type="button"><span lang="zh-CN">回到起点</span><span lang="en">Start</span></button>
+   <button class="l01-to-result" type="button"><span lang="zh-CN">最终公式 ↓</span><span lang="en">Results ↓</span></button>
+   <button type="button" class="l01-zoom-out" aria-label="Zoom out">−</button><output>100%</output><button type="button" class="l01-zoom-in" aria-label="Zoom in">+</button>
+   <button class="l01-fullscreen" type="button"><span lang="zh-CN">全屏</span><span lang="en">Fullscreen</span></button></div>
+   <p class="l01-map-hint"><span lang="zh-CN">点击步骤展开演算。拖动平移，滚轮缩放。</span><span lang="en">Click a step to open its derivation. Drag to pan or use the wheel to zoom.</span></p>
+   <div class="l01-map-viewport" role="region" tabindex="0" aria-label="Scrollable derivation"><div class="l01-map-surface">
+   <div class="l01-start-chain">
+   <details class="l01-step" open>
+   <summary><span class="l01-role"><span lang="zh-CN">起点</span><span lang="en">Starting equation</span></span><span class="l01-node-title"><span lang="zh-CN">从三维速度方差定义温度</span><span lang="en">Define temperature by the velocity variance</span></span></summary>
+   <div class="l01-body"><span class="l01-equation">T_s=\frac{m_s}{3e}\left[\langle|\mathbf v|^2\rangle-|\langle\mathbf v\rangle|^2\right]</span><p><span lang="zh-CN">对同一群粒子取三向二阶矩并减去整体漂移动能。mₛ 为粒子质量，e 为元电荷，所得热电压单位为 V，数值等于以 eV 表示的热能。空格心的平均值无定义。</span><span lang="en">For one population, subtract the squared mean drift from the three-dimensional speed second moment. With species mass mₛ and elementary charge e this gives thermal voltage in V, numerically the thermal energy in eV. Empty cells have undefined averages.</span></p><div class="l01-paper"><span lang="zh-CN">论文依据</span><span lang="en">Manuscript</span> <a href="../formulas.html#l01-eq-momentstart">(17)</a></div><div class="l01-algebra"><span lang="zh-CN">展开原始演算</span><span lang="en">Algebra notes (Chinese)</span> <a href="#orig-a4"><span lang="zh-CN">PIC 怎样读取标量温度</span><span lang="en">How PIC measures scalar temperature</span></a> <a href="#orig-p1"><span lang="zh-CN">从速度矩扣除定向漂移</span><span lang="en">Subtracting drift from velocity moments</span></a></div></div>
+   </details>
+   </div>
+   <div class="l01-paths">
+   <div class="l01-path" data-model="AB"><span class="l01-path-name">AB · <span lang="zh-CN">解析基线</span><span lang="en">Analytical baseline</span></span>
+   <details class="l01-step">
+   <summary><span class="l01-role">AB</span><span class="l01-node-title"><span lang="zh-CN">读出壁面发射能标</span><span lang="en">Read the emission energy scale</span></span></summary>
+   <div class="l01-body"><span class="l01-equation">v_T^2=eV_s/m_e,\qquad V_s=3\,\mathrm V</span><p><span lang="zh-CN">壁面出射半麦氏分布给出法向速度宽度。将其热电压作为开光电子温度的输入，需要一个额外闭合。</span><span lang="en">The emitted half-Maxwellian sets a normal velocity scale. Using that voltage throughout the illuminated column requires a temperature closure.</span></p><div class="l01-paper"><span lang="zh-CN">论文依据</span><span lang="en">Manuscript</span> <a href="../formulas.html#l01-eq-early">(5∗)</a> <a href="../formulas.html#l01-eq-temp">(9∗)</a></div><div class="l01-algebra"><span lang="zh-CN">展开原始演算</span><span lang="en">Algebra notes (Chinese)</span> <a href="#orig-a1"><span lang="zh-CN">掩膜发射的热速度</span><span lang="en">Thermal speed at emission</span></a> <a href="#orig-a2"><span lang="zh-CN">出射方向与谱宽</span><span lang="en">Emission direction and spectral width</span></a></div></div>
+   </details>
+   </div>
+   <div class="l01-path" data-model="TS"><span class="l01-path-name">TS · <span lang="zh-CN">轨迹修正半解析模型</span><span lang="en">Trajectory-corrected model</span></span>
+   <details class="l01-step">
+   <summary><span class="l01-role">TS</span><span class="l01-node-title"><span lang="zh-CN">合并气相与壁射分布的矩</span><span lang="en">Combine the gas and wall moments</span></span></summary>
+   <div class="l01-body"><span class="l01-equation">\begin{aligned}f&amp;=f_g+f_w,\quad (N,\mathbf J)=\int (1,\mathbf v)f\,d^3v,\\Q_v&amp;=\frac{m_e}{e}\int v^2f\,d^3v.\end{aligned}</span><p><span lang="zh-CN">按气相电子碰撞历史以及出射、折返的壁射轨道求积。先相加零、一、二阶原始矩，再用同一分布的 N 和 J 扣除漂移。</span><span lang="en">Integrate gas collision histories and outgoing and returning wall electrons. Add raw zeroth, first and second moments before removing drift with the same population’s N and J.</span></p><div class="l01-paper"><span lang="zh-CN">论文依据</span><span lang="en">Manuscript</span> <a href="../formulas.html#l01-eq-temp">(9∗)</a></div><div class="l01-algebra"><span lang="zh-CN">展开原始演算</span><span lang="en">Algebra notes (Chinese)</span> <a href="#orig-p1"><span lang="zh-CN">从速度矩扣除定向漂移</span><span lang="en">Subtracting drift from velocity moments</span></a> <a href="#orig-p2"><span lang="zh-CN">气相电子的速度矩</span><span lang="en">Moments of gas-born electrons</span></a> <a href="#orig-p3"><span lang="zh-CN">穿过时变反鞘的发射电子</span><span lang="en">Emission through a changing inverse sheath</span></a></div></div>
+   </details>
+   <details class="l01-step">
+   <summary><span class="l01-role">TS</span><span class="l01-node-title"><span lang="zh-CN">将鞘层建立时的热量差带入</span><span lang="en">Carry the thermal residual across sheath formation</span></span></summary>
+   <div class="l01-body"><span class="l01-equation">K_{T0}=N(t_c)[T_e(t_c)-T_{\rm mom}(t_c)],\quad K_T=e^{-\nu_\epsilon(t-t_c)}\mathcal A_{\sigma^2/2}K_{T0}</span><p><span lang="zh-CN">在集体响应时刻 t_c，以此前温度减新矩温度定义热压差。用有限窗口扩散算子和碰撞能量损失率 ν_ε 将其传播到当前时刻。</span><span lang="en">At t_c, subtract the new moment temperature from the preceding value and multiply by density. Propagate this pressure residual with the aperture-aware spreading operator and collisional energy-loss rate ν_ε.</span></p><div class="l01-paper"><span lang="zh-CN">论文依据</span><span lang="en">Manuscript</span> <a href="../formulas.html#l01-eq-heatmemory">(21)</a></div><div class="l01-algebra"><span lang="zh-CN">展开原始演算</span><span lang="en">Algebra notes (Chinese)</span> <a href="#orig-p4"><span lang="zh-CN">保留鞘建立时的热矩</span><span lang="en">Thermal moment at sheath onset</span></a> <a href="#orig-p5"><span lang="zh-CN">散射、逃出光斑与热量损失</span><span lang="en">Scattering, transverse escape and heat loss</span></a></div></div>
+   </details>
+   </div>
+   </div>
+   <div class="l01-results"><strong><span lang="zh-CN">结果与论文对应</span><span lang="en">Results and manuscript correspondence</span></strong>
+   <div class="l01-end" data-model="AB">
+   <details>
+   <summary><span class="l01-role"><span lang="zh-CN">AB · 最终表达式</span><span lang="en">AB · Final expression</span></span><span class="l01-node-title"><span lang="zh-CN">处处指定发射温度</span><span lang="en">Prescribe the emission temperature throughout</span></span><span class="l01-equation">T_e^{\rm AB}(z,t)=V_s=3\,\mathrm V</span></summary>
+   <div class="l01-body"><p><span lang="zh-CN">式 (9) 在有电子的开光阶段直接指定 Vₛ。这里的均匀值来自假设，不是通过局地自由飞行分布的三个速度方差计算出的结果。</span><span lang="en">Eq. (9) prescribes Vₛ throughout the populated illuminated column. This uniform value is an assumption; evaluating three local free-flight variances is a different operation.</span></p><div class="l01-algebra"><span lang="zh-CN">展开原始演算</span><span lang="en">Algebra notes (Chinese)</span> <a href="#orig-a3"><span lang="zh-CN">同一尺度推广到所有高度</span><span lang="en">Extending one temperature to all heights</span></a> <a href="#orig-a0"><span lang="zh-CN">AB · 开光电子温度</span><span lang="en">AB · Illuminated electron temperature</span></a></div></div>
+   </details>
+   <div class="l01-paper"><span lang="zh-CN">论文依据</span><span lang="en">Manuscript</span> <a href="../formulas.html#l01-eq-temp">(9∗)</a><a class="l01-compare-link" href="#l01-on-e-temperature-comparison"><span lang="zh-CN">查看互动图 ↓</span><span lang="en">Compare with PIC ↓</span></a></div>
+   </div>
+   <div class="l01-end" data-model="TS">
+   <details>
+   <summary><span class="l01-role"><span lang="zh-CN">TS · 最终表达式</span><span lang="en">TS · Final expression</span></span><span class="l01-node-title"><span lang="zh-CN">得到局地标量温度</span><span lang="en">Recover the local scalar temperature</span></span><span class="l01-equation">T_e^{\rm TS}=\frac{Q_v}{3N}-\frac{m_e}{3e}\left|\frac{\mathbf J}{N}\right|^2+\frac{K_T}{N}</span></summary>
+   <div class="l01-body"><p><span lang="zh-CN">先将三向动能矩中心化，鞘建立后再加上同密度归一的残差。式 (9) 中的 N 专属此能量分支，不可用独立密度闭合的 nₑ 替换。</span><span lang="en">Center the three-dimensional energy moment and add the normalized residual after sheath formation. The denominator N in Eq. (9) belongs to these energy populations; the separately closed density nₑ is not interchangeable.</span></p><div class="l01-algebra"><span lang="zh-CN">展开原始演算</span><span lang="en">Algebra notes (Chinese)</span> <a href="#orig-p0"><span lang="zh-CN">TS · 两源热矩与建立期的热量差</span><span lang="en">TS · Two sources and thermal memory</span></a></div></div>
+   </details>
+   <div class="l01-paper"><span lang="zh-CN">论文依据</span><span lang="en">Manuscript</span> <a href="../formulas.html#l01-eq-temp">(9∗)</a> <a href="../formulas.html#l01-eq-heatmemory">(21)</a><a class="l01-compare-link" href="#l01-on-e-temperature-comparison"><span lang="zh-CN">查看互动图 ↓</span><span lang="en">Compare with PIC ↓</span></a></div>
+   </div>
+   </div></div></div></section>
    <script defer src="../../../../_static/L_Physics_Models/L01_EUV_mask_plasma_1Dz/derivations/map-reader.js"></script>
+
+.. _l01-on-e-temperature-comparison:
+
+.. rubric:: PIC comparison · PIC 互动对比
+
+.. raw:: html
+
+   <link rel="stylesheet" href="../../../../_static/L_Physics_Models/L01_EUV_mask_plasma_1Dz/explorer.css">
+   <div id="l01-explorer" data-fields="Te" data-stage="on" data-window="full" data-time-ns="100" data-atlas="../formulas.html" data-diagnostics="../diagnostics.html"></div>
+   <script defer src="../../../../_static/L_Physics_Models/L01_EUV_mask_plasma_1Dz/explorer.js"></script>
 
 .. _l01-on-e-temperature-temp:
 
@@ -148,3 +205,4 @@ Explore the original branches · 展开原导图
 .. Contributor: OpenAI Codex 2026-12-01 09:07 +0800
 .. Contributor: OpenAI Codex 2026-12-01 11:29 +0800
 .. Contributor: OpenAI Codex 2026-12-01 13:58 +0800
+.. Contributor: OpenAI Codex 2026-12-01 20:21 +0800

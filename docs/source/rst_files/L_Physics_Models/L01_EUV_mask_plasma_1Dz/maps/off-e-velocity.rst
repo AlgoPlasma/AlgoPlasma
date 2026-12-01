@@ -37,9 +37,78 @@ Afterglow electron velocity and net flux · 关光余辉电子法向速度
 .. raw:: html
 
    <link rel="stylesheet" href="../../../../_static/L_Physics_Models/L01_EUV_mask_plasma_1Dz/derivations/map-reader.css">
-   <div class="l01-map-frame"><div class="l01-map-bar"><strong><span lang="zh-CN">AB 与 TS 推导思维导图</span><span lang="en">AB and TS derivation map</span></strong><button type="button" class="l01-zoom-out" aria-label="Zoom out">−</button><button type="button" class="l01-center"><span lang="zh-CN">回到起点</span><span lang="en">Center</span></button><button type="button" class="l01-zoom-in" aria-label="Zoom in">+</button></div><div class="l01-map-viewport" tabindex="0"><svg role="group" aria-label="AB and TS derivation branches"></svg></div><div class="l01-node-content"></div><a class="l01-read-formula"><span lang="zh-CN">完整节点</span><span lang="en">Original Chinese notes</span></a></div>
-   <script type="application/json" class="l01-map-data">{"note":"AB 由气相初始通量和扩散密度梯度估算电子净流。TS 先继承开光末的电子电流；离子可以响应以后，使用离子通量与位移电流共同确定电子净流。","nodes":[{"id":"root","label":"电子法向速度","x":0,"y":0,"branch":"TS"},{"id":"a0","label":"AB · 余辉中电子的法向速度","x":-298,"y":0,"branch":"AB"},{"id":"a1","label":"余辉起点的定向通量","x":-569,"y":-115,"branch":"AB"},{"id":"a2","label":"哪些出生轨道能够抵达","x":-840,"y":-115,"branch":"AB"},{"id":"a3","label":"当前总离子库存的空间梯度","x":-569,"y":0,"branch":"AB"},{"id":"a4","label":"余辉扩散如何建立","x":-840,"y":0,"branch":"AB"},{"id":"a5","label":"准中性与响应时间","x":-569,"y":115,"branch":"AB"},{"id":"a6","label":"体区与首格的偏差","x":-840,"y":115,"branch":"AB"},{"id":"p0","label":"TS · 由总电流约束求电子流","x":298,"y":0,"branch":"TS"},{"id":"p1","label":"浮置代表柱中的总电流","x":569,"y":-115,"branch":"TS"},{"id":"p2","label":"从同一对场剖面求时间项","x":840,"y":-115,"branch":"TS"},{"id":"p3","label":"反馈中的离子通量","x":569,"y":0,"branch":"TS"},{"id":"p4","label":"关光初期保留开光末的电流","x":569,"y":115,"branch":"TS"}],"edges":[["root","a0"],["a0","a1"],["a1","a2"],["a0","a3"],["a3","a4"],["a0","a5"],["a5","a6"],["root","p0"],["p0","p1"],["p1","p2"],["p0","p3"],["p0","p4"]]}</script>
+   <section class="l01-map-frame" data-model="both">
+   <div class="l01-map-bar"><strong><span lang="zh-CN">公式推导</span><span lang="en">Formula derivation</span></strong>
+   <select aria-label="Show model"><option value="both">AB + TS</option><option>AB</option><option>TS</option></select>
+   <button class="l01-center" type="button"><span lang="zh-CN">回到起点</span><span lang="en">Start</span></button>
+   <button class="l01-to-result" type="button"><span lang="zh-CN">最终公式 ↓</span><span lang="en">Results ↓</span></button>
+   <button type="button" class="l01-zoom-out" aria-label="Zoom out">−</button><output>100%</output><button type="button" class="l01-zoom-in" aria-label="Zoom in">+</button>
+   <button class="l01-fullscreen" type="button"><span lang="zh-CN">全屏</span><span lang="en">Fullscreen</span></button></div>
+   <p class="l01-map-hint"><span lang="zh-CN">点击步骤展开演算。拖动平移，滚轮缩放。</span><span lang="en">Click a step to open its derivation. Drag to pan or use the wheel to zoom.</span></p>
+   <div class="l01-map-viewport" role="region" tabindex="0" aria-label="Scrollable derivation"><div class="l01-map-surface">
+   <div class="l01-start-chain">
+   <details class="l01-step" open>
+   <summary><span class="l01-role"><span lang="zh-CN">起点</span><span lang="en">Starting equation</span></span><span class="l01-node-title"><span lang="zh-CN">在同一粒子群上定义数密度和净流</span><span lang="en">Define number and signed flux for one population</span></span></summary>
+   <div class="l01-body"><span class="l01-equation">n_j=\int f_j\,d^3v,\quad\Gamma_j=\int v_z f_j\,d^3v,\quad u_j=\Gamma_j/n_j\quad(n_j&gt;0)</span><p><span lang="zh-CN">fⱼ 是速度分布，z 从掩模指向气体。按速度求和给密度，以有号法向速度加权得到净通量，二者之比是法向平均速度。</span><span lang="en">Integrate the species velocity distribution to count particles. Weight by signed normal velocity, positive away from the mask, to count net crossings. Their ratio is the normal mean velocity in populated cells.</span></p><div class="l01-paper"><span lang="zh-CN">论文依据</span><span lang="en">Manuscript</span> <a href="../formulas.html#l01-eq-momentstart">(17)</a></div></div>
+   </details>
+   </div>
+   <div class="l01-paths">
+   <div class="l01-path" data-model="AB"><span class="l01-path-name">AB · <span lang="zh-CN">解析基线</span><span lang="en">Analytical baseline</span></span>
+   <details class="l01-step">
+   <summary><span class="l01-role">AB</span><span class="l01-node-title"><span lang="zh-CN">继承离子定向流</span><span lang="en">Retain the initial directed ion flux</span></span></summary>
+   <div class="l01-body"><span class="l01-equation">\Gamma_{\rm rem}=e^{-\nu_m\tau}\Gamma_{i,L},\qquad\Gamma_{i,L}=\sum_j\Gamma_{j,\rm recoil}(z,t_L)</span><p><span lang="zh-CN">先按各通道出生速度谱与允许抵达该高度的出生年龄求关光末反冲净通量。在 AB 电子随动近似中，此通量以离子混合物的动量弛豫率衰减。</span><span lang="en">Integrate each recoil birth spectrum over ages that can reach the chosen height by switch-off. In the AB entrainment closure the resulting ion flux decays at the mixture momentum relaxation rate.</span></p><div class="l01-paper"><span lang="zh-CN">论文依据</span><span lang="en">Manuscript</span> <a href="../formulas.html#l01-eq-birthkernel">(2)</a> <a href="../formulas.html#l01-eq-abdarkne">(12∗)</a></div><div class="l01-algebra"><span lang="zh-CN">展开原始演算</span><span lang="en">Algebra notes (Chinese)</span> <a href="#orig-a1"><span lang="zh-CN">余辉起点的定向通量</span><span lang="en">Initial directed afterglow flux</span></a> <a href="#orig-a2"><span lang="zh-CN">哪些出生轨道能够抵达</span><span lang="en">Accessible birth trajectories</span></a></div></div>
+   </details>
+   <details class="l01-step">
+   <summary><span class="l01-role">AB</span><span class="l01-node-title"><span lang="zh-CN">用冷却史累积扩散宽度</span><span lang="en">Integrate the diffusion width</span></span></summary>
+   <div class="l01-body"><span class="l01-equation">H=\mu\!\int_0^\tau\!(T_i+T_e(s))[1-e^{-\nu_m(\tau-s)}]ds,\quad D=H&#x27;,\quad T_e(s)=T_0(1+s/t_h)^{-2}</span><p><span lang="zh-CN">给定冷却温度后，混合离子迁移率 μ 将热电压和转换为扩散率。时刻 s 获得的速度会以动量弛豫率 νₘ 衰减，先积分该脉冲响应再沿热史积分。H 的单位为 m²，自由包的法向方差增加 2H。</span><span lang="en">Use mixture mobility μ and ion and electron thermal voltages. A velocity increment at s damps at the momentum-transfer rate νₘ. Integrating its response and then the temperature history gives H in square metres and an added free-packet variance of 2H.</span></p><div class="l01-paper"><span lang="zh-CN">论文依据</span><span lang="en">Manuscript</span> <a href="../formulas.html#l01-eq-heatclock">(10∗)</a></div><div class="l01-algebra"><span lang="zh-CN">展开原始演算</span><span lang="en">Algebra notes (Chinese)</span> <a href="#orig-a4"><span lang="zh-CN">余辉扩散如何建立</span><span lang="en">Onset of afterglow diffusion</span></a></div></div>
+   </details>
+   <details class="l01-step">
+   <summary><span class="l01-role">AB</span><span class="l01-node-title"><span lang="zh-CN">加入离子密度梯度驱动的流</span><span lang="en">Add the gradient-driven flux</span></span></summary>
+   <div class="l01-body"><span class="l01-equation">\Gamma_{\rm dif}=-H&#x27;(\tau)\partial_z n_i^{\rm AB},\qquad n_i^{\rm AB}=\sum_j n_j^{\rm AB}</span><p><span lang="zh-CN">先从三种离子剖面求和和法向导数。浓度向外升高时，扩散项为负，表示指向掩模。电子随动闭合使用这项与前一步的衰减流。</span><span lang="en">Sum the three profiles and differentiate along the normal. A density rising into the gas gives negative diffusive flux, toward the mask. The AB electron closure uses this term together with the retained directed flux.</span></p><div class="l01-paper"><span lang="zh-CN">论文依据</span><span lang="en">Manuscript</span> <a href="../formulas.html#l01-eq-aball">(11∗)</a> <a href="../formulas.html#l01-eq-abdarkne">(12∗)</a></div><div class="l01-algebra"><span lang="zh-CN">展开原始演算</span><span lang="en">Algebra notes (Chinese)</span> <a href="#orig-a3"><span lang="zh-CN">当前总离子库存的空间梯度</span><span lang="en">Total ion density gradient</span></a></div></div>
+   </details>
+   </div>
+   <div class="l01-path" data-model="TS"><span class="l01-path-name">TS · <span lang="zh-CN">轨迹修正半解析模型</span><span lang="en">Trajectory-corrected model</span></span>
+   <details class="l01-step">
+   <summary><span class="l01-role">TS</span><span class="l01-node-title"><span lang="zh-CN">将早期轨道流接到关光端点</span><span lang="en">Match the early trajectory flux at switch-off</span></span></summary>
+   <div class="l01-body"><span class="l01-equation">u_{\rm sw}=u_{\rm orb}+\delta\Gamma_L e^{-\nu_{\rm th}\tau}/n_e</span><p><span lang="zh-CN">取断流轨道、近壁局部轨道或冻结负鞘的速度矩作为 uorb。通量差 δΓL 使端点接上照光末，随后以热弛豫率 νth 衰减；这项是脚本的早期接续。</span><span lang="en">Use the interrupted-emission, local near-wall or frozen-sheath velocity moment for uorb. The flux offset restores the illuminated endpoint and then decays at the thermal relaxation rate. This is the implementation’s early matching rule.</span></p><div class="l01-algebra"><span lang="zh-CN">展开原始演算</span><span lang="en">Algebra notes (Chinese)</span> <a href="#orig-p4"><span lang="zh-CN">关光初期保留开光末的电流</span><span lang="en">Current inherited at switch-off</span></a></div></div>
+   </details>
+   <details class="l01-step">
+   <summary><span class="l01-role">TS</span><span class="l01-node-title"><span lang="zh-CN">联立泊松方程与壁面充电</span><span lang="en">Couple the gas field to the charging wall</span></span></summary>
+   <div class="l01-body"><span class="l01-equation">\partial_z E_z=\frac e{\epsilon_0}(n_i-n_e),\quad E_z(L)=0,\quad \phi_w=-AB,\quad \epsilon_0\partial_t E_w=e(G_i-G_e)</span><p><span lang="zh-CN">令 L=20 mm，远端给零场；粒子仍可穿过这个高度。向壁为正的一向通量 Gᵢ、Gₑ 改变浮置壁面电荷。试探壁势垒 B，求得电子谱与泊松场，再用新场推进离子轨道，直到整段场与离子历史自洽。</span><span lang="en">Use zero outer field at L=20 mm while particles can cross that height. Positive one-way hit fluxes Gᵢ and Gₑ charge the floating surface. Vary B, solve Poisson with the spectrum, update ion trajectories in the new field and iterate the field and ion histories.</span></p><div class="l01-paper"><span lang="zh-CN">论文依据</span><span lang="en">Manuscript</span> <a href="../formulas.html#l01-eq-spectrum">(13∗)</a> <a href="../formulas.html#l01-eq-feedback">(14∗)</a></div><div class="l01-algebra"><span lang="zh-CN">展开原始演算</span><span lang="en">Algebra notes (Chinese)</span> <a href="#orig-p2"><span lang="zh-CN">从同一对场剖面求时间项</span><span lang="en">Time derivative from two field profiles</span></a> <a href="#orig-p3"><span lang="zh-CN">反馈中的离子通量</span><span lang="en">Ion flux in field feedback</span></a></div></div>
+   </details>
+   <details class="l01-step">
+   <summary><span class="l01-role">TS</span><span class="l01-node-title"><span lang="zh-CN">把位移电流计入法向总电流</span><span lang="en">Include displacement in the normal current</span></span></summary>
+   <div class="l01-body"><span class="l01-equation">0=e\sum_j\Gamma_j-e n_eu_e+\epsilon_0\partial_t E_z</span><p><span lang="zh-CN">浮置代表柱采用零总法向电流；离子项向外为正，电子因负电荷取负号。位移电流由同一高度连续两时刻的场差给出。它不同于金属面用于充电的单向入壁计数。</span><span lang="en">Impose zero total normal current in the floating column. Outward ion flux is positive; electron charge gives the opposite sign. Estimate displacement current from the field change at the same height. One-way wall hit fluxes instead charge the wall.</span></p><div class="l01-paper"><span lang="zh-CN">论文依据</span><span lang="en">Manuscript</span> <a href="../formulas.html#l01-eq-feedback">(14∗)</a></div><div class="l01-algebra"><span lang="zh-CN">展开原始演算</span><span lang="en">Algebra notes (Chinese)</span> <a href="#orig-p1"><span lang="zh-CN">浮置代表柱中的总电流</span><span lang="en">Total current in the floating column</span></a> <a href="#orig-p2"><span lang="zh-CN">从同一对场剖面求时间项</span><span lang="en">Time derivative from two field profiles</span></a></div></div>
+   </details>
+   </div>
+   </div>
+   <div class="l01-results"><strong><span lang="zh-CN">结果与论文对应</span><span lang="en">Results and manuscript correspondence</span></strong>
+   <div class="l01-end" data-model="AB">
+   <details>
+   <summary><span class="l01-role"><span lang="zh-CN">AB · 最终表达式</span><span lang="en">AB · Final expression</span></span><span class="l01-node-title"><span lang="zh-CN">除以准中性电子密度</span><span lang="en">Divide by the quasineutral density</span></span><span class="l01-equation">u_e^{\rm AB}=\frac{-H&#x27;\partial_z n_i^{\rm AB}+e^{-\nu_m\tau}\Gamma_{i,L}}{n_i^{\rm AB}},\qquad\Gamma_e^{\rm AB}=n_i^{\rm AB}u_e^{\rm AB}</span></summary>
+   <div class="l01-body"><p><span lang="zh-CN">该速度直接对应论文式（12）；通量由定义得到。只在非零密度处取比，几倍德拜长度内与刚关光的反流不是此体区近似能分辨的过程。</span><span lang="en">This velocity is the direct result in paper Eq. (12); its flux follows by definition. Divide only at positive density. This bulk closure does not resolve the rapid return current or a sheath only a few Debye lengths thick.</span></p><div class="l01-algebra"><span lang="zh-CN">展开原始演算</span><span lang="en">Algebra notes (Chinese)</span> <a href="#orig-a5"><span lang="zh-CN">准中性与响应时间</span><span lang="en">Quasineutrality and response time</span></a> <a href="#orig-a6"><span lang="zh-CN">体区与首格的偏差</span><span lang="en">Bulk and first-cell deviations</span></a></div></div>
+   </details>
+   <div class="l01-paper"><span lang="zh-CN">论文依据</span><span lang="en">Manuscript</span> <a href="../formulas.html#l01-eq-abdarkne">(12∗)</a><a class="l01-compare-link" href="#l01-off-e-velocity-comparison"><span lang="zh-CN">查看互动图 ↓</span><span lang="en">Compare with PIC ↓</span></a></div>
+   </div>
+   <div class="l01-end" data-model="TS">
+   <details>
+   <summary><span class="l01-role"><span lang="zh-CN">TS · 最终表达式</span><span lang="en">TS · Final expression</span></span><span class="l01-node-title"><span lang="zh-CN">求电子有号通量和速度</span><span lang="en">Recover signed electron flux and velocity</span></span><span class="l01-equation">u_e^{\rm TS}=\begin{cases}u_{\rm sw},&amp;0&lt;\tau\le\tau_i,\\ [\sum_j\Gamma_j+(\epsilon_0/e)\partial_t E_z]/n_e^{\rm TS},&amp;\tau&gt;\tau_i,\end{cases}\qquad \Gamma_e^{\rm TS}=n_e^{\rm TS}u_e^{\rm TS}</span></summary>
+   <div class="l01-body"><p><span lang="zh-CN">反馈段移项并除以正的局地电子密度，就是论文式（14）。早期用前述关光接续。壁面的正向损失率 Gₑ 与气体中的有号净流是两种不同的观测量。</span><span lang="en">Rearrange the current balance and divide by the local positive density to obtain paper Eq. (14) in the feedback stage. Use the early matched speed before ion response. The wall loss rate Gₑ and the signed gas flux are different observables.</span></p><div class="l01-algebra"><span lang="zh-CN">展开原始演算</span><span lang="en">Algebra notes (Chinese)</span> <a href="#orig-p1"><span lang="zh-CN">浮置代表柱中的总电流</span><span lang="en">Total current in the floating column</span></a> <a href="#orig-p3"><span lang="zh-CN">反馈中的离子通量</span><span lang="en">Ion flux in field feedback</span></a> <a href="#orig-p4"><span lang="zh-CN">关光初期保留开光末的电流</span><span lang="en">Current inherited at switch-off</span></a></div></div>
+   </details>
+   <div class="l01-paper"><span lang="zh-CN">论文依据</span><span lang="en">Manuscript</span> <a href="../formulas.html#l01-eq-feedback">(14∗)</a><a class="l01-compare-link" href="#l01-off-e-velocity-comparison"><span lang="zh-CN">查看互动图 ↓</span><span lang="en">Compare with PIC ↓</span></a></div>
+   </div>
+   </div></div></div></section>
    <script defer src="../../../../_static/L_Physics_Models/L01_EUV_mask_plasma_1Dz/derivations/map-reader.js"></script>
+
+.. _l01-off-e-velocity-comparison:
+
+.. rubric:: PIC comparison · PIC 互动对比
+
+.. raw:: html
+
+   <link rel="stylesheet" href="../../../../_static/L_Physics_Models/L01_EUV_mask_plasma_1Dz/explorer.css">
+   <div id="l01-explorer" data-fields="ue,Ge" data-stage="off" data-window="full" data-time-ns="300" data-atlas="../formulas.html" data-diagnostics="../diagnostics.html"></div>
+   <script defer src="../../../../_static/L_Physics_Models/L01_EUV_mask_plasma_1Dz/explorer.js"></script>
 
 .. _l01-off-e-velocity-mom:
 
@@ -147,3 +216,4 @@ Explore the original branches · 展开原导图
 .. Contributor: OpenAI Codex 2026-12-01 09:07 +0800
 .. Contributor: OpenAI Codex 2026-12-01 11:29 +0800
 .. Contributor: OpenAI Codex 2026-12-01 13:58 +0800
+.. Contributor: OpenAI Codex 2026-12-01 20:21 +0800

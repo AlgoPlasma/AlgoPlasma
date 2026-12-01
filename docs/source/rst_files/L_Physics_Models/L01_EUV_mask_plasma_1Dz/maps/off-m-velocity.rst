@@ -37,9 +37,82 @@ Afterglow molecular-ion velocities and fluxes · 关光余辉分子离子法向�
 .. raw:: html
 
    <link rel="stylesheet" href="../../../../_static/L_Physics_Models/L01_EUV_mask_plasma_1Dz/derivations/map-reader.css">
-   <div class="l01-map-frame"><div class="l01-map-bar"><strong><span lang="zh-CN">AB 与 TS 推导思维导图</span><span lang="en">AB and TS derivation map</span></strong><button type="button" class="l01-zoom-out" aria-label="Zoom out">−</button><button type="button" class="l01-center"><span lang="zh-CN">回到起点</span><span lang="en">Center</span></button><button type="button" class="l01-zoom-in" aria-label="Zoom in">+</button></div><div class="l01-map-viewport" tabindex="0"><svg role="group" aria-label="AB and TS derivation branches"></svg></div><div class="l01-node-content"></div><a class="l01-read-formula"><span lang="zh-CN">完整节点</span><span lang="en">Original Chinese notes</span></a></div>
-   <script type="application/json" class="l01-map-data">{"note":"速度比值相同。TS 继承 100 ns 时的开光反鞘轨道，加上散射和物种转化；约 126.08 ns 起用电子与离子的反馈场重新推进。两种分子离子另作近壁入流匹配。","nodes":[{"id":"root","label":"分子离子法向速度","x":0,"y":0,"branch":"TS"},{"id":"a0","label":"AB · 余辉中两种分子离子的法向速度","x":-298,"y":0,"branch":"AB"},{"id":"a1","label":"原分子群的净通量","x":-569,"y":-172,"branch":"AB"},{"id":"a2","label":"分子转化矩阵","x":-840,"y":-229,"branch":"AB"},{"id":"a3","label":"余辉扩散如何建立","x":-840,"y":-115,"branch":"AB"},{"id":"a4","label":"反冲群转移的正电荷","x":-569,"y":57,"branch":"AB"},{"id":"a5","label":"先电荷交换，再分子转化","x":-840,"y":0,"branch":"AB"},{"id":"a6","label":"吸收壁与镜像传播","x":-840,"y":115,"branch":"AB"},{"id":"a7","label":"近壁速度为何失准","x":-569,"y":229,"branch":"AB"},{"id":"p0","label":"TS · 分子离子法向速度","x":298,"y":0,"branch":"TS"},{"id":"p1","label":"定向轨道、随机化离子与余辉新生源","x":569,"y":-57,"branch":"TS"},{"id":"p2","label":"100 ns 时每个离子群的初值","x":840,"y":-115,"branch":"TS"},{"id":"p3","label":"早期鞘场与随后的反馈","x":840,"y":0,"branch":"TS"},{"id":"p4","label":"从物理库存投影到 PIC 格心","x":569,"y":115,"branch":"TS"},{"id":"p5","label":"负鞘内的分子离子库存更新","x":840,"y":115,"branch":"TS"}],"edges":[["root","a0"],["a0","a1"],["a1","a2"],["a1","a3"],["a0","a4"],["a4","a5"],["a4","a6"],["a0","a7"],["root","p0"],["p0","p1"],["p1","p2"],["p1","p3"],["p0","p4"],["p4","p5"]]}</script>
+   <section class="l01-map-frame" data-model="both">
+   <div class="l01-map-bar"><strong><span lang="zh-CN">公式推导</span><span lang="en">Formula derivation</span></strong>
+   <select aria-label="Show model"><option value="both">AB + TS</option><option>AB</option><option>TS</option></select>
+   <button class="l01-center" type="button"><span lang="zh-CN">回到起点</span><span lang="en">Start</span></button>
+   <button class="l01-to-result" type="button"><span lang="zh-CN">最终公式 ↓</span><span lang="en">Results ↓</span></button>
+   <button type="button" class="l01-zoom-out" aria-label="Zoom out">−</button><output>100%</output><button type="button" class="l01-zoom-in" aria-label="Zoom in">+</button>
+   <button class="l01-fullscreen" type="button"><span lang="zh-CN">全屏</span><span lang="en">Fullscreen</span></button></div>
+   <p class="l01-map-hint"><span lang="zh-CN">点击步骤展开演算。拖动平移，滚轮缩放。</span><span lang="en">Click a step to open its derivation. Drag to pan or use the wheel to zoom.</span></p>
+   <div class="l01-map-viewport" role="region" tabindex="0" aria-label="Scrollable derivation"><div class="l01-map-surface">
+   <div class="l01-start-chain">
+   <details class="l01-step" open>
+   <summary><span class="l01-role"><span lang="zh-CN">起点</span><span lang="en">Starting equation</span></span><span class="l01-node-title"><span lang="zh-CN">在同一粒子群上定义数密度和净流</span><span lang="en">Define number and signed flux for one population</span></span></summary>
+   <div class="l01-body"><span class="l01-equation">n_j=\int f_j\,d^3v,\quad\Gamma_j=\int v_z f_j\,d^3v,\quad u_j=\Gamma_j/n_j\quad(n_j&gt;0)</span><p><span lang="zh-CN">fⱼ 是速度分布，z 从掩模指向气体。按速度求和给密度，以有号法向速度加权得到净通量，二者之比是法向平均速度。</span><span lang="en">Integrate the species velocity distribution to count particles. Weight by signed normal velocity, positive away from the mask, to count net crossings. Their ratio is the normal mean velocity in populated cells.</span></p><div class="l01-paper"><span lang="zh-CN">论文依据</span><span lang="en">Manuscript</span> <a href="../formulas.html#l01-eq-momentstart">(17)</a></div></div>
+   </details>
+   </div>
+   <div class="l01-paths">
+   <div class="l01-path" data-model="AB"><span class="l01-path-name">AB · <span lang="zh-CN">解析基线</span><span lang="en">Analytical baseline</span></span>
+   <details class="l01-step">
+   <summary><span class="l01-role">AB</span><span class="l01-node-title"><span lang="zh-CN">用冷却史累积扩散宽度</span><span lang="en">Integrate the diffusion width</span></span></summary>
+   <div class="l01-body"><span class="l01-equation">H=\mu\!\int_0^\tau\!(T_i+T_e(s))[1-e^{-\nu_m(\tau-s)}]ds,\quad D=H&#x27;,\quad T_e(s)=T_0(1+s/t_h)^{-2}</span><p><span lang="zh-CN">给定冷却温度后，混合离子迁移率 μ 将热电压和转换为扩散率。时刻 s 获得的速度会以动量弛豫率 νₘ 衰减，先积分该脉冲响应再沿热史积分。H 的单位为 m²，自由包的法向方差增加 2H。</span><span lang="en">Use mixture mobility μ and ion and electron thermal voltages. A velocity increment at s damps at the momentum-transfer rate νₘ. Integrating its response and then the temperature history gives H in square metres and an added free-packet variance of 2H.</span></p><div class="l01-paper"><span lang="zh-CN">论文依据</span><span lang="en">Manuscript</span> <a href="../formulas.html#l01-eq-heatclock">(10∗)</a></div><div class="l01-algebra"><span lang="zh-CN">展开原始演算</span><span lang="en">Algebra notes (Chinese)</span> <a href="#orig-a3"><span lang="zh-CN">余辉扩散如何建立</span><span lang="en">Onset of afterglow diffusion</span></a></div></div>
+   </details>
+   <details class="l01-step">
+   <summary><span class="l01-role">AB</span><span class="l01-node-title"><span lang="zh-CN">用镜像核满足掩模吸收条件</span><span lang="en">Impose absorption with an image kernel</span></span></summary>
+   <div class="l01-body"><span class="l01-equation">G_h(r)=\frac{e^{-r^2/(4h)}}{\sqrt{4\pi h}},\qquad K_\pm=G_h(z-\xi)\pm G_h(z+\xi)</span><p><span lang="zh-CN">在半空间 z≥0，把位于 ξ 的源复制到 −ξ。相减使壁面密度为零，相加给原始定向通量的偶延拓。h 是从源时刻积累的扩散量；有限光斑还需乘观测条带内的比例 X。</span><span lang="en">Reflect the source height ξ across the absorbing plane. Subtraction cancels density at the mask; addition gives the even continuation for the inherited directed flux. The diffusion increment h is measured from the source time. The strip factor X accounts for the finite illuminated width.</span></p><div class="l01-paper"><span lang="zh-CN">论文依据</span><span lang="en">Manuscript</span> <a href="../formulas.html#l01-eq-images">(22)</a> <a href="../formulas.html#l01-eq-spread">(23)</a></div><div class="l01-algebra"><span lang="zh-CN">展开原始演算</span><span lang="en">Algebra notes (Chinese)</span> <a href="#orig-a6"><span lang="zh-CN">吸收壁与镜像传播</span><span lang="en">Absorbing wall and image kernel</span></a></div></div>
+   </details>
+   <details class="l01-step">
+   <summary><span class="l01-role">AB</span><span class="l01-node-title"><span lang="zh-CN">区分反冲质子及两种后代</span><span lang="en">Track each recoil proton and its descendants</span></span></summary>
+   <div class="l01-body"><span class="l01-equation">p_p=e^{-\int_0^\tau c_x(s)ds},\quad p_2=\int_0^\tau c_x(s)p_p(s)e^{-\nu(\tau-s)}ds,\quad p_3=1-p_p-p_2</span><p><span lang="zh-CN">每个未交换的质子以速率 cₓ 变成 H₂⁺，后者以速率 ν 变成 H₃⁺。积分时将时刻 s 的交换率乘以后继分子到观察时刻的存活率。用减速后的能量计算 cₓ。三个概率之和为一。</span><span lang="en">An unexchanged proton converts to H₂⁺ at rate cₓ; the molecular ion then converts to H₃⁺ at rate ν. Integrate the production at s multiplied by molecular survival until observation. Evaluate cₓ at the slowed proton energy. The three probabilities sum to one.</span></p><div class="l01-paper"><span lang="zh-CN">论文依据</span><span lang="en">Manuscript</span> <a href="../formulas.html#l01-eq-cxtags">(25)</a></div><div class="l01-algebra"><span lang="zh-CN">展开原始演算</span><span lang="en">Algebra notes (Chinese)</span> <a href="#orig-a4"><span lang="zh-CN">反冲群转移的正电荷</span><span lang="en">Positive charge transferred by recoils</span></a> <a href="#orig-a5"><span lang="zh-CN">先电荷交换，再分子转化</span><span lang="en">Charge exchange, then conversion</span></a></div></div>
+   </details>
+   <details class="l01-step">
+   <summary><span class="l01-role">AB</span><span class="l01-node-title"><span lang="zh-CN">叠加各物种的密度</span><span lang="en">Assemble each species density</span></span></summary>
+   <div class="l01-body"><span class="l01-equation">n_j=n_j^b+\left\langle X_v\int_0^\infty K_- F_j\,d\xi\right\rangle_\sigma,\quad j\in\{p,2,3\}</span><p><span lang="zh-CN">将移位后的反冲库存按终态概率 pⱼ 标记为 Fⱼ，用吸收核传播到 z。Xᵥ 为横向保留比例，尖括号包含反冲能谱、事件截面和产额。再加上非反冲来源的 nⱼᵇ，得到论文式（11）的密度分量。</span><span lang="en">Tag each displaced recoil inventory with its final probability pⱼ to form Fⱼ and propagate with the absorbing kernel. Xᵥ accounts for lateral acceptance. The brackets include spectrum, event cross sections and multiplicity. Adding nⱼᵇ gives the density component of paper Eq. (11).</span></p><div class="l01-paper"><span lang="zh-CN">论文依据</span><span lang="en">Manuscript</span> <a href="../formulas.html#l01-eq-aball">(11∗)</a> <a href="../formulas.html#l01-eq-cxtags">(25)</a></div></div>
+   </details>
+   <details class="l01-step">
+   <summary><span class="l01-role">AB</span><span class="l01-node-title"><span lang="zh-CN">加入扩散流和定向流</span><span lang="en">Combine diffusive and directed flux</span></span></summary>
+   <div class="l01-body"><span class="l01-equation">\begin{aligned}\Gamma_j^b&amp;=e^{-\nu_m\tau}[C(\tau)\mathbf J_L^b]_j-D\partial_z n_j^b,\\ \Gamma_j&amp;=\Gamma_j^b-D\partial_z(n_j-n_j^b)+\left\langle v_z e^{-\gamma\tau}X_v\int_0^\infty K_+ F_j\,d\xi\right\rangle_\sigma\end{aligned}</span><p><span lang="zh-CN">背景初始流由反应矩阵转换并随阻力衰减。密度梯度给全部粒子的扩散流，直接反冲的定向流由偶镜像核 K₊ 传播；γ 固定在出生能量的阻力率。靠近吸收平面时密度趋零而通量可有限。</span><span lang="en">Propagate the inherited background flux with reaction and drag. The total gradient supplies diffusion. For the recoil part, propagate the directed normal flux with the even kernel K₊ and drag γ fixed at birth energy. Density tends to zero while the absorbing-wall flux can remain finite.</span></p><div class="l01-paper"><span lang="zh-CN">论文依据</span><span lang="en">Manuscript</span> <a href="../formulas.html#l01-eq-aball">(11∗)</a> <a href="../formulas.html#l01-eq-images">(22)</a> <a href="../formulas.html#l01-eq-abmol">(24)</a></div><div class="l01-algebra"><span lang="zh-CN">展开原始演算</span><span lang="en">Algebra notes (Chinese)</span> <a href="#orig-a1"><span lang="zh-CN">原分子群的净通量</span><span lang="en">Net flux of inherited molecular ions</span></a> <a href="#orig-a2"><span lang="zh-CN">分子转化矩阵</span><span lang="en">Molecular conversion matrix</span></a></div></div>
+   </details>
+   </div>
+   <div class="l01-path" data-model="TS"><span class="l01-path-name">TS · <span lang="zh-CN">轨迹修正半解析模型</span><span lang="en">Trajectory-corrected model</span></span>
+   <details class="l01-step">
+   <summary><span class="l01-role">TS</span><span class="l01-node-title"><span lang="zh-CN">从关光矩推进存活与散射群</span><span lang="en">Advance surviving and scattered cohorts</span></span></summary>
+   <div class="l01-body"><span class="l01-equation">\dot Z=V,\quad \dot V=eE_z/m_j-\gamma_0 V,\quad \mathbf m_{j,\rm kin}=\mathbf m_{j,\rm dir}+\mathbf m_{j,\rm scat}+\mathbf m_{j,\rm post}</span><p><span lang="zh-CN">由关光库存、通量与法向二阶矩初始化轨道；首次撞壁即吸收，定向存活概率受化学反应与动量散射控制。其余库存转入双极展宽群，另加余辉首次碰撞产生的离子。式中三项是对式（15）动力学输入的分解，γ₀ 是轨道推进的微小阻尼。</span><span lang="en">Initialize trajectories with the switch-off number, flux and normal second moment. Absorb first wall hits and weight directed survival by chemistry and scattering. Add the scattered ambipolar population and ions born after extinction. The three terms unpack the kinetic input of Eq. (15); γ₀ is the small trajectory damping rate.</span></p><div class="l01-paper"><span lang="zh-CN">论文依据</span><span lang="en">Manuscript</span> <a href="../formulas.html#l01-eq-feedback">(14∗)</a> <a href="../formulas.html#l01-eq-ionmix">(15∗)</a></div><div class="l01-algebra"><span lang="zh-CN">展开原始演算</span><span lang="en">Algebra notes (Chinese)</span> <a href="#orig-p1"><span lang="zh-CN">定向轨道、随机化离子与余辉新生源</span><span lang="en">Directed ions, scattered ions and new births</span></a> <a href="#orig-p2"><span lang="zh-CN">100 ns 时每个离子群的初值</span><span lang="en">Populations inherited at switch-off</span></a> <a href="#orig-p3"><span lang="zh-CN">早期鞘场与随后的反馈</span><span lang="en">Early sheath and later field feedback</span></a></div></div>
+   </details>
+   <details class="l01-step">
+   <summary><span class="l01-role">TS</span><span class="l01-node-title"><span lang="zh-CN">按近壁更新比例配比分子库存</span><span lang="en">Match molecular inventories near the wall</span></span></summary>
+   <div class="l01-body"><span class="l01-equation">\omega_j=\left[1-e^{-\int_{\tau_r}^{\tau} G_w^0/N_{&lt;z}\,ds}\right]\frac{2\Delta V}{T_b+T_i+2\Delta V},\qquad \omega_p=0</span><p><span lang="zh-CN">在三倍局地德拜长度匹配层内，参考供给通量 Gʷ⁰ 除以壁至 z 的面库存 N 得到更新率。累计更新比例乘以鞘势降能量份额；层外取零。αⱼ 通过使匹配前后同种离子的全柱库存一致来确定。</span><span lang="en">Within the three-Debye-length layer, divide reference wall supply by areal inventory to obtain a turnover rate. Multiply the replenished fraction by the fraction of energy gained across the local drop ΔV. Set the weight to zero outside the layer and choose αⱼ to preserve each column inventory.</span></p><div class="l01-paper"><span lang="zh-CN">论文依据</span><span lang="en">Manuscript</span> <a href="../formulas.html#l01-eq-ionmix">(15∗)</a> <a href="../formulas.html#l01-eq-turnover">(27)</a></div><div class="l01-algebra"><span lang="zh-CN">展开原始演算</span><span lang="en">Algebra notes (Chinese)</span> <a href="#orig-p5"><span lang="zh-CN">负鞘内的分子离子库存更新</span><span lang="en">Molecular-ion update inside the sheath</span></a></div></div>
+   </details>
+   </div>
+   </div>
+   <div class="l01-results"><strong><span lang="zh-CN">结果与论文对应</span><span lang="en">Results and manuscript correspondence</span></strong>
+   <div class="l01-end" data-model="AB">
+   <details>
+   <summary><span class="l01-role"><span lang="zh-CN">AB · 最终表达式</span><span lang="en">AB · Final expression</span></span><span class="l01-node-title"><span lang="zh-CN">分别求两种分子的有号平均速度</span><span lang="en">Divide each molecular flux by its density</span></span><span class="l01-equation">u_j^{\rm AB}=\frac{\Gamma_j^b-D\partial_z(n_j-n_j^b)+\left\langle v_z e^{-\gamma\tau}X_v\int K_+ F_j\,d\xi\right\rangle_\sigma}{n_j^b+\left\langle X_v\int K_-F_j\,d\xi\right\rangle_\sigma},\quad j=2,3</span></summary>
+   <div class="l01-body"><p><span lang="zh-CN">将论文式（11）的通量除以同一物种的密度；高度积分均从 0 到 ∞，结果单位为 m/s。只在密度为正的格内取比。在吸收平面密度趋于零时，这个流体比值可能发散。</span><span lang="en">Divide the flux from paper Eq. (11) by its density for the same species. Both height integrals run from zero to infinity. The speed in m/s is defined in populated cells. Near the absorbing plane the denominator can approach zero while the flux remains finite.</span></p><div class="l01-algebra"><span lang="zh-CN">展开原始演算</span><span lang="en">Algebra notes (Chinese)</span> <a href="#orig-a7"><span lang="zh-CN">近壁速度为何失准</span><span lang="en">Near-wall velocity error</span></a></div></div>
+   </details>
+   <div class="l01-paper"><span lang="zh-CN">论文依据</span><span lang="en">Manuscript</span> <a href="../formulas.html#l01-eq-aball">(11∗)</a><a class="l01-compare-link" href="#l01-off-m-velocity-comparison"><span lang="zh-CN">查看互动图 ↓</span><span lang="en">Compare with PIC ↓</span></a></div>
+   </div>
+   <div class="l01-end" data-model="TS">
+   <details>
+   <summary><span class="l01-role"><span lang="zh-CN">TS · 最终表达式</span><span lang="en">TS · Final expression</span></span><span class="l01-node-title"><span lang="zh-CN">合并密度与通量后再取比</span><span lang="en">Take the ratio after mixing the moments</span></span><span class="l01-equation">u_j^{\rm TS}=\frac{\omega_j\Gamma_{j,\rm ref}+\alpha_j(1-\omega_j)\Gamma_{j,\rm kin}}{\omega_j n_{j,\rm ref}+\alpha_j(1-\omega_j)n_{j,\rm kin}},\quad j=2,3</span></summary>
+   <div class="l01-body"><p><span lang="zh-CN">对论文式（15）取一阶矩与零阶矩之比，方向向外为正。与 PIC 格心比较时分别投影分子分母，再求速度。质子没有分子库存补给项。</span><span lang="en">Divide the first moment by the zeroth in Eq. (15), with outward velocity positive. For a PIC-cell comparison project numerator and denominator separately before dividing. Protons have zero molecular replenishment weight.</span></p><div class="l01-algebra"><span lang="zh-CN">展开原始演算</span><span lang="en">Algebra notes (Chinese)</span> <a href="#orig-p4"><span lang="zh-CN">从物理库存投影到 PIC 格心</span><span lang="en">Projection onto PIC cell centers</span></a></div></div>
+   </details>
+   <div class="l01-paper"><span lang="zh-CN">论文依据</span><span lang="en">Manuscript</span> <a href="../formulas.html#l01-eq-ionmix">(15∗)</a><a class="l01-compare-link" href="#l01-off-m-velocity-comparison"><span lang="zh-CN">查看互动图 ↓</span><span lang="en">Compare with PIC ↓</span></a></div>
+   </div>
+   </div></div></div></section>
    <script defer src="../../../../_static/L_Physics_Models/L01_EUV_mask_plasma_1Dz/derivations/map-reader.js"></script>
+
+.. _l01-off-m-velocity-comparison:
+
+.. rubric:: PIC comparison · PIC 互动对比
+
+.. raw:: html
+
+   <link rel="stylesheet" href="../../../../_static/L_Physics_Models/L01_EUV_mask_plasma_1Dz/explorer.css">
+   <div id="l01-explorer" data-fields="uH2,uH3,GH2,GH3" data-stage="off" data-window="full" data-time-ns="300" data-atlas="../formulas.html" data-diagnostics="../diagnostics.html"></div>
+   <script defer src="../../../../_static/L_Physics_Models/L01_EUV_mask_plasma_1Dz/explorer.js"></script>
 
 .. _l01-off-m-velocity-mom:
 
@@ -171,3 +244,4 @@ Explore the original branches · 展开原导图
 .. Contributor: OpenAI Codex 2026-12-01 09:07 +0800
 .. Contributor: OpenAI Codex 2026-12-01 11:29 +0800
 .. Contributor: OpenAI Codex 2026-12-01 13:58 +0800
+.. Contributor: OpenAI Codex 2026-12-01 20:21 +0800

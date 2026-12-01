@@ -37,9 +37,70 @@ Mask voltage and charging current · 首脉冲掩膜电位与电流
 .. raw:: html
 
    <link rel="stylesheet" href="../../../../_static/L_Physics_Models/L01_EUV_mask_plasma_1Dz/derivations/map-reader.css">
-   <div class="l01-map-frame"><div class="l01-map-bar"><strong><span lang="zh-CN">AB 与 TS 推导思维导图</span><span lang="en">AB and TS derivation map</span></strong><button type="button" class="l01-zoom-out" aria-label="Zoom out">−</button><button type="button" class="l01-center"><span lang="zh-CN">回到起点</span><span lang="en">Center</span></button><button type="button" class="l01-zoom-in" aria-label="Zoom in">+</button></div><div class="l01-map-viewport" tabindex="0"><svg role="group" aria-label="AB and TS derivation branches"></svg></div><div class="l01-node-content"></div><a class="l01-read-formula"><span lang="zh-CN">完整节点</span><span lang="en">Original Chinese notes</span></a></div>
-   <script type="application/json" class="l01-map-data">{"note":"整块掩膜对地电位与总净电流的定义相同。两套代表柱模型均缺少全金属充电分布。中心图另给相同参考点的壁面–体区势差及可比近壁位移电流密度；TS 在余辉有局部表面充电闭合。","nodes":[{"id":"root","label":"浮置掩膜的对地电位与净电流","x":0,"y":0,"branch":"TS"},{"id":"a0","label":"AB · 掩膜的电位与充电电流","x":-298,"y":0,"branch":"AB"},{"id":"a1","label":"单位电位的辅助场","x":-569,"y":-172,"branch":"AB"},{"id":"a2","label":"几何电容","x":-840,"y":-229,"branch":"AB"},{"id":"a3","label":"气体的感应贡献","x":-840,"y":-115,"branch":"AB"},{"id":"a4","label":"粒子净充电","x":-569,"y":57,"branch":"AB"},{"id":"a5","label":"按窗口计算平均净电流","x":-840,"y":0,"branch":"AB"},{"id":"a6","label":"电流与电位变化率","x":-840,"y":115,"branch":"AB"},{"id":"a7","label":"全金属对地电位","x":-569,"y":229,"branch":"AB"},{"id":"p0","label":"TS · 由局部表面场确定充电响应","x":298,"y":0,"branch":"TS"},{"id":"p1","label":"金属到同一体区格心","x":569,"y":-57,"branch":"TS"},{"id":"p2","label":"近壁位移电流密度","x":840,"y":-57,"branch":"TS"},{"id":"p3","label":"全装置的加权感应电荷","x":569,"y":57,"branch":"TS"},{"id":"p4","label":"全表面的出入事件","x":840,"y":57,"branch":"TS"}],"edges":[["root","a0"],["a0","a1"],["a1","a2"],["a1","a3"],["a0","a4"],["a4","a5"],["a4","a6"],["a0","a7"],["root","p0"],["p0","p1"],["p1","p2"],["p0","p3"],["p3","p4"]]}</script>
+   <section class="l01-map-frame" data-model="both">
+   <div class="l01-map-bar"><strong><span lang="zh-CN">公式推导</span><span lang="en">Formula derivation</span></strong>
+   <select aria-label="Show model"><option value="both">AB + TS</option><option>AB</option><option>TS</option></select>
+   <button class="l01-center" type="button"><span lang="zh-CN">回到起点</span><span lang="en">Start</span></button>
+   <button class="l01-to-result" type="button"><span lang="zh-CN">最终公式 ↓</span><span lang="en">Results ↓</span></button>
+   <button type="button" class="l01-zoom-out" aria-label="Zoom out">−</button><output>100%</output><button type="button" class="l01-zoom-in" aria-label="Zoom in">+</button>
+   <button class="l01-fullscreen" type="button"><span lang="zh-CN">全屏</span><span lang="en">Fullscreen</span></button></div>
+   <p class="l01-map-hint"><span lang="zh-CN">点击步骤展开演算。拖动平移，滚轮缩放。</span><span lang="en">Click a step to open its derivation. Drag to pan or use the wheel to zoom.</span></p>
+   <div class="l01-map-viewport" role="region" tabindex="0" aria-label="Scrollable derivation"><div class="l01-map-surface">
+   <div class="l01-start-chain">
+   <details class="l01-step" open>
+   <summary><span class="l01-role"><span lang="zh-CN">起点</span><span lang="en">Starting equation</span></span><span class="l01-node-title"><span lang="zh-CN">选定掩模和参考高度</span><span lang="en">Choose the wall and reference height</span></span></summary>
+   <div class="l01-body"><span class="l01-equation">\Delta V_{wr}(t)\equiv\phi(0,t)-\phi(z_r,t)=\int_0^{z_r}E_z(z,t)\,dz</span><p><span lang="zh-CN">把法向坐标从掩模 z=0 指向气体。对 E_z=−∂φ/∂z 积分，参考势的任意常数相消。与 PIC 比较时须取同一个参考高度 zᵣ。</span><span lang="en">Measure z from the mask into the gas. Integrate E_z=−∂φ/∂z from zero to the chosen height. Any additive constant cancels, so use the same reference height in PIC.</span></p><div class="l01-paper"><span lang="zh-CN">论文依据</span><span lang="en">Manuscript</span> <a href="../formulas.html#l01-eq-force">(8∗)</a> <a href="../formulas.html#l01-eq-feedback">(14∗)</a></div><div class="l01-algebra"><span lang="zh-CN">展开原始演算</span><span lang="en">Algebra notes (Chinese)</span> <a href="#orig-p1"><span lang="zh-CN">金属到同一体区格心</span><span lang="en">Mask to a common bulk cell</span></a></div></div>
+   </details>
+   </div>
+   <div class="l01-paths">
+   <div class="l01-path" data-model="AB"><span class="l01-path-name">AB · <span lang="zh-CN">解析基线</span><span lang="en">Analytical baseline</span></span>
+   <details class="l01-step">
+   <summary><span class="l01-role">AB</span><span class="l01-node-title"><span lang="zh-CN">用成熟反鞘的一阶积分求势</span><span lang="en">Invert the mature inverse-sheath profile</span></span></summary>
+   <div class="l01-body"><span class="l01-equation">z=\sqrt{\frac{\epsilon_0 V_s}{2eN_b}}\int_{y_1(z)}^{B_1}\frac{d\eta}{\sqrt{H_1(\eta)}}</span><p><span lang="zh-CN">在开光成熟阶段取向外份额 f=1。N_b 为鞘外背景密度，V_s 为发射温标（伏），B₁=ln(n_w⁺/N_b) 为壁端无量纲势垒。把壁端 y₁(0)=B₁ 代入积分，再反解参考高度处的 y₁；鞘外续为零。</span><span lang="en">Set the outward fraction to one in the mature illuminated sheath. N_b is the edge density and V_s the emission thermal voltage. The integral starts at the wall value B₁=ln(n_w⁺/N_b). Invert it for y₁ at the reference height and continue y₁ as zero outside the sheath.</span></p><div class="l01-paper"><span lang="zh-CN">论文依据</span><span lang="en">Manuscript</span> <a href="../formulas.html#l01-eq-inv">(6)</a></div><div class="l01-algebra"><span lang="zh-CN">展开原始演算</span><span lang="en">Algebra notes (Chinese)</span> <a href="#orig-p1"><span lang="zh-CN">金属到同一体区格心</span><span lang="en">Mask to a common bulk cell</span></a></div></div>
+   </details>
+   </div>
+   <div class="l01-path" data-model="TS"><span class="l01-path-name">TS · <span lang="zh-CN">轨迹修正半解析模型</span><span lang="en">Trajectory-corrected model</span></span>
+   <details class="l01-step">
+   <summary><span class="l01-role">TS</span><span class="l01-node-title"><span lang="zh-CN">从开光驱动势继承表面电荷</span><span lang="en">Carry the illuminated driving field into switch-off</span></span></summary>
+   <div class="l01-body"><span class="l01-equation">\Delta V_{wr}(t)=V_s[y(0,t)-y(z_r,t)],\qquad \sigma_L=\epsilon_0E_w(t_L)</span><p><span lang="zh-CN">开光时用 f=1 的离子驱动势求两点电压。壁端势垒先按 t² 增长，再受成熟势垒限制。关光时刻 t_L 把驱动场的壁端值 E_w 换成单位面积的初始电荷 σ_L。</span><span lang="en">Use the f=1 ion-driving potential during illumination. Its wall barrier grows quadratically until capped by the mature value. At switch-off, convert the wall field E_w into initial surface charge per unit area σ_L.</span></p><div class="l01-paper"><span lang="zh-CN">论文依据</span><span lang="en">Manuscript</span> <a href="../formulas.html#l01-eq-force">(8∗)</a></div><div class="l01-algebra"><span lang="zh-CN">展开原始演算</span><span lang="en">Algebra notes (Chinese)</span> <a href="#orig-p1"><span lang="zh-CN">金属到同一体区格心</span><span lang="en">Mask to a common bulk cell</span></a> <a href="#orig-p2"><span lang="zh-CN">近壁位移电流密度</span><span lang="en">Near-wall displacement current density</span></a></div></div>
+   </details>
+   <details class="l01-step">
+   <summary><span class="l01-role">TS</span><span class="l01-node-title"><span lang="zh-CN">由返流找到电荷首个零点</span><span lang="en">Find the first zero of the surface charge</span></span></summary>
+   <div class="l01-body"><span class="l01-equation">0=\sigma_L+e[(G_i^L-G_e^0)\tau_r-\mathcal F_{\rm ret}(\tau_r)]</span><p><span lang="zh-CN">把关光时的入壁离子流 Gᵢᴸ 减去零势垒电子流 Gₑ⁰，乘以延时，再减去这段时间内返回的发射电子面数。首个零点 τᵣ 给出翻转时刻；此后到离子响应 τᵢ 之前，用冻结离子密度求电子势。这是论文关光段的未编号电荷平衡，式（26）给出随后冻结离子的电子密度。</span><span lang="en">Integrate the inward ion flux Gᵢᴸ minus the zero-barrier electron flux Gₑ⁰ and subtract the fluence of returning emitted electrons. The first zero τᵣ marks reversal. Up to ion response at τᵢ, compute the electron potential with frozen ion density. The reversal balance is unnumbered in the paper; Eq. (26) gives the subsequent frozen-ion electron density.</span></p><div class="l01-paper"><span lang="zh-CN">论文依据</span><span lang="en">Manuscript</span> <a href="../formulas.html#l01-eq-mat">(26∗)</a></div><div class="l01-algebra"><span lang="zh-CN">展开原始演算</span><span lang="en">Algebra notes (Chinese)</span> <a href="#orig-p0"><span lang="zh-CN">TS · 由局部表面场确定充电响应</span><span lang="en">TS · Charging from the surface field</span></a> <a href="#orig-p1"><span lang="zh-CN">金属到同一体区格心</span><span lang="en">Mask to a common bulk cell</span></a></div></div>
+   </details>
+   <details class="l01-step">
+   <summary><span class="l01-role">TS</span><span class="l01-node-title"><span lang="zh-CN">联合壁流与泊松方程确定势垒</span><span lang="en">Determine the barrier from wall current and Poisson’s equation</span></span></summary>
+   <div class="l01-body"><span class="l01-equation">\partial_zE_z=\frac{e(n_i-n_e)}{\epsilon_0},\qquad \epsilon_0\partial_tE_w=e(G_i-G_e),\qquad E_z(L)=0</span><p><span lang="zh-CN">离子可响应后，对每个试探势垒 B 用能谱求电子密度和电子入壁流。用离子轨道给出的密度与入壁流解场，调整 B 直至壁端场的变化与净充电一致，并迭代更新轨道。</span><span lang="en">After ions respond, use each trial barrier B and the electron spectrum to compute density and wall loss. Solve the field with the ion densities and hit rates, adjust B to balance surface charging, then update the trajectories until the field history is consistent.</span></p><div class="l01-paper"><span lang="zh-CN">论文依据</span><span lang="en">Manuscript</span> <a href="../formulas.html#l01-eq-spectrum">(13∗)</a> <a href="../formulas.html#l01-eq-feedback">(14∗)</a> <a href="../formulas.html#l01-eq-angulart">(28∗)</a></div><div class="l01-algebra"><span lang="zh-CN">展开原始演算</span><span lang="en">Algebra notes (Chinese)</span> <a href="#orig-p0"><span lang="zh-CN">TS · 由局部表面场确定充电响应</span><span lang="en">TS · Charging from the surface field</span></a> <a href="#orig-p2"><span lang="zh-CN">近壁位移电流密度</span><span lang="en">Near-wall displacement current density</span></a></div></div>
+   </details>
+   </div>
+   </div>
+   <div class="l01-results"><strong><span lang="zh-CN">结果与论文对应</span><span lang="en">Results and manuscript correspondence</span></strong>
+   <div class="l01-end" data-model="AB">
+   <details>
+   <summary><span class="l01-role"><span lang="zh-CN">AB · 最终表达式</span><span lang="en">AB · Final expression</span></span><span class="l01-node-title"><span lang="zh-CN">得到开光壁面相对电压</span><span lang="en">Obtain the wall voltage during mature illumination</span></span><span class="l01-equation">\Delta V_{wr}^{\mathrm{AB}}=V_s\,[B_1-y_1(z_r)]</span></summary>
+   <div class="l01-body"><p><span lang="zh-CN">用 y₁=(φ−φ_b)/V_s 恢复伏特，再相减。参考点在鞘外时，结果简化为 V_s B₁。AB 在余辉采用准中性电子闭合，不能由此延拓出负鞘壁压。对地绝对电位和全掩模净电流另需整块导体的信息。</span><span lang="en">Recover volts from y₁=(φ−φ_b)/V_s and subtract. If the reference lies beyond the sheath the result is V_s B₁. AB uses quasineutral electrons in the afterglow, so it supplies no negative-sheath wall voltage. Ground-referenced voltage and total current require the full conductor.</span></p><div class="l01-algebra"><span lang="zh-CN">展开原始演算</span><span lang="en">Algebra notes (Chinese)</span> <a href="#orig-p1"><span lang="zh-CN">金属到同一体区格心</span><span lang="en">Mask to a common bulk cell</span></a> <a href="#orig-a7"><span lang="zh-CN">全金属对地电位</span><span lang="en">Conductor voltage relative to ground</span></a></div></div>
+   </details>
+   <div class="l01-paper"><span lang="zh-CN">论文依据</span><span lang="en">Manuscript</span> <a href="../formulas.html#l01-eq-force">(8∗)</a> <a href="../formulas.html#l01-eq-abdarkne">(12∗)</a><a class="l01-compare-link" href="#l01-mask-voltage-comparison"><span lang="zh-CN">查看互动图 ↓</span><span lang="en">Compare with PIC ↓</span></a></div>
+   </div>
+   <div class="l01-end" data-model="TS">
+   <details>
+   <summary><span class="l01-role"><span lang="zh-CN">TS · 最终表达式</span><span lang="en">TS · Final expression</span></span><span class="l01-node-title"><span lang="zh-CN">读出负鞘壁压与局地充电电流</span><span lang="en">Read the negative-sheath voltage and local charging current</span></span><span class="l01-equation">\begin{aligned}\Delta V_{wr}^{\rm TS}&amp;=-A[B-\psi(z_r)],\\ j_{\rm ch}^{\rm TS}&amp;=e(G_i-G_e)=\epsilon_0\partial_tE_w.\end{aligned}</span></summary>
+   <div class="l01-body"><p><span lang="zh-CN">以热库为势零点，局地势为 −Aψ、壁端势为 −AB，二者相减。这里 A 是电子谱的伏特尺度，热库参考取 ψ=0。充电流密度单位为 A/m²；得到全金属电流还需对整个金属积分。此终式用迭代收敛后的场和势垒求值。</span><span lang="en">With the reservoir as voltage reference, subtract the local potential −Aψ from the wall potential −AB. A is the spectral scale in volts and ψ vanishes at the reservoir. Evaluate the formula with the converged field and barrier. The current is per unit area; a whole-conductor current requires integration over the metal.</span></p><div class="l01-algebra"><span lang="zh-CN">展开原始演算</span><span lang="en">Algebra notes (Chinese)</span> <a href="#orig-p0"><span lang="zh-CN">TS · 由局部表面场确定充电响应</span><span lang="en">TS · Charging from the surface field</span></a> <a href="#orig-p1"><span lang="zh-CN">金属到同一体区格心</span><span lang="en">Mask to a common bulk cell</span></a> <a href="#orig-p4"><span lang="zh-CN">全表面的出入事件</span><span lang="en">Particle crossings over the whole surface</span></a></div></div>
+   </details>
+   <div class="l01-paper"><span lang="zh-CN">论文依据</span><span lang="en">Manuscript</span> <a href="../formulas.html#l01-eq-feedback">(14∗)</a><a class="l01-compare-link" href="#l01-mask-voltage-comparison"><span lang="zh-CN">查看互动图 ↓</span><span lang="en">Compare with PIC ↓</span></a></div>
+   </div>
+   </div></div></div></section>
    <script defer src="../../../../_static/L_Physics_Models/L01_EUV_mask_plasma_1Dz/derivations/map-reader.js"></script>
+
+.. _l01-mask-voltage-comparison:
+
+.. rubric:: PIC comparison · PIC 互动对比
+
+.. raw:: html
+
+   <link rel="stylesheet" href="../../../../_static/L_Physics_Models/L01_EUV_mask_plasma_1Dz/explorer.css">
+   <div class="l01-special-plot" data-topic="mask-voltage" data-base="../../../../_static/L_Physics_Models/L01_EUV_mask_plasma_1Dz/"></div>
+   <script defer src="../../../../_static/L_Physics_Models/L01_EUV_mask_plasma_1Dz/derivations/special-plots.js"></script>
 
 .. _l01-mask-voltage-drive:
 
@@ -173,3 +234,4 @@ Explore the original branches · 展开原导图
 .. Contributor: OpenAI Codex 2026-12-01 09:07 +0800
 .. Contributor: OpenAI Codex 2026-12-01 11:29 +0800
 .. Contributor: OpenAI Codex 2026-12-01 13:58 +0800
+.. Contributor: OpenAI Codex 2026-12-01 20:21 +0800

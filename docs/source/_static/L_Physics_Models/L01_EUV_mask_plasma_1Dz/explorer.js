@@ -20,8 +20,41 @@
     uH2:["u(H₂⁺)","Molecular-ion normal velocity","二氢离子法向速度","m s⁻¹"], uH3:["u(H₃⁺)","Triatomic-ion normal velocity","三氢离子法向速度","m s⁻¹"]
   };
   const defaults = {paper:[5,100], pressure:[7.5,100], short:[5,50]};
-  const state = {preset:"paper",field:"pair",mode:"profile",window:"full",t:0,z:0,models:new Set(live)};
-  let data, error, sequence=0;
+  const stage = mount.dataset.stage;
+  const topicFields = (mount.dataset.fields || "").split(",").map(key => key.trim()).filter(key => Object.hasOwn(fields, key));
+  const isTopic = topicFields.length > 0;
+  const allowedFields = isTopic ? topicFields : Object.keys(fields);
+  const diagnosticsPage = mount.dataset.diagnostics || "L01_EUV_mask_plasma_1Dz/diagnostics.html";
+  const formulaPage = mount.dataset.atlas || "L01_EUV_mask_plasma_1Dz/formulas.html";
+  const isMolecularTemperature = isTopic && topicFields.every(k => k === "TH2" || k === "TH3");
+  const topicKey = isMolecularTemperature ? stage + "-m-temperature" : stage === "transition" ? "transition-electrons" : "";
+  const archiveKey = {TH2:"T2_V", TH3:"T3_V", ne:"ne_m3"};
+  const topicArchive = globalThis.L01_TOPIC_PIC;
+  const topicRecords = topicArchive?.groups?.[topicKey] || [];
+  // Distinct sampling apertures must never share a plotted record.
+  const regions = [...new Set(topicRecords.map(record => record.region))];
+  if (stage === "transition" && topicRecords.length && !regions.includes("full")) regions.unshift("full");
+  const stageNames = {
+    early: ["Free flight", "自由飞行"], transition: ["Transition", "过渡阶段"],
+    mature: ["Mature inverse sheath", "成熟反鞘"], on: ["Illumination", "开光阶段"], off: ["Afterglow", "余辉阶段"]
+  };
+  // Benchmark response times are in ns from pulse onset (not universal thresholds).
+  function inTopicStage(time) {
+    if (!isTopic) return true;
+    switch (stage) {
+      case "early": return time >= 0 && time <= 0.2004;
+      case "transition": return time > 0.2004 && time < 3.415;
+      case "mature": return time >= 3.418 && time <= 100;
+      case "on": return time >= 0 && time <= 100;
+      case "off": return time > 100;
+      default: return true;
+    }
+  }
+  const state = {preset:"paper",field:allowedFields[0],mode:"profile",window:mount.dataset.window === "mask" ? "mask" : "full",t:0,z:0,models:new Set(live)};
+  state.region = stage === "transition" && regions.includes("strip") ? "strip"
+    : regions.includes("full") ? "full" : regions[0];
+  let data, paperData, error, sequence=0;
+  let times = [];  // Indices into the original sampling grid, shared by both views.
   const pending = new Map();
   const zh = () => (document.documentElement.dataset.apLang || document.documentElement.lang || "en").toLowerCase().startsWith("zh");
   const tr = (en,cn) => zh() ? cn : en;
@@ -60,6 +93,32 @@
     promise.catch(()=>pending.delete(key));
     return promise;
   }
+  function samplesForRegion(region) {
+    const records = topicRecords.filter(row => row.region === region).sort((a, b) => a.t_ns - b.t_ns);
+    if (!records.length) return paperData;
+    const view = {z_mm:topicArchive.z_mm, t_ns:records.map(row => row.t_ns)};
+    for (const model of live) {
+      const archive = {};
+      for (const field of topicFields) {
+        const key = archiveKey[field];
+        const series = records.map(row => model === "PIC" ? row.values?.[key] : row.models?.[model]?.[key]);
+        if (series.some(Array.isArray)) archive[field] = series;
+      }
+      if (Object.keys(archive).length) view[model] = archive;
+    }
+    return view;
+  }
+  function setSampling(region, desiredTime, desiredHeight) {
+    state.region = region;
+    data = topicRecords.length ? samplesForRegion(region) : paperData;
+    if (!data?.t_ns?.length || !data?.z_mm?.length) throw Error("Empty grid");
+    // Supplement records are stage-selected at export using their actual acquisition times.
+    const preselected = topicRecords.some(row => row.region === region);
+    times = data.t_ns.map((_, i) => i).filter(i => preselected || inTopicStage(data.t_ns[i]));
+    if (!times.length) throw Error("No archived samples in this stage");
+    state.t = times[near(times.map(i => data.t_ns[i]), desiredTime)];
+    state.z = near(data.z_mm, desiredHeight);
+  }
   async function changeCase(key) {
     const version=++sequence;
     state.preset=key; data=null;error=null;render();
@@ -67,9 +126,12 @@
       const loaded=await requestCase(key);
       if (version!==sequence) return;
       if (!loaded.t_ns?.length||!loaded.z_mm?.length) throw Error("Empty grid");
-      data=loaded;
-      state.t=near(data.t_ns,defaults[key][1]); state.z=near(data.z_mm,1.335);
-    } catch(reason) { if (version!==sequence) return; error=reason; }
+      paperData=loaded;
+      const requestedTime = new URLSearchParams(location.search).get("l01-t-ns");
+      const localTime = isTopic ? Number(requestedTime || mount.dataset.timeNs || defaults[key][1]) : defaults[key][1];
+      const selected = Number.isFinite(localTime) ? localTime : defaults[key][1];
+      setSampling(state.region, selected, 1.335);
+    } catch(reason) { if (version!==sequence) return; data=null; error=reason; }
     render();
   }
   function choice(caption,id,options,current,onChange) {
@@ -83,14 +145,15 @@
   }
   function sampleRange() {
     const profile=state.mode==="profile";
-    const axis=profile?data.t_ns:data.z_mm;
+    const axis=profile?times.map(i => data.t_ns[i]):data.z_mm;
     const holder=el("label",null,"l01-samples");
     const label=el("span",profile?tr("Observation time","观察时刻"):tr("Observation height","观察高度"));
     const read=el("output");const input=el("input");
     input.type="range";input.id="l01-sample";input.min="0";input.max=String(axis.length-1);input.step="1";
-    input.value=String(profile?state.t:state.z);
+    input.value=String(profile?times.indexOf(state.t):state.z);
+    input.disabled = axis.length === 1;
     const show=()=>{const val=pretty(axis[Number(input.value)],5)+(profile?" ns":" mm");read.textContent=val;input.setAttribute("aria-valuetext",val);};
-    input.oninput=()=>{if(profile)state.t=Number(input.value);else state.z=Number(input.value);show();drawPlots();};
+    input.oninput=()=>{if(profile)state.t=times[Number(input.value)];else state.z=Number(input.value);show();drawPlots();};
     read.setAttribute("for",input.id);show();holder.append(label,read,input);return holder;
   }
   function render() {
@@ -99,8 +162,20 @@
     const group=el("div",null,"l01-controls");
     const descriptions={
       paper:tr("Paper benchmark","论文基准"),pressure:tr("Higher pressure","提高气压"),short:tr("Shorter pulse","脉宽减半")};
-    group.append(choice(tr("Operating point","工况"),"preset",Object.entries(defaults).map(([k,[p,t]])=>[k,descriptions[k]+" · "+p+" Pa / "+t+" ns / 1 mJ"]),state.preset,changeCase));
-    group.append(choice(tr("Quantity","物理量"),"field",Object.entries(fields).map(([k,v])=>[k,v[0]+" · "+v[zh()?2:1]]),state.field,v=>{state.field=v;render();}));
+    if (isTopic) {
+      const phase = stageNames[stage];
+      const context = tr("Paper benchmark · 5 Pa / 100 ns / 1 mJ", "论文基准 · 5 Pa / 100 ns / 1 mJ");
+      mount.append(el("p", phase ? context + " · " + tr(...phase) : context, "l01-chart-note"));
+    } else group.append(choice(tr("Operating point","工况"),"preset",Object.entries(defaults).map(([k,[p,t]])=>[k,descriptions[k]+" · "+p+" Pa / "+t+" ns / 1 mJ"]),state.preset,changeCase));
+    if (data && regions.length) {
+      const labels = {full:tr("Full central column · y = 50–70 mm", "完整中央柱 · y = 50–70 mm"),
+        strip:tr("Central strip · y = 60–60.3125 mm", "中央窄条 · y = 60–60.3125 mm")};
+      group.append(choice(tr("Sampling aperture", "横向取样区域"), "region",
+        regions.map(key => [key, labels[key] || key]), state.region, key => {
+          setSampling(key, data.t_ns[state.t], data.z_mm[state.z]); render();
+        }));
+    }
+    group.append(choice(tr("Quantity","物理量"),"field",allowedFields.map(k=>[k,fields[k][0]+" · "+fields[k][zh()?2:1]]),state.field,v=>{state.field=v;render();}));
     group.append(choice(tr("View","视图"),"mode",[["profile",tr("Spatial profile","空间剖面")],["history",tr("Time history","时间演化")]],state.mode,v=>{state.mode=v;render();}));
     if(state.mode==="profile")group.append(choice(tr("Height range","高度范围"),"window",[["full",tr("Full column · 0–20 mm","全柱 · 0–20 mm")],["mask",tr("Near mask · 0–3 mm","近壁 · 0–3 mm")]],state.window,v=>{state.window=v;drawPlots();}));
     mount.append(group);
@@ -125,14 +200,28 @@
     drawPlots();
     if(focusId) document.getElementById(focusId)?.focus({preventScroll:true});
   }
+  function picFieldFromPotential(timeIndex, cell) {
+    const z = data.z_mm, values = data.PIC?.phi?.[timeIndex];
+    if (!values || cell < 1 || cell >= z.length - 1) return null;
+    const left = values[cell - 1], middle = values[cell], right = values[cell + 1];
+    if (![left, middle, right].every(Number.isFinite)) return null;
+    const hL = (z[cell] - z[cell - 1]) * 1e-3, hR = (z[cell + 1] - z[cell]) * 1e-3;
+    if (!(hL > 0 && hR > 0)) return null;
+    // Negative derivative of the local quadratic interpolant, in V/m.
+    return -(hR * (middle - left) / hL + hL * (right - middle) / hR) / (hL + hR);
+  }
+  function sample(model, field, time, cell) {
+    if (isTopic && model === "PIC" && field === "Ez") return picFieldFromPotential(time, cell);
+    return data[model]?.[field]?.[time]?.[cell] ?? null;
+  }
   function seriesFor(field) {
     const profile=state.mode==="profile";
-    const coords=profile?data.z_mm:data.t_ns;
+    const coords=profile?data.z_mm:times.map(i=>data.t_ns[i]);
     const limit=profile && state.window==="mask"?3:Infinity;
     const rows=[];
     for(let i=0;i<coords.length;i++)if(coords[i]<=limit) {
       const row={x:coords[i]};
-      for(const m of live) row[m]=data[m]?.[field]?.[profile?state.t:i]?.[profile?i:state.z]??null;
+      for(const m of live) row[m]=sample(m, field, profile ? state.t : times[i], profile ? i : state.z);
       rows.push(row);
     }
     return rows;
@@ -173,18 +262,41 @@
     const note = el("p", method + " · 0–" + upper + " mm · " + scores.join(" / "), "l01-chart-note");
     note.classList.add("l01-profile-score");
     const reference = el("a", tr("Archived manuscript comparisons", "论文存档的对照值"));
-    reference.href = "L01_EUV_mask_plasma_1Dz/diagnostics.html";
+    reference.href = diagnosticsPage;
     note.append(" · ", reference);
     return note;
   }
   function drawChart(field) {
     const chart=el("section",null,"l01-chart");const [symbol,en,cn,unit]=fields[field];
     const head=el("div",null,"l01-chart-head");head.append(el("h3",tr(en,cn)+" · "+symbol));
-    const ref=el("a",tr("Derivation","查看推导"));ref.href="L01_EUV_mask_plasma_1Dz/formulas.html#l01-field-"+field.toLowerCase();
+    const ref=el("a",tr("Derivation","查看推导"));ref.href=formulaPage+"#l01-field-"+field.toLowerCase();
     head.append(ref);chart.append(head);
     const profile=state.mode==="profile";
     const rows=seriesFor(field);
     if(field==="phi")chart.append(el("p",tr("Potential relative to the reference height 9.842 mm.","相对电势的参考高度为 9.842 mm。"),"l01-chart-note"));
+    if (isTopic && field === "Ez") chart.append(el("p",tr(
+      "PIC E𝓏 is estimated as the negative derivative of a quadratic fitted to three adjacent nonuniform cell-center potentials. It is not an archived field measurement. Endpoints and stencils with a missing potential are omitted.",
+      "PIC 法向电场由三个相邻非均匀格心的电势作二次插值，再取负导数估算。存档记录的是电势。两个端点及缺电势的三点组留空。"),"l01-chart-note"));
+    if (isTopic && (field === "TH2" || field === "TH3")) {
+      const explanation = tr("AB and TS lack the three directional velocity variances needed to close this scalar temperature.",
+        "求标量温度需要三个方向的速度方差，AB 和 TS 均未闭合该量。");
+      const picNote = data.PIC?.[field]
+        ? tr("PIC values are calculated from the archived three-component particle moments for the selected aperture. Excluded cells remain blank.",
+          "PIC 温度由所选区域存档的三个方向粒子速度矩计算，未通过采样筛选的格心留空。")
+        : tr("No PIC profile for this species is available in the current data.", "当前数据中该物种的 PIC 温度剖面缺失。");
+      chart.append(el("p", explanation+" "+picNote, "l01-chart-note"));
+    }
+    if (isTopic && stage === "transition" && state.region === "strip" && topicRecords.length) {
+      chart.append(el("p",tr("The narrow PIC strip covers y = 60–60.3125 mm. The one-dimensional model is evaluated at its six measured times and heights and has no y dependence. AB and TS coincide here.",
+        "中央窄条 PIC 取 y = 60–60.3125 mm。一维模型没有 y 方向，在这六个实际采样时刻和相同高度求值。此阶段 AB、TS 两条密度曲线重合。"),"l01-chart-note"));
+    }
+    if (isTopic && stage === "transition" && state.region !== "strip" && data.PIC && !rows.some(r => Number.isFinite(r.PIC))) {
+      const note=el("p",tr("The full central column has no archived PIC profile at the 1 ns transition sample.", "完整中央柱在过渡阶段的 1 ns 样本没有对应的 PIC 剖面。"), "l01-chart-note");
+      const link=el("a",tr("Compare electron density at 10 ns in the mature sheath", "查看成熟反鞘 10 ns 的电子密度对比"));
+      link.href="inverse-electrons.html?l01-t-ns=10#l01-explorer";
+      if (regions.includes("strip")) note.append(tr(" Select the central strip for six time-matched profiles. "," 可切换至中央窄条查看六组同窗剖面。"));
+      note.append(" ",link); chart.append(note);
+    }
     const models=live.filter(m=>state.models.has(m)&&data[m]);
     const yVals=rows.flatMap(r=>models.map(m=>r[m])).filter(Number.isFinite);
     if(!yVals.length) {
@@ -203,23 +315,28 @@
     if(lo===hi){lo-=1;hi+=1;}
     const positiveSpan=hi-lo;hi+=positiveSpan*.055;if(lo<0)lo-=positiveSpan*.055;
     const fullX=profile?(state.window==="mask"?3:20):rows[rows.length-1].x;
+    const startX = !profile && isTopic ? rows[0].x : 0;
+    const lowerX = startX === fullX ? startX - 0.5 : startX;
+    const upperX = startX === fullX ? fullX + 0.5 : fullX;
     const logScale=!profile && fullX>=500;
     const xTransform=x=>logScale?Math.log1p(x):x;
-    const X=x=>L+pw*xTransform(x)/Math.max(xTransform(fullX),1e-30),Y=y=>T+ph*(hi-(logDensity?Math.log10(y):y))/(hi-lo);
+    const X=x=>L+pw*(xTransform(x)-xTransform(lowerX))/Math.max(xTransform(upperX)-xTransform(lowerX),1e-30),Y=y=>T+ph*(hi-(logDensity?Math.log10(y):y))/(hi-lo);
     const graph=svg("svg",{viewBox:"0 0 "+W+" "+H,role:"img",class:"l01-svg","aria-label":tr(en,cn)+" ("+unit+"), "+(profile?"z (mm)":"t (ns)")});
     graph.append(svg("title",{},tr(en,cn)+" · "+symbol));
     graph.append(svg("desc",{},tr("Tabulated values are available below the chart.","图下可展开数值表。")));
     const line=(x1,y1,x2,y2,style)=>graph.append(svg("line",{x1,y1,x2,y2,class:style}));
     const txt=(x,y,s,anchor="middle")=>graph.append(svg("text",{x,y,"text-anchor":anchor},s));
     for(let j=0;j<=4;j++){const y=T+ph*j/4;line(L,y,W-R,y,"l01-grid");txt(L-8,y+4,pretty(logDensity ? 10 ** (hi-j*(hi-lo)/4) : hi-j*(hi-lo)/4,3),"end");}
-    const xs=logScale?[0,1,10,100,1000,10000,fullX].filter((v,i,arr)=>v<=fullX && arr.indexOf(v)===i):Array.from({length:5},(_,i)=>fullX*i/4);
+    const xs = startX === fullX ? [startX] : logScale
+      ? [startX,1,10,100,1000,10000,fullX].filter((v,i,arr)=>v>=startX && v<=fullX && arr.indexOf(v)===i)
+      : Array.from({length:5},(_,i)=>startX+(fullX-startX)*i/4);
     for(const x of xs){line(X(x),H-B,X(x),H-B+4,"l01-axis");txt(X(x),H-B+18,pretty(x,3));}
     line(L,T,L,H-B,"l01-axis");line(L,H-B,W-R,H-B,"l01-axis");
     txt(L,T-11,symbol+" ("+unit+")"+(logDensity?" · log scale":""),"start");
     txt(L+pw/2,H-4,profile?"Distance from mask, z (mm)":"Time, t (ns)"+(logScale?" · log₁₀(1+t/ns)":""));
     if(!profile){
       const tL=defaults[state.preset][1];
-      if(tL>0 && tL<fullX)line(X(tL),T,X(tL),H-B,"l01-pulse-edge");
+      if(tL>startX && tL<fullX)line(X(tL),T,X(tL),H-B,"l01-pulse-edge");
     }
     for(const m of models){
       let segment=[];
@@ -239,7 +356,7 @@
     if (score) chart.append(score);
     const missing=models.filter(m=>!rows.some(r=>Number.isFinite(r[m])));
     if(missing.length) chart.append(el("p",missing.join(", ")+tr(" · no valid samples in this selection"," · 当前选区无有效样本"),"l01-chart-note"));
-    if(!profile)chart.append(el("p",tr("The vertical dashed line marks pulse switch-off.","竖虚线标记关光时刻。"),"l01-chart-note"));
+    if(!profile && (!isTopic || (defaults.paper[1] > startX && defaults.paper[1] < fullX)))chart.append(el("p",tr("The vertical dashed line marks pulse switch-off.","竖虚线标记关光时刻。"),"l01-chart-note"));
     const tab=el("details",null,"l01-table");tab.append(el("summary",tr("Sample values","采样数值")+" · "+rows.length));
     const wrap=el("div",null,"l01-scroll"),table=el("table"),thead=el("thead"),trhead=el("tr");
     for(const label of [profile?"z (mm)":"t (ns)",...models.map(m=>m+" ("+unit+")")]){const th=el("th",label);th.scope="col";trhead.append(th);}
@@ -253,3 +370,4 @@
 })();
 /* Contributor: OpenAI Codex 2026-12-01 08:45 +08:00 */
 /* Contributor: OpenAI Codex 2026-12-01 11:31 +0800 */
+/* Contributor: OpenAI Codex 2026-12-01 20:14 +0800 */

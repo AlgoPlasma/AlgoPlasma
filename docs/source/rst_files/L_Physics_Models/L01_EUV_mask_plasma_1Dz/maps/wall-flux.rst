@@ -37,9 +37,74 @@ One-way particle fluxes onto the mask · 首脉冲入壁粒子通量
 .. raw:: html
 
    <link rel="stylesheet" href="../../../../_static/L_Physics_Models/L01_EUV_mask_plasma_1Dz/derivations/map-reader.css">
-   <div class="l01-map-frame"><div class="l01-map-bar"><strong><span lang="zh-CN">AB 与 TS 推导思维导图</span><span lang="en">AB and TS derivation map</span></strong><button type="button" class="l01-zoom-out" aria-label="Zoom out">−</button><button type="button" class="l01-center"><span lang="zh-CN">回到起点</span><span lang="en">Center</span></button><button type="button" class="l01-zoom-in" aria-label="Zoom in">+</button></div><div class="l01-map-viewport" tabindex="0"><svg role="group" aria-label="AB and TS derivation branches"></svg></div><div class="l01-node-content"></div><a class="l01-read-formula"><span lang="zh-CN">完整节点</span><span lang="en">Original Chinese notes</span></a></div>
-   <script type="application/json" class="l01-map-data">{"note":"AB 与 TS 共同预测离子的单侧入壁通量。AB 取完全吸收壁的解析极限；TS 开光追踪各出生群的首次触壁，余辉按分群输运与表面充电求离子和电子的入壁数。","nodes":[{"id":"root","label":"各物种打到掩膜上的数通量","x":0,"y":0,"branch":"TS"},{"id":"a0","label":"AB · 真正打到掩膜的粒子","x":-298,"y":0,"branch":"AB"},{"id":"a1","label":"有符号粒子流","x":-569,"y":-172,"branch":"AB"},{"id":"a2","label":"电子入射和再发射","x":-840,"y":-172,"branch":"AB"},{"id":"a3","label":"开光吸收壁的 AB 派生式","x":-569,"y":0,"branch":"AB"},{"id":"a4","label":"解离产生的质子","x":-840,"y":-57,"branch":"AB"},{"id":"a5","label":"H₂⁺ 的存留与 H₃⁺ 的生成","x":-840,"y":57,"branch":"AB"},{"id":"a6","label":"从撞壁事件得到 PIC 通量","x":-569,"y":172,"branch":"AB"},{"id":"a7","label":"余辉离子到壁通量","x":-840,"y":172,"branch":"AB"},{"id":"p0","label":"TS · 按物种计数实际进入金属的粒子","x":298,"y":0,"branch":"TS"},{"id":"p1","label":"光照期的离子首次撞壁","x":569,"y":-172,"branch":"TS"},{"id":"p2","label":"直接抵壁与近壁层补给","x":569,"y":-57,"branch":"TS"},{"id":"p3","label":"累计事件的同窗差分","x":840,"y":-57,"branch":"TS"},{"id":"p4","label":"反射、再发射与重复入射","x":569,"y":57,"branch":"TS"},{"id":"p5","label":"逃逸电子的一侧通量","x":569,"y":172,"branch":"TS"}],"edges":[["root","a0"],["a0","a1"],["a1","a2"],["a0","a3"],["a3","a4"],["a3","a5"],["a0","a6"],["a6","a7"],["root","p0"],["p0","p1"],["p0","p2"],["p2","p3"],["p0","p4"],["p0","p5"]]}</script>
+   <section class="l01-map-frame" data-model="both">
+   <div class="l01-map-bar"><strong><span lang="zh-CN">公式推导</span><span lang="en">Formula derivation</span></strong>
+   <select aria-label="Show model"><option value="both">AB + TS</option><option>AB</option><option>TS</option></select>
+   <button class="l01-center" type="button"><span lang="zh-CN">回到起点</span><span lang="en">Start</span></button>
+   <button class="l01-to-result" type="button"><span lang="zh-CN">最终公式 ↓</span><span lang="en">Results ↓</span></button>
+   <button type="button" class="l01-zoom-out" aria-label="Zoom out">−</button><output>100%</output><button type="button" class="l01-zoom-in" aria-label="Zoom in">+</button>
+   <button class="l01-fullscreen" type="button"><span lang="zh-CN">全屏</span><span lang="en">Fullscreen</span></button></div>
+   <p class="l01-map-hint"><span lang="zh-CN">点击步骤展开演算。拖动平移，滚轮缩放。</span><span lang="en">Click a step to open its derivation. Drag to pan or use the wheel to zoom.</span></p>
+   <div class="l01-map-viewport" role="region" tabindex="0" aria-label="Scrollable derivation"><div class="l01-map-surface">
+   <div class="l01-start-chain">
+   <details class="l01-step" open>
+   <summary><span class="l01-role"><span lang="zh-CN">起点</span><span lang="en">Starting equation</span></span><span class="l01-node-title"><span lang="zh-CN">只数飞入掩模的粒子</span><span lang="en">Select the incoming half of velocity space</span></span></summary>
+   <div class="l01-body"><span class="l01-equation">G_{s,w}=\int_{v_z&lt;0}|v_z|f_s(0^+,\mathbf v,t)\,d^3v</span><p><span lang="zh-CN">壁面在 z=0，朝气体为正。速度为 v_z&lt;0 的粒子在 dt 内从离壁 |v_z|dt 的薄层穿入金属。用薄层厚度乘速度分布，再除以 dt，就得到以入壁为正的单向数通量（m⁻² s⁻¹）。</span><span lang="en">The wall is at z=0 and z points into the gas. In dt, particles with v_z&lt;0 cross the wall from a layer |v_z|dt thick. Multiply the distribution by that thickness and divide by dt to obtain the positive incoming number flux in m⁻² s⁻¹.</span></p><div class="l01-algebra"><span lang="zh-CN">展开原始演算</span><span lang="en">Algebra notes (Chinese)</span> <a href="#orig-a0"><span lang="zh-CN">AB · 真正打到掩膜的粒子</span><span lang="en">AB · Particles reaching the mask</span></a> <a href="#orig-a1"><span lang="zh-CN">有符号粒子流</span><span lang="en">Signed particle flux</span></a></div></div>
+   </details>
+   </div>
+   <div class="l01-paths">
+   <div class="l01-path" data-model="AB"><span class="l01-path-name">AB · <span lang="zh-CN">解析基线</span><span lang="en">Analytical baseline</span></span>
+   <details class="l01-step">
+   <summary><span class="l01-role">AB</span><span class="l01-node-title"><span lang="zh-CN">在壁端截断直线出生轨道</span><span lang="en">Truncate straight birth paths at the optical edge</span></span></summary>
+   <div class="l01-body"><span class="l01-equation">K_{k,w}^{\lambda}=\left\langle |w|\,\mathbf1_{w&lt;0}\int_0^{\min(t,S/|w|)}e^{-\lambda a}\,da\right\rangle_k</span><p><span lang="zh-CN">对朝壁出生的离子，倒推年龄 a 得出生高度 |w|a。它既不能越过开光时刻，也不能超出照亮的厚度 S。将可达时间按存活率加权，再乘入壁速率。角括号是对通道 k 的出生速度谱求平均。等式只在 w&lt;0 上累计。</span><span lang="en">For an ion born moving inward, the back-traced height is |w|a. Its age a is limited by turn-on and by the illuminated length S. Weight that interval by survival, multiply by inward speed, and average over the velocity spectrum of channel k. Only inward velocities contribute.</span></p><div class="l01-paper"><span lang="zh-CN">论文依据</span><span lang="en">Manuscript</span> <a href="../formulas.html#l01-eq-birthkernel">(2)</a></div><div class="l01-algebra"><span lang="zh-CN">展开原始演算</span><span lang="en">Algebra notes (Chinese)</span> <a href="#orig-a3"><span lang="zh-CN">开光吸收壁的 AB 派生式</span><span lang="en">AB illuminated absorbing-wall limit</span></a></div></div>
+   </details>
+   <details class="l01-step">
+   <summary><span class="l01-role">AB</span><span class="l01-node-title"><span lang="zh-CN">按存活和转化得到开光撞壁率</span><span lang="en">Separate the illuminated hits by terminal species</span></span></summary>
+   <div class="l01-body"><span class="l01-equation">\begin{aligned}G_{p,w}&amp;=Q(0)(\sigma_pK_{p,w}^0+2\sigma_{pp}K_{d,w}^0),\\G_{2,w}&amp;=Q(0)\sigma_2K_{m,w}^\nu,\\G_{3,w}&amp;=Q(0)\sigma_2(K_{m,w}^0-K_{m,w}^\nu).\end{aligned}</span><p><span lang="zh-CN">以局部光源 Q(0) 和事件截面换算出生数。双解离通道每次给两个质子。分子离子母群的存活项归 H₂⁺，其补集归 H₃⁺；AB 的慢首碰出生源没有开光定向流。这三式从论文的速度矩导出。</span><span lang="en">Multiply by the wall source factor Q(0) and event cross sections. Double dissociation contributes two protons. Surviving molecular parents count as H₂⁺, and the complement as H₃⁺. Impact-born slow ions carry no directed flux during AB illumination. These wall expressions are derived from the paper’s velocity moments.</span></p><div class="l01-paper"><span lang="zh-CN">论文依据</span><span lang="en">Manuscript</span> <a href="../formulas.html#l01-eq-birthkernel">(2)</a> <a href="../formulas.html#l01-eq-onions">(3∗)</a></div><div class="l01-algebra"><span lang="zh-CN">展开原始演算</span><span lang="en">Algebra notes (Chinese)</span> <a href="#orig-a4"><span lang="zh-CN">解离产生的质子</span><span lang="en">Dissociation protons</span></a> <a href="#orig-a5"><span lang="zh-CN">H₂⁺ 的存留与 H₃⁺ 的生成</span><span lang="en">Surviving H₂⁺ and newly formed H₃⁺</span></a></div></div>
+   </details>
+   <details class="l01-step">
+   <summary><span class="l01-role">AB</span><span class="l01-node-title"><span lang="zh-CN">余辉取吸收边界上的通量</span><span lang="en">Evaluate the afterglow flux at the absorbing boundary</span></span></summary>
+   <div class="l01-body"><span class="l01-equation">\left.\partial_zK_-(z,\xi;H)\right|_{0}=\frac{\xi}{H}G_H(\xi)</span><p><span lang="zh-CN">对位于 ξ 的高斯粒子包减去其镜像得到 K₋，使壁面密度为零。在壁面求导时两项相加；乘以扩散系数得到入壁扩散贡献。再保留式（11）的定向拖曳通量，才能得到总入壁流。</span><span lang="en">Subtract the reflected Gaussian packet to form K₋ and enforce zero wall density. Its two derivatives add at the wall. Multiplying by diffusivity gives the inward diffusive contribution. Include the directed drag term of Eq. (11) for the total ion flux.</span></p><div class="l01-paper"><span lang="zh-CN">论文依据</span><span lang="en">Manuscript</span> <a href="../formulas.html#l01-eq-aball">(11∗)</a> <a href="../formulas.html#l01-eq-images">(22)</a></div><div class="l01-algebra"><span lang="zh-CN">展开原始演算</span><span lang="en">Algebra notes (Chinese)</span> <a href="#orig-a7"><span lang="zh-CN">余辉离子到壁通量</span><span lang="en">Afterglow ion flux to the wall</span></a></div></div>
+   </details>
+   </div>
+   <div class="l01-path" data-model="TS"><span class="l01-path-name">TS · <span lang="zh-CN">轨迹修正半解析模型</span><span lang="en">Trajectory-corrected model</span></span>
+   <details class="l01-step">
+   <summary><span class="l01-role">TS</span><span class="l01-node-title"><span lang="zh-CN">对首次触壁轨道累计权重</span><span lang="en">Accumulate first-hit weights of ion trajectories</span></span></summary>
+   <div class="l01-body"><span class="l01-equation">\mathcal F_{j,\rm ray}(t)=\int\mathbf1_{\{t_{\rm hit}\le t,\,j_{\rm hit}=j\}}\,d\mathcal B</span><p><span lang="zh-CN">沿受力轨道向前走，到首次触壁即停止，以触壁时的物种标签 j 累加。dℬ 是单位面积的出生权重。面数 ℱ 随时间的增量给定向群撞壁率；这与式（4）把存活者沉积到格心是两种互补计数。</span><span lang="en">Advance each trajectory to its first wall contact, stop it there, and accumulate its birth weight per unit area dℬ under the species label at impact. Increments of the areal count ℱ give directed hits. Eq. (4) deposits surviving trajectories in cells; the hit count uses the complementary selection.</span></p><div class="l01-paper"><span lang="zh-CN">论文依据</span><span lang="en">Manuscript</span> <a href="../formulas.html#l01-eq-raymom">(4∗)</a></div><div class="l01-algebra"><span lang="zh-CN">展开原始演算</span><span lang="en">Algebra notes (Chinese)</span> <a href="#orig-p1"><span lang="zh-CN">光照期的离子首次撞壁</span><span lang="en">First ion hits during illumination</span></a></div></div>
+   </details>
+   <details class="l01-step">
+   <summary><span class="l01-role">TS</span><span class="l01-node-title"><span lang="zh-CN">余辉补全离子与电子入壁流</span><span lang="en">Complete the ion and electron wall supply in the afterglow</span></span></summary>
+   <div class="l01-body"><span class="l01-equation">G_i=\sum_{j=p,2,3}G_{j,w},\qquad G_e=-n_{\rm ref}\sqrt{2eA/m_e}\,U(0)</span><p><span lang="zh-CN">各离子物种在余辉计入定向首次触壁以及散射后的供给，分子离子另在近壁层匹配有限入流。电子反馈阶段对可越过负鞘的谱取单向矩，U(0) 是在热库计算的有号归一化速度，负号使 Gₑ 为正。它与 Gᵢ 一起进入表面充电。</span><span lang="en">Combine directed first hits with the scattered ion supply and match a finite inward molecular flux near the wall. In the feedback phase take the first moment of the electron spectrum escaping over the barrier. U(0) is its signed normalized velocity at the reservoir, so the minus sign gives positive electron incidence. Both fluxes enter surface charging.</span></p><div class="l01-paper"><span lang="zh-CN">论文依据</span><span lang="en">Manuscript</span> <a href="../formulas.html#l01-eq-feedback">(14∗)</a> <a href="../formulas.html#l01-eq-ionmix">(15∗)</a> <a href="../formulas.html#l01-eq-turnover">(27)</a> <a href="../formulas.html#l01-eq-angulart">(28∗)</a></div><div class="l01-algebra"><span lang="zh-CN">展开原始演算</span><span lang="en">Algebra notes (Chinese)</span> <a href="#orig-p2"><span lang="zh-CN">直接抵壁与近壁层补给</span><span lang="en">Direct hits and near-wall supply</span></a> <a href="#orig-p5"><span lang="zh-CN">逃逸电子的一侧通量</span><span lang="en">One-sided escaping electron flux</span></a></div></div>
+   </details>
+   </div>
+   </div>
+   <div class="l01-results"><strong><span lang="zh-CN">结果与论文对应</span><span lang="en">Results and manuscript correspondence</span></strong>
+   <div class="l01-end" data-model="AB">
+   <details>
+   <summary><span class="l01-role"><span lang="zh-CN">AB · 派生诊断</span><span lang="en">AB · Derived diagnostic</span></span><span class="l01-node-title"><span lang="zh-CN">得到吸收壁的离子入射通量</span><span lang="en">Obtain the absorbing-wall ion incidence</span></span><span class="l01-equation">G_{j,w}^{\rm AB}(t)=-\Gamma_j^{\rm AB}(0^+,t),\qquad j=p,2,3</span></summary>
+   <div class="l01-body"><p><span lang="zh-CN">吸收壁不向气体发射离子，有号通量在壁端只剩朝内分量，取负即为正的入射率。开光时代入前面的出生式，余辉时代入式（11）的壁端极限。若粒子还从壁面发出（如电子），有号净流不足以确定单向入射率。</span><span lang="en">An absorbing wall emits no ions, so the signed wall flux contains only the inward component. Reverse its sign to obtain positive incidence. Use the preceding birth expressions during illumination and the wall limit of Eq. (11) in the afterglow. A simultaneous outgoing electron population prevents this construction for electron impacts.</span></p><div class="l01-algebra"><span lang="zh-CN">展开原始演算</span><span lang="en">Algebra notes (Chinese)</span> <a href="#orig-a1"><span lang="zh-CN">有符号粒子流</span><span lang="en">Signed particle flux</span></a> <a href="#orig-a7"><span lang="zh-CN">余辉离子到壁通量</span><span lang="en">Afterglow ion flux to the wall</span></a></div></div>
+   </details>
+   <div class="l01-paper"><span lang="zh-CN">论文依据</span><span lang="en">Manuscript</span> <a href="../formulas.html#l01-eq-birthkernel">(2)</a> <a href="../formulas.html#l01-eq-onions">(3∗)</a> <a href="../formulas.html#l01-eq-aball">(11∗)</a> <a href="../formulas.html#l01-eq-images">(22)</a><a class="l01-compare-link" href="#l01-wall-flux-comparison"><span lang="zh-CN">查看互动图 ↓</span><span lang="en">Compare with PIC ↓</span></a></div>
+   </div>
+   <div class="l01-end" data-model="TS">
+   <details>
+   <summary><span class="l01-role"><span lang="zh-CN">TS · 派生诊断</span><span lang="en">TS · Derived diagnostic</span></span><span class="l01-node-title"><span lang="zh-CN">对齐论文的同窗入壁诊断</span><span lang="en">Average incidence over the paper’s counting window</span></span><span class="l01-equation">\overline G_{j,w}^{\rm TS}=\frac{1}{t_2-t_1}\int_{t_1}^{t_2}G_{j,w}(t)\,dt,\qquad \overline G_{j,w}^{\rm PIC}=\frac{\Delta W_j}{A_{\rm win}(t_2-t_1)}</span></summary>
+   <div class="l01-body"><p><span lang="zh-CN">把瞬时通量对同一 50 ns 时间窗积分后除以窗宽。PIC 用同一中央金属面积 A_win 和入射粒子权重 ΔWⱼ。论文入壁离子图按此比较；时间平均是该图的统计定义，没有独立式号。</span><span lang="en">Integrate the instantaneous theory flux over the same 50 ns interval and divide by the duration. PIC counts incident particle weight ΔWⱼ over the central metal area A_win. This is the averaging convention in the paper’s mask ion-flux figure; it has no separate equation number.</span></p><div class="l01-algebra"><span lang="zh-CN">展开原始演算</span><span lang="en">Algebra notes (Chinese)</span> <a href="#orig-p3"><span lang="zh-CN">累计事件的同窗差分</span><span lang="en">Windowed differences of cumulative hits</span></a> <a href="#orig-a6"><span lang="zh-CN">从撞壁事件得到 PIC 通量</span><span lang="en">PIC flux from wall-hit events</span></a></div></div>
+   </details>
+   <div class="l01-paper"><span lang="zh-CN">论文依据</span><span lang="en">Manuscript</span> <a href="../diagnostics.html"><span lang="zh-CN">图 6 · 入壁数通量</span><span lang="en">Fig. 6 · ion incidence</span></a><a class="l01-compare-link" href="#l01-wall-flux-comparison"><span lang="zh-CN">查看互动图 ↓</span><span lang="en">Compare with PIC ↓</span></a></div>
+   </div>
+   </div></div></div></section>
    <script defer src="../../../../_static/L_Physics_Models/L01_EUV_mask_plasma_1Dz/derivations/map-reader.js"></script>
+
+.. _l01-wall-flux-comparison:
+
+.. rubric:: PIC comparison · PIC 互动对比
+
+.. raw:: html
+
+   <link rel="stylesheet" href="../../../../_static/L_Physics_Models/L01_EUV_mask_plasma_1Dz/explorer.css">
+   <div class="l01-special-plot" data-topic="wall-flux" data-base="../../../../_static/L_Physics_Models/L01_EUV_mask_plasma_1Dz/"></div>
+   <script defer src="../../../../_static/L_Physics_Models/L01_EUV_mask_plasma_1Dz/derivations/special-plots.js"></script>
 
 .. _l01-wall-flux-mom:
 
@@ -167,7 +232,7 @@ One-way particle fluxes onto the mask · 首脉冲入壁粒子通量
 
 .. container:: ap-lang ap-lang-zh
 
-   **论文如何计数入壁通量。** 对面积 AB 的诊断窗口，在时间宽度 Δt 内累加入射离子的粒子权重 ΔWₛ。TS 的入壁通量在同一个 50 ns 窗口上作时间平均；正值表示进入金属。
+   **论文如何计数入壁通量。** 对面积为 :math:`A` 的诊断窗口，在时间宽度 Δt 内累加入射离子的粒子权重 ΔWₛ。TS 的入壁通量在同一个 50 ns 窗口上作时间平均；正值表示进入金属。
 
 .. math::
 
@@ -215,3 +280,4 @@ Explore the original branches · 展开原导图
 .. Contributor: OpenAI Codex 2026-12-01 09:07 +0800
 .. Contributor: OpenAI Codex 2026-12-01 11:29 +0800
 .. Contributor: OpenAI Codex 2026-12-01 13:58 +0800
+.. Contributor: OpenAI Codex 2026-12-01 20:21 +0800

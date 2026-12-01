@@ -37,9 +37,66 @@ Free-flight electron density · 开光初段电子密度
 .. raw:: html
 
    <link rel="stylesheet" href="../../../../_static/L_Physics_Models/L01_EUV_mask_plasma_1Dz/derivations/map-reader.css">
-   <div class="l01-map-frame"><div class="l01-map-bar"><strong><span lang="zh-CN">AB 与 TS 推导思维导图</span><span lang="en">AB and TS derivation map</span></strong><button type="button" class="l01-zoom-out" aria-label="Zoom out">−</button><button type="button" class="l01-center"><span lang="zh-CN">回到起点</span><span lang="en">Center</span></button><button type="button" class="l01-zoom-in" aria-label="Zoom in">+</button></div><div class="l01-map-viewport" tabindex="0"><svg role="group" aria-label="AB and TS derivation branches"></svg></div><div class="l01-node-content"></div><a class="l01-read-formula"><span lang="zh-CN">完整节点</span><span lang="en">Original Chinese notes</span></a></div>
-   <script type="application/json" class="l01-map-data">{"note":"自由飞行时，AB 与 TS 的壁射项完全相同。AB 以当地正离子库存估计气相背景；TS 独立累计能抵达当地且尚未发生首碰的气相光电子。","nodes":[{"id":"root","label":"电子密度","x":0,"y":0,"branch":"TS"},{"id":"a0","label":"AB · 电子密度解析式","x":-298,"y":0,"branch":"AB"},{"id":"a1","label":"气相电子背景","x":-569,"y":-401,"branch":"AB"},{"id":"a2","label":"正离子的来源","x":-840,"y":-401,"branch":"AB"},{"id":"a3","label":"直接光电离","x":-1112,"y":-746,"branch":"AB"},{"id":"a4","label":"离子出生的可达时长","x":-1383,"y":-975,"branch":"AB"},{"id":"a5","label":"光电离截面","x":-1383,"y":-860,"branch":"AB"},{"id":"a6","label":"气相光通量与靶密度","x":-1383,"y":-631,"branch":"AB"},{"id":"a7","label":"抵达掩膜的光子通量","x":-1654,"y":-688,"branch":"AB"},{"id":"a8","label":"每个光子的能量","x":-1925,"y":-746,"branch":"AB"},{"id":"a9","label":"入射光在气体中衰减","x":-1925,"y":-631,"branch":"AB"},{"id":"a10","label":"光电离截面","x":-1654,"y":-516,"branch":"AB"},{"id":"a11","label":"首次碰撞电离","x":-1112,"y":-172,"branch":"AB"},{"id":"a12","label":"首碰的年龄与可达方向","x":-1383,"y":-401,"branch":"AB"},{"id":"a13","label":"碰撞频率和分支比","x":-1383,"y":-287,"branch":"AB"},{"id":"a14","label":"气相光通量与靶密度","x":-1383,"y":-57,"branch":"AB"},{"id":"a15","label":"抵达掩膜的光子通量","x":-1654,"y":-115,"branch":"AB"},{"id":"a16","label":"每个光子的能量","x":-1925,"y":-172,"branch":"AB"},{"id":"a17","label":"入射光在气体中衰减","x":-1925,"y":-57,"branch":"AB"},{"id":"a18","label":"光电离截面","x":-1654,"y":57,"branch":"AB"},{"id":"a19","label":"三种离子的连续性方程","x":-1112,"y":172,"branch":"AB"},{"id":"a20","label":"掩膜发射的电子","x":-569,"y":574,"branch":"AB"},{"id":"a21","label":"从速度分布求密度","x":-840,"y":574,"branch":"AB"},{"id":"a22","label":"到达该高度的速度下限","x":-1112,"y":344,"branch":"AB"},{"id":"a23","label":"自由输运方程","x":-1383,"y":287,"branch":"AB"},{"id":"a24","label":"初始真空与壁面发射","x":-1383,"y":401,"branch":"AB"},{"id":"a25","label":"半空间发射分布","x":-1112,"y":631,"branch":"AB"},{"id":"a26","label":"表面光电子产额","x":-1383,"y":574,"branch":"AB"},{"id":"a27","label":"抵达掩膜的光子通量","x":-1654,"y":574,"branch":"AB"},{"id":"a28","label":"每个光子的能量","x":-1925,"y":516,"branch":"AB"},{"id":"a29","label":"入射光在气体中衰减","x":-1925,"y":631,"branch":"AB"},{"id":"a30","label":"发射电子的热速度","x":-1383,"y":746,"branch":"AB"},{"id":"a31","label":"互补误差函数","x":-1112,"y":860,"branch":"AB"},{"id":"a32","label":"自由飞行到何时","x":-569,"y":975,"branch":"AB"},{"id":"a33","label":"壁面电场积累的冲量","x":-840,"y":975,"branch":"AB"},{"id":"a34","label":"表面充电与高斯定律","x":-1112,"y":975,"branch":"AB"},{"id":"p0","label":"TS · 气相快电子与壁射电子","x":298,"y":0,"branch":"TS"},{"id":"p1","label":"气相的零碰撞支","x":569,"y":-57,"branch":"TS"},{"id":"p2","label":"法向可达年龄","x":840,"y":-57,"branch":"TS"},{"id":"p3","label":"两模型共用的壁射密度","x":569,"y":57,"branch":"TS"}],"edges":[["root","a0"],["a0","a1"],["a1","a2"],["a2","a3"],["a3","a4"],["a3","a5"],["a3","a6"],["a6","a7"],["a7","a8"],["a7","a9"],["a6","a10"],["a2","a11"],["a11","a12"],["a11","a13"],["a11","a14"],["a14","a15"],["a15","a16"],["a15","a17"],["a14","a18"],["a2","a19"],["a0","a20"],["a20","a21"],["a21","a22"],["a22","a23"],["a22","a24"],["a21","a25"],["a25","a26"],["a26","a27"],["a27","a28"],["a27","a29"],["a25","a30"],["a21","a31"],["a0","a32"],["a32","a33"],["a33","a34"],["root","p0"],["p0","p1"],["p1","p2"],["p0","p3"]]}</script>
+   <section class="l01-map-frame" data-model="both">
+   <div class="l01-map-bar"><strong><span lang="zh-CN">公式推导</span><span lang="en">Formula derivation</span></strong>
+   <select aria-label="Show model"><option value="both">AB + TS</option><option>AB</option><option>TS</option></select>
+   <button class="l01-center" type="button"><span lang="zh-CN">回到起点</span><span lang="en">Start</span></button>
+   <button class="l01-to-result" type="button"><span lang="zh-CN">最终公式 ↓</span><span lang="en">Results ↓</span></button>
+   <button type="button" class="l01-zoom-out" aria-label="Zoom out">−</button><output>100%</output><button type="button" class="l01-zoom-in" aria-label="Zoom in">+</button>
+   <button class="l01-fullscreen" type="button"><span lang="zh-CN">全屏</span><span lang="en">Fullscreen</span></button></div>
+   <p class="l01-map-hint"><span lang="zh-CN">点击步骤展开演算。拖动平移，滚轮缩放。</span><span lang="en">Click a step to open its derivation. Drag to pan or use the wheel to zoom.</span></p>
+   <div class="l01-map-viewport" role="region" tabindex="0" aria-label="Scrollable derivation"><div class="l01-map-surface">
+   <div class="l01-start-chain">
+   <details class="l01-step" open>
+   <summary><span class="l01-role"><span lang="zh-CN">起点</span><span lang="en">Starting equation</span></span><span class="l01-node-title"><span lang="zh-CN">归一化壁面出射分布</span><span lang="en">Normalize wall emission</span></span></summary>
+   <div class="l01-body"><span class="l01-equation">v_T=\sqrt{eV_s/m_e},\qquad n_w^+=\sqrt{\pi/2}\,\Gamma_0/v_T</span><p><span lang="zh-CN">从初始无带电粒子的半空间开始，掩模向 +z 方向发射热电压为 Vₛ 的半麦氏分布。令其正向速度矩等于发射数通量 Γ₀，得到壁面出射半群密度。</span><span lang="en">Start from an initially empty charged-particle population. The mask emits a half-Maxwellian toward +z with thermal voltage Vₛ. Set its positive velocity moment equal to the emission flux Γ₀ to obtain the outgoing half-density.</span></p><div class="l01-paper"><span lang="zh-CN">论文依据</span><span lang="en">Manuscript</span> <a href="../formulas.html#l01-eq-early">(5∗)</a></div><div class="l01-algebra"><span lang="zh-CN">展开原始演算</span><span lang="en">Algebra notes (Chinese)</span> <a href="#orig-a24"><span lang="zh-CN">初始真空与壁面发射</span><span lang="en">Initial vacuum and wall emission</span></a> <a href="#orig-a25"><span lang="zh-CN">半空间发射分布</span><span lang="en">Half-space emission distribution</span></a> <a href="#orig-p3"><span lang="zh-CN">两模型共用的壁射密度</span><span lang="en">Shared wall-electron density</span></a></div></div>
+   </details>
+   <details class="l01-step">
+   <summary><span class="l01-role"><span lang="zh-CN">共同推导</span><span lang="en">Shared step</span></span><span class="l01-node-title"><span lang="zh-CN">仅计能够抵达的出射电子</span><span lang="en">Count the reachable emission tail</span></span></summary>
+   <div class="l01-body"><span class="l01-equation">\eta=\frac{z}{\sqrt2v_Tt},\qquad n_{\rm ff}=n_w^+\operatorname{erfc}\eta,\quad \Gamma_{\rm ff}=\Gamma_0 e^{-\eta^2}</span><p><span lang="zh-CN">忽略初始电场偏转时，抵达 z 的电子必须有 v_z&gt;z/t。对高斯尾部分别以 1 和 v_z 积分，得到数密度和有号数通量。</span><span lang="en">During field-free transit an emitted electron must have v_z&gt;z/t to reach z. Integrate the Gaussian tail with weights 1 and v_z to obtain density and signed number flux.</span></p><div class="l01-paper"><span lang="zh-CN">论文依据</span><span lang="en">Manuscript</span> <a href="../formulas.html#l01-eq-early">(5∗)</a></div><div class="l01-algebra"><span lang="zh-CN">展开原始演算</span><span lang="en">Algebra notes (Chinese)</span> <a href="#orig-a21"><span lang="zh-CN">从速度分布求密度</span><span lang="en">Density from velocity space</span></a> <a href="#orig-a22"><span lang="zh-CN">到达该高度的速度下限</span><span lang="en">Minimum speed to reach z</span></a> <a href="#orig-p3"><span lang="zh-CN">两模型共用的壁射密度</span><span lang="en">Shared wall-electron density</span></a></div></div>
+   </details>
+   </div>
+   <div class="l01-paths">
+   <div class="l01-path" data-model="AB"><span class="l01-path-name">AB · <span lang="zh-CN">解析基线</span><span lang="en">Analytical baseline</span></span>
+   <details class="l01-step">
+   <summary><span class="l01-role">AB</span><span class="l01-node-title"><span lang="zh-CN">由正离子闭合气相背景</span><span lang="en">Close the gas background with the positive ions</span></span></summary>
+   <div class="l01-body"><span class="l01-equation">N_0=n_p^{\rm AB}+n_2^{\rm AB}+n_3^{\rm AB}</span><p><span lang="zh-CN">把三个离子出生与转化库存相加，近似代替局地气相电子密度。该假设允许将壁射电子作为独立增量。</span><span lang="en">Add the three ion inventories and use their sum as the local gas electron density. This approximation allows wall electrons to enter as an independent excess.</span></p><div class="l01-paper"><span lang="zh-CN">论文依据</span><span lang="en">Manuscript</span> <a href="../formulas.html#l01-eq-onions">(3∗)</a> <a href="../formulas.html#l01-eq-early">(5∗)</a></div><div class="l01-algebra"><span lang="zh-CN">展开原始演算</span><span lang="en">Algebra notes (Chinese)</span> <a href="#orig-a1"><span lang="zh-CN">气相电子背景</span><span lang="en">Gas electron background</span></a> <a href="#orig-a19"><span lang="zh-CN">三种离子的连续性方程</span><span lang="en">Continuity of the three ion species</span></a></div></div>
+   </details>
+   </div>
+   <div class="l01-path" data-model="TS"><span class="l01-path-name">TS · <span lang="zh-CN">轨迹修正半解析模型</span><span lang="en">Trajectory-corrected model</span></span>
+   <details class="l01-step">
+   <summary><span class="l01-role">TS</span><span class="l01-node-title"><span lang="zh-CN">计算未碰撞气相电子</span><span lang="en">Integrate uncollided gas electrons</span></span></summary>
+   <div class="l01-body"><span class="l01-equation">n_{g,0}=\sum_jS_j\left\langle\int_0^{a_*}A_\perp(a,\mathbf v)e^{-\beta_ja}\,da\right\rangle_j</span><p><span lang="zh-CN">光电离通道 j 提供含电子产额的出生率 Sⱼ。按其速度谱平均，在法向可达年龄内乘未碰撞概率和横向光斑与窗口重叠 A⊥。</span><span lang="en">Use electron birth rates Sⱼ including multiplicity. Average over each channel’s velocity spectrum, weighting accessible ages by collision survival and transverse beam–aperture overlap A⊥.</span></p><div class="l01-paper"><span lang="zh-CN">论文依据</span><span lang="en">Manuscript</span> <a href="../formulas.html#l01-eq-source">(1)</a> <a href="../formulas.html#l01-eq-birthkernel">(2)</a></div><div class="l01-algebra"><span lang="zh-CN">展开原始演算</span><span lang="en">Algebra notes (Chinese)</span> <a href="#orig-p1"><span lang="zh-CN">气相的零碰撞支</span><span lang="en">Collision-free gas electrons</span></a> <a href="#orig-p2"><span lang="zh-CN">法向可达年龄</span><span lang="en">Age accessible along the normal</span></a></div></div>
+   </details>
+   </div>
+   </div>
+   <div class="l01-results"><strong><span lang="zh-CN">结果与论文对应</span><span lang="en">Results and manuscript correspondence</span></strong>
+   <div class="l01-end" data-model="AB">
+   <details>
+   <summary><span class="l01-role"><span lang="zh-CN">AB · 最终表达式</span><span lang="en">AB · Final expression</span></span><span class="l01-node-title"><span lang="zh-CN">相加得到最初的电子密度</span><span lang="en">Add the two populations at turn-on</span></span><span class="l01-equation">n_e^{\rm AB}(z,t)=N_0(z,t)+n_w^+\operatorname{erfc}\!\left(\frac{z}{\sqrt2v_Tt}\right)</span></summary>
+   <div class="l01-body"><p><span lang="zh-CN">叠加壁射半群和气相背景，得到式 (5)。以壁面场冲量达到 mₑv_T 界定自由飞行终点 t_ff；t=0 取初始零密度。</span><span lang="en">Sum the emitted tail and background to obtain Eq. (5). End free flight at t_ff when the wall-field impulse reaches mₑv_T. Set the t=0 state directly to zero.</span></p><div class="l01-algebra"><span lang="zh-CN">展开原始演算</span><span lang="en">Algebra notes (Chinese)</span> <a href="#orig-a0"><span lang="zh-CN">AB · 电子密度解析式</span><span lang="en">AB · Analytical electron density</span></a> <a href="#orig-a32"><span lang="zh-CN">自由飞行到何时</span><span lang="en">End of free flight</span></a></div></div>
+   </details>
+   <div class="l01-paper"><span lang="zh-CN">论文依据</span><span lang="en">Manuscript</span> <a href="../formulas.html#l01-eq-early">(5∗)</a><a class="l01-compare-link" href="#l01-early-electrons-comparison"><span lang="zh-CN">查看互动图 ↓</span><span lang="en">Compare with PIC ↓</span></a></div>
+   </div>
+   <div class="l01-end" data-model="TS">
+   <details>
+   <summary><span class="l01-role"><span lang="zh-CN">TS · 最终表达式</span><span lang="en">TS · Final expression</span></span><span class="l01-node-title"><span lang="zh-CN">合成零碰撞密度</span><span lang="en">Combine the collisionless densities</span></span><span class="l01-equation">n_e^{\rm TS}(z,t)=n_{g,0}(z,t)+n_w^+\operatorname{erfc}\!\left(\frac{z}{\sqrt2v_Tt}\right)</span></summary>
+   <div class="l01-body"><p><span lang="zh-CN">在自由飞行期将未碰撞气相电子与同一壁射尾部相加。式 (5) 直接给出壁射项；用 n_g,0 替换背景是补充实现中的 TS 初始分支。</span><span lang="en">In the free-flight interval add the uncollided gas density to the same wall tail. Eq. (5) gives the wall term. Using n_g,0 for the background is the supplementary TS early branch.</span></p><div class="l01-algebra"><span lang="zh-CN">展开原始演算</span><span lang="en">Algebra notes (Chinese)</span> <a href="#orig-p0"><span lang="zh-CN">TS · 气相快电子与壁射电子</span><span lang="en">TS · Gas and wall electrons</span></a> <a href="#orig-p3"><span lang="zh-CN">两模型共用的壁射密度</span><span lang="en">Shared wall-electron density</span></a></div></div>
+   </details>
+   <div class="l01-paper"><span lang="zh-CN">论文依据</span><span lang="en">Manuscript</span> <a href="../formulas.html#l01-eq-early">(5∗)</a><a class="l01-compare-link" href="#l01-early-electrons-comparison"><span lang="zh-CN">查看互动图 ↓</span><span lang="en">Compare with PIC ↓</span></a></div>
+   </div>
+   </div></div></div></section>
    <script defer src="../../../../_static/L_Physics_Models/L01_EUV_mask_plasma_1Dz/derivations/map-reader.js"></script>
+
+.. _l01-early-electrons-comparison:
+
+.. rubric:: PIC comparison · PIC 互动对比
+
+.. raw:: html
+
+   <link rel="stylesheet" href="../../../../_static/L_Physics_Models/L01_EUV_mask_plasma_1Dz/explorer.css">
+   <div id="l01-explorer" data-fields="ne" data-stage="early" data-window="mask" data-time-ns="0.2" data-atlas="../formulas.html" data-diagnostics="../diagnostics.html"></div>
+   <script defer src="../../../../_static/L_Physics_Models/L01_EUV_mask_plasma_1Dz/explorer.js"></script>
 
 .. _l01-early-electrons-mom:
 
@@ -149,3 +206,4 @@ Explore the original branches · 展开原导图
 .. Contributor: OpenAI Codex 2026-12-01 09:07 +0800
 .. Contributor: OpenAI Codex 2026-12-01 11:29 +0800
 .. Contributor: OpenAI Codex 2026-12-01 13:58 +0800
+.. Contributor: OpenAI Codex 2026-12-01 20:21 +0800

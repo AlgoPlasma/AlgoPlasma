@@ -37,9 +37,74 @@ Afterglow proton scalar temperature · 关光余辉质子标量温度
 .. raw:: html
 
    <link rel="stylesheet" href="../../../../_static/L_Physics_Models/L01_EUV_mask_plasma_1Dz/derivations/map-reader.css">
-   <div class="l01-map-frame"><div class="l01-map-bar"><strong><span lang="zh-CN">AB 与 TS 推导思维导图</span><span lang="en">AB and TS derivation map</span></strong><button type="button" class="l01-zoom-out" aria-label="Zoom out">−</button><button type="button" class="l01-center"><span lang="zh-CN">回到起点</span><span lang="en">Center</span></button><button type="button" class="l01-zoom-in" aria-label="Zoom in">+</button></div><div class="l01-map-viewport" tabindex="0"><svg role="group" aria-label="AB and TS derivation branches"></svg></div><div class="l01-node-content"></div><a class="l01-read-formula"><span lang="zh-CN">完整节点</span><span lang="en">Original Chinese notes</span></a></div>
-   <script type="application/json" class="l01-map-data">{"note":"AB 以固定拖曳和热浴求温度。TS 在体区用受散射反冲群的三维中心矩，满足通过时间条件的负鞘内改用有限驻留时间的入壁束能量矩。质子温度是独立诊断，约 126.08 ns 后的场反馈更新密度和速度时，没有重算这支温度。","nodes":[{"id":"root","label":"质子标量温度","x":0,"y":0,"branch":"TS"},{"id":"a0","label":"AB · 质子标量温度","x":-298,"y":0,"branch":"AB"},{"id":"a1","label":"每个速度组的能量弛豫","x":-569,"y":-115,"branch":"AB"},{"id":"a2","label":"空间传播与电荷交换","x":-840,"y":-172,"branch":"AB"},{"id":"a3","label":"动量转移率","x":-840,"y":-57,"branch":"AB"},{"id":"a4","label":"衰减后的一阶矩","x":-569,"y":57,"branch":"AB"},{"id":"a5","label":"关光初值与剩余电子首碰","x":-569,"y":172,"branch":"AB"},{"id":"a6","label":"氢气热浴","x":-840,"y":172,"branch":"AB"},{"id":"p0","label":"TS · 余辉质子标量温度","x":298,"y":0,"branch":"TS"},{"id":"p1","label":"反冲能群的三向中心矩","x":569,"y":-57,"branch":"TS"},{"id":"p2","label":"鞘入口的正速束","x":569,"y":57,"branch":"TS"},{"id":"p3","label":"单次飞行的动量与能量变化","x":840,"y":57,"branch":"TS"},{"id":"p4","label":"慢下来的束在格内权重较大","x":1112,"y":57,"branch":"TS"}],"edges":[["root","a0"],["a0","a1"],["a1","a2"],["a1","a3"],["a0","a4"],["a0","a5"],["a5","a6"],["root","p0"],["p0","p1"],["p0","p2"],["p2","p3"],["p3","p4"]]}</script>
+   <section class="l01-map-frame" data-model="both">
+   <div class="l01-map-bar"><strong><span lang="zh-CN">公式推导</span><span lang="en">Formula derivation</span></strong>
+   <select aria-label="Show model"><option value="both">AB + TS</option><option>AB</option><option>TS</option></select>
+   <button class="l01-center" type="button"><span lang="zh-CN">回到起点</span><span lang="en">Start</span></button>
+   <button class="l01-to-result" type="button"><span lang="zh-CN">最终公式 ↓</span><span lang="en">Results ↓</span></button>
+   <button type="button" class="l01-zoom-out" aria-label="Zoom out">−</button><output>100%</output><button type="button" class="l01-zoom-in" aria-label="Zoom in">+</button>
+   <button class="l01-fullscreen" type="button"><span lang="zh-CN">全屏</span><span lang="en">Fullscreen</span></button></div>
+   <p class="l01-map-hint"><span lang="zh-CN">点击步骤展开演算。拖动平移，滚轮缩放。</span><span lang="en">Click a step to open its derivation. Drag to pan or use the wheel to zoom.</span></p>
+   <div class="l01-map-viewport" role="region" tabindex="0" aria-label="Scrollable derivation"><div class="l01-map-surface">
+   <div class="l01-start-chain">
+   <details class="l01-step" open>
+   <summary><span class="l01-role"><span lang="zh-CN">起点</span><span lang="en">Starting equation</span></span><span class="l01-node-title"><span lang="zh-CN">从三个方向的热运动定义温度</span><span lang="en">Define temperature from three velocity variances</span></span></summary>
+   <div class="l01-body"><span class="l01-equation">T_j=\frac{m_j}{3e}\sum_{d=x,y,z}\!\left(\langle v_d^2\rangle_j-\langle v_d\rangle_j^2\right),\quad n_j&gt;0</span><p><span lang="zh-CN">对同种粒子在同一位置的速度分布作数密度加权平均。每个方向分别扣除平均漂移，三个方向的方差相加，再除以三个自由度并换算成伏特。这里使用热电压 kBT/e。</span><span lang="en">Average with number weights for one species at one location. Subtract each directional drift, sum the three variances and divide by three degrees of freedom. The result is a thermal voltage kBT/e in volts.</span></p><div class="l01-paper"><span lang="zh-CN">论文依据</span><span lang="en">Manuscript</span> <a href="../formulas.html#l01-eq-momentstart">(17)</a></div></div>
+   </details>
+   </div>
+   <div class="l01-paths">
+   <div class="l01-path" data-model="AB"><span class="l01-path-name">AB · <span lang="zh-CN">解析基线</span><span lang="en">Analytical baseline</span></span>
+   <details class="l01-step">
+   <summary><span class="l01-role">AB</span><span class="l01-node-title"><span lang="zh-CN">衰减反冲动量并补入热浴方差</span><span lang="en">Relax recoil momentum toward the gas bath</span></span></summary>
+   <div class="l01-body"><span class="l01-equation">g_k=e^{-\gamma_k\tau},\quad q_k=\tfrac23 E_{0,k}g_k^2+T_g^{(V)}(1-g_k^2)</span><p><span lang="zh-CN">对出生能量 E₀（数值单位 eV）的第 k 组，固定出生阻力 γₖ，定向速度余 gₖ，能量余 gₖ²。用气体热电压 Tg^(V)=kBTg/e 补齐随机部分，qₖ 为该群每粒子未扣漂移的热矩。</span><span lang="en">For a group born with energy E₀ in eV, hold drag γₖ at its birth value. Directed speed retains fraction gₖ and energy fraction gₖ². Supply the missing variance from the neutral thermal voltage Tg^(V)=kBTg/e. qₖ is its uncentered per-particle thermal moment.</span></p><div class="l01-paper"><span lang="zh-CN">论文依据</span><span lang="en">Manuscript</span> <a href="../formulas.html#l01-eq-momentstart">(17)</a></div><div class="l01-algebra"><span lang="zh-CN">展开原始演算</span><span lang="en">Algebra notes (Chinese)</span> <a href="#orig-a1"><span lang="zh-CN">每个速度组的能量弛豫</span><span lang="en">Energy relaxation by velocity group</span></a> <a href="#orig-a3"><span lang="zh-CN">动量转移率</span><span lang="en">Momentum-transfer rate</span></a> <a href="#orig-a6"><span lang="zh-CN">氢气热浴</span><span lang="en">Hydrogen thermal bath</span></a></div></div>
+   </details>
+   <details class="l01-step">
+   <summary><span class="l01-role">AB</span><span class="l01-node-title"><span lang="zh-CN">用存活与空间输运加权各能群</span><span lang="en">Weight the local surviving energy groups</span></span></summary>
+   <div class="l01-body"><span class="l01-equation">K_r=\sum_k w_k q_k,\quad\mathbf J_r=\sum_k w_k g_k\mathbf v_{0,k},\quad n_p=\sum_k w_k+n_s</span><p><span lang="zh-CN">权重 wₖ 是该位置仍为质子的反冲密度，含式（25）的生存概率和空间传播。nₛ 指慢质子密度，来自关光库存与剩余首碰源；赋予其气体热浴和零定向均速。</span><span lang="en">Each wₖ is local surviving recoil-proton density after transport and the charge-exchange survival of Eq. (25). Slow density nₛ comes from switch-off inventory and residual collisions. Assign it the gas thermal variance and zero directed mean for this diagnostic.</span></p><div class="l01-paper"><span lang="zh-CN">论文依据</span><span lang="en">Manuscript</span> <a href="../formulas.html#l01-eq-cxtags">(25)</a></div><div class="l01-algebra"><span lang="zh-CN">展开原始演算</span><span lang="en">Algebra notes (Chinese)</span> <a href="#orig-a2"><span lang="zh-CN">空间传播与电荷交换</span><span lang="en">Spatial transport and charge exchange</span></a> <a href="#orig-a4"><span lang="zh-CN">衰减后的一阶矩</span><span lang="en">First moment after relaxation</span></a> <a href="#orig-a5"><span lang="zh-CN">关光初值与剩余电子首碰</span><span lang="en">Initial state and residual first impacts</span></a></div></div>
+   </details>
+   </div>
+   <div class="l01-path" data-model="TS"><span class="l01-path-name">TS · <span lang="zh-CN">轨迹修正半解析模型</span><span lang="en">Trajectory-corrected model</span></span>
+   <details class="l01-step">
+   <summary><span class="l01-role">TS</span><span class="l01-node-title"><span lang="zh-CN">求体区存活能群的中心矩</span><span lang="en">Form the central moment of surviving bulk cohorts</span></span></summary>
+   <div class="l01-body"><span class="l01-equation">T_{\rm out}=\frac{m_p}{3e}(\langle |\mathbf v|^2\rangle_{\rm out}-|\langle\mathbf v\rangle_{\rm out}|^2),\qquad G=\int\nu_m\,dt</span><p><span lang="zh-CN">散射使有向速度余 exp(−G)，超出热浴部分的能量余 exp(−2αG)，α=mₚ/(mₚ+mH₂)。传播后去掉已撞壁的群，再合并慢源和存活反冲组的三向矩。</span><span lang="en">Scattering reduces directed speed by exp(−G) and excess energy above the bath by exp(−2αG), with α=mₚ/(mₚ+mH₂). Remove wall hits after transport and combine all three directional moments of slow and surviving recoil groups.</span></p><div class="l01-paper"><span lang="zh-CN">论文依据</span><span lang="en">Manuscript</span> <a href="../formulas.html#l01-eq-momentstart">(17)</a></div><div class="l01-algebra"><span lang="zh-CN">展开原始演算</span><span lang="en">Algebra notes (Chinese)</span> <a href="#orig-p1"><span lang="zh-CN">反冲能群的三向中心矩</span><span lang="en">Central moments of recoil energy groups</span></a></div></div>
+   </details>
+   <details class="l01-step">
+   <summary><span class="l01-role">TS</span><span class="l01-node-title"><span lang="zh-CN">在可抵达的位置构造入壁束</span><span lang="en">Construct an incoming beam where ions have had time to arrive</span></span></summary>
+   <div class="l01-body"><span class="l01-equation">dF=n_b wP(w)\,dw,\quad n_*=\int dF/v,\quad u_*=-\frac{\int dF}{n_*}</span><p><span lang="zh-CN">在鞘入口用均值和法向方差给定正速分布 P(w) 的对数正态近似。按参考势降和碰撞更新到局地速率 v&gt;0；每束驻留时间正比于 1/v。因此通量元素 dF 除以 v 给局地数密度，平均速度指向壁。</span><span lang="en">At the sheath entrance fit a positive lognormal speed distribution P(w) to its mean and normal variance. Propagate the beam through the reference potential drop and collisions to local inward speed magnitude v. Residence time scales as 1/v, so each flux element contributes dF/v to density and negative normal drift.</span></p><div class="l01-algebra"><span lang="zh-CN">展开原始演算</span><span lang="en">Algebra notes (Chinese)</span> <a href="#orig-p2"><span lang="zh-CN">鞘入口的正速束</span><span lang="en">Positive-velocity beam at sheath entry</span></a> <a href="#orig-p3"><span lang="zh-CN">单次飞行的动量与能量变化</span><span lang="en">Momentum and energy per flight</span></a> <a href="#orig-p4"><span lang="zh-CN">慢下来的束在格内权重较大</span><span lang="en">Residence weighting of slower beams</span></a></div></div>
+   </details>
+   <details class="l01-step">
+   <summary><span class="l01-role">TS</span><span class="l01-node-title"><span lang="zh-CN">用驻留权重求鞘内束的温度</span><span lang="en">Compute the residence-weighted beam temperature</span></span></summary>
+   <div class="l01-body"><span class="l01-equation">T_{\rm hit}=\frac1{3n_*}\int\left[h-b+\frac{m_p}{e}(v+u_*)^2\right]\frac{dF}{v},\quad b=m_pv^2/e</span><p><span lang="zh-CN">h 是单束总速率平方的非中心矩乘 mₚ/e；h−b 是束内随机部分。入壁束有法向均速 −v，故与整体均速的偏差平方为 (v+u*)²。用局地驻留密度平均，即保留束内与束间的热运动。</span><span lang="en">Here h is the squared-speed moment times mₚ/e and h−b its within-beam random part. Each beam has directed normal speed −v, so the squared departure from the mixture drift is (v+u*)². Weight by residence density to retain both within- and between-beam variance.</span></p><div class="l01-paper"><span lang="zh-CN">论文依据</span><span lang="en">Manuscript</span> <a href="../formulas.html#l01-eq-momentstart">(17)</a></div><div class="l01-algebra"><span lang="zh-CN">展开原始演算</span><span lang="en">Algebra notes (Chinese)</span> <a href="#orig-p3"><span lang="zh-CN">单次飞行的动量与能量变化</span><span lang="en">Momentum and energy per flight</span></a> <a href="#orig-p4"><span lang="zh-CN">慢下来的束在格内权重较大</span><span lang="en">Residence weighting of slower beams</span></a></div></div>
+   </details>
+   </div>
+   </div>
+   <div class="l01-results"><strong><span lang="zh-CN">结果与论文对应</span><span lang="en">Results and manuscript correspondence</span></strong>
+   <div class="l01-end" data-model="AB">
+   <details>
+   <summary><span class="l01-role"><span lang="zh-CN">AB · 派生诊断</span><span lang="en">AB · Derived diagnostic</span></span><span class="l01-node-title"><span lang="zh-CN">扣除全体质子的漂移热矩</span><span lang="en">Subtract the drift energy of the combined proton population</span></span><span class="l01-equation">T_p^{\rm AB}=\frac{K_r+n_s T_g^{(V)}}{n_p}-\frac{m_p}{3e}\left|\frac{\mathbf J_r}{n_p}\right|^2,\qquad n_p&gt;0</span></summary>
+   <div class="l01-body"><p><span lang="zh-CN">先把群内与群间能量矩相加，再扣去全体共同的三向平均速度平方。该式是按论文式（17）的动能矩和式（25）的存活率构成的补充诊断，论文未将其列为带号温度结果式。</span><span lang="en">Sum all uncentered group energy moments first; subtract the squared vector drift of the combined population. This supplementary diagnostic uses the energy moment in Eq. (17) and survival in Eq. (25). The manuscript does not number a proton-temperature result.</span></p><div class="l01-algebra"><span lang="zh-CN">展开原始演算</span><span lang="en">Algebra notes (Chinese)</span> <a href="#orig-a1"><span lang="zh-CN">每个速度组的能量弛豫</span><span lang="en">Energy relaxation by velocity group</span></a> <a href="#orig-a4"><span lang="zh-CN">衰减后的一阶矩</span><span lang="en">First moment after relaxation</span></a></div></div>
+   </details>
+   <div class="l01-paper"><span lang="zh-CN">论文依据</span><span lang="en">Manuscript</span> <a href="../formulas.html#l01-eq-momentstart">(17)</a> <a href="../formulas.html#l01-eq-cxtags">(25)</a><a class="l01-compare-link" href="#l01-off-p-temperature-comparison"><span lang="zh-CN">查看互动图 ↓</span><span lang="en">Compare with PIC ↓</span></a></div>
+   </div>
+   <div class="l01-end" data-model="TS">
+   <details>
+   <summary><span class="l01-role"><span lang="zh-CN">TS · 派生诊断</span><span lang="en">TS · Derived diagnostic</span></span><span class="l01-node-title"><span lang="zh-CN">按飞行时间选择质子温度诊断</span><span lang="en">Select the proton temperature diagnostic by transit time</span></span><span class="l01-equation">T_p^{\rm TS}=\begin{cases}T_{\rm hit},&amp;\tau&gt;\tau_i,\ z\le z_b,\ u_b&lt;0,\ t_{\rm flight}&lt;\tau,\\ T_{\rm out},&amp;\text{otherwise}.\end{cases}</span></summary>
+   <div class="l01-body"><p><span lang="zh-CN">负鞘已发展、处在匹配层内、入口净流朝壁且飞行可及时抵达时，采用入壁束驻留温度。其他位置和时刻用体区中心矩。此为补充诊断，没有论文中的独立带号结果，也未以最终反馈轨道重算三维热矩。</span><span lang="en">Use the residence-weighted branch inside the developed sheath when the entrance flow is inward and its estimated flight time is shorter than the afterglow age. Else use the bulk central moment. This separate diagnostic has no numbered manuscript result; its thermal moment is not recomputed from the final feedback trajectories.</span></p><div class="l01-algebra"><span lang="zh-CN">展开原始演算</span><span lang="en">Algebra notes (Chinese)</span> <a href="#orig-p1"><span lang="zh-CN">反冲能群的三向中心矩</span><span lang="en">Central moments of recoil energy groups</span></a> <a href="#orig-p2"><span lang="zh-CN">鞘入口的正速束</span><span lang="en">Positive-velocity beam at sheath entry</span></a> <a href="#orig-p4"><span lang="zh-CN">慢下来的束在格内权重较大</span><span lang="en">Residence weighting of slower beams</span></a></div></div>
+   </details>
+   <div class="l01-paper"><span lang="zh-CN">论文依据</span><span lang="en">Manuscript</span> <a href="../formulas.html#l01-eq-momentstart">(17)</a><a class="l01-compare-link" href="#l01-off-p-temperature-comparison"><span lang="zh-CN">查看互动图 ↓</span><span lang="en">Compare with PIC ↓</span></a></div>
+   </div>
+   </div></div></div></section>
    <script defer src="../../../../_static/L_Physics_Models/L01_EUV_mask_plasma_1Dz/derivations/map-reader.js"></script>
+
+.. _l01-off-p-temperature-comparison:
+
+.. rubric:: PIC comparison · PIC 互动对比
+
+.. raw:: html
+
+   <link rel="stylesheet" href="../../../../_static/L_Physics_Models/L01_EUV_mask_plasma_1Dz/explorer.css">
+   <div id="l01-explorer" data-fields="THp" data-stage="off" data-window="full" data-time-ns="300" data-atlas="../formulas.html" data-diagnostics="../diagnostics.html"></div>
+   <script defer src="../../../../_static/L_Physics_Models/L01_EUV_mask_plasma_1Dz/explorer.js"></script>
 
 .. _l01-off-p-temperature-temp:
 
@@ -128,3 +193,4 @@ Explore the original branches · 展开原导图
 
 .. Contributor: OpenAI Codex 2026-12-01 09:07 +0800
 .. Contributor: OpenAI Codex 2026-12-01 13:58 +0800
+.. Contributor: OpenAI Codex 2026-12-01 20:21 +0800

@@ -37,9 +37,70 @@ Illuminated electron velocity and net flux · 开光阶段电子法向速度
 .. raw:: html
 
    <link rel="stylesheet" href="../../../../_static/L_Physics_Models/L01_EUV_mask_plasma_1Dz/derivations/map-reader.css">
-   <div class="l01-map-frame"><div class="l01-map-bar"><strong><span lang="zh-CN">AB 与 TS 推导思维导图</span><span lang="en">AB and TS derivation map</span></strong><button type="button" class="l01-zoom-out" aria-label="Zoom out">−</button><button type="button" class="l01-center"><span lang="zh-CN">回到起点</span><span lang="en">Center</span></button><button type="button" class="l01-zoom-in" aria-label="Zoom in">+</button></div><div class="l01-map-viewport" tabindex="0"><svg role="group" aria-label="AB and TS derivation branches"></svg></div><div class="l01-node-content"></div><a class="l01-read-formula"><span lang="zh-CN">完整节点</span><span lang="en">Original Chinese notes</span></a></div>
-   <script type="application/json" class="l01-map-data">{"note":"两者都取 uₑ=Γₑ/nₑ。TS 先计算气相自由飞行，鞘建立后计入出射、入射热电子和气相净流；成熟反鞘外的电流按有限金属宽度向两侧闭合。","nodes":[{"id":"root","label":"电子法向速度","x":0,"y":0,"branch":"TS"},{"id":"a0","label":"AB · 开光时电子的法向速度","x":-298,"y":0,"branch":"AB"},{"id":"a1","label":"最初的单向发射","x":-569,"y":-172,"branch":"AB"},{"id":"a2","label":"两个响应时间","x":-840,"y":-172,"branch":"AB"},{"id":"a3","label":"反鞘形成与准稳段","x":-569,"y":-57,"branch":"AB"},{"id":"a4","label":"准稳反鞘中的增量","x":-840,"y":-57,"branch":"AB"},{"id":"a5","label":"随离子取值的背景流","x":-569,"y":115,"branch":"AB"},{"id":"a6","label":"哪些出生轨道能够抵达","x":-840,"y":57,"branch":"AB"},{"id":"a7","label":"10 ns 时的速度反向","x":-840,"y":172,"branch":"AB"},{"id":"p0","label":"TS · 电子的有符号法向速度","x":298,"y":0,"branch":"TS"},{"id":"p1","label":"自由飞行与反鞘建立","x":569,"y":-115,"branch":"TS"},{"id":"p2","label":"鞘建立后的双向通量","x":569,"y":0,"branch":"TS"},{"id":"p3","label":"两个幅值如何确定","x":840,"y":0,"branch":"TS"},{"id":"p4","label":"成熟反鞘外的横向回流","x":569,"y":115,"branch":"TS"},{"id":"p5","label":"开关分支时延续已有通量","x":840,"y":115,"branch":"TS"}],"edges":[["root","a0"],["a0","a1"],["a1","a2"],["a0","a3"],["a3","a4"],["a0","a5"],["a5","a6"],["a5","a7"],["root","p0"],["p0","p1"],["p0","p2"],["p2","p3"],["p0","p4"],["p4","p5"]]}</script>
+   <section class="l01-map-frame" data-model="both">
+   <div class="l01-map-bar"><strong><span lang="zh-CN">公式推导</span><span lang="en">Formula derivation</span></strong>
+   <select aria-label="Show model"><option value="both">AB + TS</option><option>AB</option><option>TS</option></select>
+   <button class="l01-center" type="button"><span lang="zh-CN">回到起点</span><span lang="en">Start</span></button>
+   <button class="l01-to-result" type="button"><span lang="zh-CN">最终公式 ↓</span><span lang="en">Results ↓</span></button>
+   <button type="button" class="l01-zoom-out" aria-label="Zoom out">−</button><output>100%</output><button type="button" class="l01-zoom-in" aria-label="Zoom in">+</button>
+   <button class="l01-fullscreen" type="button"><span lang="zh-CN">全屏</span><span lang="en">Fullscreen</span></button></div>
+   <p class="l01-map-hint"><span lang="zh-CN">点击步骤展开演算。拖动平移，滚轮缩放。</span><span lang="en">Click a step to open its derivation. Drag to pan or use the wheel to zoom.</span></p>
+   <div class="l01-map-viewport" role="region" tabindex="0" aria-label="Scrollable derivation"><div class="l01-map-surface">
+   <div class="l01-start-chain">
+   <details class="l01-step" open>
+   <summary><span class="l01-role"><span lang="zh-CN">起点</span><span lang="en">Starting equation</span></span><span class="l01-node-title"><span lang="zh-CN">由粒子矩定义通量和速度</span><span lang="en">Define signed flux and drift from particle moments</span></span></summary>
+   <div class="l01-body"><span class="l01-equation">\Gamma_e=\int v_zf_e\,d^3v,\quad n_e=\int f_e\,d^3v,\quad u_e=\Gamma_e/n_e</span><p><span lang="zh-CN">+z 指向气体。速度为有号数通量除以同一点电子密度，仅在 nₑ&gt;0 定义；电子电流密度为 −eΓₑ。</span><span lang="en">The positive direction points into the gas. Divide local signed number flux by local electron density only for nₑ&gt;0. Electron current density equals −eΓₑ.</span></p><div class="l01-paper"><span lang="zh-CN">论文依据</span><span lang="en">Manuscript</span> <a href="../formulas.html#l01-eq-momentstart">(17)</a></div><div class="l01-algebra"><span lang="zh-CN">展开原始演算</span><span lang="en">Algebra notes (Chinese)</span> <a href="#orig-a0"><span lang="zh-CN">AB · 开光时电子的法向速度</span><span lang="en">AB · Illuminated electron velocity</span></a> <a href="#orig-p0"><span lang="zh-CN">TS · 电子的有符号法向速度</span><span lang="en">TS · Signed normal electron velocity</span></a></div></div>
+   </details>
+   </div>
+   <div class="l01-paths">
+   <div class="l01-path" data-model="AB"><span class="l01-path-name">AB · <span lang="zh-CN">解析基线</span><span lang="en">Analytical baseline</span></span>
+   <details class="l01-step">
+   <summary><span class="l01-role">AB</span><span class="l01-node-title"><span lang="zh-CN">仅计能够抵达的出射电子</span><span lang="en">Count the reachable emission tail</span></span></summary>
+   <div class="l01-body"><span class="l01-equation">\eta=\frac{z}{\sqrt2v_Tt},\qquad n_{\rm ff}=n_w^+\operatorname{erfc}\eta,\quad \Gamma_{\rm ff}=\Gamma_0 e^{-\eta^2}</span><p><span lang="zh-CN">忽略初始电场偏转时，抵达 z 的电子必须有 v_z&gt;z/t。对高斯尾部分别以 1 和 v_z 积分，得到数密度和有号数通量。</span><span lang="en">During field-free transit an emitted electron must have v_z&gt;z/t to reach z. Integrate the Gaussian tail with weights 1 and v_z to obtain density and signed number flux.</span></p><div class="l01-paper"><span lang="zh-CN">论文依据</span><span lang="en">Manuscript</span> <a href="../formulas.html#l01-eq-early">(5∗)</a></div><div class="l01-algebra"><span lang="zh-CN">展开原始演算</span><span lang="en">Algebra notes (Chinese)</span> <a href="#orig-a1"><span lang="zh-CN">最初的单向发射</span><span lang="en">Initial one-way emission</span></a></div></div>
+   </details>
+   <details class="l01-step">
+   <summary><span class="l01-role">AB</span><span class="l01-node-title"><span lang="zh-CN">随气相离子取背景流</span><span lang="en">Use the ion-background flux</span></span></summary>
+   <div class="l01-body"><span class="l01-equation">\Gamma_{i,\rm bg}=\Gamma_p^{\rm AB}+\Gamma_2^{\rm AB}+\Gamma_3^{\rm AB}</span><p><span lang="zh-CN">对三类离子求直生净通量并相加。在形成期以弹道密度和准稳增量的大小判定壁射净流；成熟后将壁射净流近似为零。</span><span lang="en">Sum the signed birth-recoil fluxes of all three ions. During formation use the ballistic and stationary density candidates to choose the wall flux. The mature branch takes the net wall contribution to vanish.</span></p><div class="l01-paper"><span lang="zh-CN">论文依据</span><span lang="en">Manuscript</span> <a href="../formulas.html#l01-eq-birthkernel">(2)</a> <a href="../formulas.html#l01-eq-onions">(3∗)</a> <a href="../formulas.html#l01-eq-early">(5∗)</a> <a href="../formulas.html#l01-eq-ondensity">(7∗)</a></div><div class="l01-algebra"><span lang="zh-CN">展开原始演算</span><span lang="en">Algebra notes (Chinese)</span> <a href="#orig-a3"><span lang="zh-CN">反鞘形成与准稳段</span><span lang="en">Formation and mature inverse sheath</span></a> <a href="#orig-a5"><span lang="zh-CN">随离子取值的背景流</span><span lang="en">Background flux tied to ions</span></a></div></div>
+   </details>
+   </div>
+   <div class="l01-path" data-model="TS"><span class="l01-path-name">TS · <span lang="zh-CN">轨迹修正半解析模型</span><span lang="en">Trajectory-corrected model</span></span>
+   <details class="l01-step">
+   <summary><span class="l01-role">TS</span><span class="l01-node-title"><span lang="zh-CN">分别累加出射与入射通量</span><span lang="en">Count both directions of electron flight</span></span></summary>
+   <div class="l01-body"><span class="l01-equation">\Gamma_{\rm ff}^{\rm TS}=\Gamma_{g,0}+\Gamma_{\rm ff},\qquad \Gamma_m=\Gamma_g+F_+K_2-F_-K_1</span><p><span lang="zh-CN">初期将未碰撞气相通量与壁射尾部相加。成鞘后，轨道核 K₁、K₂ 计入飞行时间、碰撞和光斑重叠；两个热库幅度由全金属电流和参考高度密度确定。</span><span lang="en">Initially add uncollided gas flux and the emitted tail. After formation the orbit kernels K₁ and K₂ include flight time, collisions and aperture overlap. Whole-metal current and reference density determine the two amplitudes.</span></p><div class="l01-paper"><span lang="zh-CN">论文依据</span><span lang="en">Manuscript</span> <a href="../formulas.html#l01-eq-early">(5∗)</a></div><div class="l01-algebra"><span lang="zh-CN">展开原始演算</span><span lang="en">Algebra notes (Chinese)</span> <a href="#orig-p1"><span lang="zh-CN">自由飞行与反鞘建立</span><span lang="en">Free flight and sheath formation</span></a> <a href="#orig-p2"><span lang="zh-CN">鞘建立后的双向通量</span><span lang="en">Bidirectional flux after onset</span></a> <a href="#orig-p3"><span lang="zh-CN">两个幅值如何确定</span><span lang="en">Determining both amplitudes</span></a></div></div>
+   </details>
+   <details class="l01-step">
+   <summary><span class="l01-role">TS</span><span class="l01-node-title"><span lang="zh-CN">让外区电流在横向闭合</span><span lang="en">Close outer-region current across the metal</span></span></summary>
+   <div class="l01-body"><span class="l01-equation">P_h(x)=\frac{h}{\pi(h^2+x^2)},\quad h=(z-z_e)_+,\quad\int_Mg_J(x)\,dx=0</span><p><span lang="zh-CN">两次热速横穿金属后，将鞘缘的电子超额数通量 g_J 向外延拓。全金属净超额为零，中央窗 C 的平均仍可非零。h=0 取边界极限。</span><span lang="en">After two thermal metal crossings, continue the edge excess flux g_J outward. Its whole-metal integral vanishes while its central-strip average can remain finite. Take the boundary limit at h=0.</span></p><div class="l01-paper"><span lang="zh-CN">论文依据</span><span lang="en">Manuscript</span> <a href="../formulas.html#l01-eq-return">(20∗)</a></div><div class="l01-algebra"><span lang="zh-CN">展开原始演算</span><span lang="en">Algebra notes (Chinese)</span> <a href="#orig-p4"><span lang="zh-CN">成熟反鞘外的横向回流</span><span lang="en">Transverse return outside the sheath</span></a></div></div>
+   </details>
+   </div>
+   </div>
+   <div class="l01-results"><strong><span lang="zh-CN">结果与论文对应</span><span lang="en">Results and manuscript correspondence</span></strong>
+   <div class="l01-end" data-model="AB">
+   <details>
+   <summary><span class="l01-role"><span lang="zh-CN">AB · 最终表达式</span><span lang="en">AB · Final expression</span></span><span class="l01-node-title"><span lang="zh-CN">分阶段求电子漂移</span><span lang="en">Evaluate the stage-dependent electron drift</span></span><span class="l01-equation">\begin{gathered}u_e^{\rm AB}=(\Gamma_{i,\rm bg}+\Gamma_w)/n_e^{\rm AB},\\\Gamma_w=\begin{cases}\Gamma_{\rm ff}&amp;t\le t_{\rm ff},\\ \Gamma_{\rm ff}\mathbf1_{n_{\rm ff}&lt;N_bG_1}&amp;t_{\rm ff}&lt;t&lt;t_c,\\0&amp;t\ge t_c.\end{cases}\end{gathered}</span></summary>
+   <div class="l01-body"><p><span lang="zh-CN">取对应阶段的电子密度作分母。式 (5) 给出早期通量，式 (7) 及邻文给出成熟段密度与背景流；中间的指示函数是形成期的补充闭合。</span><span lang="en">Divide by the density for the same stage. Eq. (5) gives the early flux and Eq. (7) with its accompanying text supplies the mature density and background flux. The middle switch is the supplementary formation closure.</span></p><div class="l01-algebra"><span lang="zh-CN">展开原始演算</span><span lang="en">Algebra notes (Chinese)</span> <a href="#orig-a0"><span lang="zh-CN">AB · 开光时电子的法向速度</span><span lang="en">AB · Illuminated electron velocity</span></a> <a href="#orig-a3"><span lang="zh-CN">反鞘形成与准稳段</span><span lang="en">Formation and mature inverse sheath</span></a> <a href="#orig-a4"><span lang="zh-CN">准稳反鞘中的增量</span><span lang="en">Quasi-steady density increment</span></a></div></div>
+   </details>
+   <div class="l01-paper"><span lang="zh-CN">论文依据</span><span lang="en">Manuscript</span> <a href="../formulas.html#l01-eq-early">(5∗)</a> <a href="../formulas.html#l01-eq-ondensity">(7∗)</a><a class="l01-compare-link" href="#l01-on-e-velocity-comparison"><span lang="zh-CN">查看互动图 ↓</span><span lang="en">Compare with PIC ↓</span></a></div>
+   </div>
+   <div class="l01-end" data-model="TS">
+   <details>
+   <summary><span class="l01-role"><span lang="zh-CN">TS · 最终表达式</span><span lang="en">TS · Final expression</span></span><span class="l01-node-title"><span lang="zh-CN">得到成熟段通量与漂移</span><span lang="en">Obtain the mature flux and drift</span></span><span class="l01-equation">\begin{aligned}\Gamma_e^{\rm TS}&amp;=\Gamma_{i,\rm bg}+\langle P_h*g_J\rangle_C+\delta\Gamma_q,\\u_e^{\rm TS}&amp;=\Gamma_e^{\rm TS}/n_e^{\rm TS}.\end{aligned}</span></summary>
+   <div class="l01-body"><p><span lang="zh-CN">卷积沿金属宽度进行。式 (20) 的 δΓ_q 将切换前的通量差连续带入并按方向松弛率衰减；成熟段用独立密度闭合作分母。自由飞行用上一步给出的早期通量；过渡期归档速度沿用 AB，成鞘后先用 Γ_m。</span><span lang="en">Convolve along the metal width. In Eq. (20) δΓ_q carries the flux mismatch across the switch and relaxes at the directional relaxation rate. Divide the mature flux by the independently closed density. Use the free-flight flux initially, the archived AB velocity during transition, and Γ_m after formation until lateral closure activates.</span></p><div class="l01-algebra"><span lang="zh-CN">展开原始演算</span><span lang="en">Algebra notes (Chinese)</span> <a href="#orig-p0"><span lang="zh-CN">TS · 电子的有符号法向速度</span><span lang="en">TS · Signed normal electron velocity</span></a> <a href="#orig-p5"><span lang="zh-CN">开关分支时延续已有通量</span><span lang="en">Preserving current across branches</span></a></div></div>
+   </details>
+   <div class="l01-paper"><span lang="zh-CN">论文依据</span><span lang="en">Manuscript</span> <a href="../formulas.html#l01-eq-ondensity">(7∗)</a> <a href="../formulas.html#l01-eq-return">(20∗)</a><a class="l01-compare-link" href="#l01-on-e-velocity-comparison"><span lang="zh-CN">查看互动图 ↓</span><span lang="en">Compare with PIC ↓</span></a></div>
+   </div>
+   </div></div></div></section>
    <script defer src="../../../../_static/L_Physics_Models/L01_EUV_mask_plasma_1Dz/derivations/map-reader.js"></script>
+
+.. _l01-on-e-velocity-comparison:
+
+.. rubric:: PIC comparison · PIC 互动对比
+
+.. raw:: html
+
+   <link rel="stylesheet" href="../../../../_static/L_Physics_Models/L01_EUV_mask_plasma_1Dz/explorer.css">
+   <div id="l01-explorer" data-fields="ue,Ge" data-stage="on" data-window="full" data-time-ns="100" data-atlas="../formulas.html" data-diagnostics="../diagnostics.html"></div>
+   <script defer src="../../../../_static/L_Physics_Models/L01_EUV_mask_plasma_1Dz/explorer.js"></script>
 
 .. _l01-on-e-velocity-mom:
 
@@ -153,3 +214,4 @@ Explore the original branches · 展开原导图
 .. Contributor: OpenAI Codex 2026-12-01 09:07 +0800
 .. Contributor: OpenAI Codex 2026-12-01 11:29 +0800
 .. Contributor: OpenAI Codex 2026-12-01 13:58 +0800
+.. Contributor: OpenAI Codex 2026-12-01 20:21 +0800

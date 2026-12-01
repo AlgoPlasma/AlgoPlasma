@@ -37,9 +37,66 @@ Electron density in the mature inverse sheath · 准稳反鞘电子密度
 .. raw:: html
 
    <link rel="stylesheet" href="../../../../_static/L_Physics_Models/L01_EUV_mask_plasma_1Dz/derivations/map-reader.css">
-   <div class="l01-map-frame"><div class="l01-map-bar"><strong><span lang="zh-CN">AB 与 TS 推导思维导图</span><span lang="en">AB and TS derivation map</span></strong><button type="button" class="l01-zoom-out" aria-label="Zoom out">−</button><button type="button" class="l01-center"><span lang="zh-CN">回到起点</span><span lang="en">Center</span></button><button type="button" class="l01-zoom-in" aria-label="Zoom in">+</button></div><div class="l01-map-viewport" tabindex="0"><svg role="group" aria-label="AB and TS derivation branches"></svg></div><div class="l01-node-content"></div><a class="l01-read-formula"><span lang="zh-CN">完整节点</span><span lang="en">Original Chinese notes</span></a></div>
-   <script type="application/json" class="l01-map-data">{"note":"鞘刚建立至横跨金属两次所需的约 48.18 ns，已有快照中两条密度曲线相同。以后满足横向稳态条件的近壁格纳入出射和入射两支热电子。","nodes":[{"id":"root","label":"电子密度","x":0,"y":0,"branch":"TS"},{"id":"a0","label":"AB · 准稳反鞘中的电子密度","x":-298,"y":0,"branch":"AB"},{"id":"a1","label":"局地气相背景","x":-569,"y":-229,"branch":"AB"},{"id":"a2","label":"两类电离贡献","x":-840,"y":-229,"branch":"AB"},{"id":"a3","label":"出生速度与可达时间","x":-1112,"y":-344,"branch":"AB"},{"id":"a4","label":"局地光电离率","x":-1112,"y":-229,"branch":"AB"},{"id":"a5","label":"首碰产生的离子","x":-1112,"y":-115,"branch":"AB"},{"id":"a6","label":"壁射电子的密度增量","x":-569,"y":0,"branch":"AB"},{"id":"a7","label":"出射与折返两群","x":-840,"y":0,"branch":"AB"},{"id":"a8","label":"轨道能量与速度分布","x":-1112,"y":0,"branch":"AB"},{"id":"a9","label":"壁面发射边界","x":-1383,"y":0,"branch":"AB"},{"id":"a10","label":"入射到掩膜的光子","x":-1654,"y":0,"branch":"AB"},{"id":"a11","label":"高度如何决定电势","x":-569,"y":172,"branch":"AB"},{"id":"a12","label":"泊松方程的一次积分","x":-840,"y":115,"branch":"AB"},{"id":"a13","label":"净电荷产生电场","x":-1112,"y":115,"branch":"AB"},{"id":"a14","label":"鞘缘密度匹配","x":-840,"y":229,"branch":"AB"},{"id":"a15","label":"何时使用准稳分支","x":-569,"y":344,"branch":"AB"},{"id":"p0","label":"TS · 准稳反鞘中的密度","x":298,"y":0,"branch":"TS"},{"id":"p1","label":"出射与入射两支","x":569,"y":-115,"branch":"TS"},{"id":"p2","label":"由整块金属确定比例","x":840,"y":-115,"branch":"TS"},{"id":"p3","label":"用新密度重建反鞘势","x":569,"y":0,"branch":"TS"},{"id":"p4","label":"两次横穿与位移电流判据","x":569,"y":115,"branch":"TS"}],"edges":[["root","a0"],["a0","a1"],["a1","a2"],["a2","a3"],["a2","a4"],["a2","a5"],["a0","a6"],["a6","a7"],["a7","a8"],["a8","a9"],["a9","a10"],["a0","a11"],["a11","a12"],["a12","a13"],["a11","a14"],["a0","a15"],["root","p0"],["p0","p1"],["p1","p2"],["p0","p3"],["p0","p4"]]}</script>
+   <section class="l01-map-frame" data-model="both">
+   <div class="l01-map-bar"><strong><span lang="zh-CN">公式推导</span><span lang="en">Formula derivation</span></strong>
+   <select aria-label="Show model"><option value="both">AB + TS</option><option>AB</option><option>TS</option></select>
+   <button class="l01-center" type="button"><span lang="zh-CN">回到起点</span><span lang="en">Start</span></button>
+   <button class="l01-to-result" type="button"><span lang="zh-CN">最终公式 ↓</span><span lang="en">Results ↓</span></button>
+   <button type="button" class="l01-zoom-out" aria-label="Zoom out">−</button><output>100%</output><button type="button" class="l01-zoom-in" aria-label="Zoom in">+</button>
+   <button class="l01-fullscreen" type="button"><span lang="zh-CN">全屏</span><span lang="en">Fullscreen</span></button></div>
+   <p class="l01-map-hint"><span lang="zh-CN">点击步骤展开演算。拖动平移，滚轮缩放。</span><span lang="en">Click a step to open its derivation. Drag to pan or use the wheel to zoom.</span></p>
+   <div class="l01-map-viewport" role="region" tabindex="0" aria-label="Scrollable derivation"><div class="l01-map-surface">
+   <div class="l01-start-chain">
+   <details class="l01-step" open>
+   <summary><span class="l01-role"><span lang="zh-CN">起点</span><span lang="en">Starting equation</span></span><span class="l01-node-title"><span lang="zh-CN">识别出射与折返速度区间</span><span lang="en">Integrate outgoing and returning velocities</span></span></summary>
+   <div class="l01-body"><span class="l01-equation">y=(\phi-\phi_b)/V_s,\quad G_f(y)=e^y[1+(2f-1)\operatorname{erf}\sqrt y]-1</span><p><span lang="zh-CN">准稳轨道守恒法向能量。折返群仅占 |v_z|&lt;v_T√(2y)，其麦氏积分产生 erf√y。以鞘缘向外比例 f 合成两群并减去背景，得到超额密度 N_bG_f。</span><span lang="en">Steady orbits conserve normal energy. The returning interval |v_z|&lt;v_T√(2y) gives erf√y after Maxwellian integration. Combine edge populations with outward fraction f and subtract the background to obtain excess density N_bG_f.</span></p><div class="l01-paper"><span lang="zh-CN">论文依据</span><span lang="en">Manuscript</span> <a href="../formulas.html#l01-eq-inv">(6)</a></div><div class="l01-algebra"><span lang="zh-CN">展开原始演算</span><span lang="en">Algebra notes (Chinese)</span> <a href="#orig-a7"><span lang="zh-CN">出射与折返两群</span><span lang="en">Outgoing and returning populations</span></a> <a href="#orig-a8"><span lang="zh-CN">轨道能量与速度分布</span><span lang="en">Orbit energy and velocity distribution</span></a> <a href="#orig-p1"><span lang="zh-CN">出射与入射两支</span><span lang="en">Outgoing and incoming branches</span></a></div></div>
+   </details>
+   </div>
+   <div class="l01-paths">
+   <div class="l01-path" data-model="AB"><span class="l01-path-name">AB · <span lang="zh-CN">解析基线</span><span lang="en">Analytical baseline</span></span>
+   <details class="l01-step">
+   <summary><span class="l01-role">AB</span><span class="l01-node-title"><span lang="zh-CN">用泊松一次积分求势</span><span lang="en">Invert the Poisson first integral</span></span></summary>
+   <div class="l01-body"><span class="l01-equation">\begin{gathered}H_f(y)=\int_0^y G_f(s)ds,\quad B_f=\ln[n_w^+/(fN_b)],\\z=\sqrt{\frac{\epsilon_0V_s}{2eN_b}}\int_{y_f(z)}^{B_f}\frac{ds}{\sqrt{H_f(s)}}.\end{gathered}</span><p><span lang="zh-CN">将泊松方程乘以 y 的空间导数，用鞘缘零电场定积分常数。壁面匹配给出 B_f；反演单调积分得到 y_f，到鞘缘后延拓为零。N_b 取 10 mm 处背景。</span><span lang="en">Multiply Poisson’s equation by the spatial slope and use zero edge field to fix the integration constant. The wall value is B_f. Invert the distance integral for y_f and continue it by zero outside. N_b is the background at 10 mm.</span></p><div class="l01-paper"><span lang="zh-CN">论文依据</span><span lang="en">Manuscript</span> <a href="../formulas.html#l01-eq-inv">(6)</a></div><div class="l01-algebra"><span lang="zh-CN">展开原始演算</span><span lang="en">Algebra notes (Chinese)</span> <a href="#orig-a11"><span lang="zh-CN">高度如何决定电势</span><span lang="en">Potential as a function of height</span></a> <a href="#orig-a12"><span lang="zh-CN">泊松方程的一次积分</span><span lang="en">First integral of Poisson&#x27;s equation</span></a> <a href="#orig-a14"><span lang="zh-CN">鞘缘密度匹配</span><span lang="en">Density matching at the sheath edge</span></a></div></div>
+   </details>
+   </div>
+   <div class="l01-path" data-model="TS"><span class="l01-path-name">TS · <span lang="zh-CN">轨迹修正半解析模型</span><span lang="en">Trajectory-corrected model</span></span>
+   <details class="l01-step">
+   <summary><span class="l01-role">TS</span><span class="l01-node-title"><span lang="zh-CN">用整块金属的浮置条件求比例</span><span lang="en">Find the edge fraction from the whole metal</span></span></summary>
+   <div class="l01-body"><span class="l01-equation">\begin{gathered}p=\frac{kg}{1+kg},\quad 0=\int_M g(2p-1-\beta_i)dx,\\ f_C=\frac{\int_C gp\,dx}{\int_Cg\,dx}.\end{gathered}</span><p><span lang="zh-CN">用横向高斯照度 g 和归一离子壁通量 βᵢ 在整段金属 M 上求幅值 k，再在中央观察窗 C 上按照度加权，得到其向外比例 f_C。</span><span lang="en">Solve for amplitude k over the entire metal M using Gaussian illumination g and normalized ion wall flux βᵢ. Average p over the central strip C with optical weighting to find its outward fraction f_C.</span></p><div class="l01-paper"><span lang="zh-CN">论文依据</span><span lang="en">Manuscript</span> <a href="../formulas.html#l01-eq-floatwindow">(19)</a></div><div class="l01-algebra"><span lang="zh-CN">展开原始演算</span><span lang="en">Algebra notes (Chinese)</span> <a href="#orig-p2"><span lang="zh-CN">由整块金属确定比例</span><span lang="en">Amplitude from the whole conductor</span></a> <a href="#orig-p4"><span lang="zh-CN">两次横穿与位移电流判据</span><span lang="en">Two transits and displacement current</span></a></div></div>
+   </details>
+   <details class="l01-step">
+   <summary><span class="l01-role">TS</span><span class="l01-node-title"><span lang="zh-CN">用泊松一次积分求势</span><span lang="en">Invert the Poisson first integral</span></span></summary>
+   <div class="l01-body"><span class="l01-equation">\begin{gathered}H_f(y)=\int_0^y G_f(s)ds,\quad B_f=\ln[n_w^+/(fN_b)],\\z=\sqrt{\frac{\epsilon_0V_s}{2eN_b}}\int_{y_f(z)}^{B_f}\frac{ds}{\sqrt{H_f(s)}}.\end{gathered}</span><p><span lang="zh-CN">将泊松方程乘以 y 的空间导数，用鞘缘零电场定积分常数。壁面匹配给出 B_f；反演单调积分得到 y_f，到鞘缘后延拓为零。N_b 取 10 mm 处背景。</span><span lang="en">Multiply Poisson’s equation by the spatial slope and use zero edge field to fix the integration constant. The wall value is B_f. Invert the distance integral for y_f and continue it by zero outside. N_b is the background at 10 mm.</span></p><div class="l01-paper"><span lang="zh-CN">论文依据</span><span lang="en">Manuscript</span> <a href="../formulas.html#l01-eq-inv">(6)</a></div><div class="l01-algebra"><span lang="zh-CN">展开原始演算</span><span lang="en">Algebra notes (Chinese)</span> <a href="#orig-p3"><span lang="zh-CN">用新密度重建反鞘势</span><span lang="en">Reconstructing the inverse-sheath potential</span></a></div></div>
+   </details>
+   </div>
+   </div>
+   <div class="l01-results"><strong><span lang="zh-CN">结果与论文对应</span><span lang="en">Results and manuscript correspondence</span></strong>
+   <div class="l01-end" data-model="AB">
+   <details>
+   <summary><span class="l01-role"><span lang="zh-CN">AB · 最终表达式</span><span lang="en">AB · Final expression</span></span><span class="l01-node-title"><span lang="zh-CN">取单一出射库的电子密度</span><span lang="en">Evaluate the single-reservoir density</span></span><span class="l01-equation">n_e^{\rm AB}=N_0+N_bG_1(y_1),\qquad N_0=n_i^{\rm AB}</span></summary>
+   <div class="l01-body"><p><span lang="zh-CN">令 f=1，先反演式 (6) 得到 y₁，再将超额密度加到局地气相背景。鞘缘外 y₁=0，式 (7) 连续返回 N₀。</span><span lang="en">Set f=1, invert Eq. (6) for y₁ and add its excess to the local gas background. Beyond the edge y₁=0 and Eq. (7) returns continuously to N₀.</span></p><div class="l01-algebra"><span lang="zh-CN">展开原始演算</span><span lang="en">Algebra notes (Chinese)</span> <a href="#orig-a0"><span lang="zh-CN">AB · 准稳反鞘中的电子密度</span><span lang="en">AB · Quasi-steady inverse sheath</span></a> <a href="#orig-a6"><span lang="zh-CN">壁射电子的密度增量</span><span lang="en">Wall-electron density increment</span></a></div></div>
+   </details>
+   <div class="l01-paper"><span lang="zh-CN">论文依据</span><span lang="en">Manuscript</span> <a href="../formulas.html#l01-eq-inv">(6)</a> <a href="../formulas.html#l01-eq-ondensity">(7∗)</a><a class="l01-compare-link" href="#l01-inverse-electrons-comparison"><span lang="zh-CN">查看互动图 ↓</span><span lang="en">Compare with PIC ↓</span></a></div>
+   </div>
+   <div class="l01-end" data-model="TS">
+   <details>
+   <summary><span class="l01-role"><span lang="zh-CN">TS · 最终表达式</span><span lang="en">TS · Final expression</span></span><span class="l01-node-title"><span lang="zh-CN">以中央窗的双库比例求密度</span><span lang="en">Use the central-strip two-reservoir fraction</span></span><span class="l01-equation">n_e^{\rm TS}=N_0+N_bG_{f_C}(y_{f_C})</span></summary>
+   <div class="l01-body"><p><span lang="zh-CN">用 f_C 再反演式 (6)，代入式 (7)。要求经过两次热速横穿金属、位移与粒子电流比小于 0.1，且 B_f&gt;0、f_C&gt;1/2。未满足局地条件时沿用 AB；这里 N₀ 取 AB 离子背景。</span><span lang="en">Reinvert Eq. (6) with f_C and substitute into Eq. (7). Require two thermal metal crossings, displacement-to-particle current ratio below 0.1, B_f&gt;0 and f_C&gt;1/2. Use AB where the local criterion fails. N₀ is the AB ion background.</span></p><div class="l01-algebra"><span lang="zh-CN">展开原始演算</span><span lang="en">Algebra notes (Chinese)</span> <a href="#orig-p0"><span lang="zh-CN">TS · 准稳反鞘中的密度</span><span lang="en">TS · Quasi-steady sheath density</span></a> <a href="#orig-p4"><span lang="zh-CN">两次横穿与位移电流判据</span><span lang="en">Two transits and displacement current</span></a></div></div>
+   </details>
+   <div class="l01-paper"><span lang="zh-CN">论文依据</span><span lang="en">Manuscript</span> <a href="../formulas.html#l01-eq-inv">(6)</a> <a href="../formulas.html#l01-eq-ondensity">(7∗)</a> <a href="../formulas.html#l01-eq-floatwindow">(19)</a><a class="l01-compare-link" href="#l01-inverse-electrons-comparison"><span lang="zh-CN">查看互动图 ↓</span><span lang="en">Compare with PIC ↓</span></a></div>
+   </div>
+   </div></div></div></section>
    <script defer src="../../../../_static/L_Physics_Models/L01_EUV_mask_plasma_1Dz/derivations/map-reader.js"></script>
+
+.. _l01-inverse-electrons-comparison:
+
+.. rubric:: PIC comparison · PIC 互动对比
+
+.. raw:: html
+
+   <link rel="stylesheet" href="../../../../_static/L_Physics_Models/L01_EUV_mask_plasma_1Dz/explorer.css">
+   <div id="l01-explorer" data-fields="ne" data-stage="mature" data-window="mask" data-time-ns="100" data-atlas="../formulas.html" data-diagnostics="../diagnostics.html"></div>
+   <script defer src="../../../../_static/L_Physics_Models/L01_EUV_mask_plasma_1Dz/explorer.js"></script>
 
 .. _l01-inverse-electrons-mom:
 
@@ -161,3 +218,4 @@ Explore the original branches · 展开原导图
 .. Contributor: OpenAI Codex 2026-12-01 09:07 +0800
 .. Contributor: OpenAI Codex 2026-12-01 11:29 +0800
 .. Contributor: OpenAI Codex 2026-12-01 13:58 +0800
+.. Contributor: OpenAI Codex 2026-12-01 20:21 +0800

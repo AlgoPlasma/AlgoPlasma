@@ -37,9 +37,71 @@ Molecular-ion temperature after switch-off · 关光余辉分子离子标量温�
 .. raw:: html
 
    <link rel="stylesheet" href="../../../../_static/L_Physics_Models/L01_EUV_mask_plasma_1Dz/derivations/map-reader.css">
-   <div class="l01-map-frame"><div class="l01-map-bar"><strong><span lang="zh-CN">AB 与 TS 推导思维导图</span><span lang="en">AB and TS derivation map</span></strong><button type="button" class="l01-zoom-out" aria-label="Zoom out">−</button><button type="button" class="l01-center"><span lang="zh-CN">回到起点</span><span lang="en">Center</span></button><button type="button" class="l01-zoom-in" aria-label="Zoom in">+</button></div><div class="l01-map-viewport" tabindex="0"><svg role="group" aria-label="AB and TS derivation branches"></svg></div><div class="l01-node-content"></div><a class="l01-read-formula"><span lang="zh-CN">完整节点</span><span lang="en">Original Chinese notes</span></a></div>
-   <script type="application/json" class="l01-map-data">{"note":"AB、TS 均无正式标量温度曲线。余辉反馈只传递分子离子库存与一阶法向矩；初始的法向二阶矩不能给出当前的三维热能。","nodes":[{"id":"root","label":"分子离子标量温度","x":0,"y":0,"branch":"TS"},{"id":"a0","label":"AB · 温度矩条件","x":-298,"y":0,"branch":"AB"},{"id":"a1","label":"标量温度所需的三个方向","x":-569,"y":0,"branch":"AB"},{"id":"p0","label":"TS · 两种分子离子的标量温度","x":298,"y":0,"branch":"TS"},{"id":"p1","label":"每一方向扣去漂移","x":569,"y":-57,"branch":"TS"},{"id":"p2","label":"PIC 的标量温度","x":840,"y":-57,"branch":"TS"},{"id":"p3","label":"TS 已保存的离子矩","x":569,"y":57,"branch":"TS"}],"edges":[["root","a0"],["a0","a1"],["root","p0"],["p0","p1"],["p1","p2"],["p0","p3"]]}</script>
+   <section class="l01-map-frame" data-model="both">
+   <div class="l01-map-bar"><strong><span lang="zh-CN">公式推导</span><span lang="en">Formula derivation</span></strong>
+   <select aria-label="Show model"><option value="both">AB + TS</option><option>AB</option><option>TS</option></select>
+   <button class="l01-center" type="button"><span lang="zh-CN">回到起点</span><span lang="en">Start</span></button>
+   <button class="l01-to-result" type="button"><span lang="zh-CN">最终公式 ↓</span><span lang="en">Results ↓</span></button>
+   <button type="button" class="l01-zoom-out" aria-label="Zoom out">−</button><output>100%</output><button type="button" class="l01-zoom-in" aria-label="Zoom in">+</button>
+   <button class="l01-fullscreen" type="button"><span lang="zh-CN">全屏</span><span lang="en">Fullscreen</span></button></div>
+   <p class="l01-map-hint"><span lang="zh-CN">点击步骤展开演算。拖动平移，滚轮缩放。</span><span lang="en">Click a step to open its derivation. Drag to pan or use the wheel to zoom.</span></p>
+   <div class="l01-map-viewport" role="region" tabindex="0" aria-label="Scrollable derivation"><div class="l01-map-surface">
+   <div class="l01-start-chain">
+   <details class="l01-step" open>
+   <summary><span class="l01-role"><span lang="zh-CN">起点</span><span lang="en">Starting equation</span></span><span class="l01-node-title"><span lang="zh-CN">从三个方向的热运动定义温度</span><span lang="en">Define temperature from three velocity variances</span></span></summary>
+   <div class="l01-body"><span class="l01-equation">T_j=\frac{m_j}{3e}\sum_{d=x,y,z}\!\left(\langle v_d^2\rangle_j-\langle v_d\rangle_j^2\right),\quad n_j&gt;0</span><p><span lang="zh-CN">对同种粒子在同一位置的速度分布作数密度加权平均。每个方向分别扣除平均漂移，三个方向的方差相加，再除以三个自由度并换算成伏特。这里使用热电压 kBT/e。</span><span lang="en">Average with number weights for one species at one location. Subtract each directional drift, sum the three variances and divide by three degrees of freedom. The result is a thermal voltage kBT/e in volts.</span></p><div class="l01-paper"><span lang="zh-CN">论文依据</span><span lang="en">Manuscript</span> <a href="../formulas.html#l01-eq-momentstart">(17)</a></div><div class="l01-algebra"><span lang="zh-CN">展开原始演算</span><span lang="en">Algebra notes (Chinese)</span> <a href="#orig-p1"><span lang="zh-CN">每一方向扣去漂移</span><span lang="en">Drift subtraction in each direction</span></a> <a href="#orig-p2"><span lang="zh-CN">PIC 的标量温度</span><span lang="en">PIC scalar temperature</span></a></div></div>
+   </details>
+   </div>
+   <div class="l01-paths">
+   <div class="l01-path" data-model="AB"><span class="l01-path-name">AB · <span lang="zh-CN">解析基线</span><span lang="en">Analytical baseline</span></span>
+   <details class="l01-step">
+   <summary><span class="l01-role">AB</span><span class="l01-node-title"><span lang="zh-CN">检查输运模型求得的矩</span><span lang="en">Identify the moments supplied by transport</span></span></summary>
+   <div class="l01-body"><span class="l01-equation">\mathbf m_j^{\rm AB}=(n_j,\Gamma_j),\qquad u_{z,j}=\Gamma_j/n_j,\quad j=2,3</span><p><span lang="zh-CN">基线传播库存与定向流，得到的两个量只够确定数密度与平均法向速度。求均速所需一阶矩不等于求热运动所需的中心二阶矩。</span><span lang="en">The baseline propagates number and signed flux. Their ratio gives mean normal velocity. These two observables cannot recover the centered second moments needed for thermal motion.</span></p><div class="l01-paper"><span lang="zh-CN">论文依据</span><span lang="en">Manuscript</span> <a href="../formulas.html#l01-eq-aball">(11∗)</a></div><div class="l01-algebra"><span lang="zh-CN">展开原始演算</span><span lang="en">Algebra notes (Chinese)</span> <a href="#orig-a1"><span lang="zh-CN">标量温度所需的三个方向</span><span lang="en">Three velocity components</span></a></div></div>
+   </details>
+   <details class="l01-step">
+   <summary><span class="l01-role">AB</span><span class="l01-node-title"><span lang="zh-CN">区分法向温度与三维标量温度</span><span lang="en">Distinguish a normal temperature from the three-dimensional scalar</span></span></summary>
+   <div class="l01-body"><span class="l01-equation">T_{zz,j}=\frac{m_j}{e}(\langle v_z^2\rangle-u_{z,j}^2),\qquad T_j=\tfrac13(T_{xx,j}+T_{yy,j}+T_{zz,j})</span><p><span lang="zh-CN">一个法向二阶矩仅给上式的最后一个加数。保持相同的法向分布并增加横向速度方差，数密度、法向通量和法向温度都保持原值，标量温度却改变。</span><span lang="en">A normal second moment supplies only the last summand. Holding the normal distribution fixed while increasing transverse variance leaves density, normal flux and normal temperature unchanged but changes the scalar temperature.</span></p><div class="l01-paper"><span lang="zh-CN">论文依据</span><span lang="en">Manuscript</span> <a href="../formulas.html#l01-eq-momentstart">(17)</a></div><div class="l01-algebra"><span lang="zh-CN">展开原始演算</span><span lang="en">Algebra notes (Chinese)</span> <a href="#orig-a1"><span lang="zh-CN">标量温度所需的三个方向</span><span lang="en">Three velocity components</span></a></div></div>
+   </details>
+   </div>
+   <div class="l01-path" data-model="TS"><span class="l01-path-name">TS · <span lang="zh-CN">轨迹修正半解析模型</span><span lang="en">Trajectory-corrected model</span></span>
+   <details class="l01-step">
+   <summary><span class="l01-role">TS</span><span class="l01-node-title"><span lang="zh-CN">合并零阶矩和一阶矩</span><span lang="en">Combine the zeroth and first moments</span></span></summary>
+   <div class="l01-body"><span class="l01-equation">\mathbf m_j=(n_j,\Gamma_j),\quad\mathbf m_j^{\rm TS}=\omega_j\mathbf m_{j,\rm ref}+\alpha_j(1-\omega_j)\mathbf m_{j,\rm kin}</span><p><span lang="zh-CN">对密度与通量使用相同的补给权重和柱归一化，保持两者对应于同一混合群。物理格输入反馈场；与 PIC 对比时，两个矩分别进行相同的格心投影。</span><span lang="en">Use the same replenishment and column-normalization factors for number and flux so both describe the same mixture. Physical-cell inventories enter the field solve. When comparing to PIC, project each moment to the same sampling cells.</span></p><div class="l01-paper"><span lang="zh-CN">论文依据</span><span lang="en">Manuscript</span> <a href="../formulas.html#l01-eq-ionmix">(15∗)</a> <a href="../formulas.html#l01-eq-turnover">(27)</a></div><div class="l01-algebra"><span lang="zh-CN">展开原始演算</span><span lang="en">Algebra notes (Chinese)</span> <a href="#orig-p3"><span lang="zh-CN">TS 已保存的离子矩</span><span lang="en">Ion moments available in TS</span></a></div></div>
+   </details>
+   <details class="l01-step">
+   <summary><span class="l01-role">TS</span><span class="l01-node-title"><span lang="zh-CN">区分法向温度与三维标量温度</span><span lang="en">Distinguish a normal temperature from the three-dimensional scalar</span></span></summary>
+   <div class="l01-body"><span class="l01-equation">T_{zz,j}=\frac{m_j}{e}(\langle v_z^2\rangle-u_{z,j}^2),\qquad T_j=\tfrac13(T_{xx,j}+T_{yy,j}+T_{zz,j})</span><p><span lang="zh-CN">一个法向二阶矩仅给上式的最后一个加数。保持相同的法向分布并增加横向速度方差，数密度、法向通量和法向温度都保持原值，标量温度却改变。</span><span lang="en">A normal second moment supplies only the last summand. Holding the normal distribution fixed while increasing transverse variance leaves density, normal flux and normal temperature unchanged but changes the scalar temperature.</span></p><div class="l01-paper"><span lang="zh-CN">论文依据</span><span lang="en">Manuscript</span> <a href="../formulas.html#l01-eq-momentstart">(17)</a></div><div class="l01-algebra"><span lang="zh-CN">展开原始演算</span><span lang="en">Algebra notes (Chinese)</span> <a href="#orig-p1"><span lang="zh-CN">每一方向扣去漂移</span><span lang="en">Drift subtraction in each direction</span></a> <a href="#orig-p2"><span lang="zh-CN">PIC 的标量温度</span><span lang="en">PIC scalar temperature</span></a> <a href="#orig-p3"><span lang="zh-CN">TS 已保存的离子矩</span><span lang="en">Ion moments available in TS</span></a></div></div>
+   </details>
+   </div>
+   </div>
+   <div class="l01-results"><strong><span lang="zh-CN">结果与论文对应</span><span lang="en">Results and manuscript correspondence</span></strong>
+   <div class="l01-end" data-model="AB">
+   <details>
+   <summary><span class="l01-role"><span lang="zh-CN">AB · 标量温度的闭合限制</span><span lang="en">AB · Scalar-temperature closure limit</span></span><span class="l01-node-title"><span lang="zh-CN">终点：两种分子离子的标量热电压缺少闭合</span><span lang="en">Endpoint: the molecular scalar temperatures are unclosed</span></span><span class="l01-equation">T_j=\frac{m_j}{3e}\big[\operatorname{Var}_j(v_x)+\operatorname{Var}_j(v_y)+\operatorname{Var}_j(v_z)\big],\qquad j=2,3</span></summary>
+   <div class="l01-body"><p><span lang="zh-CN">式（17）的热矩定义确定了需要的量。AB 的余辉输运式（11）仅给密度与通量，两项横向速度方差没有给定；公共输运系数所用的气体热电压不能当作分子温度结果。本式是定义，标量输出缺失。</span><span lang="en">The energy moment in Eq. (17) identifies what is needed. AB transport in Eq. (11) delivers density and flux but lacks transverse velocity variances. The gas thermal voltage used for transport supplies no molecular temperature prediction. The displayed equation is a definition; the scalar output is missing.</span></p><div class="l01-algebra"><span lang="zh-CN">展开原始演算</span><span lang="en">Algebra notes (Chinese)</span> <a href="#orig-a1"><span lang="zh-CN">标量温度所需的三个方向</span><span lang="en">Three velocity components</span></a></div></div>
+   </details>
+   <div class="l01-paper"><span lang="zh-CN">论文依据</span><span lang="en">Manuscript</span> <a href="../formulas.html#l01-eq-aball">(11∗)</a> <a href="../formulas.html#l01-eq-momentstart">(17)</a><a class="l01-compare-link" href="#l01-off-m-temperature-comparison"><span lang="zh-CN">查看互动图 ↓</span><span lang="en">Compare with PIC ↓</span></a></div>
+   </div>
+   <div class="l01-end" data-model="TS">
+   <details>
+   <summary><span class="l01-role"><span lang="zh-CN">TS · 标量温度的闭合限制</span><span lang="en">TS · Scalar-temperature closure limit</span></span><span class="l01-node-title"><span lang="zh-CN">终点：两种分子离子的标量热电压缺少闭合</span><span lang="en">Endpoint: the molecular scalar temperatures are unclosed</span></span><span class="l01-equation">T_j=\frac{m_j}{3e}\big[\operatorname{Var}_j(v_x)+\operatorname{Var}_j(v_y)+\operatorname{Var}_j(v_z)\big],\qquad j=2,3</span></summary>
+   <div class="l01-body"><p><span lang="zh-CN">式（15）仅对密度与一阶流作补给匹配。关光时的法向二阶矩不足以计算后续横向方差。因此该式是三维热矩的定义，论文没有两种分子离子的 TS 标量温度解。</span><span lang="en">Eq. (15) matches only density and normal flux. A switch-off normal second moment cannot determine the subsequent transverse variances. The displayed equation defines the scalar moment; the paper has no TS scalar-temperature solution for either molecular ion.</span></p><div class="l01-algebra"><span lang="zh-CN">展开原始演算</span><span lang="en">Algebra notes (Chinese)</span> <a href="#orig-p3"><span lang="zh-CN">TS 已保存的离子矩</span><span lang="en">Ion moments available in TS</span></a></div></div>
+   </details>
+   <div class="l01-paper"><span lang="zh-CN">论文依据</span><span lang="en">Manuscript</span> <a href="../formulas.html#l01-eq-ionmix">(15∗)</a> <a href="../formulas.html#l01-eq-momentstart">(17)</a><a class="l01-compare-link" href="#l01-off-m-temperature-comparison"><span lang="zh-CN">查看互动图 ↓</span><span lang="en">Compare with PIC ↓</span></a></div>
+   </div>
+   </div></div></div></section>
    <script defer src="../../../../_static/L_Physics_Models/L01_EUV_mask_plasma_1Dz/derivations/map-reader.js"></script>
+
+.. _l01-off-m-temperature-comparison:
+
+.. rubric:: PIC comparison · PIC 互动对比
+
+.. raw:: html
+
+   <link rel="stylesheet" href="../../../../_static/L_Physics_Models/L01_EUV_mask_plasma_1Dz/explorer.css">
+   <script defer src="../../../../_static/L_Physics_Models/L01_EUV_mask_plasma_1Dz/derivations/topic-pic.js"></script>
+   <div id="l01-explorer" data-fields="TH2,TH3" data-stage="off" data-window="full" data-time-ns="300" data-atlas="../formulas.html" data-diagnostics="../diagnostics.html"></div>
+   <script defer src="../../../../_static/L_Physics_Models/L01_EUV_mask_plasma_1Dz/explorer.js"></script>
 
 .. _l01-off-m-temperature-edge:
 
@@ -147,3 +209,4 @@ Explore the original branches · 展开原导图
 .. Contributor: OpenAI Codex 2026-12-01 09:07 +0800
 .. Contributor: OpenAI Codex 2026-12-01 11:29 +0800
 .. Contributor: OpenAI Codex 2026-12-01 13:58 +0800
+.. Contributor: OpenAI Codex 2026-12-01 20:21 +0800

@@ -37,9 +37,82 @@ Illuminated molecular-ion velocities and fluxes · 开光阶段分子离子法�
 .. raw:: html
 
    <link rel="stylesheet" href="../../../../_static/L_Physics_Models/L01_EUV_mask_plasma_1Dz/derivations/map-reader.css">
-   <div class="l01-map-frame"><div class="l01-map-bar"><strong><span lang="zh-CN">AB 与 TS 推导思维导图</span><span lang="en">AB and TS derivation map</span></strong><button type="button" class="l01-zoom-out" aria-label="Zoom out">−</button><button type="button" class="l01-center"><span lang="zh-CN">回到起点</span><span lang="en">Center</span></button><button type="button" class="l01-zoom-in" aria-label="Zoom in">+</button></div><div class="l01-map-viewport" tabindex="0"><svg role="group" aria-label="AB and TS derivation branches"></svg></div><div class="l01-node-content"></div><a class="l01-read-formula"><span lang="zh-CN">完整节点</span><span lang="en">Original Chinese notes</span></a></div>
-   <script type="application/json" class="l01-map-data">{"note":"两者都取净通量除以密度。TS 对连续出生的离子积分时变反鞘轨道，先分别沉积存活离子的数目与动量。","nodes":[{"id":"root","label":"分子离子法向速度","x":0,"y":0,"branch":"TS"},{"id":"a0","label":"AB · 开光时两种分子离子的法向速度","x":-298,"y":0,"branch":"AB"},{"id":"a1","label":"直接光生群的通量","x":-569,"y":-115,"branch":"AB"},{"id":"a2","label":"哪些出生轨道能够抵达","x":-840,"y":-172,"branch":"AB"},{"id":"a3","label":"受照氢气中的出生率","x":-840,"y":-57,"branch":"AB"},{"id":"a4","label":"由 H₂⁺ 转化成 H₃⁺","x":-569,"y":57,"branch":"AB"},{"id":"a5","label":"带入直接与首碰分量","x":-840,"y":57,"branch":"AB"},{"id":"a6","label":"速度的方向和零密度极限","x":-569,"y":172,"branch":"AB"},{"id":"p0","label":"TS · 分子离子法向速度","x":298,"y":0,"branch":"TS"},{"id":"p1","label":"离子从出生点飞到哪里","x":569,"y":-57,"branch":"TS"},{"id":"p2","label":"从壁射电子得到开光反鞘场","x":840,"y":-115,"branch":"TS"},{"id":"p3","label":"同一批存活离子的格心数目和通量","x":840,"y":0,"branch":"TS"},{"id":"p4","label":"光解离、分子光电离与电子首碰","x":569,"y":115,"branch":"TS"},{"id":"p5","label":"H₂⁺ 转为 H₃⁺ 时的速度","x":840,"y":115,"branch":"TS"}],"edges":[["root","a0"],["a0","a1"],["a1","a2"],["a1","a3"],["a0","a4"],["a4","a5"],["a0","a6"],["root","p0"],["p0","p1"],["p1","p2"],["p1","p3"],["p0","p4"],["p4","p5"]]}</script>
+   <section class="l01-map-frame" data-model="both">
+   <div class="l01-map-bar"><strong><span lang="zh-CN">公式推导</span><span lang="en">Formula derivation</span></strong>
+   <select aria-label="Show model"><option value="both">AB + TS</option><option>AB</option><option>TS</option></select>
+   <button class="l01-center" type="button"><span lang="zh-CN">回到起点</span><span lang="en">Start</span></button>
+   <button class="l01-to-result" type="button"><span lang="zh-CN">最终公式 ↓</span><span lang="en">Results ↓</span></button>
+   <button type="button" class="l01-zoom-out" aria-label="Zoom out">−</button><output>100%</output><button type="button" class="l01-zoom-in" aria-label="Zoom in">+</button>
+   <button class="l01-fullscreen" type="button"><span lang="zh-CN">全屏</span><span lang="en">Fullscreen</span></button></div>
+   <p class="l01-map-hint"><span lang="zh-CN">点击步骤展开演算。拖动平移，滚轮缩放。</span><span lang="en">Click a step to open its derivation. Drag to pan or use the wheel to zoom.</span></p>
+   <div class="l01-map-viewport" role="region" tabindex="0" aria-label="Scrollable derivation"><div class="l01-map-surface">
+   <div class="l01-start-chain">
+   <details class="l01-step" open>
+   <summary><span class="l01-role"><span lang="zh-CN">起点</span><span lang="en">Starting equation</span></span><span class="l01-node-title"><span lang="zh-CN">从光通量求出生率</span><span lang="en">Convert photon flux to birth rate</span></span></summary>
+   <div class="l01-body"><span class="l01-equation">Q=n_gF_w(e^{\kappa z}+Re^{-\kappa z}),\quad q_k=Y_k\sigma_k Q</span><p><span lang="zh-CN">初始离子数为零。入射与反射光子通量之和乘中性气体密度、事件截面与目标离子产额。双质子通道每次产生两个质子。</span><span lang="en">Start with no ions. Multiply the summed incident and reflected photon flux by neutral density, event cross section and ion yield. Double dissociation produces two protons per event.</span></p><div class="l01-paper"><span lang="zh-CN">论文依据</span><span lang="en">Manuscript</span> <a href="../formulas.html#l01-eq-source">(1)</a></div><div class="l01-algebra"><span lang="zh-CN">展开原始演算</span><span lang="en">Algebra notes (Chinese)</span> <a href="#orig-a3"><span lang="zh-CN">受照氢气中的出生率</span><span lang="en">Birth rate in illuminated hydrogen</span></a> <a href="#orig-p4"><span lang="zh-CN">光解离、分子光电离与电子首碰</span><span lang="en">Dissociation, ionization and first impacts</span></a></div></div>
+   </details>
+   </div>
+   <div class="l01-paths">
+   <div class="l01-path" data-model="AB"><span class="l01-path-name">AB · <span lang="zh-CN">解析基线</span><span lang="en">Analytical baseline</span></span>
+   <details class="l01-step">
+   <summary><span class="l01-role">AB</span><span class="l01-node-title"><span lang="zh-CN">确定可达年龄</span><span lang="en">Limit the age by source edges</span></span></summary>
+   <div class="l01-body"><span class="l01-equation">a_*=\begin{cases}\min(t,z/w)&amp;w&gt;0\\ \min(t,(S-z)/|w|)&amp;w&lt;0\\t&amp;w=0\end{cases}</span><p><span lang="zh-CN">沿匀速轨道回溯。出生高度 z−wa 须在 (0,S) 内，飞行年龄不能超过开光以来的时间 t。光学薄时沿短轨道取当地 Q。</span><span lang="en">Trace each constant-speed orbit backward. Its origin z−wa must lie in (0,S) and the age cannot exceed the elapsed time. Evaluate the optically thin optical source locally along short orbits.</span></p><div class="l01-paper"><span lang="zh-CN">论文依据</span><span lang="en">Manuscript</span> <a href="../formulas.html#l01-eq-birthkernel">(2)</a> <a href="../formulas.html#l01-eq-twobeam">(18)</a></div><div class="l01-algebra"><span lang="zh-CN">展开原始演算</span><span lang="en">Algebra notes (Chinese)</span> <a href="#orig-a2"><span lang="zh-CN">哪些出生轨道能够抵达</span><span lang="en">Accessible birth trajectories</span></a></div></div>
+   </details>
+   <details class="l01-step">
+   <summary><span class="l01-role">AB</span><span class="l01-node-title"><span lang="zh-CN">按速度和存活概率加权</span><span lang="en">Weight by birth velocity and survival</span></span></summary>
+   <div class="l01-body"><span class="l01-equation">W_\lambda(a)=\int_0^ae^{-\lambda s}ds,\quad (D_k^\lambda,M_k^\lambda)=\langle(1,w)W_\lambda(a_*)\rangle_k</span><p><span lang="zh-CN">对允许年龄积分，再按通道 k 的反冲谱平均。D 累计数目，M 保留速度正负号以计算净通量。无损失时 W₀=a。</span><span lang="en">Integrate over the allowed ages and average over channel k’s recoil spectrum. D counts survivors, and M retains the sign of normal velocity for net flux. For zero loss W₀=a.</span></p><div class="l01-paper"><span lang="zh-CN">论文依据</span><span lang="en">Manuscript</span> <a href="../formulas.html#l01-eq-birthkernel">(2)</a></div><div class="l01-algebra"><span lang="zh-CN">展开原始演算</span><span lang="en">Algebra notes (Chinese)</span> <a href="#orig-a1"><span lang="zh-CN">直接光生群的通量</span><span lang="en">Flux of direct photoions</span></a></div></div>
+   </details>
+   <details class="l01-step">
+   <summary><span class="l01-role">AB</span><span class="l01-node-title"><span lang="zh-CN">加入首碰慢离子</span><span lang="en">Add slow ions born at first impact</span></span></summary>
+   <div class="l01-body"><span class="l01-equation">J_\lambda=\int_0^t K(z,s)W_\lambda(t-s)\,ds</span><p><span lang="zh-CN">K 是保留可达方向后的光电子首碰年龄概率密度。碰撞后只剩 t−s 累计次生离子，乘对应分支比 b。AB 取慢源定向通量为零。</span><span lang="en">K is the first-collision age density restricted to accessible electron directions. The secondary ion has time t−s to accumulate. Multiply by the appropriate branching fraction b. AB gives the slow source zero directed flux.</span></p><div class="l01-paper"><span lang="zh-CN">论文依据</span><span lang="en">Manuscript</span> <a href="../formulas.html#l01-eq-birthkernel">(2)</a></div><div class="l01-algebra"><span lang="zh-CN">展开原始演算</span><span lang="en">Algebra notes (Chinese)</span> <a href="#orig-a5"><span lang="zh-CN">带入直接与首碰分量</span><span lang="en">Combining direct and impact sources</span></a></div></div>
+   </details>
+   <details class="l01-step">
+   <summary><span class="l01-role">AB</span><span class="l01-node-title"><span lang="zh-CN">按转化概率分配库存</span><span lang="en">Partition the molecular inventory</span></span></summary>
+   <div class="l01-body"><span class="l01-equation">P_2=e^{-\nu a},\quad P_3=1-e^{-\nu a},\quad \nu=n_g\langle\sigma_{23}v_{\rm rel}\rangle</span><p><span lang="zh-CN">H₂⁺ + H₂ → H₃⁺ + H 以常频 ν 发生。因此 H₂⁺ 取存活矩，H₃⁺ 取无损总矩减去存活矩。</span><span lang="en">For constant-rate H₂⁺ + H₂ → H₃⁺ + H, use the survival moment for H₂⁺ and subtract it from the lossless total for H₃⁺.</span></p><div class="l01-paper"><span lang="zh-CN">论文依据</span><span lang="en">Manuscript</span> <a href="../formulas.html#l01-eq-birthkernel">(2)</a> <a href="../formulas.html#l01-eq-onions">(3∗)</a></div><div class="l01-algebra"><span lang="zh-CN">展开原始演算</span><span lang="en">Algebra notes (Chinese)</span> <a href="#orig-a4"><span lang="zh-CN">由 H₂⁺ 转化成 H₃⁺</span><span lang="en">H₃⁺ from H₂⁺ conversion</span></a></div></div>
+   </details>
+   </div>
+   <div class="l01-path" data-model="TS"><span class="l01-path-name">TS · <span lang="zh-CN">轨迹修正半解析模型</span><span lang="en">Trajectory-corrected model</span></span>
+   <details class="l01-step">
+   <summary><span class="l01-role">TS</span><span class="l01-node-title"><span lang="zh-CN">在开光场中推进轨道</span><span lang="en">Advance each birth in the driving field</span></span></summary>
+   <div class="l01-body"><span class="l01-equation">\dot Z=V,\quad m_j\dot V=eE_z(Z,t),\quad (Z,V)|_{t=s}=(\xi,w)</span><p><span lang="zh-CN">用式 (8) 的驱动场推进在时间 s、高度 ξ 出生的离子；首次接触吸收壁即终止轨道。</span><span lang="en">Advance births at time s and height ξ in the driving field of Eq. (8). End each trajectory at its first contact with the absorbing wall.</span></p><div class="l01-paper"><span lang="zh-CN">论文依据</span><span lang="en">Manuscript</span> <a href="../formulas.html#l01-eq-raymom">(4∗)</a> <a href="../formulas.html#l01-eq-force">(8∗)</a></div><div class="l01-algebra"><span lang="zh-CN">展开原始演算</span><span lang="en">Algebra notes (Chinese)</span> <a href="#orig-p1"><span lang="zh-CN">离子从出生点飞到哪里</span><span lang="en">Birth-to-observation ion trajectories</span></a> <a href="#orig-p2"><span lang="zh-CN">从壁射电子得到开光反鞘场</span><span lang="en">Field of wall-emitted electrons</span></a></div></div>
+   </details>
+   <details class="l01-step">
+   <summary><span class="l01-role">TS</span><span class="l01-node-title"><span lang="zh-CN">分别推进母离子与子离子</span><span lang="en">Propagate the surviving parent and converted child</span></span></summary>
+   <div class="l01-body"><span class="l01-equation">P_2(a)=e^{-\nu a},\quad dP_{2\to3}=\nu e^{-\nu r}dr,\quad V_3(r^+)=V_2(r^-)/2+w_{\rm recoil}</span><p><span lang="zh-CN">年龄 a 的母离子按未转化概率计数。对 r&lt;a 的转化年龄积分，子离子继承一半母离子法向速度并附加反冲，随后以新的质量推进。</span><span lang="en">Count the unconverted parent with its survival weight to age a. Integrate conversion over r&lt;a. The child inherits half the parent velocity plus recoil and subsequently moves with its own mass.</span></p><div class="l01-paper"><span lang="zh-CN">论文依据</span><span lang="en">Manuscript</span> <a href="../formulas.html#l01-eq-raymom">(4∗)</a></div><div class="l01-algebra"><span lang="zh-CN">展开原始演算</span><span lang="en">Algebra notes (Chinese)</span> <a href="#orig-p5"><span lang="zh-CN">H₂⁺ 转为 H₃⁺ 时的速度</span><span lang="en">Velocity at H₂⁺ to H₃⁺ conversion</span></a></div></div>
+   </details>
+   <details class="l01-step">
+   <summary><span class="l01-role">TS</span><span class="l01-node-title"><span lang="zh-CN">在同一格心沉积两个矩</span><span lang="en">Deposit both moments at the same cell</span></span></summary>
+   <div class="l01-body"><span class="l01-equation">(n_{j,i},\Gamma_{j,i})=\frac1{\Delta z_i}\int\chi_jW_i(Z)(1,V)\,d\mathcal B</span><p><span lang="zh-CN">dℬ 是每单位面积的加权出生数。χⱼ 筛选未撞壁且末态属于 j 的粒子，Wᵢ 按位置分配至格心。对数目和有号速度分别加权。</span><span lang="en">The measure counts weighted births per area. χⱼ selects surviving terminal species j, and Wᵢ assigns its position to a cell. Accumulate counts and signed speeds using identical weights.</span></p><div class="l01-paper"><span lang="zh-CN">论文依据</span><span lang="en">Manuscript</span> <a href="../formulas.html#l01-eq-raymom">(4∗)</a></div><div class="l01-algebra"><span lang="zh-CN">展开原始演算</span><span lang="en">Algebra notes (Chinese)</span> <a href="#orig-p3"><span lang="zh-CN">同一批存活离子的格心数目和通量</span><span lang="en">Cell density and flux of surviving ions</span></a></div></div>
+   </details>
+   </div>
+   </div>
+   <div class="l01-results"><strong><span lang="zh-CN">结果与论文对应</span><span lang="en">Results and manuscript correspondence</span></strong>
+   <div class="l01-end" data-model="AB">
+   <details>
+   <summary><span class="l01-role"><span lang="zh-CN">AB · 最终表达式</span><span lang="en">AB · Final expression</span></span><span class="l01-node-title"><span lang="zh-CN">分别求两种分子离子漂移</span><span lang="en">Form each molecular drift</span></span><span class="l01-equation">\begin{aligned}u_2^{\rm AB}&amp;=\frac{M_m^\nu}{D_m^\nu+b_2J_\nu},\\u_3^{\rm AB}&amp;=\frac{M_m^0-M_m^\nu}{D_m^0-D_m^\nu+b_2(J_0-J_\nu)}.\end{aligned}</span></summary>
+   <div class="l01-body"><p><span lang="zh-CN">分别将存活群、转化群的净通量除以同群数密度，约去 Qσ₂。慢源参与数目但不携带定向流；仅在该物种密度为正时定义漂移。</span><span lang="en">Divide each population’s signed flux by its own density and cancel Qσ₂. Slow births contribute to the count with zero directed flux. Drift is defined only for positive species density.</span></p><div class="l01-algebra"><span lang="zh-CN">展开原始演算</span><span lang="en">Algebra notes (Chinese)</span> <a href="#orig-a0"><span lang="zh-CN">AB · 开光时两种分子离子的法向速度</span><span lang="en">AB · Illuminated molecular velocities</span></a> <a href="#orig-a6"><span lang="zh-CN">速度的方向和零密度极限</span><span lang="en">Velocity sign and zero-density limit</span></a></div></div>
+   </details>
+   <div class="l01-paper"><span lang="zh-CN">论文依据</span><span lang="en">Manuscript</span> <a href="../formulas.html#l01-eq-birthkernel">(2)</a> <a href="../formulas.html#l01-eq-onions">(3∗)</a><a class="l01-compare-link" href="#l01-on-m-velocity-comparison"><span lang="zh-CN">查看互动图 ↓</span><span lang="en">Compare with PIC ↓</span></a></div>
+   </div>
+   <div class="l01-end" data-model="TS">
+   <details>
+   <summary><span class="l01-role"><span lang="zh-CN">TS · 最终表达式</span><span lang="en">TS · Final expression</span></span><span class="l01-node-title"><span lang="zh-CN">由同群轨道求速度</span><span lang="en">Recover drift from the same trajectories</span></span><span class="l01-equation">u_{j,i}^{\rm TS}=\frac{\int\chi_jW_i(Z)V\,d\mathcal B}{\int\chi_jW_i(Z)\,d\mathcal B},\quad j=2,3</span></summary>
+   <div class="l01-body"><p><span lang="zh-CN">式 (4) 的一阶矩除以零阶矩后格宽约去。仅当加权粒子数为正时给出 m/s，靠近壁面时两向粒子须用有号速度相加。</span><span lang="en">Divide the first moment of Eq. (4) by the zeroth. Cell width cancels. Report m/s only for positive weighted count and retain both velocity signs near the mask.</span></p><div class="l01-algebra"><span lang="zh-CN">展开原始演算</span><span lang="en">Algebra notes (Chinese)</span> <a href="#orig-p0"><span lang="zh-CN">TS · 分子离子法向速度</span><span lang="en">TS · Normal molecular-ion velocity</span></a></div></div>
+   </details>
+   <div class="l01-paper"><span lang="zh-CN">论文依据</span><span lang="en">Manuscript</span> <a href="../formulas.html#l01-eq-raymom">(4∗)</a><a class="l01-compare-link" href="#l01-on-m-velocity-comparison"><span lang="zh-CN">查看互动图 ↓</span><span lang="en">Compare with PIC ↓</span></a></div>
+   </div>
+   </div></div></div></section>
    <script defer src="../../../../_static/L_Physics_Models/L01_EUV_mask_plasma_1Dz/derivations/map-reader.js"></script>
+
+.. _l01-on-m-velocity-comparison:
+
+.. rubric:: PIC comparison · PIC 互动对比
+
+.. raw:: html
+
+   <link rel="stylesheet" href="../../../../_static/L_Physics_Models/L01_EUV_mask_plasma_1Dz/explorer.css">
+   <div id="l01-explorer" data-fields="uH2,uH3,GH2,GH3" data-stage="on" data-window="full" data-time-ns="100" data-atlas="../formulas.html" data-diagnostics="../diagnostics.html"></div>
+   <script defer src="../../../../_static/L_Physics_Models/L01_EUV_mask_plasma_1Dz/explorer.js"></script>
 
 .. _l01-on-m-velocity-mom:
 
@@ -197,3 +270,4 @@ Explore the original branches · 展开原导图
 .. Contributor: OpenAI Codex 2026-12-01 09:07 +0800
 .. Contributor: OpenAI Codex 2026-12-01 11:29 +0800
 .. Contributor: OpenAI Codex 2026-12-01 13:58 +0800
+.. Contributor: OpenAI Codex 2026-12-01 20:21 +0800

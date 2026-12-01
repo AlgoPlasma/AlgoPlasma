@@ -37,9 +37,70 @@ Illuminated potential and normal field · 开光阶段电势与法向电场
 .. raw:: html
 
    <link rel="stylesheet" href="../../../../_static/L_Physics_Models/L01_EUV_mask_plasma_1Dz/derivations/map-reader.css">
-   <div class="l01-map-frame"><div class="l01-map-bar"><strong><span lang="zh-CN">AB 与 TS 推导思维导图</span><span lang="en">AB and TS derivation map</span></strong><button type="button" class="l01-zoom-out" aria-label="Zoom out">−</button><button type="button" class="l01-center"><span lang="zh-CN">回到起点</span><span lang="en">Center</span></button><button type="button" class="l01-zoom-in" aria-label="Zoom in">+</button></div><div class="l01-map-viewport" tabindex="0"><svg role="group" aria-label="AB and TS derivation branches"></svg></div><div class="l01-node-content"></div><a class="l01-read-formula"><span lang="zh-CN">完整节点</span><span lang="en">Original Chinese notes</span></a></div>
-   <script type="application/json" class="l01-map-data">{"note":"AB 与 TS 共用准稳反鞘的泊松第一积分。AB 自自由飞行密度进入过渡支；TS 对离子驱动场施加早期充电上限，随后进入准稳支。","nodes":[{"id":"root","label":"开光时的电势与法向电场","x":0,"y":0,"branch":"TS"},{"id":"a0","label":"AB · 掩膜上方的法向场与势差","x":-298,"y":0,"branch":"AB"},{"id":"a1","label":"泊松方程与远处边界","x":-569,"y":-172,"branch":"AB"},{"id":"a2","label":"开光电荷分离","x":-569,"y":0,"branch":"AB"},{"id":"a3","label":"自由飞行的电子云","x":-840,"y":-57,"branch":"AB"},{"id":"a4","label":"从有限抵达进入准稳反鞘","x":-840,"y":57,"branch":"AB"},{"id":"a5","label":"反鞘第一积分","x":-1112,"y":57,"branch":"AB"},{"id":"a6","label":"怎样比较法向场","x":-569,"y":172,"branch":"AB"},{"id":"p0","label":"TS · 开光反鞘与离子驱动场","x":298,"y":0,"branch":"TS"},{"id":"p1","label":"有限充电时间","x":569,"y":-57,"branch":"TS"},{"id":"p2","label":"掩膜的发射速率与速度","x":840,"y":-57,"branch":"TS"},{"id":"p3","label":"泊松第一积分","x":569,"y":57,"branch":"TS"},{"id":"p4","label":"对比同一区间的势差","x":840,"y":57,"branch":"TS"}],"edges":[["root","a0"],["a0","a1"],["a0","a2"],["a2","a3"],["a2","a4"],["a4","a5"],["a0","a6"],["root","p0"],["p0","p1"],["p1","p2"],["p0","p3"],["p3","p4"]]}</script>
+   <section class="l01-map-frame" data-model="both">
+   <div class="l01-map-bar"><strong><span lang="zh-CN">公式推导</span><span lang="en">Formula derivation</span></strong>
+   <select aria-label="Show model"><option value="both">AB + TS</option><option>AB</option><option>TS</option></select>
+   <button class="l01-center" type="button"><span lang="zh-CN">回到起点</span><span lang="en">Start</span></button>
+   <button class="l01-to-result" type="button"><span lang="zh-CN">最终公式 ↓</span><span lang="en">Results ↓</span></button>
+   <button type="button" class="l01-zoom-out" aria-label="Zoom out">−</button><output>100%</output><button type="button" class="l01-zoom-in" aria-label="Zoom in">+</button>
+   <button class="l01-fullscreen" type="button"><span lang="zh-CN">全屏</span><span lang="en">Fullscreen</span></button></div>
+   <p class="l01-map-hint"><span lang="zh-CN">点击步骤展开演算。拖动平移，滚轮缩放。</span><span lang="en">Click a step to open its derivation. Drag to pan or use the wheel to zoom.</span></p>
+   <div class="l01-map-viewport" role="region" tabindex="0" aria-label="Scrollable derivation"><div class="l01-map-surface">
+   <div class="l01-start-chain">
+   <details class="l01-step" open>
+   <summary><span class="l01-role"><span lang="zh-CN">起点</span><span lang="en">Starting equation</span></span><span class="l01-node-title"><span lang="zh-CN">从平板电荷分离出发</span><span lang="en">Start with planar charge separation</span></span></summary>
+   <div class="l01-body"><span class="l01-equation">\partial_zE_z=\frac{e(n_i-n_e)}{\epsilon_0},\quad E_z=-\partial_z\phi,\quad E_z(\infty)=0</span><p><span lang="zh-CN">z 从金属指向气体。初态中性且场为零；给定远处零场后，对净电荷空间积分可定出 E_z，势差还需指定同一参考高度。</span><span lang="en">Take +z from metal into gas. The neutral initial state has zero field. The far-field condition fixes E_z from the integrated net charge. Compare potentials relative to the same reference height.</span></p><div class="l01-paper"><span lang="zh-CN">论文依据</span><span lang="en">Manuscript</span> <a href="../formulas.html#l01-eq-inv">(6)</a> <a href="../formulas.html#l01-eq-force">(8∗)</a></div><div class="l01-algebra"><span lang="zh-CN">展开原始演算</span><span lang="en">Algebra notes (Chinese)</span> <a href="#orig-a1"><span lang="zh-CN">泊松方程与远处边界</span><span lang="en">Poisson equation and far boundary</span></a> <a href="#orig-p3"><span lang="zh-CN">泊松第一积分</span><span lang="en">Poisson first integral</span></a></div></div>
+   </details>
+   </div>
+   <div class="l01-paths">
+   <div class="l01-path" data-model="AB"><span class="l01-path-name">AB · <span lang="zh-CN">解析基线</span><span lang="en">Analytical baseline</span></span>
+   <details class="l01-step">
+   <summary><span class="l01-role">AB</span><span class="l01-node-title"><span lang="zh-CN">对自由飞行电子云积分</span><span lang="en">Integrate the free-flight charge cloud</span></span></summary>
+   <div class="l01-body"><span class="l01-equation">E_{\rm ff}=\frac{e\Gamma_0t}{\epsilon_0}\!\left[e^{-\eta^2}-\sqrt\pi\,\eta\operatorname{erfc}\eta\right],\quad \eta=\frac z{\sqrt2v_Tt}</span><p><span lang="zh-CN">气相背景准中性，故只需对式 (5) 的壁射超额密度从 z 积至远处。壁面场起初正比于 t，有限飞行限制过渡期的超额密度。</span><span lang="en">The gas background is quasineutral, so integrate only the wall excess of Eq. (5) from z outward. Wall field initially grows linearly with t, and finite transit limits the transitional excess.</span></p><div class="l01-paper"><span lang="zh-CN">论文依据</span><span lang="en">Manuscript</span> <a href="../formulas.html#l01-eq-early">(5∗)</a></div><div class="l01-algebra"><span lang="zh-CN">展开原始演算</span><span lang="en">Algebra notes (Chinese)</span> <a href="#orig-a2"><span lang="zh-CN">开光电荷分离</span><span lang="en">Charge separation after turn-on</span></a> <a href="#orig-a3"><span lang="zh-CN">自由飞行的电子云</span><span lang="en">Freely streaming electron cloud</span></a> <a href="#orig-a4"><span lang="zh-CN">从有限抵达进入准稳反鞘</span><span lang="en">Finite flight to a steady inverse sheath</span></a></div></div>
+   </details>
+   <details class="l01-step">
+   <summary><span class="l01-role">AB</span><span class="l01-node-title"><span lang="zh-CN">用泊松一次积分求势</span><span lang="en">Invert the Poisson first integral</span></span></summary>
+   <div class="l01-body"><span class="l01-equation">\begin{gathered}H_f(y)=\int_0^y G_f(s)ds,\quad B_f=\ln[n_w^+/(fN_b)],\\z=\sqrt{\frac{\epsilon_0V_s}{2eN_b}}\int_{y_f(z)}^{B_f}\frac{ds}{\sqrt{H_f(s)}}.\end{gathered}</span><p><span lang="zh-CN">将泊松方程乘以 y 的空间导数，用鞘缘零电场定积分常数。壁面匹配给出 B_f；反演单调积分得到 y_f，到鞘缘后延拓为零。N_b 取 10 mm 处背景。</span><span lang="en">Multiply Poisson’s equation by the spatial slope and use zero edge field to fix the integration constant. The wall value is B_f. Invert the distance integral for y_f and continue it by zero outside. N_b is the background at 10 mm.</span></p><div class="l01-paper"><span lang="zh-CN">论文依据</span><span lang="en">Manuscript</span> <a href="../formulas.html#l01-eq-inv">(6)</a></div><div class="l01-algebra"><span lang="zh-CN">展开原始演算</span><span lang="en">Algebra notes (Chinese)</span> <a href="#orig-a5"><span lang="zh-CN">反鞘第一积分</span><span lang="en">Inverse-sheath first integral</span></a></div></div>
+   </details>
+   </div>
+   <div class="l01-path" data-model="TS"><span class="l01-path-name">TS · <span lang="zh-CN">轨迹修正半解析模型</span><span lang="en">Trajectory-corrected model</span></span>
+   <details class="l01-step">
+   <summary><span class="l01-role">TS</span><span class="l01-node-title"><span lang="zh-CN">以充电时间限制壁势垒</span><span lang="en">Limit the wall barrier by charging time</span></span></summary>
+   <div class="l01-body"><span class="l01-equation">B_*=\min\left(B_1,\frac{e\Gamma_0v_T}{\epsilon_0V_s}\sqrt{\frac\pi8}\,t^2\right),\quad N_*=n_w^+e^{-B_*}</span><p><span lang="zh-CN">式 (8) 给正壁势垒设定早期 t² 增长及准稳上限 B₁=ln(n_w⁺/N_b)。调整 N_* 以继续匹配同一壁面出射密度。</span><span lang="en">Eq. (8) grows the positive barrier as t² initially and caps it at B₁=ln(n_w⁺/N_b). Adjust N_* to match the original outgoing wall density.</span></p><div class="l01-paper"><span lang="zh-CN">论文依据</span><span lang="en">Manuscript</span> <a href="../formulas.html#l01-eq-force">(8∗)</a></div><div class="l01-algebra"><span lang="zh-CN">展开原始演算</span><span lang="en">Algebra notes (Chinese)</span> <a href="#orig-p1"><span lang="zh-CN">有限充电时间</span><span lang="en">Finite charging time</span></a> <a href="#orig-p2"><span lang="zh-CN">掩膜的发射速率与速度</span><span lang="en">Emission rate and speed</span></a></div></div>
+   </details>
+   <details class="l01-step">
+   <summary><span class="l01-role">TS</span><span class="l01-node-title"><span lang="zh-CN">反演单库驱动势</span><span lang="en">Invert the single-reservoir driving potential</span></span></summary>
+   <div class="l01-body"><span class="l01-equation">z=\sqrt{\frac{\epsilon_0V_s}{2eN_*}}\int_y^{B_*}\frac{ds}{\sqrt{H_1(s)}}</span><p><span lang="zh-CN">将 B_*、N_* 代入式 (6) 的 f=1 一次积分。反演每个高度的 y 并在鞘缘外取零；f_C 仅属于电子密度闭合。</span><span lang="en">Insert B_* and N_* into the f=1 first integral of Eq. (6). Invert for y at each height and continue by zero outside the edge. The f_C branch is used for the electron-density closure.</span></p><div class="l01-paper"><span lang="zh-CN">论文依据</span><span lang="en">Manuscript</span> <a href="../formulas.html#l01-eq-inv">(6)</a> <a href="../formulas.html#l01-eq-force">(8∗)</a></div><div class="l01-algebra"><span lang="zh-CN">展开原始演算</span><span lang="en">Algebra notes (Chinese)</span> <a href="#orig-p3"><span lang="zh-CN">泊松第一积分</span><span lang="en">Poisson first integral</span></a></div></div>
+   </details>
+   </div>
+   </div>
+   <div class="l01-results"><strong><span lang="zh-CN">结果与论文对应</span><span lang="en">Results and manuscript correspondence</span></strong>
+   <div class="l01-end" data-model="AB">
+   <details>
+   <summary><span class="l01-role"><span lang="zh-CN">AB · 最终表达式</span><span lang="en">AB · Final expression</span></span><span class="l01-node-title"><span lang="zh-CN">求开光基线场与参考势差</span><span lang="en">Obtain the baseline field and potential difference</span></span><span class="l01-equation">\begin{aligned}E_z^{\rm AB}(z)&amp;=\frac{e}{\epsilon_0}\int_z^\infty (n_e^{\rm AB}-n_i^{\rm AB})\,dz&#x27;,\\\phi(z)-\phi(z_r)&amp;=-\int_{z_r}^zE_z^{\rm AB}\,dz&#x27;.\end{aligned}</span></summary>
+   <div class="l01-body"><p><span lang="zh-CN">对所处阶段的 AB 超额密度积分。成熟时用式 (6) 的 f=1 分支，式 (8) 等价给出 E_z=√(2eN_bVₛH₁/ε₀) 及 Vₛ[y₁(z)−y₁(zᵣ)]。单位分别是 V/m 与 V。</span><span lang="en">Integrate the AB excess at the chosen stage. For the mature f=1 branch, Eqs. (6) and (8) equivalently give E_z=√(2eN_bVₛH₁/ε₀) and Vₛ[y₁(z)−y₁(zᵣ)]. The units are V/m and V.</span></p><div class="l01-algebra"><span lang="zh-CN">展开原始演算</span><span lang="en">Algebra notes (Chinese)</span> <a href="#orig-a0"><span lang="zh-CN">AB · 掩膜上方的法向场与势差</span><span lang="en">AB · Field and potential above the mask</span></a> <a href="#orig-a6"><span lang="zh-CN">怎样比较法向场</span><span lang="en">Comparing the normal field</span></a></div></div>
+   </details>
+   <div class="l01-paper"><span lang="zh-CN">论文依据</span><span lang="en">Manuscript</span> <a href="../formulas.html#l01-eq-early">(5∗)</a> <a href="../formulas.html#l01-eq-inv">(6)</a> <a href="../formulas.html#l01-eq-force">(8∗)</a><a class="l01-compare-link" href="#l01-on-field-comparison"><span lang="zh-CN">查看互动图 ↓</span><span lang="en">Compare with PIC ↓</span></a></div>
+   </div>
+   <div class="l01-end" data-model="TS">
+   <details>
+   <summary><span class="l01-role"><span lang="zh-CN">TS · 最终表达式</span><span lang="en">TS · Final expression</span></span><span class="l01-node-title"><span lang="zh-CN">给出离子实际使用的驱动场</span><span lang="en">Obtain the field that drives the ions</span></span><span class="l01-equation">\begin{aligned}E_z^{\rm TS}&amp;=\sqrt{\frac{2eN_*V_s}{\epsilon_0}H_1(y)},\\\phi(z)-\phi(z_r)&amp;=V_s[y(z)-y(z_r)].\end{aligned}</span></summary>
+   <div class="l01-body"><p><span lang="zh-CN">取向外的场根，参考势统一取在 zᵣ。开光 TS 的驱动场为给定场，用式 (8) 求值；对另行报告的 TS 离子与电子密度作泊松积分会得到不同结果。</span><span lang="en">Choose the outward field root and a common reference zᵣ. During illumination Eq. (8) supplies the prescribed TS driving field. The separately reported TS particle densities give a different Poisson source.</span></p><div class="l01-algebra"><span lang="zh-CN">展开原始演算</span><span lang="en">Algebra notes (Chinese)</span> <a href="#orig-p0"><span lang="zh-CN">TS · 开光反鞘与离子驱动场</span><span lang="en">TS · Inverse sheath and ion-driving field</span></a> <a href="#orig-p4"><span lang="zh-CN">对比同一区间的势差</span><span lang="en">Voltage over a common interval</span></a></div></div>
+   </details>
+   <div class="l01-paper"><span lang="zh-CN">论文依据</span><span lang="en">Manuscript</span> <a href="../formulas.html#l01-eq-force">(8∗)</a><a class="l01-compare-link" href="#l01-on-field-comparison"><span lang="zh-CN">查看互动图 ↓</span><span lang="en">Compare with PIC ↓</span></a></div>
+   </div>
+   </div></div></div></section>
    <script defer src="../../../../_static/L_Physics_Models/L01_EUV_mask_plasma_1Dz/derivations/map-reader.js"></script>
+
+.. _l01-on-field-comparison:
+
+.. rubric:: PIC comparison · PIC 互动对比
+
+.. raw:: html
+
+   <link rel="stylesheet" href="../../../../_static/L_Physics_Models/L01_EUV_mask_plasma_1Dz/explorer.css">
+   <div id="l01-explorer" data-fields="phi,Ez" data-stage="on" data-window="mask" data-time-ns="100" data-atlas="../formulas.html" data-diagnostics="../diagnostics.html"></div>
+   <script defer src="../../../../_static/L_Physics_Models/L01_EUV_mask_plasma_1Dz/explorer.js"></script>
 
 .. _l01-on-field-initial:
 
@@ -155,3 +216,4 @@ Explore the original branches · 展开原导图
 .. Contributor: OpenAI Codex 2026-12-01 09:07 +0800
 .. Contributor: OpenAI Codex 2026-12-01 11:29 +0800
 .. Contributor: OpenAI Codex 2026-12-01 13:58 +0800
+.. Contributor: OpenAI Codex 2026-12-01 20:21 +0800
