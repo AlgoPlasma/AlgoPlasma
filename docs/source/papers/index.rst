@@ -17,7 +17,9 @@ Papers & Supplementary Materials
 
       .. rst-class:: ap-paper-citation
 
-      研究手稿
+      | Yinjian Zhao（通讯作者）、Zhe Liu
+      | 哈尔滨工业大学能源科学与工程学院，中国哈尔滨 150001
+      | 研究手稿 · 2026 年 11 月
 
       .. rst-class:: ap-paper-resources
 
@@ -31,7 +33,9 @@ Papers & Supplementary Materials
 
       .. rst-class:: ap-paper-citation
 
-      Research manuscript
+      | Yinjian Zhao (corresponding author) and Zhe Liu
+      | School of Energy Science and Engineering, Harbin Institute of Technology, Harbin 150001, China
+      | Research manuscript · November 2026
 
       .. rst-class:: ap-paper-resources
 
@@ -44,11 +48,14 @@ Papers & Supplementary Materials
 ..
    To add a paper, copy the complete #. item above directly below the last one.
    Give the title once and link it to that paper's supplement landing page.
-   In both ap-paper-citation paragraphs, enter the supplied authors, venue or
-   preprint identifier, year, and any version. For a supplied arXiv reference,
+   In both ap-paper-citation blocks, list the authors in byline order, then
+   their affiliations. Preserve author–affiliation associations if several
+   institutions appear. Give the month and year of the cited version and
+   identify it as a manuscript, preprint or journal publication. For a supplied arXiv reference,
    use a normal RST external link: `arXiv:IDENTIFIER <https://arxiv.org/abs/IDENTIFIER>`_.
    Add a DOI the same way when supplied. Keep only available materials in each
    ap-paper-resources paragraph. List numbering is automatic.
 
 .. Contributor: OpenAI Codex 2026-12-01 08:37 +0800
 .. Contributor: OpenAI Codex 2026-12-01 10:03 +0800
+.. Contributor: OpenAI Codex 2026-12-01 10:35 +0800
