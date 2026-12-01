@@ -1,6 +1,6 @@
 # First-pulse comparison data
 
-The two archives are unchanged numerical supplements to *A one-dimensional analytical fluid theory of EUV-induced hydrogen plasma near a photoemitting mask*, local JAP manuscript snapshot (PDF SHA-256 `75dd9822870a2bfbb0fe024c5ec5fe7948a5dd6b73fc7c5c1107bcdb9aaed0e1`). The figure in the PIC setup page is redrawn from the supplied cuts. The box diagram reproduces the corresponding manuscript schematic. Original simulation: LumiPIC, `five-cycle-main`, frozen run version `b5043dbe27bf`.
+The two archives are unchanged numerical supplements to *A one-dimensional analytical fluid theory of EUV-induced hydrogen plasma near a photoemitting mask*, local JAP manuscript snapshot (PDF SHA-256 `75dd9822870a2bfbb0fe024c5ec5fe7948a5dd6b73fc7c5c1107bcdb9aaed0e1`). The figure in the PIC setup page is redrawn from the supplied cuts. The box diagram reproduces the corresponding manuscript schematic. We built the three-dimensional PIC simulation on AlgoPlasma. The benchmark uses the `five-cycle-main` run at revision `b5043dbe27bf`.
 
 | File | SHA-256 | Contents |
 | --- | --- | --- |
@@ -28,3 +28,4 @@ The following records identify the contributor who packaged each local supplemen
 | pic-slices.npz | Frozen manuscript reference data listed above. | OpenAI Codex, 2026-12-01 09:14 +0800 |
 
 <!-- Contributor: OpenAI Codex 2026-12-01 09:13 +0800 -->
+<!-- Contributor: OpenAI Codex 2026-12-01 09:47 +0800 -->

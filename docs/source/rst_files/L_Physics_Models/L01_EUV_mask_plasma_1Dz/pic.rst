@@ -9,7 +9,7 @@ Three-dimensional PIC reference
 
    .. rubric:: 三维模拟中，一条剖面取自哪里？
 
-   LumiPIC 使用静电粒子网格法与蒙特卡洛碰撞（PIC–MCC）。计算盒沿光束短轴、长轴、掩模法向的长度分别是 20、120、20 mm。网格为 96 × 384 × 64，法向从掩模旁的 0.0811 mm 逐步变粗。氢气初始为 5 Pa、300 K，初始电子与离子密度均为零。13.5 nm、1 mJ 的矩形脉冲从上壁向掩模传播，持续 100 ns；反射率 0.65，直接光发射产额 0.02，发射电子温度 3 eV。模型追踪电子、三种正离子及中性 H，包含光电离、电子碰撞和分子离子转化。
+   我们基于 AlgoPlasma 搭建了三维 PIC 模拟，采用静电粒子网格法和蒙特卡洛碰撞（PIC–MCC）。计算盒沿光束短轴、长轴、掩模法向的长度分别是 20、120、20 mm。网格为 96 × 384 × 64，法向从掩模旁的 0.0811 mm 逐步变粗。氢气初始为 5 Pa、300 K，初始电子与离子密度均为零。13.5 nm、1 mJ 的矩形脉冲从上壁向掩模传播，持续 100 ns；反射率 0.65，直接光发射产额 0.02，发射电子温度 3 eV。模型追踪电子、三种正离子及中性 H，包含光电离、电子碰撞和分子离子转化。
 
    掩模是初始无净电荷的浮置金属，尺寸 17.5 × 117.5 mm，周边间隙 1.25 mm。空间电势以接地边界为参考。理论比较段终点允许粒子进出，体源延伸至 40 mm；TS 余辉的外缘场条件与粒子边界要分别理解。
 
@@ -30,7 +30,7 @@ Three-dimensional PIC reference
 
    .. rubric:: From a three-dimensional box to one diagnostic column
 
-   LumiPIC uses electrostatic particle-in-cell advancement with Monte Carlo collisions (PIC–MCC). The box spans 20 × 120 × 20 mm along the short beam axis, long beam axis and mask normal. The mesh has 96 × 384 × 64 cells, with a normal spacing of 0.0811 mm next to the mask. Hydrogen starts at 5 Pa and 300 K with zero charged-particle density. A rectangular 13.5 nm, 1 mJ pulse enters from the upper wall for 100 ns. The mask reflects a fraction 0.65 of the light and emits 0.02 electrons per incident photon at 3 eV. Electron collisions, gas photoionization and molecular-ion conversion couple electrons, three positive ions and neutral H.
+   We built the three-dimensional PIC simulation on AlgoPlasma, using the electrostatic particle-in-cell method with Monte Carlo collisions (PIC–MCC). The box spans 20 × 120 × 20 mm along the short beam axis, long beam axis and mask normal. The mesh has 96 × 384 × 64 cells, with a normal spacing of 0.0811 mm next to the mask. Hydrogen starts at 5 Pa and 300 K with zero charged-particle density. A rectangular 13.5 nm, 1 mJ pulse enters from the upper wall for 100 ns. The mask reflects a fraction 0.65 of the light and emits 0.02 electrons per incident photon at 3 eV. Electron collisions, gas photoionization and molecular-ion conversion couple electrons, three positive ions and neutral H.
 
    An initially uncharged floating metal mask measures 17.5 × 117.5 mm with 1.25 mm perimeter gaps. PIC potential is relative to ground. In the theory particles may cross the comparison height, with a volumetric source up to 40 mm. The TS afterglow outer electric-field condition is distinct from this particle boundary.
 
@@ -48,3 +48,4 @@ Three-dimensional PIC reference
    :doc:`Reference data and checks </tests/013_l01_euv/index>`
 
 .. Contributor: OpenAI Codex 2026-12-01 08:37 +0800
+.. Contributor: OpenAI Codex 2026-12-01 09:47 +0800

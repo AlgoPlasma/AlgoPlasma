@@ -20,7 +20,7 @@ from scipy.special import (
 from ..ab_light import Illumination, E, ME, EPS, BEAM_RADIUS, STRIP
 from .rays import FACES, CENTERS
 
-# Clean Ru total yield from the unchanged input of LumiPIC electron/surface.json.
+# Clean Ru total yield from the PIC benchmark input electron/surface.json.
 # Only knots bracketing the impact-energy quadrature (0--240 eV) are needed.
 RU_POINTS = np.array(
     [
@@ -395,3 +395,4 @@ def near_wall(light, z_m, tau_s):
 
 
 # Contributor: OpenAI Codex 2026-12-01 08:58 +0800
+# Contributor: OpenAI Codex 2026-12-01 09:47 +0800

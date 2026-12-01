@@ -1,3 +1,44 @@
 .l01-map-frame{margin:1.2rem 0 1.8rem;border:1px solid #b8c9c4;border-radius:6px;background:white}.l01-map-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 12px;background:#eff4f2}.l01-map-bar strong{margin-right:auto}.l01-map-bar button{background:#fff;border:1px solid #a4bab2;border-radius:3px;padding:3px 9px;cursor:pointer}.l01-map-viewport{width:100%;height:300px;overflow:auto;overscroll-behavior:contain;background:#fafcfb}.l01-map-viewport svg{max-width:none!important;max-height:none!important;display:block}.l01-map-viewport g[role=button]{cursor:pointer}.l01-map-viewport g[aria-pressed=true] rect,.l01-map-viewport g:focus-visible rect{stroke:#b46125;stroke-width:3px}.l01-node-content{padding:12px 16px;max-height:265px;overflow:auto}.l01-node-content math{max-width:100%;overflow:auto}.l01-read-formula{display:inline-block;margin:0 16px 12px}.l01-read-formula[hidden]{display:none}.l01-map-frame [lang=en],.l01-map-frame [lang=zh-CN]{display:inline}html[data-ap-lang=zh] .l01-map-frame [lang=en],html[data-ap-lang=en] .l01-map-frame [lang=zh-CN]{display:none}@media(max-width:600px){.l01-map-viewport{height:230px}.l01-map-bar{padding:6px}.l01-map-bar strong{width:100%}}
 
 /* Contributor: OpenAI Codex 2026-12-01 08:53 +0800 */
+
+.l01-map-hint { font-size: .8rem; color: #475d56; }
+.l01-map-viewport { cursor: grab; }
+.l01-map-surface { position: relative; user-select: none; -webkit-user-select: none; }
+.l01-map-surface svg { position: absolute; }
+.l01-map-viewport.l01-dragging, .l01-dragging g[role=button] { cursor: grabbing; }
+.l01-map-bar button:disabled { opacity: .45; cursor: default; }
+.l01-map-frame:fullscreen, .l01-map-dialog > .l01-map-frame {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+}
+.l01-map-frame:fullscreen .l01-map-viewport, .l01-map-dialog .l01-map-viewport {
+  flex: 1 1 0;
+  min-height: 0;
+}
+.l01-map-frame:fullscreen .l01-node-content, .l01-map-dialog .l01-node-content {
+  max-height: 25vh;
+}
+.l01-map-dialog {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  background: white;
+  color: #183637;
+}
+html:has(.l01-map-dialog[open]) { overflow: hidden; }
+
+/* Contributor: OpenAI Codex 2026-12-01 09:46 +0800 */

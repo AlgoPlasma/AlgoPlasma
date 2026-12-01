@@ -463,20 +463,206 @@
     }
     select(selected || root);
   }
-  new MutationObserver(switchLanguage).observe(document.documentElement,{attributes:true,attributeFilter:["data-ap-lang"]});
-  let zoom=1;
-  function display(value,center) {
-    const cx=center?root.x-lo:(pane.scrollLeft+pane.clientWidth/2)/zoom;
-    const cy=center?root.y-top:(pane.scrollTop+pane.clientHeight/2)/zoom;
-    zoom=Math.min(2,Math.max(.2,value));
-    svg.style.width=(mapWidth*zoom)+"px";svg.style.height=(mapHeight*zoom)+"px";
-    pane.scrollLeft=cx*zoom-pane.clientWidth/2;pane.scrollTop=cy*zoom-pane.clientHeight/2;
+  const toolbar = frame.querySelector(".l01-map-bar");
+  const zoomIn = toolbar.querySelector(".l01-zoom-in");
+  const zoomOut = toolbar.querySelector(".l01-zoom-out");
+  const fullscreen = document.createElement("button");
+  fullscreen.type = "button";
+  fullscreen.className = "l01-fullscreen";
+  toolbar.append(fullscreen);
+  const hint = document.createElement("span");
+  hint.className = "l01-map-hint";
+  toolbar.querySelector("strong").after(hint);
+
+  const surface = document.createElement("div");
+  surface.className = "l01-map-surface";
+  pane.insertBefore(surface, svg);
+  surface.append(svg);
+  const minZoom = 0.2;
+  const maxZoom = 4;
+  let zoom = 0.92;
+  let dialog;
+
+  function expanded() {
+    return document.fullscreenElement === frame || Boolean(dialog?.open);
   }
-  frame.querySelector(".l01-zoom-in").onclick=()=>display(zoom*1.25,false);
-  frame.querySelector(".l01-zoom-out").onclick=()=>display(zoom/1.25,false);
-  frame.querySelector(".l01-center").onclick=()=>display(.92,true);
-  display(.92,true);switchLanguage();
-  if (!pane.clientWidth) requestAnimationFrame(()=>display(.92,true));
+
+  function updateControls() {
+    const active = expanded();
+    hint.textContent = english() ? "Drag to pan · Scroll to zoom" : "拖动平移 · 滚轮缩放";
+    fullscreen.textContent = english()
+      ? (active ? "Exit fullscreen" : "Fullscreen")
+      : (active ? "退出全屏" : "全屏");
+    fullscreen.setAttribute("aria-pressed", String(active));
+    zoomIn.disabled = zoom >= maxZoom;
+    zoomOut.disabled = zoom <= minZoom;
+  }
+
+  // Half a viewport of margin lets any node, including an outer leaf, be centered.
+  function sizeSurface() {
+    const w = pane.clientWidth;
+    const h = pane.clientHeight;
+    surface.style.width = (mapWidth * zoom + w) + "px";
+    surface.style.height = (mapHeight * zoom + h) + "px";
+    svg.style.width = (mapWidth * zoom) + "px";
+    svg.style.height = (mapHeight * zoom) + "px";
+    svg.style.left = (w / 2) + "px";
+    svg.style.top = (h / 2) + "px";
+  }
+
+  function zoomAt(value, x = pane.clientWidth / 2, y = pane.clientHeight / 2) {
+    const next = Math.max(minZoom, Math.min(maxZoom, value));
+    if (next === zoom) return;
+    // Preserve the point of the map directly below the cursor.
+    const dx = x - pane.clientWidth / 2;
+    const dy = y - pane.clientHeight / 2;
+    const worldX = (pane.scrollLeft + dx) / zoom;
+    const worldY = (pane.scrollTop + dy) / zoom;
+    zoom = next;
+    sizeSurface();
+    pane.scrollLeft = worldX * zoom - dx;
+    pane.scrollTop = worldY * zoom - dy;
+    updateControls();
+  }
+
+  function centerRoot() {
+    zoom = 0.92;
+    sizeSurface();
+    pane.scrollLeft = (root.x - lo) * zoom;
+    pane.scrollTop = (root.y - top) * zoom;
+    updateControls();
+  }
+
+  zoomIn.onclick = () => zoomAt(zoom * 1.25);
+  zoomOut.onclick = () => zoomAt(zoom / 1.25);
+  toolbar.querySelector(".l01-center").onclick = centerRoot;
+  pane.addEventListener("wheel", event => {
+    if (!event.deltaY) return;
+    event.preventDefault();
+    const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? pane.clientHeight : 1;
+    const step = Math.max(-0.7, Math.min(0.7, -event.deltaY * unit * 0.002));
+    const bounds = pane.getBoundingClientRect();
+    zoomAt(zoom * Math.exp(step), event.clientX - bounds.left - pane.clientLeft,
+           event.clientY - bounds.top - pane.clientTop);
+  }, {passive: false});
+
+  let drag;
+  let suppressClick = false;
+  pane.addEventListener("pointerdown", event => {
+    suppressClick = false;
+    if (!event.isPrimary || event.button !== 0 || event.pointerType === "touch") return;
+    const bounds = pane.getBoundingClientRect();
+    if (event.clientX >= bounds.left + pane.clientLeft + pane.clientWidth ||
+        event.clientY >= bounds.top + pane.clientTop + pane.clientHeight) return;
+    drag = {id: event.pointerId, x: event.clientX, y: event.clientY,
+            left: pane.scrollLeft, top: pane.scrollTop, moved: false};
+  });
+
+  window.addEventListener("pointermove", event => {
+    if (!drag || event.pointerId !== drag.id) return;
+    if (!(event.buttons & 1)) {
+      finishDrag();
+      return;
+    }
+    const dx = event.clientX - drag.x;
+    const dy = event.clientY - drag.y;
+    if (!drag.moved && Math.hypot(dx, dy) < 4) return;
+    if (!drag.moved) {
+      drag.moved = true;
+      pane.setPointerCapture(event.pointerId);
+      pane.classList.add("l01-dragging");
+    }
+    pane.scrollLeft = drag.left - dx;
+    pane.scrollTop = drag.top - dy;
+  });
+
+  function finishDrag(event) {
+    if (!drag || (event?.pointerId !== undefined && event.pointerId !== drag.id)) return;
+    suppressClick = drag.moved;
+    const id = drag.id;
+    drag = null;
+    pane.classList.remove("l01-dragging");
+    if (pane.hasPointerCapture(id)) pane.releasePointerCapture(id);
+  }
+  window.addEventListener("pointerup", finishDrag);
+  window.addEventListener("pointercancel", finishDrag);
+  window.addEventListener("blur", finishDrag);
+  pane.addEventListener("lostpointercapture", finishDrag);
+  pane.addEventListener("click", event => {
+    if (suppressClick && event.detail > 0) {
+      event.preventDefault();
+      event.stopPropagation();
+    }
+  }, true);
+
+  // Embedded browsers may decline native fullscreen. A modal then fills the app viewport.
+  function openDialog() {
+    const marker = document.createComment("derivation map");
+    frame.before(marker);
+    dialog = document.createElement("dialog");
+    dialog.className = "l01-map-dialog";
+    dialog.setAttribute("aria-label", english() ? "Derivation map" : "公式推导图");
+    document.body.append(dialog);
+    dialog.append(frame);
+    dialog.addEventListener("close", () => {
+      marker.replaceWith(frame);
+      dialog.remove();
+      dialog = undefined;
+      sizeSurface();
+      updateControls();
+      fullscreen.focus({preventScroll: true});
+    }, {once: true});
+    dialog.showModal();
+    fullscreen.focus({preventScroll: true});
+    sizeSurface();
+    updateControls();
+  }
+  async function exitExpanded() {
+    if (dialog?.open) {
+      const closed = new Promise(resolve => dialog.addEventListener("close", resolve, {once: true}));
+      dialog.close();
+      await closed;
+    } else if (document.fullscreenElement === frame) {
+      await document.exitFullscreen();
+    }
+  }
+  fullscreen.addEventListener("click", async () => {
+    if (expanded()) {
+      await exitExpanded();
+      return;
+    }
+    if (document.fullscreenEnabled && frame.requestFullscreen) {
+      try {
+        await frame.requestFullscreen();
+        return;
+      } catch {
+        // The host may disallow fullscreen for embedded content.
+      }
+    }
+    openDialog();
+  });
+  document.addEventListener("fullscreenchange", () => {
+    sizeSurface();
+    updateControls();
+  });
+  status.addEventListener("click", async event => {
+    if (!expanded()) return;
+    event.preventDefault();
+    const target = document.getElementById("orig-" + selected.id);
+    await exitExpanded();
+    if (target) {
+      location.hash = target.id;
+      target.scrollIntoView();
+    }
+  });
+  new ResizeObserver(sizeSurface).observe(pane);
+  new MutationObserver(() => {
+    switchLanguage();
+    updateControls();
+  }).observe(document.documentElement, {attributes: true, attributeFilter: ["data-ap-lang"]});
+  centerRoot();
+  switchLanguage();
 })();
 
 // Contributor: OpenAI Codex 2026-12-01 08:53 +0800
+// Contributor: OpenAI Codex 2026-12-01 09:46 +0800

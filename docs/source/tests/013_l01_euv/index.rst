@@ -7,7 +7,7 @@ L01 · First-pulse reference data
 
 .. container:: ap-lang ap-lang-zh
 
-   论文的 LumiPIC 基准来自 five-cycle-main 的首周期。模型回归以相同时间、高度和原始单位对齐 A（AB）及 F′（TS）。将密度从归档单位换成 m⁻³ 时乘以 10¹⁵；分子离子速度从 km/s 换为 m/s 时乘以 1000。列库存用非均匀单元宽度积分。势差采用 9.842 mm 参考位置。
+   论文的三维 PIC 基准来自基于 AlgoPlasma 搭建的模拟，取 five-cycle-main 算例的首个周期。模型回归以相同时间、高度和原始单位对齐 A（AB）及 F′（TS）。将密度从归档单位换成 m⁻³ 时乘以 10¹⁵；分子离子速度从 km/s 换为 m/s 时乘以 1000。列库存用非均匀单元宽度积分。势差采用 9.842 mm 参考位置。
 
    **从输入复算到的精度。** 在 100 ns 的 64 个格心逐点比较，对 AB、TS 各自的电子密度和总离子密度，最大绝对差除以对应归档剖面的峰值均小于 6 × 10⁻⁷。对归档中 150 ns 至 20 µs 的全部剖面，TS 电子密度、总离子密度和电子温度的相对 L1 差分别为 0.039%、0.033%、0.31%。此处相对 L1 差取所有有效格心及时刻的绝对差之和除以参考绝对值之和。紧邻关光的 40 个额外温度剖面对热矩求积更敏感，其相对 L1 差为 1.68%，最大局部绝对差为 0.272 eV。
 
@@ -17,7 +17,7 @@ L01 · First-pulse reference data
 
 .. container:: ap-lang ap-lang-en
 
-   The first period of LumiPIC run five-cycle-main supplies the reference. Compare the archived A (AB) and F′ (TS) with identical coordinates, times and units. Multiply archived density by 10¹⁵ for m⁻³ and molecular-ion velocity by 1000 for m/s. Integrate column inventory with the nonuniform cell widths. Use a common potential reference at 9.842 mm.
+   The reference comes from the first period of five-cycle-main, a three-dimensional PIC simulation built on AlgoPlasma. Compare the archived A (AB) and F′ (TS) with identical coordinates, times and units. Multiply archived density by 10¹⁵ for m⁻³ and molecular-ion velocity by 1000 for m/s. Integrate column inventory with the nonuniform cell widths. Use a common potential reference at 9.842 mm.
 
    **Recalculation from physical inputs.** At 100 ns, comparing all 64 cell centers for each of AB and TS gives a maximum absolute error below 6 × 10⁻⁷ of the corresponding archived peak for both electron and total ion density. For the archived 150 ns–20 µs profiles, relative L1 differences for TS electron density, total ion density and electron temperature are 0.039%, 0.033% and 0.31%. The metric sums absolute errors over valid cells and times and divides by the sum of reference magnitudes. A separate set of 40 profiles immediately after switch-off is more sensitive to thermal quadrature. The relative L1 temperature difference there is 1.68% and the largest local difference is 0.272 eV.
 
@@ -26,3 +26,4 @@ L01 · First-pulse reference data
    :download:`benchmarks.npz </../../tests/013_l01_euv/reference/benchmarks.npz>` · :download:`additional-moments.npz </../../tests/013_l01_euv/reference/additional-moments.npz>` · :download:`pic-slices.npz </../../tests/013_l01_euv/reference/pic-slices.npz>` · :doc:`PIC setup </rst_files/L_Physics_Models/L01_EUV_mask_plasma_1Dz/pic>` · :doc:`Python model </rst_files/L_Physics_Models/L01_EUV_mask_plasma_1Dz/scripts>`
 
 .. Contributor: OpenAI Codex 2026-12-01 08:39 +0800
+.. Contributor: OpenAI Codex 2026-12-01 09:47 +0800
