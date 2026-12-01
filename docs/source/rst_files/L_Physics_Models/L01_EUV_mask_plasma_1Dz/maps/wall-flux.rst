@@ -1,0 +1,195 @@
+One-way particle fluxes onto the mask · 首脉冲入壁粒子通量
+==================================================================================================
+
+
+.. raw:: html
+
+   <div class="ap-language-switch" role="group" aria-label="Language"><button type="button" class="ap-lang-button" data-ap-set-lang="zh">中文</button><button type="button" class="ap-lang-button" data-ap-set-lang="en">English</button></div>
+   <link rel="stylesheet" href="../../../../_static/L_Physics_Models/L01_EUV_mask_plasma_1Dz/derivations/maps.css">
+
+:doc:`Formula atlas · 公式总览 <../formulas>` · :doc:`Python interface · Python 接口 <../scripts>` · :doc:`L01 model · 模型入口 <../../L01_EUV_mask_plasma_1Dz>`
+
+.. container:: ap-lang ap-lang-en
+
+   **How can inward particle counts and signed net flux describe the same wall differently?**
+
+.. container:: ap-lang ap-lang-zh
+
+   **同一壁面上的入射计数与有号净通量为何不同？**
+
+.. container:: ap-lang ap-lang-en
+
+   G_i and G_e are positive one-way number fluxes into the wall. σ_L is surface charge per area at switch-off, E_w is the outward normal electric field at the wall, and φ(z_r) is the potential at a specified reference height. Here fₛ is a velocity distribution, nₛ number per m³, Γₛ signed number flux (m⁻² s⁻¹), uₛ mean normal speed (m s⁻¹) and v_z the signed normal component of an individual velocity.
+
+.. container:: ap-lang ap-lang-zh
+
+   G_i、G_e 为朝向金属取正的单向数通量。σ_L 为关光时表面电荷面密度，E_w 为壁端向外为正的法向电场，φ(z_r) 为选定参考高度的电势。 fₛ 是速度分布，nₛ 为数密度（m⁻³），Γₛ 为有号数通量（m⁻² s⁻¹），uₛ 是平均法向速度（m s⁻¹），v_z 是单粒子的有号法向速度。
+
+**Manuscript equations · 论文式号**　:ref:`Eq. (4) <l01-eq-raymom>`, :ref:`Eq. (22) <l01-eq-images>`, :ref:`Eq. (14) <l01-eq-feedback>`, :ref:`Eq. (28) <l01-eq-angularT>`.
+
+
+.. raw:: html
+
+   <nav aria-label="Derivation steps"><ol class="l01-stepnav"><li><a href="#l01-wall-flux-mom">Number and flux · 数与流</a></li><li><a href="#l01-wall-flux-age">Reachable ages · 可达时长</a></li><li><a href="#l01-wall-flux-ray">TS trajectories · 受力轨道</a></li><li><a href="#l01-wall-flux-darkkernel">Absorbing mask · 吸收镜像</a></li><li><a href="#l01-wall-flux-wall">First wall contact · 单向撞壁</a></li><li><a href="#l01-wall-flux-feedback">TS local charging · 局部充电</a></li></ol></nav>
+
+
+
+.. raw:: html
+
+   <link rel="stylesheet" href="../../../../_static/L_Physics_Models/L01_EUV_mask_plasma_1Dz/derivations/map-reader.css">
+   <div class="l01-map-frame"><div class="l01-map-bar"><strong><span lang="zh-CN">AB 与 TS 推导思维导图</span><span lang="en">AB and TS derivation map</span></strong><button type="button" class="l01-zoom-out" aria-label="Zoom out">−</button><button type="button" class="l01-center"><span lang="zh-CN">回到起点</span><span lang="en">Center</span></button><button type="button" class="l01-zoom-in" aria-label="Zoom in">+</button></div><div class="l01-map-viewport" tabindex="0"><svg role="group" aria-label="AB and TS derivation branches"></svg></div><div class="l01-node-content"></div><a class="l01-read-formula"><span lang="zh-CN">完整节点</span><span lang="en">Original Chinese notes</span></a></div>
+   <script type="application/json" class="l01-map-data">{"note":"A 与 F′ 共同预测离子的单侧入壁通量。A 取完全吸收壁的解析极限；F′ 开光追踪各出生群的首次触壁，余辉按分群输运与表面充电求离子和电子的入壁数。","nodes":[{"id":"root","label":"各物种打到掩膜上的数通量","x":0,"y":0,"branch":"TS"},{"id":"a0","label":"AB · 真正打到掩膜的粒子","x":-298,"y":0,"branch":"AB"},{"id":"a1","label":"有符号粒子流","x":-569,"y":-172,"branch":"AB"},{"id":"a2","label":"电子入射和再发射","x":-840,"y":-172,"branch":"AB"},{"id":"a3","label":"开光吸收壁的 A 派生式","x":-569,"y":0,"branch":"AB"},{"id":"a4","label":"解离产生的质子","x":-840,"y":-57,"branch":"AB"},{"id":"a5","label":"H₂⁺ 的存留与 H₃⁺ 的生成","x":-840,"y":57,"branch":"AB"},{"id":"a6","label":"从撞壁事件得到 PIC 通量","x":-569,"y":172,"branch":"AB"},{"id":"a7","label":"余辉离子到壁通量","x":-840,"y":172,"branch":"AB"},{"id":"p0","label":"TS · 按物种计数实际进入金属的粒子","x":298,"y":0,"branch":"TS"},{"id":"p1","label":"光照期的离子首次撞壁","x":569,"y":-172,"branch":"TS"},{"id":"p2","label":"直接抵壁与近壁层补给","x":569,"y":-57,"branch":"TS"},{"id":"p3","label":"累计事件的同窗差分","x":840,"y":-57,"branch":"TS"},{"id":"p4","label":"反射、再发射与重复入射","x":569,"y":57,"branch":"TS"},{"id":"p5","label":"逃逸电子的一侧通量","x":569,"y":172,"branch":"TS"}],"edges":[["root","a0"],["a0","a1"],["a1","a2"],["a0","a3"],["a3","a4"],["a3","a5"],["a0","a6"],["a6","a7"],["root","p0"],["p0","p1"],["p0","p2"],["p2","p3"],["p0","p4"],["p0","p5"]]}</script>
+   <script defer src="../../../../_static/L_Physics_Models/L01_EUV_mask_plasma_1Dz/derivations/map-reader.js"></script>
+
+.. _l01-wall-flux-mom:
+
+1. Number and flux · 数与流
+------------------------------------------------
+
+.. container:: ap-lang ap-lang-en
+
+   Start with the species distribution f. Integrating over velocity counts particles. Multiplying by signed normal velocity before integration counts the net number crossing a plane per area per second. Divide the two moments only in populated cells.
+
+.. container:: ap-lang ap-lang-zh
+
+   从物种分布 f 出发，速度积分计数粒子。先乘带符号的法向速度再积分，得到单位面积、单位时间的净过面数。只在密度非零处用两者相除求平均速度。
+
+
+.. math::
+
+   n_s=\int f_s\,d^3v,\qquad \Gamma_s=\int v_zf_s\,d^3v,\qquad u_s=\Gamma_s/n_s.
+
+.. _l01-wall-flux-age:
+
+2. Reachable ages · 可达时长
+------------------------------------------------
+
+.. container:: ap-lang ap-lang-en
+
+   At height z trace a particle of normal birth speed w backwards to z−wa. Stop at turn-on or at the first boundary of the illuminated region. The time accruing births is therefore shorter for some velocities near a boundary; averaging the signed velocity then gives a nonzero drift even for symmetric emission.
+
+.. container:: ap-lang ap-lang-zh
+
+   在 z 处沿出生法向速度 w 反推至 z−wa；遇到开光时刻或光源边界即停止。边界附近不同速度可积累的时长不等，因此各向对称的出生谱也能给出非零漂移。
+
+
+.. math::
+
+   a_*=\begin{cases}\min(t,z/w),&w>0,\\t,&w=0,\\\min(t,(S-z)/|w|),&w<0.\end{cases}
+
+.. figure:: /_static/L_Physics_Models/L01_EUV_mask_plasma_1Dz/derivations/ion-characteristics.svg
+   :alt: Backward birth paths in the two-stream limit. The mask cuts off one velocity branch.
+   :width: 85%
+
+   Backward birth paths in the two-stream limit. The mask cuts off one velocity branch. 双束极限的反推路径，掩模截断其中一个速度支。
+
+.. _l01-wall-flux-ray:
+
+3. TS trajectories · 受力轨道
+--------------------------------------------------
+
+.. container:: ap-lang ap-lang-en
+
+   Release a weighted birth at its actual position and time. TS integrates acceleration in the ion-driving field, removes the ion at first wall contact and follows the new molecular species after conversion. Deposit the surviving particle count and momentum with the same cell weights; compression of trajectories changes density without creating particles.
+
+.. container:: ap-lang ap-lang-zh
+
+   按实际位置和时刻释放出生权重。TS 用离子驱动场积分加速度，首次撞壁即移除，转化后继续跟踪子离子。用相同格心权重沉积存活数与动量，轨道聚拢会提高密度而不产生粒子。
+
+
+.. math::
+
+   \dot Z=V,\quad \dot V=eE_z/m_j,\qquad (n_{j,i},\Gamma_{j,i})=\frac{1}{\Delta z_i}\int\chi_jW_i(Z)(1,V)\,d\mathcal B.
+
+.. _l01-wall-flux-darkkernel:
+
+4. Absorbing mask · 吸收镜像
+------------------------------------------------
+
+.. container:: ap-lang ap-lang-en
+
+   A pressure impulse at time s relaxes by neutral drag; integrating its remaining velocity over time gives the factor 1−exp[−νm(τ−s)]. Its integral defines H, half the variance of a freely spreading packet. Subtract a mirror source at −ξ to enforce an absorbing mask at zero. No mirror is placed at 20 mm.
+
+.. container:: ap-lang ap-lang-zh
+
+   在 s 时刻受压强冲量后，速度被中性阻力衰减；积分剩余速度得到 1−exp[−νm(τ−s)] 因子。再积温度历史得到 H，即自由扩散包方差的一半。减去 −ξ 的镜像源使吸收壁面密度为零，20 mm 处不设镜像。
+
+
+.. math::
+
+   H=\mu\int_0^\tau (T_i+T_e(s))[1-e^{-\nu_m(\tau-s)}]\,ds,\quad G_H(r)=\frac{e^{-r^2/(4H)}}{\sqrt{4\pi H}},\quad K_-=G_H(z-\xi)-G_H(z+\xi).
+
+.. figure:: /_static/L_Physics_Models/L01_EUV_mask_plasma_1Dz/derivations/afterglow-image-kernel.svg
+   :alt: The direct packet and its image cancel in density at the wall; their slopes add.
+   :width: 85%
+
+   The direct packet and its image cancel in density at the wall; their slopes add. 原粒子包和镜像在壁面密度相消，梯度相加。
+
+.. _l01-wall-flux-wall:
+
+5. First wall contact · 单向撞壁
+--------------------------------------------------------
+
+.. container:: ap-lang ap-lang-en
+
+   At the mask distinguish particles actually arriving from particles emitted or reflected. Count only negative normal velocities for the positive inward incidence rate. A signed gas-side net flux also contains the outgoing particles and can even vanish while the mask is struck. For TS count first ion hits on trajectories; for an absorbing AB packet differentiate the odd density kernel at zero to obtain its diffusive inward rate.
+
+.. container:: ap-lang ap-lang-zh
+
+   掩模处须区分真正入射粒子与发出或反射的粒子。对负法向速度积分并取正值得到入射率。气侧净通量还含出射群，即使净流为零也可持续撞壁。TS 计数轨道首次离子撞壁；AB 完全吸收极限可从奇镜像密度核在零点的导数得到扩散入壁率。
+
+
+.. math::
+
+   G_{s,w}=\int_{v_z<0}|v_z|f_s(0^+,\mathbf v)\,d^3v,\quad \Gamma_s(0^+)=G_{s,\rm out}-G_{s,w},\quad \left.\partial_zK_-\right|_0=\xi G_H(\xi)/H.
+
+.. _l01-wall-flux-feedback:
+
+6. TS local charging · 局部充电
+------------------------------------------------------
+
+.. container:: ap-lang ap-lang-en
+
+   For each trial barrier, use local electron and ion densities in Poisson’s equation, with zero outer normal field, and adjust the barrier to satisfy surface charging. Track the time derivative of the field on the same plane. A local zero-total-current approximation yields the electron flux including the displacement term.
+
+.. container:: ap-lang ap-lang-zh
+
+   对每个试探壁势垒，将局地电子、离子密度代入泊松方程，取外侧法向零场，再调节势垒以满足表面充电。取同一位置的场时间导数，在法向总电流为零的近似下得到含位移项的电子通量。
+
+
+.. math::
+
+   \partial_zE_z=e(n_i-n_e)/\epsilon_0,\quad \epsilon_0\partial_tE_w=e(G_i-G_e),\quad n_eu_e=\sum_j\Gamma_j+(\epsilon_0/e)\partial_tE_z.
+
+Physical check · 物理检验
+------------------------------------------
+
+.. container:: ap-lang ap-lang-en
+
+   An incoming and an outgoing stream of equal magnitude give zero signed net number flux and a positive hit rate. Counting the particles reaching a wall is a one-sided diagnostic.
+
+.. container:: ap-lang ap-lang-zh
+
+   等强的入射流与出射流可给出零净通量，同时有正的入壁率。撞壁计数属于单向诊断。
+
+Explore the original branches · 展开原导图
+--------------------------------------------------------------------------
+
+.. container:: ap-lang ap-lang-en
+
+   Follow a branch to see the original dependencies, intermediate formulas and numerical examples in Chinese. In these source notes A denotes AB and F′ denotes TS. Times or percentages quoted beside sample cells refer to the original preset. The numbered equations above use the current manuscript notation.
+
+.. container:: ap-lang ap-lang-zh
+
+   展开分支可沿原中文导图追溯中间公式、假设和算例。原图的 A、F′ 分别对应论文 AB、TS，节点中的特定时刻或格点统计取自原算例。若需对照当前论文符号，可用页首式号返回公式总览。
+
+
+.. raw:: html
+
+   <div class="l01-archive" lang="zh-CN"><details id="orig-a0" class="l01-branch"><summary>AB · 真正打到掩膜的粒子</summary><div class="l01-old-eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>&#x00393;</mi><mrow><mi>s</mi><mo>&#x0002C;</mo><mi mathvariant="normal">h</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">t</mi></mrow></msub><mo>&#x0003D;</mo><msub><mo>&#x0222B;</mo><mrow><msub><mi>v</mi><mi>z</mi></msub><mo>&#x0003C;</mo><mn>0</mn></mrow></msub><mo stretchy="false">&#x0007C;</mo><msub><mi>v</mi><mi>z</mi></msub><mo stretchy="false">&#x0007C;</mo><mspace width="0.167em" /><msub><mi>f</mi><mi>s</mi></msub><mo stretchy="false">&#x00028;</mo><msup><mn>0</mn><mo>&#x0002B;</mo></msup><mo>&#x0002C;</mo><mi mathvariant="bold-italic">v</mi><mo>&#x0002C;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mspace width="0.167em" /><msup><mi>d</mi><mn>3</mn></msup><mi>v</mi></mrow></math></div><div lang="zh-CN"><div class="eq detail-formula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>&#x00393;</mi><mrow><mi>s</mi><mo>&#x0002C;</mo><mi mathvariant="normal">h</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">t</mi></mrow></msub><mo>&#x0003D;</mo><msub><mo>&#x0222B;</mo><mrow><msub><mi>v</mi><mi>z</mi></msub><mo>&#x0003C;</mo><mn>0</mn></mrow></msub><mo stretchy="false">&#x0007C;</mo><msub><mi>v</mi><mi>z</mi></msub><mo stretchy="false">&#x0007C;</mo><mspace width="0.167em" /><msub><mi>f</mi><mi>s</mi></msub><mo stretchy="false">&#x00028;</mo><msup><mn>0</mn><mo>&#x0002B;</mo></msup><mo>&#x0002C;</mo><mi mathvariant="bold-italic">v</mi><mo>&#x0002C;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mspace width="0.167em" /><msup><mi>d</mi><mn>3</mn></msup><mi>v</mi></mrow></math></div><p>物种 s 为 e⁻、H⁺、H₂⁺ 或 H₃⁺。在壁面气体侧对速度分布只积分入射半空间。中心图用完整中央柱在金属上的投影，横轴是计数时间窗的中点。</p></div><details id="orig-a1" class="l01-branch"><summary><span class="l01-edge">区分净流与入射</span> 有符号粒子流</summary><div class="l01-old-eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>n</mi><mi>s</mi></msub><msub><mi>u</mi><mrow><mi>s</mi><mo>&#x0002C;</mo><mi>z</mi></mrow></msub><mo>&#x0003D;</mo><msub><mi>&#x00393;</mi><mrow><mi>s</mi><mo>&#x0002C;</mo><mi mathvariant="normal">o</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">t</mi></mrow></msub><mo>&#x02212;</mo><msub><mi>&#x00393;</mi><mrow><mi>s</mi><mo>&#x0002C;</mo><mi mathvariant="normal">h</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">t</mi></mrow></msub></mrow></math></div><div lang="zh-CN"><div class="eq detail-formula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>n</mi><mi>s</mi></msub><msub><mi>u</mi><mrow><mi>s</mi><mo>&#x0002C;</mo><mi>z</mi></mrow></msub><mo>&#x0003D;</mo><msub><mi>&#x00393;</mi><mrow><mi>s</mi><mo>&#x0002C;</mo><mi mathvariant="normal">o</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">t</mi></mrow></msub><mo>&#x02212;</mo><msub><mi>&#x00393;</mi><mrow><mi>s</mi><mo>&#x0002C;</mo><mi mathvariant="normal">h</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">t</mi></mrow></msub></mrow></math></div><p>在完全吸收且不发射该物种的壁面，向外输运为零，−n_su_{s,z} 的壁面极限才等于其撞壁通量。首层格心离壁有一段距离，格心净流既非边界值也非总入射数。</p></div><details id="orig-a2" class="l01-branch"><summary><span class="l01-edge">处理出射与返流</span> 电子入射和再发射</summary><div class="l01-old-eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>&#x00393;</mi><mrow><mi>e</mi><mo>&#x0002C;</mo><mi mathvariant="normal">h</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">t</mi></mrow></msub><mo>&#x0003D;</mo><msub><mi>&#x00393;</mi><mrow><mi>e</mi><mo>&#x0002C;</mo><mi mathvariant="normal">g</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">s</mi></mrow></msub><mo>&#x0002B;</mo><msub><mi>&#x00393;</mi><mrow><mi>e</mi><mo>&#x0002C;</mo><mi mathvariant="normal">r</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">n</mi></mrow></msub></mrow></math></div><div lang="zh-CN"><div class="eq detail-formula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>&#x00393;</mi><mrow><mi>e</mi><mo>&#x0002C;</mo><mi mathvariant="normal">h</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">t</mi></mrow></msub><mo>&#x0003D;</mo><msub><mi>&#x00393;</mi><mrow><mi>e</mi><mo>&#x0002C;</mo><mi mathvariant="normal">g</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">s</mi></mrow></msub><mo>&#x0002B;</mo><msub><mi>&#x00393;</mi><mrow><mi>e</mi><mo>&#x0002C;</mo><mi mathvariant="normal">r</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">n</mi></mrow></msub></mrow></math></div><p>这里按当前入射前是否已经由表面出射划分。无标记入射计数只能直接验证总量。关光后已发射的电子仍能返回，Γₑ,ₕᵢₜ 不会随光源立即归零。</p></div></details></details><details id="orig-a3" class="l01-branch"><summary><span class="l01-edge">从出生轨迹数到壁离子</span> 开光吸收壁的 A 派生式</summary><div class="l01-old-eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msubsup><mi>K</mi><mi>j</mi><mi>&#x003BD;</mi></msubsup><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><msub><mrow><mo stretchy="true" fence="true" form="prefix">&#x027E8;</mo><mo stretchy="false">&#x0007C;</mo><msub><mi>v</mi><mi>z</mi></msub><mo stretchy="false">&#x0007C;</mo><msub><mrow><mn>1</mn></mrow><mrow><msub><mi>v</mi><mi>z</mi></msub><mo>&#x0003C;</mo><mn>0</mn></mrow></msub><msubsup><mo>&#x0222B;</mo><mn>0</mn><mrow><msub><mi>a</mi><mo>&#x0002A;</mo></msub></mrow></msubsup><msup><mi>e</mi><mrow><mo>&#x02212;</mo><mi>&#x003BD;</mi><mi>a</mi></mrow></msup><mspace width="0.167em" /><mi>d</mi><mi>a</mi><mo stretchy="true" fence="true" form="postfix">&#x027E9;</mo></mrow><mi>j</mi></msub></mrow></math></div><div lang="zh-CN"><div class="eq detail-formula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msubsup><mi>K</mi><mi>j</mi><mi>&#x003BD;</mi></msubsup><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><msub><mrow><mo stretchy="true" fence="true" form="prefix">&#x027E8;</mo><mo stretchy="false">&#x0007C;</mo><msub><mi>v</mi><mi>z</mi></msub><mo stretchy="false">&#x0007C;</mo><msub><mrow><mn>1</mn></mrow><mrow><msub><mi>v</mi><mi>z</mi></msub><mo>&#x0003C;</mo><mn>0</mn></mrow></msub><msubsup><mo>&#x0222B;</mo><mn>0</mn><mrow><msub><mi>a</mi><mo>&#x0002A;</mo></msub></mrow></msubsup><msup><mi>e</mi><mrow><mo>&#x02212;</mo><mi>&#x003BD;</mi><mi>a</mi></mrow></msup><mspace width="0.167em" /><mi>d</mi><mi>a</mi><mo stretchy="true" fence="true" form="postfix">&#x027E9;</mo></mrow><mi>j</mi></msub></mrow></math></div><div class="eq detail-formula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>a</mi><mo>&#x0002A;</mo></msub><mo>&#x0003D;</mo><mo>min</mo><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo>&#x0002C;</mo><mi>S</mi><mo>&#x0002F;</mo><mo stretchy="false">&#x0007C;</mo><msub><mi>v</mi><mi>z</mi></msub><mo stretchy="false">&#x0007C;</mo><mo stretchy="false">&#x00029;</mo></mrow></math></div><p>对任一通道 j，源强取壁面 Q(0)=n_g F_w(1+R)。S=40 mm 为开光出生区深度，K 的量纲为长度。开光 A 取直线轨迹；气相首碰新增的慢离子在开光支只积累密度，未赋予定向输运。图中 A 按相同起止时刻积分。</p></div><details id="orig-a4" class="l01-branch"><summary><span class="l01-edge">按反应截面计 H⁺</span> 解离产生的质子</summary><div class="l01-old-eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>&#x00393;</mi><mrow><msup><mi mathvariant="normal">H</mi><mo>&#x0002B;</mo></msup></mrow></msub><mo>&#x0003D;</mo><mi>Q</mi><mo stretchy="false">&#x00028;</mo><mn>0</mn><mo stretchy="false">&#x00029;</mo><mo stretchy="false">[</mo><msub><mi>&#x003C3;</mi><mi>p</mi></msub><msubsup><mi>K</mi><mi>p</mi><mn>0</mn></msubsup><mo>&#x0002B;</mo><mn>2</mn><msub><mi>&#x003C3;</mi><mrow><mi>p</mi><mi>p</mi></mrow></msub><msubsup><mi>K</mi><mrow><mi>p</mi><mi>p</mi></mrow><mn>0</mn></msubsup><mo stretchy="false">]</mo></mrow></math></div><div lang="zh-CN"><div class="eq detail-formula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>&#x00393;</mi><mrow><msup><mi mathvariant="normal">H</mi><mo>&#x0002B;</mo></msup></mrow></msub><mo>&#x0003D;</mo><mi>Q</mi><mo stretchy="false">&#x00028;</mo><mn>0</mn><mo stretchy="false">&#x00029;</mo><mo stretchy="false">[</mo><msub><mi>&#x003C3;</mi><mi>p</mi></msub><msubsup><mi>K</mi><mi>p</mi><mn>0</mn></msubsup><mo>&#x0002B;</mo><mn>2</mn><msub><mi>&#x003C3;</mi><mrow><mi>p</mi><mi>p</mi></mrow></msub><msubsup><mi>K</mi><mrow><mi>p</mi><mi>p</mi></mrow><mn>0</mn></msubsup><mo stretchy="false">]</mo></mrow></math></div><p>σₚ、σₚₚ 是吸收截面；每次双质子通道产生两个 H⁺。关光后反冲减速、电荷交换及近壁加速改变到壁速度和物种，开光式不能延用。</p></div></details><details id="orig-a5" class="l01-branch"><summary><span class="l01-edge">按存留概率区分两种分子离子</span> H₂⁺ 的存留与 H₃⁺ 的生成</summary><div class="l01-old-eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>&#x00393;</mi><mrow><msubsup><mi mathvariant="normal">H</mi><mn>2</mn><mo>&#x0002B;</mo></msubsup></mrow></msub><mo>&#x0003D;</mo><mi>Q</mi><mo stretchy="false">&#x00028;</mo><mn>0</mn><mo stretchy="false">&#x00029;</mo><msub><mi>&#x003C3;</mi><mn>2</mn></msub><msubsup><mi>K</mi><mi>m</mi><mi>&#x003BD;</mi></msubsup></mrow></math></div><div lang="zh-CN"><div class="eq detail-formula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>&#x00393;</mi><mrow><msubsup><mi mathvariant="normal">H</mi><mn>2</mn><mo>&#x0002B;</mo></msubsup></mrow></msub><mo>&#x0003D;</mo><mi>Q</mi><mo stretchy="false">&#x00028;</mo><mn>0</mn><mo stretchy="false">&#x00029;</mo><msub><mi>&#x003C3;</mi><mn>2</mn></msub><msubsup><mi>K</mi><mi>m</mi><mi>&#x003BD;</mi></msubsup></mrow></math></div><div class="eq detail-formula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>&#x00393;</mi><mrow><msubsup><mi mathvariant="normal">H</mi><mn>3</mn><mo>&#x0002B;</mo></msubsup></mrow></msub><mo>&#x0003D;</mo><mi>Q</mi><mo stretchy="false">&#x00028;</mo><mn>0</mn><mo stretchy="false">&#x00029;</mo><msub><mi>&#x003C3;</mi><mn>2</mn></msub><mo stretchy="false">&#x00028;</mo><msubsup><mi>K</mi><mi>m</mi><mn>0</mn></msubsup><mo>&#x02212;</mo><msubsup><mi>K</mi><mi>m</mi><mi>&#x003BD;</mi></msubsup><mo stretchy="false">&#x00029;</mo></mrow></math></div><p>采用母群出生速度的传播近似，年龄 a 后仍为 H₂⁺ 的比例是 exp(−νa)，其余带相同正电并记入 H₃⁺。转化反应的动量再分配、早期鞘场加速与首碰慢源的后续运动会改变真实到壁数量。</p></div></details></details><details id="orig-a6" class="l01-branch"><summary><span class="l01-edge">在相同时间窗检验</span> 从撞壁事件得到 PIC 通量</summary><div class="l01-old-eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mover><mi>&#x00393;</mi><mo accent="true">&#x02015;</mo></mover><mrow><mi>s</mi><mo>&#x0002C;</mo><mi>a</mi><mi>b</mi></mrow></msub><mo>&#x0003D;</mo><mfrac><mrow><msub><mo>&#x02211;</mo><mrow><mrow><mi mathvariant="normal">h</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">t</mi></mrow><mo>&#x02208;</mo><mo stretchy="false">&#x00028;</mo><mi>a</mi><mo>&#x0002C;</mo><mi>b</mi><mo stretchy="false">]</mo></mrow></msub><msub><mi>w</mi><mi>k</mi></msub></mrow><mrow><msub><mi>A</mi><mi>C</mi></msub><mo stretchy="false">&#x00028;</mo><msub><mi>t</mi><mi>b</mi></msub><mo>&#x02212;</mo><msub><mi>t</mi><mi>a</mi></msub><mo stretchy="false">&#x00029;</mo></mrow></mfrac></mrow></math></div><div lang="zh-CN"><div class="eq detail-formula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mover><mi>&#x00393;</mi><mo accent="true">&#x02015;</mo></mover><mrow><mi>s</mi><mo>&#x0002C;</mo><mi>a</mi><mi>b</mi></mrow></msub><mo>&#x0003D;</mo><mfrac><mrow><msub><mo>&#x02211;</mo><mrow><mrow><mi mathvariant="normal">h</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">t</mi></mrow><mo>&#x02208;</mo><mo stretchy="false">&#x00028;</mo><mi>a</mi><mo>&#x0002C;</mo><mi>b</mi><mo stretchy="false">]</mo></mrow></msub><msub><mi>w</mi><mi>k</mi></msub></mrow><mrow><msub><mi>A</mi><mi>C</mi></msub><mo stretchy="false">&#x00028;</mo><msub><mi>t</mi><mi>b</mi></msub><mo>&#x02212;</mo><msub><mi>t</mi><mi>a</mi></msub><mo stretchy="false">&#x00029;</mo></mrow></mfrac></mrow></math></div><p>3D PIC 的中央柱投影宽 4.1667 mm、长 20 mm。整块金属净电流还需要全金属的面积积分和带电粒子的出射项。</p></div><details id="orig-a7" class="l01-branch"><summary><span class="l01-edge">接到余辉吸收边界</span> 余辉离子到壁通量</summary><div class="l01-old-eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msubsup><mi>&#x00393;</mi><mrow><mi>i</mi><mo>&#x0002C;</mo><mi mathvariant="normal">h</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">t</mi></mrow><mrow><mi>A</mi></mrow></msubsup><mo>&#x0003D;</mo><mo>&#x02212;</mo><msub><mi>J</mi><mi>i</mi></msub><mo stretchy="false">&#x00028;</mo><msup><mn>0</mn><mo>&#x0002B;</mo></msup><mo stretchy="false">&#x00029;</mo></mrow></math></div><div lang="zh-CN"><div class="eq detail-formula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msubsup><mi>&#x00393;</mi><mrow><mi>i</mi><mo>&#x0002C;</mo><mi mathvariant="normal">h</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">t</mi></mrow><mrow><mi>A</mi></mrow></msubsup><mo>&#x0003D;</mo><mo>&#x02212;</mo><msub><mi>J</mi><mi>i</mi></msub><mo stretchy="false">&#x00028;</mo><msup><mn>0</mn><mo>&#x0002B;</mo></msup><mo stretchy="false">&#x00029;</mo></mrow></math></div><div class="eq detail-formula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>J</mi><mi>i</mi></msub><mo stretchy="false">&#x00028;</mo><msup><mn>0</mn><mo>&#x0002B;</mo></msup><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><msub><mi>J</mi><mrow><mi>i</mi><mo>&#x0002C;</mo><mi mathvariant="normal">d</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">r</mi></mrow></msub><mo stretchy="false">&#x00028;</mo><msup><mn>0</mn><mo>&#x0002B;</mo></msup><mo stretchy="false">&#x00029;</mo><mo>&#x02212;</mo><msub><mi>D</mi><mi>a</mi></msub><mspace width="0.167em" /><msub><mo>&#x02202;</mo><mi>z</mi></msub><msub><mi>n</mi><mi>i</mi></msub><mo stretchy="false">&#x00028;</mo><msup><mn>0</mn><mo>&#x0002B;</mo></msup><mo stretchy="false">&#x00029;</mo></mrow></math></div><p>A 令余辉离子在金属处的密度为零，但密度法向梯度有限，扩散入壁流可以非零。保留带方向的反冲流、慢质子源、分子离子的开光末流和物种转化。对吸收核求壁面导数，单个高斯负镜像给出 ∂zK_H(0,ξ)=ξG_H(ξ)/H；带符号定向输运须使用与密度连续性相配的通量核。这里没有沿真实鞘场积分离子轨迹，因此属于 A 完全吸收边界的延拓。</p><div class="eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msubsup><mover><mi>&#x00393;</mi><mo accent="true">&#x02015;</mo></mover><mrow><mi>i</mi><mo>&#x0002C;</mo><mi>a</mi><mi>b</mi></mrow><mi>A</mi></msubsup><mo>&#x0003D;</mo><mo>&#x02212;</mo><mfrac><mn>1</mn><mrow><msub><mi>t</mi><mi>b</mi></msub><mo>&#x02212;</mo><msub><mi>t</mi><mi>a</mi></msub></mrow></mfrac><msubsup><mo>&#x0222B;</mo><mrow><msub><mi>t</mi><mi>a</mi></msub></mrow><mrow><msub><mi>t</mi><mi>b</mi></msub></mrow></msubsup><msub><mi>J</mi><mi>i</mi></msub><mo stretchy="false">&#x00028;</mo><msup><mn>0</mn><mo>&#x0002B;</mo></msup><mo>&#x0002C;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mspace width="0.167em" /><mi>d</mi><mi>t</mi></mrow></math></div></div></details></details></details><details id="orig-p0" class="l01-branch"><summary>TS · 按物种计数实际进入金属的粒子</summary><div class="l01-old-eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>&#x00393;</mi><mrow><mi>s</mi><mo>&#x0002C;</mo><mrow><mi mathvariant="normal">h</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">t</mi></mrow></mrow></msub><mo>&#x0003D;</mo><msub><mo>&#x0222B;</mo><mrow><msub><mi>v</mi><mi>z</mi></msub><mo>&#x0003C;</mo><mn>0</mn></mrow></msub><mo stretchy="false">&#x00028;</mo><mo>&#x02212;</mo><msub><mi>v</mi><mi>z</mi></msub><mo stretchy="false">&#x00029;</mo><msub><mi>f</mi><mi>s</mi></msub><mo stretchy="false">&#x00028;</mo><mn>0</mn><mo>&#x0002C;</mo><mi mathvariant="bold">v</mi><mo>&#x0002C;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mspace width="0.167em" /><msup><mi>d</mi><mn>3</mn></msup><mi>v</mi></mrow></math></div><div lang="zh-CN"><div class="eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>&#x00393;</mi><mrow><mi>s</mi><mo>&#x0002C;</mo><mrow><mi mathvariant="normal">h</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">t</mi></mrow></mrow></msub><mo>&#x0003D;</mo><msub><mo>&#x0222B;</mo><mrow><msub><mi>v</mi><mi>z</mi></msub><mo>&#x0003C;</mo><mn>0</mn></mrow></msub><mo stretchy="false">&#x00028;</mo><mo>&#x02212;</mo><msub><mi>v</mi><mi>z</mi></msub><mo stretchy="false">&#x00029;</mo><msub><mi>f</mi><mi>s</mi></msub><mo stretchy="false">&#x00028;</mo><mn>0</mn><mo>&#x0002C;</mo><mi mathvariant="bold">v</mi><mo>&#x0002C;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mspace width="0.167em" /><msup><mi>d</mi><mn>3</mn></msup><mi>v</mi></mrow></math></div><p>离子的入射、光电子发射、电子撞壁、再发射后的重复撞壁分别计数。在给定中央柱面积内，对同一个时间窗使用累计撞壁数的增量，再除以面积和窗长。光电子发射影响净充电流；总入壁电子数只累计指向金属的穿越。</p></div><details id="orig-p1" class="l01-branch"><summary><span class="l01-edge">开光时按轨道计数</span> 光照期的离子首次撞壁</summary><div class="l01-old-eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mover><mi>&#x00393;</mi><mo accent="true">&#x02015;</mo></mover><mi>s</mi></msub><mo>&#x0003D;</mo><mrow><mfrac><mn>1</mn><mrow><mi>&#x00394;</mi><mi>t</mi></mrow></mfrac></mrow><munder><mo>&#x02211;</mo><mi>a</mi></munder><msub><mi>w</mi><mi>a</mi></msub><mspace width="0.167em" /><msub><mn mathvariant="bold">1</mn><mrow><msubsup><mi>t</mi><mi>a</mi><mrow><mi mathvariant="normal">h</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">t</mi></mrow></msubsup><mo>&#x02208;</mo><mo stretchy="false">&#x00028;</mo><msub><mi>t</mi><mi>l</mi></msub><mo>&#x0002C;</mo><msub><mi>t</mi><mi>r</mi></msub><mo stretchy="false">]</mo></mrow></msub><msub><mn mathvariant="bold">1</mn><mrow><msub><mi>s</mi><mi>a</mi></msub><mo stretchy="false">&#x00028;</mo><msubsup><mi>t</mi><mi>a</mi><mrow><mi mathvariant="normal">h</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">t</mi></mrow></msubsup><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mi>s</mi></mrow></msub></mrow></math></div><div lang="zh-CN"><div class="eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mover><mi>&#x00393;</mi><mo accent="true">&#x02015;</mo></mover><mi>s</mi></msub><mo>&#x0003D;</mo><mrow><mfrac><mn>1</mn><mrow><mi>&#x00394;</mi><mi>t</mi></mrow></mfrac></mrow><munder><mo>&#x02211;</mo><mi>a</mi></munder><msub><mi>w</mi><mi>a</mi></msub><mspace width="0.167em" /><msub><mn mathvariant="bold">1</mn><mrow><msubsup><mi>t</mi><mi>a</mi><mrow><mi mathvariant="normal">h</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">t</mi></mrow></msubsup><mo>&#x02208;</mo><mo stretchy="false">&#x00028;</mo><msub><mi>t</mi><mi>l</mi></msub><mo>&#x0002C;</mo><msub><mi>t</mi><mi>r</mi></msub><mo stretchy="false">]</mo></mrow></msub><msub><mn mathvariant="bold">1</mn><mrow><msub><mi>s</mi><mi>a</mi></msub><mo stretchy="false">&#x00028;</mo><msubsup><mi>t</mi><mi>a</mi><mrow><mi mathvariant="normal">h</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">t</mi></mrow></msubsup><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mi>s</mi></mrow></msub></mrow></math></div><p>用反鞘场推动 H⁺、H₂⁺ 和 H₃⁺ 的出生群。当 H₂⁺ 的首次碰壁早于其 H₂⁺→H₃⁺ 转化时刻，将该次事件计入 H₂⁺。开光时反鞘排斥正离子，所以极少数能向壁运动的离子对速度分布的低概率部分十分敏感。</p></div></details><details id="orig-p2" class="l01-branch"><summary><span class="l01-edge">关光后处理两群离子</span> 直接抵壁与近壁层补给</summary><div class="l01-old-eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>&#x00393;</mi><mi>s</mi></msub><mo>&#x0003D;</mo><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><msub><mi>W</mi><mi>s</mi></msub><mo stretchy="false">&#x00029;</mo><msub><mi>C</mi><mi>s</mi></msub><mrow><mo stretchy="true" fence="true" form="prefix">[</mo><msub><mi>P</mi><mi>s</mi></msub><mi>X</mi><msub><mi>&#x00393;</mi><mrow><mi>s</mi><mo>&#x0002C;</mo><mi mathvariant="normal">r</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">y</mi></mrow></msub><mo>&#x0002B;</mo><msub><mi>r</mi><mi>s</mi></msub><msub><mi>&#x00393;</mi><mrow><mi>s</mi><mo>&#x0002C;</mo><mi mathvariant="normal">s</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">p</mi></mrow></msub><mo stretchy="true" fence="true" form="postfix">]</mo></mrow><mo>&#x0002B;</mo><msub><mi>W</mi><mi>s</mi></msub><msub><mi>&#x00393;</mi><mrow><mi>s</mi><mo>&#x0002C;</mo><mi mathvariant="normal">s</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">p</mi></mrow></msub></mrow></math></div><div lang="zh-CN"><div class="eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>&#x00393;</mi><mi>s</mi></msub><mo>&#x0003D;</mo><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><msub><mi>W</mi><mi>s</mi></msub><mo stretchy="false">&#x00029;</mo><msub><mi>C</mi><mi>s</mi></msub><mrow><mo stretchy="true" fence="true" form="prefix">[</mo><msub><mi>P</mi><mi>s</mi></msub><mi>X</mi><msub><mi>&#x00393;</mi><mrow><mi>s</mi><mo>&#x0002C;</mo><mi mathvariant="normal">r</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">y</mi></mrow></msub><mo>&#x0002B;</mo><msub><mi>r</mi><mi>s</mi></msub><msub><mi>&#x00393;</mi><mrow><mi>s</mi><mo>&#x0002C;</mo><mi mathvariant="normal">s</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">p</mi></mrow></msub><mo stretchy="true" fence="true" form="postfix">]</mo></mrow><mo>&#x0002B;</mo><msub><mi>W</mi><mi>s</mi></msub><msub><mi>&#x00393;</mi><mrow><mi>s</mi><mo>&#x0002C;</mo><mi mathvariant="normal">s</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">p</mi></mrow></msub></mrow></math></div><p>Γ_ray 是首次触壁率，Pₛ 是定向群存活概率，X 是横向存留因子，rₛ 给出碰撞后随机化群的权重。Cₛ 按物种库存归一，Γ_sup 由有限鞘入射通量确定。Wₛ 随近壁层的粒子更新和鞘势做功增大，在分子离子的近壁补给区使用。质子采用轨道分支。反馈阶段将三个物种的入壁通量相加，用于壁面充电。</p></div><details id="orig-p3" class="l01-branch"><summary><span class="l01-edge">换算至 PIC 统计时间窗</span> 累计事件的同窗差分</summary><div class="l01-old-eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mover><mi>&#x00393;</mi><mo accent="true">&#x02015;</mo></mover><mi>s</mi></msub><mo>&#x0003D;</mo><mrow><mfrac><mrow><msub><mi>N</mi><mi>s</mi></msub><mo stretchy="false">&#x00028;</mo><msub><mi>t</mi><mi>b</mi></msub><mo stretchy="false">&#x00029;</mo><mo>&#x02212;</mo><msub><mi>N</mi><mi>s</mi></msub><mo stretchy="false">&#x00028;</mo><msub><mi>t</mi><mi>a</mi></msub><mo stretchy="false">&#x00029;</mo></mrow><mrow><msub><mi>A</mi><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">l</mi></mrow></msub><mo stretchy="false">&#x00028;</mo><msub><mi>t</mi><mi>b</mi></msub><mo>&#x02212;</mo><msub><mi>t</mi><mi>a</mi></msub><mo stretchy="false">&#x00029;</mo></mrow></mfrac></mrow></mrow></math></div><div lang="zh-CN"><div class="eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mover><mi>&#x00393;</mi><mo accent="true">&#x02015;</mo></mover><mi>s</mi></msub><mo>&#x0003D;</mo><mrow><mfrac><mrow><msub><mi>N</mi><mi>s</mi></msub><mo stretchy="false">&#x00028;</mo><msub><mi>t</mi><mi>b</mi></msub><mo stretchy="false">&#x00029;</mo><mo>&#x02212;</mo><msub><mi>N</mi><mi>s</mi></msub><mo stretchy="false">&#x00028;</mo><msub><mi>t</mi><mi>a</mi></msub><mo stretchy="false">&#x00029;</mo></mrow><mrow><msub><mi>A</mi><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">l</mi></mrow></msub><mo stretchy="false">&#x00028;</mo><msub><mi>t</mi><mi>b</mi></msub><mo>&#x02212;</mo><msub><mi>t</mi><mi>a</mi></msub><mo stretchy="false">&#x00029;</mo></mrow></mfrac></mrow></mrow></math></div><p>A_col 表示实测碰撞统计的中央金属条带面积。理论数据若已按单位面积归一，计算增量时只除以时间。PIC 在对应中央面积和同一组窗口上独立计数。</p></div></details></details><details id="orig-p4" class="l01-branch"><summary><span class="l01-edge">追踪关光首纳秒</span> 反射、再发射与重复入射</summary><div class="l01-old-eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>N</mi><mrow><mi>e</mi><mo>&#x0002C;</mo><mrow><mi mathvariant="normal">h</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">t</mi></mrow></mrow></msub><mo>&#x0003D;</mo><msub><mi>N</mi><mrow><mrow><mi mathvariant="normal">f</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">s</mi><mi mathvariant="normal">t</mi></mrow></mrow></msub><mo>&#x0002B;</mo><msub><mi>N</mi><mrow><mrow><mi mathvariant="normal">r</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">m</mi><mi mathvariant="normal">p</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">t</mi></mrow></mrow></msub></mrow></math></div><div lang="zh-CN"><div class="eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>N</mi><mrow><mi>e</mi><mo>&#x0002C;</mo><mrow><mi mathvariant="normal">h</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">t</mi></mrow></mrow></msub><mo>&#x0003D;</mo><msub><mi>N</mi><mrow><mrow><mi mathvariant="normal">f</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">s</mi><mi mathvariant="normal">t</mi></mrow></mrow></msub><mo>&#x0002B;</mo><msub><mi>N</mi><mrow><mrow><mi mathvariant="normal">r</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">m</mi><mi mathvariant="normal">p</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">t</mi></mrow></mrow></msub></mrow></math></div><p>用 0.5 ns 与 1 ns 的局部电子轨道结果作两个子窗的独立对照。A 的净流矩不足以恢复同时存在入射和发射时的单向计数。跨越阶段边界的大窗中，完整电子总通量的预测尚未存档。</p></div></details><details id="orig-p5" class="l01-branch"><summary><span class="l01-edge">余辉反馈时积分能谱</span> 逃逸电子的一侧通量</summary><div class="l01-old-eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>&#x00393;</mi><mrow><mi>e</mi><mo>&#x0002C;</mo><mrow><mi mathvariant="normal">h</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">t</mi></mrow></mrow></msub><mo>&#x0003D;</mo><msub><mi>n</mi><mrow><mi mathvariant="normal">r</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">f</mi></mrow></msub><msub><mi>v</mi><mi>A</mi></msub><mo stretchy="false">[</mo><mo>&#x02212;</mo><msub><mi>U</mi><mi>B</mi></msub><mo stretchy="false">&#x00028;</mo><mn>0</mn><mo stretchy="false">&#x00029;</mo><mo stretchy="false">]</mo><mo>&#x0002C;</mo><mspace width="2em" /><msub><mi>v</mi><mi>A</mi></msub><mo>&#x0003D;</mo><msqrt><mrow><mn>2</mn><mi>e</mi><msub><mi>A</mi><mi>T</mi></msub><mo>&#x0002F;</mo><msub><mi>m</mi><mi>e</mi></msub></mrow></msqrt></mrow></math></div><div lang="zh-CN"><div class="eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>&#x00393;</mi><mrow><mi>e</mi><mo>&#x0002C;</mo><mrow><mi mathvariant="normal">h</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">t</mi></mrow></mrow></msub><mo>&#x0003D;</mo><msub><mi>n</mi><mrow><mi mathvariant="normal">r</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">f</mi></mrow></msub><msub><mi>v</mi><mi>A</mi></msub><mo stretchy="false">[</mo><mo>&#x02212;</mo><msub><mi>U</mi><mi>B</mi></msub><mo stretchy="false">&#x00028;</mo><mn>0</mn><mo stretchy="false">&#x00029;</mo><mo stretchy="false">]</mo><mo>&#x0002C;</mo><mspace width="2em" /><msub><mi>v</mi><mi>A</mi></msub><mo>&#x0003D;</mo><msqrt><mrow><mn>2</mn><mi>e</mi><msub><mi>A</mi><mi>T</mi></msub><mo>&#x0002F;</mo><msub><mi>m</mi><mi>e</mi></msub></mrow></msqrt></mrow></math></div><p>电子能量与壁端电势给出能够越过负鞘势垒的入射方向。对该部分速度分布取一阶矩，得到局部壁通量。图中的电子长时分窗按场求解每步的右端通量积分，与离散表面充电方程使用的面积、方向和时间步一致。</p></div></details></details></div>
+
+.. Contributor: OpenAI Codex, 2026-12-01 08:40 +0800
+
+.. Contributor: OpenAI Codex 2026-12-01 08:55 +0800
+
+.. Contributor: OpenAI Codex 2026-12-01 09:07 +0800

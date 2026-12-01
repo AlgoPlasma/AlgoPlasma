@@ -67,6 +67,7 @@ nitpick_ignore_regex = [
 
 extensions = [
     "k05_equations",
+    "l01_download",
     "sphinx_rtd_theme",
     "breathe",
     "myst_parser",
@@ -309,3 +310,5 @@ def setup(app):
 # Plasma-wave contribution history (Git author dates; edit time includes timezone).
 # 2026-11-19 14:21 +08:00 | Yinjian Zhao | git ee4adc3c832f
 # 2026-11-19 16:28 +08:00 | Yinjian Zhao | edit (Codex-assisted)
+
+# Contributor: OpenAI Codex 2026-12-01 08:43 +0800

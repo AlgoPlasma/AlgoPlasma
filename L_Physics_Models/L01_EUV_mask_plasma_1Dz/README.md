@@ -1,0 +1,45 @@
+# L01 · EUV-induced hydrogen plasma near a photoemitting mask
+
+[简体中文](README.zh-CN.md) · [Python example](../../examples/L01_euv_mask_plasma/plot_column.py) · [Regression data](../../tests/013_l01_euv/reference/README.md)
+
+Two models accompany *A one-dimensional analytical fluid theory of EUV-induced hydrogen plasma near a photoemitting mask*. AB evaluates the analytical flight and reaction integrals; TS follows sheath-accelerated trajectories and resolves the energy distribution and charged afterglow. Both start from neutral hydrogen under one rectangular EUV pulse. The material tables correspond to 13.5 nm and 300 K.
+
+```python
+from L_Physics_Models.L01_EUV_mask_plasma_1Dz import ModelParams, solve_ab, solve_ts
+
+p = ModelParams(pressure_pa=5.0, pulse_width_s=100e-9, pulse_energy_j=1e-3)
+ab = solve_ab(p, [0.001335, 0.009842], [100e-9])
+ts = solve_ts(p, [0.001335, 0.009842], [100e-9, 300e-9])
+print(ts.fields["phi"][:, 0], ts.units["phi"])
+print(ts.diagnostics)
+```
+
+Run at the repository or extracted bundle root with Python 3, NumPy and SciPy. Matplotlib is used only for plotting. From that directory run `python examples/L01_euv_mask_plasma/plot_column.py --pressure-pa 7.5` to change one input. To regenerate all web data, run `python examples/L01_euv_mask_plasma/build_presets.py`. For repeated full-period calculations use `OPENBLAS_NUM_THREADS=1` with OpenBLAS. The numerical trajectory and field iteration make TS more expensive than AB.
+
+| Quantity | Units and convention |
+| --- | --- |
+| `pressure_pa, pulse_width_s, pulse_energy_j` | Pa, s, J; positive values. Pulse width is shorter than the 20 µs period. Rates, birth populations and switching conditions are recomputed. |
+| `z_m, t_s` | Nonempty ascending scalar/1D samples, 0–20 mm and 0–20 µs. At the pulse width, return the illuminated endpoint. |
+| `ne, ni, nHp, nH2, nH3` | Number density (m⁻³); `ni` is the sum of the three positive ions. |
+| `Ge, GHp, GH2, GH3`; `ue, uHp, uH2, uH3` | Net normal number flux (m⁻² s⁻¹) and drift (m s⁻¹), positive into the gas. |
+| `Te, THp, TH2, TH3` | Scalar temperature (eV). Both molecular species lack a scalar-temperature closure. |
+| `phi, Ez` | Potential (V) relative to 9.842 mm and normal field (V/m). AB lacks a resolved negative afterglow sheath. |
+
+Arrays in `result.fields` and `result.valid` are indexed `[time, height]`. NaN marks an undefined quantity or an unsampled face. `result.diagnostics` records validity and solver information. The mature TS density and accelerating field use separate positive-sheath closures. The modeled gas source extends to 40 mm. PIC closes the box with a grounded wall at 20 mm. Only the published 5 Pa, 100 ns, 1 mJ case includes matching PIC data.
+
+### Optional isothermal afterglow pressure diagnostic
+
+In a quasineutral, isothermal bulk with negligible electron inertia and friction, the AB density gives a relative potential through `Te * log(ne/ne_ref)`. The example accepts a height only when both `z/lambda_D` and `omega_pe*(t-t_L)` reach 10 there and at the reference. The paper gives asymptotic conditions; the numerical threshold is selected by the caller. The output arrays contain potential in V at the requested heights and mean field in V/m between adjacent accepted heights.
+
+```python
+from L_Physics_Models.L01_EUV_mask_plasma_1Dz.ab import bulk_pressure_diagnostic
+
+p = bulk_pressure_diagnostic(None, [0, 0.004, 0.009842, 0.015], [300e-9],
+                             minimum_scale_ratio=10)
+print(p["phi_bulk_v"][0], p["Ez_interval_v_m"][0])
+```
+
+At 300 ns in the benchmark, the metal sample is undefined and the other three heights pass. Inspect `z_over_debye` and `omega_tau` to see how a different threshold affects the retained region.
+
+<!-- Contributor: OpenAI Codex 2026-12-01 09:01 +0800 -->
+<!-- Contributor: OpenAI Codex 2026-12-01 09:16 +0800 -->

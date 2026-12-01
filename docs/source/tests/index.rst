@@ -17,6 +17,7 @@ Tests
    010_diagnostics/index
    011_K04_breathing_waveform/index
    012_fluid/index
+   013_l01_euv/index
    kunpeng_compare/index
 
 .. raw:: html
@@ -89,6 +90,10 @@ Tests
         - J01 自由分子历史、J02 SN P1-DG 和 J03 面通量连续性方程测试。
         - :doc:`J_Fluid </rst_files/J_Fluid>`
         - :doc:`012_fluid 测试总览 <012_fluid/index>`
+      * - ``013_l01_euv``
+        - 首脉冲物理与论文数据回归。
+        - :doc:`L01 </rst_files/L_Physics_Models/L01_EUV_mask_plasma_1Dz>`
+        - :doc:`参考数据 <013_l01_euv/index>`
       * - ``kunpeng_compare``
         - 鲲鹏相关的平台/编译器性能对比测试。
         - :doc:`A_Pusher </rst_files/A_Pusher>`
@@ -169,6 +174,10 @@ Tests
         - J01 free-molecular histories, J02 SN P1-DG, and J03 face-flux continuity tests.
         - :doc:`J_Fluid </rst_files/J_Fluid>`
         - :doc:`012_fluid test overview <012_fluid/index>`
+      * - ``013_l01_euv``
+        - First-pulse physics and manuscript data regression.
+        - :doc:`L01 </rst_files/L_Physics_Models/L01_EUV_mask_plasma_1Dz>`
+        - :doc:`Reference data <013_l01_euv/index>`
       * - ``kunpeng_compare``
         - Kunpeng-related platform and compiler performance comparisons.
         - :doc:`A_Pusher </rst_files/A_Pusher>`
@@ -184,3 +193,5 @@ Tests
    and their respective J03 solutions.
    K01–K03 are covered by ``tests/010_diagnostics``; K04 is covered by ``tests/011_K04_breathing_waveform``.
    ``H_MPI_Exchange`` is covered by ``tests/008_mpi_exchange``.
+
+.. Contributor: OpenAI Codex 2026-12-01 08:43 +0800

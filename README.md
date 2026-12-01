@@ -19,6 +19,7 @@ AlgoPlasma
 ├── I_Initializer     # Initialization
 ├── J_Fluid           # Fluid algorithms
 ├── K_Diagnostics     # Plasma diagnostics algorithms
+├── L_Physics_Models  # Physics models
 ├── docs              # Sphinx + Doxygen documentation
 └── tests             # Algorithm tests and validation cases
 ```
@@ -161,3 +162,5 @@ Per-file license headers are not yet uniform across the source tree. Original pr
 <!-- Contribution history (edit times include timezone).
 2026-11-20 10:25 +08:00 | Zhongping Zhao | edit (Codex-assisted)
 -->
+
+<!-- Contributor: OpenAI Codex 2026-12-01 08:43 +0800 -->
