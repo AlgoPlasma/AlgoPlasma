@@ -30,7 +30,7 @@ class IlluminatedCurrentTests(unittest.TestCase):
                 flux = illumination_flux(light, z, t, ne)
                 # Physical SI speeds. The velocity quadrature has a
                 # finite quadrature error at the collective-response handover.
-                expected = moments["full_ue_F′"][i] * 1000
+                expected = moments["full_ue_TS"][i] * 1000
                 with self.subTest(t_ns=t * 1e9):
                     np.testing.assert_allclose(flux / ne, expected, rtol=0.003, atol=300.0)
 
@@ -44,3 +44,4 @@ if __name__ == "__main__":
     unittest.main()
 
 # Contributor: OpenAI Codex 2026-12-01 09:03 +08:00
+# Contributor: OpenAI Codex 2026-12-01 13:56 +0800

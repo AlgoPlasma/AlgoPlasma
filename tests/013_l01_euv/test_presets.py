@@ -30,15 +30,29 @@ class PublishedCurves(unittest.TestCase):
         with np.load(REFERENCE / "benchmarks.npz") as ref:
             cls.ref = dict(ref)
 
+    def test_reference_model_ids(self):
+        tables = (
+            ("benchmarks.npz", ("ne", "ni", *SPECIES, "Te", "uH2"), {"full_t_ns", "full_Te_weight"}),
+            ("additional-moments.npz", ("ue", "uHp", "uH3", "Tp"), set()),
+        )
+        for filename, fields, coordinates in tables:
+            with self.subTest(archive=filename), np.load(REFERENCE / filename) as ref:
+                expected = set(coordinates)
+                for field in fields:
+                    for model, mask in (("AB", "status"), ("TS", "status"), ("pic", "valid")):
+                        key = f"full_{field}_{model}"
+                        expected.update((key, f"{key}_{mask}"))
+                self.assertEqual({key for key in ref.files if key.startswith("full_")}, expected)
+
     def test_switch_off_profile_on_every_cell(self):
         sample = time_index(self.paper["t_ns"], 100)
         snapshot = time_index(self.ref["full_t_ns"], 100)
         np.testing.assert_array_equal(self.paper["z_mm"], self.ref["z_mm"])
-        for model, tag in (("AB", "A"), ("TS", "F′")):
+        for model in ("AB", "TS"):
             for field in ("ne", "ni", *SPECIES):
                 with self.subTest(model=model, field=field):
                     actual = self.paper[model][field][sample]
-                    expected = self.ref[f"full_{field}_{tag}"][snapshot] * 1e15
+                    expected = self.ref[f"full_{field}_{model}"][snapshot] * 1e15
                     np.testing.assert_allclose(
                         actual, expected, atol=2e-4 * np.max(expected), rtol=0
                     )
@@ -66,11 +80,11 @@ class PublishedCurves(unittest.TestCase):
         for time in (100, 300, 20000):
             i = time_index(self.paper["t_ns"], time)
             j = time_index(self.ref["full_t_ns"], time)
-            for model, tag in (("AB", "A"), ("TS", "F′")):
+            for model in ("AB", "TS"):
                 for field in SPECIES:
                     with self.subTest(time=time, model=model, field=field):
                         actual = np.asarray(self.paper[model][field][i]) @ widths_m
-                        expected = self.ref[f"full_{field}_{tag}"][j] @ widths_m * 1e15
+                        expected = self.ref[f"full_{field}_{model}"][j] @ widths_m * 1e15
                         # One ion per square metre bounds roundoff in depleted H₂⁺.
                         np.testing.assert_allclose(actual, expected, rtol=0.01, atol=1.0)
             if time > 100:
@@ -116,3 +130,4 @@ class PublishedCurves(unittest.TestCase):
 
 # Contributor: OpenAI Codex 2026-12-01 09:11 +0800
 # Contributor: OpenAI Codex 2026-12-01 11:32 +0800
+# Contributor: OpenAI Codex 2026-12-01 13:56 +0800

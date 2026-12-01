@@ -1,4 +1,4 @@
-# Birth quadrature from the paper trajectory integration (F-ions/domain.bin); fixed 13.5 nm, 300 K.
+# Birth quadrature from the TS ion-trajectory input (domain.bin); fixed 13.5 nm, 300 K.
 # 0=single/double direct protons, 1=direct H2+, 2=impact H+, 3=impact H2+.
 # channel,normal_birth_velocity_m_per_s,event_weight_m2_including_multiplicity_and_branch
 # Contributor: Codex; 2026-12-01T08:35+08:00
@@ -55,3 +55,4 @@
 3,8.9018403792962920e+02,3.6864972058611124e-25
 3,1.7575526463811589e+03,3.6864972058611124e-25
 2,0.0000000000000000e+00,1.3830640577834505e-25
+# Contributor: OpenAI Codex 2026-12-01 13:56 +0800

@@ -51,7 +51,7 @@ class LightIonTests(unittest.TestCase):
                 output = light_ions(light, t * 1e-9, field)
                 actual = [*output[:, 0, :] * 1e-15, output[1, 1] / output[1, 0] * 1e-3]
                 for key, y in zip(("nHp", "nH2", "nH3", "uH2"), actual):
-                    expected = ref[f"full_{key}_F′"][ix]
+                    expected = ref[f"full_{key}_TS"][ix]
                     with self.subTest(time=t, field=key):
                         error = np.max(abs(y - expected)) / np.max(abs(expected))
                         self.assertLess(error, 3e-5)
@@ -62,3 +62,4 @@ if __name__ == "__main__":
 
 # Contributor: OpenAI Codex 2026-12-01 09:10 +0800
 # Contributor: OpenAI Codex 2026-12-01 09:16 +0800
+# Contributor: OpenAI Codex 2026-12-01 13:56 +0800

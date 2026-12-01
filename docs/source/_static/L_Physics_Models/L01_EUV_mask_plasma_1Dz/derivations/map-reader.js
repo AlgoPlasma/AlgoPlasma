@@ -111,10 +111,10 @@
     "电子法向动量": "Normal electron momentum",
     "鞘内与关光最初阶段": "Inside the sheath and just after switch-off",
     "关光后的电子与三种正离子": "Afterglow electrons and positive ions",
-    "A 的余辉冷却": "AB afterglow cooling",
+    "AB 的余辉冷却": "AB afterglow cooling",
     "两个格心的势差": "Potential between two cell centers",
     "相邻格心平均电场": "Mean field between adjacent centers",
-    "TS · TS 的余辉电场与相对电势": "TS · Afterglow field and relative potential",
+    "TS · 余辉电场与相对电势": "TS · Afterglow field and relative potential",
     "正反鞘消退与负鞘形成": "Inverse-sheath decay and negative sheath",
     "物理格上的泊松方程": "Poisson equation on the physical grid",
     "局部浮置面充电": "Local floating-surface charging",
@@ -160,7 +160,7 @@
     "余辉积累的扩散宽度": "Accumulated diffusion width",
     "TS · H₂⁺ 和 H₃⁺ 的密度": "TS · H₂⁺ and H₃⁺ densities",
     "分子离子标量温度": "Scalar molecular-ion temperature",
-    "AB · A 的温度矩条件": "AB · Required temperature moments",
+    "AB · 温度矩条件": "AB · Required temperature moments",
     "标量温度所需的三个方向": "Three velocity components",
     "TS · 两种分子离子的标量温度": "TS · Molecular-ion temperatures",
     "每一方向扣去漂移": "Drift subtraction in each direction",
@@ -264,7 +264,7 @@
     "从有限抵达进入准稳反鞘": "Finite flight to a steady inverse sheath",
     "反鞘第一积分": "Inverse-sheath first integral",
     "怎样比较法向场": "Comparing the normal field",
-    "TS · TS 的开光反鞘与离子驱动场": "TS · Inverse sheath and ion-driving field",
+    "TS · 开光反鞘与离子驱动场": "TS · Inverse sheath and ion-driving field",
     "有限充电时间": "Finite charging time",
     "掩膜的发射速率与速度": "Emission rate and speed",
     "泊松第一积分": "Poisson first integral",
@@ -358,7 +358,7 @@
     "形成中的带电层": "Developing charge layer",
     "由未返回的电荷定壁场": "Wall field from unreturned charge",
     "未碰撞、一次与两次碰撞": "Zero, one and two collisions",
-    "仍使用 A 的格心": "Cells retaining the AB branch",
+    "仍使用 AB 的格心": "Cells retaining the AB branch",
     "H₃⁺ 占总正离子的比例": "H₃⁺ fraction of all positive ions",
     "AB · H₃⁺ 占总正离子的比例": "AB · H₃⁺ fraction",
     "开光时生成多少 H₃⁺": "H₃⁺ produced during illumination",
@@ -372,7 +372,7 @@
     "AB · 真正打到掩膜的粒子": "AB · Particles reaching the mask",
     "有符号粒子流": "Signed particle flux",
     "电子入射和再发射": "Electron incidence and re-emission",
-    "开光吸收壁的 A 派生式": "AB illuminated absorbing-wall limit",
+    "开光吸收壁的 AB 派生式": "AB illuminated absorbing-wall limit",
     "解离产生的质子": "Dissociation protons",
     "H₂⁺ 的存留与 H₃⁺ 的生成": "Surviving H₂⁺ and newly formed H₃⁺",
     "从撞壁事件得到 PIC 通量": "PIC flux from wall-hit events",
@@ -666,3 +666,4 @@
 
 // Contributor: OpenAI Codex 2026-12-01 08:53 +0800
 // Contributor: OpenAI Codex 2026-12-01 09:46 +0800
+// Contributor: OpenAI Codex 2026-12-01 13:54 +0800

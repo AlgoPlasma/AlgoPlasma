@@ -1,14 +1,14 @@
 # First-pulse comparison data
 
-The original profile and plane-cut archives are unchanged numerical supplements to *An analytical fluid model and a semi-analytical extension for EUV-induced hydrogen plasma near a photoemitting mask*, revised JAP manuscript, clean PDF (PDF SHA-256 `a02e3b073cda146a82bd18330411f4109a14eb47407f51d6dad4d5fa4b0ea7e9`). The figure in the PIC setup page is redrawn from the supplied cuts. The box diagram reproduces the corresponding manuscript schematic. We built the three-dimensional PIC simulation on AlgoPlasma. The benchmark uses the `five-cycle-main` run at revision `b5043dbe27bf`.
+The central-column profiles and three-dimensional plane cuts accompany *An analytical fluid model and a semi-analytical extension for EUV-induced hydrogen plasma near a photoemitting mask*, revised JAP manuscript, clean PDF (PDF SHA-256 `a02e3b073cda146a82bd18330411f4109a14eb47407f51d6dad4d5fa4b0ea7e9`). The figure in the PIC setup page is redrawn from the supplied cuts. The box diagram reproduces the corresponding manuscript schematic. We built the three-dimensional PIC simulation on AlgoPlasma. The benchmark uses the `five-cycle-main` run at revision `b5043dbe27bf`.
 
-| File | SHA-256 | Contents |
+| Distributed file | SHA-256 | Contents |
 | --- | --- | --- |
-| benchmarks.npz | b03af07aee65bf544e15e159baeabd512101717a3ef40959bfe1e3e30f6c41d0 | 35 times, 64 centers, 65 faces, masks, model references and electrostatic diagnostics. |
-| additional-moments.npz | 6332ef34c64da84be9bd814c099723b3de3da2e3f3b14b9a5f4e5bafcdaf1d59 | Four archived PIC moments (electron, proton and H₃⁺ axial velocity in km/s, proton temperature in eV) and their effective-count masks. Extracted from the embedded paper archive, SHA-256 `89375cc349422e94d27d200849cec3b585c00af7eba3dea08dd0cb20560800ad`. |
+| benchmarks.npz | 7cc5c30b9637016747daae4212b687815714244e47292e23829db5c0532827ec | 35 times, 64 centers, 65 faces, masks, model references and electrostatic diagnostics. |
+| additional-moments.npz | 69e2d69820cc6e0bd840dd07d758840a64c1e15ebcf919db6db2ead582176388 | Four archived PIC moments (electron, proton and H₃⁺ axial velocity in km/s, proton temperature in eV), PIC effective-count masks, and their AB and TS references and validity masks. Extracted from the embedded paper archive, SHA-256 `89375cc349422e94d27d200849cec3b585c00af7eba3dea08dd0cb20560800ad`. |
 | pic-slices.npz | d9926cce87fe1f882f6ae6377fb340fdf8964a5c6b705d900d0a2db3c176575c | 10, 100 and 200 ns x–z and y–z densities, x–z potential and mesh faces. |
 
-The embedded `units`, `models`, `diagnostics` and upstream archive hashes identify the original conventions. The cell matrices are indexed [time, z]; archived densities are in 10^15 m^-3, molecular velocity in km/s. A and F′ are the published AB and TS identifiers respectively. PIC effective-count masks and the nonuniform cell faces must accompany aggregate comparisons. PIC and TS potentials are stored in independent gauges.
+The distributed profile and moment archives use AB and TS in their array names and descriptions. Each numerical array and status mask has the same NPY payload as the corresponding upstream member. The manuscript profile archive has SHA-256 `b03af07aee65bf544e15e159baeabd512101717a3ef40959bfe1e3e30f6c41d0`. The source moment subset has SHA-256 `6332ef34c64da84be9bd814c099723b3de3da2e3f3b14b9a5f4e5bafcdaf1d59`. The plane-cut file is byte-identical to the manuscript file. The cell matrices are indexed [time, z]; archived densities are in 10^15 m^-3, molecular velocity in km/s. For example, `full_ni_AB` and `full_ni_TS` contain the total-ion densities; the corresponding `_status` arrays describe their support. PIC effective-count masks and the nonuniform cell faces must accompany aggregate comparisons. PIC and TS potentials are stored in independent gauges.
 
 <!-- Contributor: OpenAI Codex 2026-12-01 08:38 +0800 -->
 
@@ -25,10 +25,11 @@ The following records identify the contributor who packaged each local supplemen
 | electron_material.npz | Optical sources and thermal integral tables. See ts_core/MATERIALS.md. | OpenAI Codex, 2026-12-01 09:14 +0800 |
 | geometry.png | PIC and model geometry from the manuscript schematic. | OpenAI Codex, 2026-12-01 09:14 +0800 |
 | slices.png | Redrawn from pic-slices.npz by plot_pic_slices.py. | OpenAI Codex, 2026-12-01 09:14 +0800 |
-| additional-moments.npz | Frozen manuscript reference data listed above. | OpenAI Codex, 2026-12-01 09:14 +0800 |
-| benchmarks.npz | Frozen manuscript reference data listed above. | OpenAI Codex, 2026-12-01 09:14 +0800 |
+| additional-moments.npz | Manuscript moment arrays with published model identifiers. | OpenAI Codex, 2026-12-01 09:14 +0800 |
+| benchmarks.npz | Manuscript profile arrays with published model identifiers. | OpenAI Codex, 2026-12-01 09:14 +0800 |
 | pic-slices.npz | Frozen manuscript reference data listed above. | OpenAI Codex, 2026-12-01 09:14 +0800 |
 
 <!-- Contributor: OpenAI Codex 2026-12-01 09:13 +0800 -->
 <!-- Contributor: OpenAI Codex 2026-12-01 09:47 +0800 -->
 <!-- Contributor: OpenAI Codex 2026-12-01 11:27 +0800 -->
+<!-- Contributor: OpenAI Codex 2026-12-01 13:56 +0800 -->

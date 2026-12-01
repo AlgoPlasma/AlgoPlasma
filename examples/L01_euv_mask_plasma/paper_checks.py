@@ -14,9 +14,9 @@ EPS = 8.8541878128e-12
 def matched_profiles(data, field, ns):
     (i,) = np.flatnonzero(np.isclose(data["full_t_ns"], ns))
     prefix = f"full_{field}_"
-    values = np.stack([data[prefix + name][i] for name in ("A", "F′", "pic")])
+    values = np.stack([data[prefix + name][i] for name in ("AB", "TS", "pic")])
     valid = data[prefix + "pic_valid"][i].astype(bool) & np.isfinite(values).all(axis=0)
-    for name in ("A", "F′"):
+    for name in ("AB", "TS"):
         valid &= data[prefix + name + "_status"][i] > 0
     return values, valid
 
@@ -211,3 +211,4 @@ if __name__ == "__main__":
     main()
 
 # Contributor: OpenAI Codex 2026-12-01 11:31 +0800
+# Contributor: OpenAI Codex 2026-12-01 13:56 +0800

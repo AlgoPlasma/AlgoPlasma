@@ -5,6 +5,18 @@ from pathlib import Path
 import numpy as np
 
 
+def model_suffix(reference, model):
+    """Resolve a published model ID in either distribution or upstream manuscript data."""
+    if f"full_ni_{model}" in reference:
+        return model
+    # The manuscript stores the published ID in parentheses after its description.
+    for entry in reference["models"].item().rstrip(".").split(";"):
+        suffix, separator, description = entry.partition("=")
+        if separator and description.strip().endswith(f"({model})"):
+            return suffix.strip()
+    raise ValueError(f"No reference profiles for model {model}")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("profile", type=Path)
@@ -30,12 +42,13 @@ def main():
         u_pic = ref["full_uH2_pic"][idx] * 1e3
         u_valid = ref["full_uH2_pic_valid"][idx].astype(bool)
         if args.verify_published:
-            for col, model in ((4, "F′"), (6, "A")):
+            for col, model in ((4, "TS"), (6, "AB")):
+                suffix = model_suffix(ref, model)
                 np.testing.assert_allclose(
-                    p[:, col], ref["full_ni_" + model][idx] * 1e15, rtol=1e-8, atol=1e4
+                    p[:, col], ref["full_ni_" + suffix][idx] * 1e15, rtol=1e-8, atol=1e4
                 )
                 np.testing.assert_allclose(
-                    p[:, col + 1], ref["full_uH2_" + model][idx] * 1e3, rtol=1e-8, atol=1e-5
+                    p[:, col + 1], ref["full_uH2_" + suffix][idx] * 1e3, rtol=1e-8, atol=1e-5
                 )
             print(
                 "All 64 density and drift samples reproduce the archived 100 ns AB and TS profiles."
@@ -54,3 +67,4 @@ if __name__ == "__main__":
 
 # Manuscript source: supplement/forward/score.py
 # Contributor: OpenAI Codex 2026-12-01 11:27 +0800
+# Contributor: OpenAI Codex 2026-12-01 13:57 +0800

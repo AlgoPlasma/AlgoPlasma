@@ -1,4 +1,4 @@
-"""Illuminated ion characteristics. Archive: F-ions/prepare.py and Lift.cs."""
+"""Illuminated ion characteristics. Manuscript ion-trajectory sources: prepare.py and Lift.cs."""
 
 from pathlib import Path
 
@@ -238,3 +238,4 @@ def light_wall_flux(light, field):
     return (after - before) / delta
 
 # Contributor: OpenAI Codex 2026-12-01 09:15 +0800
+# Contributor: OpenAI Codex 2026-12-01 13:56 +0800

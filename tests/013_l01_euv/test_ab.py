@@ -1,4 +1,4 @@
-"""Regression against the paper's independent, frozen A arrays and source scaling."""
+"""Regression against the paper's independent, frozen AB arrays and source scaling."""
 
 import sys
 from pathlib import Path
@@ -23,7 +23,7 @@ class BaselineTests(unittest.TestCase):
             for key in ("ne", "ni", "nHp", "nH2", "nH3", "Te", "uH2"):
                 with self.subTest(field=key):
                     scale = 1e15 if key.startswith("n") else 1e3 if key == "uH2" else 1.0
-                    reference = archive["full_" + key + "_A"][ix] * scale
+                    reference = archive["full_" + key + "_AB"][ix] * scale
                     relative = np.max(abs(sol.fields[key] - reference), axis=1) / np.max(
                         abs(reference), axis=1
                     )
@@ -65,3 +65,4 @@ if __name__ == "__main__":
 
 # Contributor: OpenAI Codex 2026-12-01 08:46 +0800
 # Contributor: OpenAI Codex 2026-12-01 09:13 +0800
+# Contributor: OpenAI Codex 2026-12-01 13:56 +0800

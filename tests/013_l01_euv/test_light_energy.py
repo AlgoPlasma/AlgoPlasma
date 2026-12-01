@@ -17,7 +17,7 @@ class LightEnergy(unittest.TestCase):
         at = [0.0, 0.1e-9, 0.2e-9, 10e-9, 100e-9]
         temperature, spectrum = illuminated_electrons(light, CENTERS, at)
         with np.load(Path(__file__).parent / "reference/benchmarks.npz") as data:
-            archive = data["full_Te_F′"][:5]
+            archive = data["full_Te_TS"][:5]
         self.assertTrue(np.isnan(temperature[0]).all())
         # Early analytic moments; later gas integrals use independent Sobol quadrature.
         np.testing.assert_allclose(temperature[1:3], archive[1:3], atol=2e-5)
@@ -34,3 +34,4 @@ if __name__ == "__main__":
     unittest.main()
 
 # Contributor: OpenAI Codex 2026-12-01 08:55 +0800
+# Contributor: OpenAI Codex 2026-12-01 13:56 +0800
