@@ -25,7 +25,7 @@ Mask voltage and charging current · 首脉冲掩膜电位与电流
 
    G_i、G_e 为朝向金属取正的单向数通量。σ_L 为关光时表面电荷面密度，E_w 为壁端向外为正的法向电场，φ(z_r) 为选定参考高度的电势。 TS 以局地质子等离子体时标给出响应延时 τ_i。A 是单位为 V 的能量尺度，x 为以 eA 为单位的动能，ψ=−φ/A 为相对热库的势垒坐标，B 为壁面势垒。反馈场采用一维法向电流闭合。
 
-**Manuscript equations · 论文式号**　:ref:`Eq. (8) <l01-eq-force>`, :ref:`Eq. (14) <l01-eq-feedback>`, :ref:`Eq. (28) <l01-eq-angularT>`.
+**Manuscript equations · 论文式号**　:ref:`Eq. (8∗) <l01-eq-force>`, :ref:`Eq. (14∗) <l01-eq-feedback>`, :ref:`Eq. (28∗) <l01-eq-angularT>`.
 
 
 .. raw:: html
@@ -131,6 +131,14 @@ Mask voltage and charging current · 首脉冲掩膜电位与电流
 
    \phi(0)-\phi(z_r)=\int_0^{z_r}E_z\,dz,\quad j_{\rm ch}=e(G_i-G_e),\qquad I_m=\int_M j_{\rm ch}\,dA.
 
+.. container:: ap-lang ap-lang-en
+
+   The central-aperture incident-ion comparison tests one contribution to the local charging current. A voltage relative to ground for the whole floating conductor also depends on electron incidence and emission and charging over the rest of the metal. :doc:`Window-averaged surface ion flux <wall-flux>` describes the aperture and sign convention.
+
+.. container:: ap-lang ap-lang-zh
+
+   中央窗口的离子入壁统计检验局部充电电流中的离子分量。整块浮置导体的对地电压还取决于电子入射、发射及金属其余区域的充电。:doc:`时间窗平均入壁通量 <wall-flux>` 给出诊断面积及符号约定。
+
 Physical check · 物理检验
 ------------------------------------------
 
@@ -163,3 +171,4 @@ Explore the original branches · 展开原导图
 .. Contributor: OpenAI Codex 2026-12-01 08:55 +0800
 
 .. Contributor: OpenAI Codex 2026-12-01 09:07 +0800
+.. Contributor: OpenAI Codex 2026-12-01 11:29 +0800

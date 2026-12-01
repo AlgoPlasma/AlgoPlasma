@@ -2,7 +2,9 @@
 
 [简体中文](README.zh-CN.md) · [Python example](../../examples/L01_euv_mask_plasma/plot_column.py) · [Regression data](../../tests/013_l01_euv/reference/README.md)
 
-Two models accompany *A one-dimensional analytical fluid theory of EUV-induced hydrogen plasma near a photoemitting mask*. AB evaluates the analytical flight and reaction integrals; TS follows sheath-accelerated trajectories and resolves the energy distribution and charged afterglow. Both start from neutral hydrogen under one rectangular EUV pulse. The material tables correspond to 13.5 nm and 300 K.
+Two models accompany *An analytical fluid model and a semi-analytical extension for EUV-induced hydrogen plasma near a photoemitting mask*. AB evaluates the analytical flight and reaction integrals; TS follows sheath-accelerated trajectories and resolves the energy distribution and charged afterglow. Both start from neutral hydrogen under one rectangular EUV pulse. The material tables correspond to 13.5 nm and 300 K.
+
+**L01 supplement contributor** · Yinjian Zhao
 
 ```python
 from L_Physics_Models.L01_EUV_mask_plasma_1Dz import ModelParams, solve_ab, solve_ts
@@ -15,6 +17,8 @@ print(ts.diagnostics)
 ```
 
 Run at the repository or extracted bundle root with Python 3, NumPy and SciPy. Matplotlib is used only for plotting. From that directory run `python examples/L01_euv_mask_plasma/plot_column.py --pressure-pa 7.5` to change one input. To regenerate all web data, run `python examples/L01_euv_mask_plasma/build_presets.py`. For repeated full-period calculations use `OPENBLAS_NUM_THREADS=1` with OpenBLAS. The numerical trajectory and field iteration make TS more expensive than AB.
+
+The independent manuscript forward example and its regression test require Python 3.10+ and SciPy 1.12+. Run `python -m unittest discover -s tests/013_l01_euv -v` from the repository or extracted bundle root.
 
 | Quantity | Units and convention |
 | --- | --- |
@@ -43,3 +47,5 @@ At 300 ns in the benchmark, the metal sample is undefined and the other three he
 
 <!-- Contributor: OpenAI Codex 2026-12-01 09:01 +0800 -->
 <!-- Contributor: OpenAI Codex 2026-12-01 09:16 +0800 -->
+<!-- 2026-12-01 11:26 +0800 | 赵隐剑 / Yinjian Zhao (Codex-assisted) -->
+<!-- Contributor: OpenAI Codex 2026-12-01 11:27 +0800 -->

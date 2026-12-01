@@ -25,7 +25,7 @@ Molecular-ion densities during illumination · 开光阶段分子离子密度
 
    F_w 为到达壁面的入射光子通量，n_g 为中性 H₂ 数密度，R 为壁反射率，κ 为每米吸收系数。σ₂、σ_p、σ_pp 分别是生成 H₂⁺、H⁺+H、两个 H⁺ 的事件截面；中性背景设为给定。 w 是有号出生速度，a 是飞行年龄，S 是光源上界；D、M 分别对存活年龄按 1 与 w 加权平均，K 为初级电子首碰概率密度，b 表示首碰通道概率，ν 为 H₂⁺ 的转化率。AB 开光离子输运忽略加速，采用直线回溯。 TS 中 m_j 为离子质量，e 为正元电荷，Z、V 为轨迹位置与速度。dℬ 表示每单位面积的反应加权出生数，χ_j 挑选终态 j 的存活者，W_i 是无量纲格心沉积权重，Δz_i 是格厚。
 
-**Manuscript equations · 论文式号**　:ref:`Eq. (1) <l01-eq-source>`, :ref:`Eq. (2) <l01-eq-birthkernel>`, :ref:`Eq. (3) <l01-eq-onions>`, :ref:`Eq. (4) <l01-eq-raymom>`.
+**Manuscript equations · 论文式号**　:ref:`Eq. (1) <l01-eq-source>`, :ref:`Eq. (2) <l01-eq-birthkernel>`, :ref:`Eq. (3∗) <l01-eq-onions>`, :ref:`Eq. (4∗) <l01-eq-raymom>`.
 
 
 .. raw:: html
@@ -169,3 +169,4 @@ Explore the original branches · 展开原导图
 .. Contributor: OpenAI Codex 2026-12-01 08:55 +0800
 
 .. Contributor: OpenAI Codex 2026-12-01 09:07 +0800
+.. Contributor: OpenAI Codex 2026-12-01 11:29 +0800

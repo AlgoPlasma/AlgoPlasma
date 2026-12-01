@@ -25,7 +25,7 @@ Afterglow electron velocity and net flux · 关光余辉电子法向速度
 
    τ=t−t_L 是关光后时间，ν_m 为动量弛豫频率，μ 为有效迁移率，H 是积累扩散量（m²），D=dH/dτ 为扩散系数（m² s⁻¹），ξ 为源高度。AB 在半空间核的 z=0 处设吸收平板。 TS 以局地质子等离子体时标给出响应延时 τ_i。A 是单位为 V 的能量尺度，x 为以 eA 为单位的动能，ψ=−φ/A 为相对热库的势垒坐标，B 为壁面势垒。反馈场采用一维法向电流闭合。
 
-**Manuscript equations · 论文式号**　:ref:`Eq. (12) <l01-eq-abdarkne>`, :ref:`Eq. (14) <l01-eq-feedback>`, :ref:`Eq. (28) <l01-eq-angularT>`.
+**Manuscript equations · 论文式号**　:ref:`Eq. (12∗) <l01-eq-abdarkne>`, :ref:`Eq. (14∗) <l01-eq-feedback>`, :ref:`Eq. (28∗) <l01-eq-angularT>`.
 
 
 .. raw:: html
@@ -145,3 +145,4 @@ Explore the original branches · 展开原导图
 .. Contributor: OpenAI Codex 2026-12-01 08:55 +0800
 
 .. Contributor: OpenAI Codex 2026-12-01 09:07 +0800
+.. Contributor: OpenAI Codex 2026-12-01 11:29 +0800

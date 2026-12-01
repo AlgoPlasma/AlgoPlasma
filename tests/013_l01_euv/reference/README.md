@@ -1,6 +1,6 @@
 # First-pulse comparison data
 
-The two archives are unchanged numerical supplements to *A one-dimensional analytical fluid theory of EUV-induced hydrogen plasma near a photoemitting mask*, local JAP manuscript snapshot (PDF SHA-256 `75dd9822870a2bfbb0fe024c5ec5fe7948a5dd6b73fc7c5c1107bcdb9aaed0e1`). The figure in the PIC setup page is redrawn from the supplied cuts. The box diagram reproduces the corresponding manuscript schematic. We built the three-dimensional PIC simulation on AlgoPlasma. The benchmark uses the `five-cycle-main` run at revision `b5043dbe27bf`.
+The original profile and plane-cut archives are unchanged numerical supplements to *An analytical fluid model and a semi-analytical extension for EUV-induced hydrogen plasma near a photoemitting mask*, revised JAP manuscript, clean PDF (PDF SHA-256 `a02e3b073cda146a82bd18330411f4109a14eb47407f51d6dad4d5fa4b0ea7e9`). The figure in the PIC setup page is redrawn from the supplied cuts. The box diagram reproduces the corresponding manuscript schematic. We built the three-dimensional PIC simulation on AlgoPlasma. The benchmark uses the `five-cycle-main` run at revision `b5043dbe27bf`.
 
 | File | SHA-256 | Contents |
 | --- | --- | --- |
@@ -11,6 +11,8 @@ The two archives are unchanged numerical supplements to *A one-dimensional analy
 The embedded `units`, `models`, `diagnostics` and upstream archive hashes identify the original conventions. The cell matrices are indexed [time, z]; archived densities are in 10^15 m^-3, molecular velocity in km/s. A and F′ are the published AB and TS identifiers respectively. PIC effective-count masks and the nonuniform cell faces must accompany aggregate comparisons. PIC and TS potentials are stored in independent gauges.
 
 <!-- Contributor: OpenAI Codex 2026-12-01 08:38 +0800 -->
+
+See [revision diagnostics](revised-checks.md) for the independent force controls, wall-hit counts and native charge-balance inputs. The incident-flux figure on the diagnostic page reproduces the revised manuscript figure `mask-flux.pdf` (SHA-256 `d7211655240932d2084f379bcc249bdd8b0c1127edd904540b4261ea8dcf741d`).
 
 ## Binary sources and preparation
 
@@ -29,3 +31,4 @@ The following records identify the contributor who packaged each local supplemen
 
 <!-- Contributor: OpenAI Codex 2026-12-01 09:13 +0800 -->
 <!-- Contributor: OpenAI Codex 2026-12-01 09:47 +0800 -->
+<!-- Contributor: OpenAI Codex 2026-12-01 11:27 +0800 -->

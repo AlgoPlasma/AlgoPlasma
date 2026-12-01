@@ -25,7 +25,7 @@ Free-flight electron density · 开光初段电子密度
 
    fₛ 是速度分布，nₛ 为数密度（m⁻³），Γₛ 为有号数通量（m⁻² s⁻¹），uₛ 是平均法向速度（m s⁻¹），v_z 是单粒子的有号法向速度。 掩模出射半麦氏分布，热电压为 V_s，数通量为 Γ₀；v_T 是单个分量的速度尺度，m_e 为电子质量，n_w⁺ 是出射半群的表面密度。N₀ 为局地气相离子背景。
 
-**Manuscript equations · 论文式号**　:ref:`Eq. (5) <l01-eq-early>`, :ref:`Eq. (17) <l01-eq-momentstart>`.
+**Manuscript equations · 论文式号**　:ref:`Eq. (5∗) <l01-eq-early>`, :ref:`Eq. (17) <l01-eq-momentstart>`.
 
 
 .. raw:: html
@@ -107,6 +107,14 @@ Free-flight electron density · 开光初段电子密度
 
    n_e^{\rm AB}=N_0+n_{\rm ff},\quad E_w\simeq e\Gamma_0t/\epsilon_0,\quad t_{\rm ff}^2=\frac{2\epsilon_0 m_ev_T}{e^2\Gamma_0}.
 
+.. container:: ap-lang ap-lang-en
+
+   The wall field inferred from this freely streaming electron population grows linearly in time. The field used to advance illuminated ions has a different startup dependence. :doc:`Integrating the electron charge <on-field>` gives the spatial field and the paired test of the initial force.
+
+.. container:: ap-lang ap-lang-zh
+
+   自由飞行电子云在壁面产生的场随时间线性增长。照光离子驱动场有自己的启动规律。:doc:`开光电势与法向场 <on-field>` 给出电荷积分的空间分布，以及两种初始驱动力的对照。
+
 Physical check · 物理检验
 ------------------------------------------
 
@@ -139,3 +147,4 @@ Explore the original branches · 展开原导图
 .. Contributor: OpenAI Codex 2026-12-01 08:55 +0800
 
 .. Contributor: OpenAI Codex 2026-12-01 09:07 +0800
+.. Contributor: OpenAI Codex 2026-12-01 11:29 +0800

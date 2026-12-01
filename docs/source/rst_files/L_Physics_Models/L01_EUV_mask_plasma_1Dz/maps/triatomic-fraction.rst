@@ -25,7 +25,7 @@ Fraction of positive ions present as H₃⁺ · 首脉冲H₃⁺占比
 
    w 是有号出生速度，a 是飞行年龄，S 是光源上界；D、M 分别对存活年龄按 1 与 w 加权平均，K 为初级电子首碰概率密度，b 表示首碰通道概率，ν 为 H₂⁺ 的转化率。AB 开光离子输运忽略加速，采用直线回溯。 m_j 的两个分量为数密度和法向有号数通量；ω_j 为分子离子近壁补给权重，α_j 为保持柱库存的归一化因子。轨道群和补给群须取同一面积和时间窗。
 
-**Manuscript equations · 论文式号**　:ref:`Eq. (3) <l01-eq-onions>`, :ref:`Eq. (4) <l01-eq-raymom>`, :ref:`Eq. (11) <l01-eq-aball>`, :ref:`Eq. (15) <l01-eq-ionmix>`.
+**Manuscript equations · 论文式号**　:ref:`Eq. (3∗) <l01-eq-onions>`, :ref:`Eq. (4∗) <l01-eq-raymom>`, :ref:`Eq. (11∗) <l01-eq-aball>`, :ref:`Eq. (15∗) <l01-eq-ionmix>`.
 
 
 .. raw:: html
@@ -181,3 +181,4 @@ Explore the original branches · 展开原导图
 .. Contributor: OpenAI Codex 2026-12-01 08:55 +0800
 
 .. Contributor: OpenAI Codex 2026-12-01 09:07 +0800
+.. Contributor: OpenAI Codex 2026-12-01 11:29 +0800

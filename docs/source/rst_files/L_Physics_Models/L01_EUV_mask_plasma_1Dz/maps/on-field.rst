@@ -25,7 +25,7 @@ Illuminated potential and normal field · 开光阶段电势与法向电场
 
    掩模出射半麦氏分布，热电压为 V_s，数通量为 Γ₀；v_T 是单个分量的速度尺度，m_e 为电子质量，n_w⁺ 是出射半群的表面密度。N₀ 为局地气相离子背景。 y=(φ−φ_b)/V_s 是相对鞘缘的电势除以发射热电压；N_b 为 10 mm 处的气相参考密度，f 为鞘缘出射比例，ε₀ 为真空介电常数。G_f 决定超额密度，积分 H_f 决定场强平方。开光形成反鞘时，壁面对邻近等离子体呈正势。
 
-**Manuscript equations · 论文式号**　:ref:`Eq. (5) <l01-eq-early>`, :ref:`Eq. (6) <l01-eq-inv>`, :ref:`Eq. (8) <l01-eq-force>`.
+**Manuscript equations · 论文式号**　:ref:`Eq. (5∗) <l01-eq-early>`, :ref:`Eq. (6) <l01-eq-inv>`, :ref:`Eq. (8∗) <l01-eq-force>`.
 
 
 .. raw:: html
@@ -101,6 +101,26 @@ Illuminated potential and normal field · 开光阶段电势与法向电场
 
    E_z=-V_sy^\prime=\sqrt{2eN_*V_sH_1/\epsilon_0},\qquad \phi(z)-\phi(z_r)=V_s[y(z)-y(z_r)].
 
+.. container:: ap-lang ap-lang-en
+
+   **Startup field.** Over a neutral background, integrate the freely streaming electron charge from height z to the field-free exterior. Here η is flight distance in units of the thermal transit distance at time t.
+
+.. container:: ap-lang ap-lang-zh
+
+   **点亮之初的场。** 在中性背景上，从远端零场边界向内积分自由飞行电子的空间电荷，可得下式。η 是高度与时刻 t 的特征热飞行距离之比。
+
+.. math::
+
+   E_{\rm ff}=\frac{e\Gamma_0 t}{\epsilon_0}\left[e^{-\eta^2}-\sqrt{\pi}\,\eta\,{\rm erfc}(\eta)\right],\qquad \eta=\frac{z}{\sqrt{2}\,v_Tt}.
+
+.. container:: ap-lang ap-lang-en
+
+   At the wall, the free-flight field scales as t. In the prescribed ion force, B* scales as t² and H₁ scales as B* to the power 3/2; its wall field therefore scales as t to the power 3/2. In the paired startup calculation, replacing the driving field by the free-flight field for the first 0.2004 ns shifted the 100 ns ion profile by 2.9 × 10⁻⁹ in integrated absolute difference relative to the reference inventory. The peak stayed at 1.335 mm. :doc:`Benchmark diagnostics <../diagnostics>`.
+
+.. container:: ap-lang ap-lang-zh
+
+   壁面处的自由飞行场正比于 t；离子驱动势垒 B* 正比于 t²，H₁ 在小势垒极限正比于 B* 的 3/2 次幂，故其壁面场正比于 t 的 3/2 次幂。在两组同样细化时间步的启动检验中，仅将最初 0.2004 ns 的离子驱动场换成自由飞行场。100 ns 的总离子剖面绝对差积分除以参考柱库存为 2.9 × 10⁻⁹，峰仍位于 1.335 mm。:doc:`论文算例诊断 <../diagnostics>`。
+
 Physical check · 物理检验
 ------------------------------------------
 
@@ -133,3 +153,4 @@ Explore the original branches · 展开原导图
 .. Contributor: OpenAI Codex 2026-12-01 08:55 +0800
 
 .. Contributor: OpenAI Codex 2026-12-01 09:07 +0800
+.. Contributor: OpenAI Codex 2026-12-01 11:29 +0800

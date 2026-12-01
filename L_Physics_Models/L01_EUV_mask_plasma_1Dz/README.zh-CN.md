@@ -2,7 +2,9 @@
 
 [English](README.md) · [Python 算例](../../examples/L01_euv_mask_plasma/plot_column.py) · [回归基准](../../tests/013_l01_euv/reference/README.md)
 
-本模块配套稿件 *A one-dimensional analytical fluid theory of EUV-induced hydrogen plasma near a photoemitting mask*。AB 计算出生飞行时间及反应积分，TS 追踪鞘场加速的离子，并计算电子能谱和带电余辉。两者均从中性氢气开始，处理单次矩形 EUV 脉冲。材料输入对应 13.5 nm、300 K。
+本模块配套稿件 *An analytical fluid model and a semi-analytical extension for EUV-induced hydrogen plasma near a photoemitting mask*。AB 计算出生飞行时间及反应积分，TS 追踪鞘场加速的离子，并计算电子能谱和带电余辉。两者均从中性氢气开始，处理单次矩形 EUV 脉冲。材料输入对应 13.5 nm、300 K。
+
+**L01 补充材料贡献者** · 赵隐剑（Yinjian Zhao）
 
 ```python
 from L_Physics_Models.L01_EUV_mask_plasma_1Dz import ModelParams, solve_ab, solve_ts
@@ -15,6 +17,8 @@ print(ts.diagnostics)
 ```
 
 在仓库或下载包根目录运行，需要 Python 3、NumPy 和 SciPy；绘图时再安装 Matplotlib。运行 `python examples/L01_euv_mask_plasma/plot_column.py --pressure-pa 7.5` 可单独改变气压。用 `python examples/L01_euv_mask_plasma/build_presets.py` 重新生成网页的全部预设。使用 OpenBLAS 批量求全周期时可设环境变量 `OPENBLAS_NUM_THREADS=1`。TS 需要轨迹求积和场反馈迭代，耗时较长。
+
+独立前向算例及其回归检验需要 Python 3.10 或以上和 SciPy 1.12 或以上。从仓库或下载包根目录运行 `python -m unittest discover -s tests/013_l01_euv -v` 可执行 L01 测试。
 
 | 物理量 | 单位和约定 |
 | --- | --- |
@@ -43,3 +47,5 @@ print(p["phi_bulk_v"][0], p["Ez_interval_v_m"][0])
 
 <!-- Contributor: OpenAI Codex 2026-12-01 09:01 +0800 -->
 <!-- Contributor: OpenAI Codex 2026-12-01 09:16 +0800 -->
+<!-- 2026-12-01 11:26 +0800 | 赵隐剑 / Yinjian Zhao (Codex-assisted) -->
+<!-- Contributor: OpenAI Codex 2026-12-01 11:27 +0800 -->

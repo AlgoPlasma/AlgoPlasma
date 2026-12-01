@@ -25,7 +25,7 @@ Illuminated electron velocity and net flux · 开光阶段电子法向速度
 
    fₛ 是速度分布，nₛ 为数密度（m⁻³），Γₛ 为有号数通量（m⁻² s⁻¹），uₛ 是平均法向速度（m s⁻¹），v_z 是单粒子的有号法向速度。 掩模出射半麦氏分布，热电压为 V_s，数通量为 Γ₀；v_T 是单个分量的速度尺度，m_e 为电子质量，n_w⁺ 是出射半群的表面密度。N₀ 为局地气相离子背景。 y=(φ−φ_b)/V_s 是相对鞘缘的电势除以发射热电压；N_b 为 10 mm 处的气相参考密度，f 为鞘缘出射比例，ε₀ 为真空介电常数。G_f 决定超额密度，积分 H_f 决定场强平方。开光形成反鞘时，壁面对邻近等离子体呈正势。
 
-**Manuscript equations · 论文式号**　:ref:`Eq. (5) <l01-eq-early>`, :ref:`Eq. (7) <l01-eq-ondensity>`, :ref:`Eq. (20) <l01-eq-return>`.
+**Manuscript equations · 论文式号**　:ref:`Eq. (5∗) <l01-eq-early>`, :ref:`Eq. (7∗) <l01-eq-ondensity>`, :ref:`Eq. (20∗) <l01-eq-return>`.
 
 
 .. raw:: html
@@ -151,3 +151,4 @@ Explore the original branches · 展开原导图
 .. Contributor: OpenAI Codex 2026-12-01 08:55 +0800
 
 .. Contributor: OpenAI Codex 2026-12-01 09:07 +0800
+.. Contributor: OpenAI Codex 2026-12-01 11:29 +0800

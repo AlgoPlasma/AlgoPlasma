@@ -25,7 +25,7 @@ Afterglow potential and normal field · 关光余辉电势与法向电场
 
    TS 以局地质子等离子体时标给出响应延时 τ_i。A 是单位为 V 的能量尺度，x 为以 eA 为单位的动能，ψ=−φ/A 为相对热库的势垒坐标，B 为壁面势垒。反馈场采用一维法向电流闭合。 G_i、G_e 为朝向金属取正的单向数通量。σ_L 为关光时表面电荷面密度，E_w 为壁端向外为正的法向电场，φ(z_r) 为选定参考高度的电势。
 
-**Manuscript equations · 论文式号**　:ref:`Eq. (12) <l01-eq-abdarkne>`, :ref:`Eq. (26) <l01-eq-mat>`, :ref:`Eq. (13) <l01-eq-spectrum>`, :ref:`Eq. (14) <l01-eq-feedback>`.
+**Manuscript equations · 论文式号**　:ref:`Eq. (12∗) <l01-eq-abdarkne>`, :ref:`Eq. (26∗) <l01-eq-mat>`, :ref:`Eq. (13∗) <l01-eq-spectrum>`, :ref:`Eq. (14∗) <l01-eq-feedback>`.
 
 
 .. raw:: html
@@ -149,6 +149,14 @@ Afterglow potential and normal field · 关光余辉电势与法向电场
 
    \partial_zE_z=e(n_i-n_e)/\epsilon_0,\quad \epsilon_0\partial_tE_w=e(G_i-G_e),\quad n_eu_e=\sum_j\Gamma_j+(\epsilon_0/e)\partial_tE_z.
 
+.. container:: ap-lang ap-lang-en
+
+   Both delays start at switch-off. The surface charge crosses zero at τᵣ = 0.745 ns; ions begin feeding back on the field at τᵢ = 26.084 ns in the paper case. The physical-cell Poisson residual and wall-current residual test the coupled stage on its own grid. :doc:`Benchmark diagnostics <../diagnostics>`.
+
+.. container:: ap-lang ap-lang-zh
+
+   两个延时都以关光为零点。基准算例在 τᵣ = 0.745 ns 表面电荷变号，在 τᵢ = 26.084 ns 转入可动离子参与的场反馈。联立阶段可在物理网格上分别检验泊松残差与表面电流残差。:doc:`论文算例诊断 <../diagnostics>`。
+
 Physical check · 物理检验
 ------------------------------------------
 
@@ -183,3 +191,4 @@ Explore the original branches · 展开原导图
 .. Contributor: OpenAI Codex 2026-12-01 09:07 +0800
 
 .. Contributor: OpenAI Codex 2026-12-01 09:13 +0800
+.. Contributor: OpenAI Codex 2026-12-01 11:29 +0800

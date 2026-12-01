@@ -25,7 +25,7 @@ One-way particle fluxes onto the mask · 首脉冲入壁粒子通量
 
    G_i、G_e 为朝向金属取正的单向数通量。σ_L 为关光时表面电荷面密度，E_w 为壁端向外为正的法向电场，φ(z_r) 为选定参考高度的电势。 fₛ 是速度分布，nₛ 为数密度（m⁻³），Γₛ 为有号数通量（m⁻² s⁻¹），uₛ 是平均法向速度（m s⁻¹），v_z 是单粒子的有号法向速度。
 
-**Manuscript equations · 论文式号**　:ref:`Eq. (4) <l01-eq-raymom>`, :ref:`Eq. (22) <l01-eq-images>`, :ref:`Eq. (14) <l01-eq-feedback>`, :ref:`Eq. (28) <l01-eq-angularT>`.
+**Manuscript equations · 论文式号**　:ref:`Eq. (4∗) <l01-eq-raymom>`, :ref:`Eq. (22) <l01-eq-images>`, :ref:`Eq. (14∗) <l01-eq-feedback>`, :ref:`Eq. (28∗) <l01-eq-angularT>`.
 
 
 .. raw:: html
@@ -161,6 +161,26 @@ One-way particle fluxes onto the mask · 首脉冲入壁粒子通量
 
    \partial_zE_z=e(n_i-n_e)/\epsilon_0,\quad \epsilon_0\partial_tE_w=e(G_i-G_e),\quad n_eu_e=\sum_j\Gamma_j+(\epsilon_0/e)\partial_tE_z.
 
+.. container:: ap-lang ap-lang-en
+
+   **Counting the flux in the paper.** Count incoming ion particle weights ΔWₛ over a mask aperture of area A and a time window of duration Δt. For the reported TS flux, average the incident flux over the same 50 ns interval. Here positive values denote ions entering the metal.
+
+.. container:: ap-lang ap-lang-zh
+
+   **论文如何计数入壁通量。** 对面积 A 的诊断窗口，在时间宽度 Δt 内累加入射离子的粒子权重 ΔWₛ。TS 的入壁通量在同一个 50 ns 窗口上作时间平均；正值表示进入金属。
+
+.. math::
+
+   \overline G_{s,w}^{\rm PIC}=\frac{\Delta W_s}{A\,\Delta t},\qquad \overline G_{s,w}^{\rm TS}=\frac{1}{\Delta t}\int_{t_1}^{t_2}G_{s,w}(t)\,dt.
+
+.. container:: ap-lang ap-lang-en
+
+   For the 4.167 × 20 mm² central aperture at 100–150 ns, the total inward ion flux is 6.00 × 10¹⁸ m⁻² s⁻¹ in TS and 3.18 × 10¹⁸ m⁻² s⁻¹ in PIC. TS/PIC ratios are 0.93 for H⁺ and 4.69 for H₂⁺. Over 250–300 ns total flux agrees within 3%. These surface measurements and the signed drift at 1.335 mm sample different events. :doc:`Benchmark diagnostics <../diagnostics>`.
+
+.. container:: ap-lang ap-lang-zh
+
+   中央窗口尺寸为 4.167 × 20 mm²。100–150 ns 的总入壁数通量，TS 给出 6.00 × 10¹⁸ m⁻² s⁻¹，PIC 为 3.18 × 10¹⁸ m⁻² s⁻¹；分物种的 TS/PIC 比值为 H⁺ 0.93、H₂⁺ 4.69。250–300 ns 总通量的相对差小于 3%。这里统计撞击金属的事件；1.335 mm 处的有符号漂移统计穿过气相格子的粒子。:doc:`论文算例诊断 <../diagnostics>`。
+
 Physical check · 物理检验
 ------------------------------------------
 
@@ -193,3 +213,4 @@ Explore the original branches · 展开原导图
 .. Contributor: OpenAI Codex 2026-12-01 08:55 +0800
 
 .. Contributor: OpenAI Codex 2026-12-01 09:07 +0800
+.. Contributor: OpenAI Codex 2026-12-01 11:29 +0800

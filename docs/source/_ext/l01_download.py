@@ -41,7 +41,9 @@ def write_source_bundle(app, exception):
             checksums.append(f"{sha256(content).hexdigest()}  {name}")
         bundle.writestr(
             "VERSION.txt",
-            "L01 JAP first-pulse supplement\nSHA-256 file manifest\n" + "\n".join(checksums) + "\n",
+            ("L01 EUV mask plasma supplement | revised manuscript PDF SHA-256 "
+             "a02e3b073cda146a82bd18330411f4109a14eb47407f51d6dad4d5fa4b0ea7e9\n"
+             "SHA-256 file manifest\n") + "\n".join(checksums) + "\n",
         )
 
 
@@ -51,3 +53,4 @@ def setup(app):
 
 
 # Contributor: OpenAI Codex 2026-12-01 08:39 +0800
+# Contributor: OpenAI Codex 2026-12-01 11:36 +0800

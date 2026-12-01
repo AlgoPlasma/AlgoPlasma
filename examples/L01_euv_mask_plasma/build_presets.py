@@ -86,6 +86,7 @@ def calculate(case):
         )
         result = {"params": asdict(p), "z_mm": z_mm.tolist(), "t_ns": t_ns.tolist()}
         if case == "paper":
+            result["z_faces_mm"] = data["z_faces_mm"].tolist()
             with np.load(REFERENCE / "additional-moments.npz", allow_pickle=False) as extra:
                 result["PIC"] = pic_samples(z_mm, t_ns, {**dict(data), **dict(extra)})
     t_s = t_ns * 1e-9
@@ -142,3 +143,4 @@ if __name__ == "__main__":
     main()
 
 # Contributor: OpenAI Codex 2026-12-01 08:51 +0800
+# Contributor: OpenAI Codex 2026-12-01 11:31 +0800

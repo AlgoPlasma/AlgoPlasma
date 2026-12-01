@@ -25,7 +25,7 @@ Proton density after switch-off · 关光余辉质子密度
 
    τ=t−t_L 是关光后时间，ν_m 为动量弛豫频率，μ 为有效迁移率，H 是积累扩散量（m²），D=dH/dτ 为扩散系数（m² s⁻¹），ξ 为源高度。AB 在半空间核的 z=0 处设吸收平板。 m_j 的两个分量为数密度和法向有号数通量；ω_j 为分子离子近壁补给权重，α_j 为保持柱库存的归一化因子。轨道群和补给群须取同一面积和时间窗。
 
-**Manuscript equations · 论文式号**　:ref:`Eq. (10) <l01-eq-heatclock>`, :ref:`Eq. (11) <l01-eq-aball>`, :ref:`Eq. (25) <l01-eq-cxtags>`, :ref:`Eq. (15) <l01-eq-ionmix>`.
+**Manuscript equations · 论文式号**　:ref:`Eq. (10∗) <l01-eq-heatclock>`, :ref:`Eq. (11∗) <l01-eq-aball>`, :ref:`Eq. (25) <l01-eq-cxtags>`, :ref:`Eq. (15∗) <l01-eq-ionmix>`.
 
 
 .. raw:: html
@@ -151,3 +151,4 @@ Explore the original branches · 展开原导图
 .. Contributor: OpenAI Codex 2026-12-01 08:55 +0800
 
 .. Contributor: OpenAI Codex 2026-12-01 09:07 +0800
+.. Contributor: OpenAI Codex 2026-12-01 11:29 +0800

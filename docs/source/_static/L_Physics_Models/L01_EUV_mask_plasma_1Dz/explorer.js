@@ -142,6 +142,41 @@
     target.replaceChildren();
     for(const field of selection())target.append(drawChart(field));
   }
+  function profileError(field, models) {
+    if (state.mode !== "profile" || !models.includes("PIC") || !data.z_faces_mm) return;
+    if (field !== "ni" && field !== "Te") return;
+    const upper = state.window === "mask" ? 3 : 20;
+    const comparison = models.filter(model => model !== "PIC");
+    if (comparison.length === 0) return;
+    const sums = comparison.map(() => 0);
+    let totalWeight = 0;
+    const values = data.PIC[field][state.t];
+    for (let j = 0; j < values.length; j++) {
+      const overlap = Math.min(upper, data.z_faces_mm[j + 1]) - data.z_faces_mm[j];
+      const observed = values[j];
+      if (overlap <= 0 || !Number.isFinite(observed)) continue;
+      const estimates = comparison.map(model => data[model][field]?.[state.t]?.[j]);
+      if (!estimates.every(Number.isFinite)) continue;
+      const density = field === "Te" ? data.PIC.ne[state.t][j] : observed;
+      if (!Number.isFinite(density)) continue;
+      const weight = field === "Te" ? overlap * density : overlap;
+      totalWeight += overlap * density;
+      estimates.forEach((value, index) => { sums[index] += weight * Math.abs(value - observed); });
+    }
+    if (!(totalWeight > 0)) return;
+    const scores = comparison.map((model, i) => field === "ni"
+      ? model + " " + (100 * sums[i] / totalWeight).toFixed(1) + "%"
+      : model + " " + (sums[i] / totalWeight).toFixed(3) + " eV");
+    const method = field === "ni"
+      ? tr("Displayed profiles · integrated absolute density error vs PIC", "当前剖面相对 PIC 的密度积分绝对误差")
+      : tr("Displayed profiles · PIC-density-weighted mean absolute temperature error", "当前剖面按 PIC 电子密度加权的平均绝对温度误差");
+    const note = el("p", method + " · 0–" + upper + " mm · " + scores.join(" / "), "l01-chart-note");
+    note.classList.add("l01-profile-score");
+    const reference = el("a", tr("Archived manuscript comparisons", "论文存档的对照值"));
+    reference.href = "L01_EUV_mask_plasma_1Dz/diagnostics.html";
+    note.append(" · ", reference);
+    return note;
+  }
   function drawChart(field) {
     const chart=el("section",null,"l01-chart");const [symbol,en,cn,unit]=fields[field];
     const head=el("div",null,"l01-chart-head");head.append(el("h3",tr(en,cn)+" · "+symbol));
@@ -158,24 +193,29 @@
     }
     const W=700,H=237,L=82,R=19,T=31,B=43,pw=W-L-R,ph=H-T-B;
     let lo=Math.min(...yVals),hi=Math.max(...yVals);
-    if(lo>=0)lo=0;
-    if(hi<=0)hi=0;
+    const logDensity = profile && state.preset === "paper" && field === "ne" &&
+      Math.abs(data.t_ns[state.t] - defaults.paper[1]) < 1e-6 && lo > 0;
+    if(logDensity){lo = Math.log10(lo); hi = Math.log10(hi);}
+    else {
+      if(lo>=0)lo=0;
+      if(hi<=0)hi=0;
+    }
     if(lo===hi){lo-=1;hi+=1;}
     const positiveSpan=hi-lo;hi+=positiveSpan*.055;if(lo<0)lo-=positiveSpan*.055;
     const fullX=profile?(state.window==="mask"?3:20):rows[rows.length-1].x;
     const logScale=!profile && fullX>=500;
     const xTransform=x=>logScale?Math.log1p(x):x;
-    const X=x=>L+pw*xTransform(x)/Math.max(xTransform(fullX),1e-30),Y=y=>T+ph*(hi-y)/(hi-lo);
+    const X=x=>L+pw*xTransform(x)/Math.max(xTransform(fullX),1e-30),Y=y=>T+ph*(hi-(logDensity?Math.log10(y):y))/(hi-lo);
     const graph=svg("svg",{viewBox:"0 0 "+W+" "+H,role:"img",class:"l01-svg","aria-label":tr(en,cn)+" ("+unit+"), "+(profile?"z (mm)":"t (ns)")});
     graph.append(svg("title",{},tr(en,cn)+" · "+symbol));
     graph.append(svg("desc",{},tr("Tabulated values are available below the chart.","图下可展开数值表。")));
     const line=(x1,y1,x2,y2,style)=>graph.append(svg("line",{x1,y1,x2,y2,class:style}));
     const txt=(x,y,s,anchor="middle")=>graph.append(svg("text",{x,y,"text-anchor":anchor},s));
-    for(let j=0;j<=4;j++){const y=T+ph*j/4;line(L,y,W-R,y,"l01-grid");txt(L-8,y+4,pretty(hi-j*(hi-lo)/4,3),"end");}
+    for(let j=0;j<=4;j++){const y=T+ph*j/4;line(L,y,W-R,y,"l01-grid");txt(L-8,y+4,pretty(logDensity ? 10 ** (hi-j*(hi-lo)/4) : hi-j*(hi-lo)/4,3),"end");}
     const xs=logScale?[0,1,10,100,1000,10000,fullX].filter((v,i,arr)=>v<=fullX && arr.indexOf(v)===i):Array.from({length:5},(_,i)=>fullX*i/4);
     for(const x of xs){line(X(x),H-B,X(x),H-B+4,"l01-axis");txt(X(x),H-B+18,pretty(x,3));}
     line(L,T,L,H-B,"l01-axis");line(L,H-B,W-R,H-B,"l01-axis");
-    txt(L,T-11,symbol+" ("+unit+")","start");
+    txt(L,T-11,symbol+" ("+unit+")"+(logDensity?" · log scale":""),"start");
     txt(L+pw/2,H-4,profile?"Distance from mask, z (mm)":"Time, t (ns)"+(logScale?" · log₁₀(1+t/ns)":""));
     if(!profile){
       const tL=defaults[state.preset][1];
@@ -195,6 +235,8 @@
       for(const r of rows){if(Number.isFinite(r[m]))segment.push([r.x,r[m]]);else flush();}flush();
     }
     chart.append(graph);
+    const score = profileError(field, models);
+    if (score) chart.append(score);
     const missing=models.filter(m=>!rows.some(r=>Number.isFinite(r[m])));
     if(missing.length) chart.append(el("p",missing.join(", ")+tr(" · no valid samples in this selection"," · 当前选区无有效样本"),"l01-chart-note"));
     if(!profile)chart.append(el("p",tr("The vertical dashed line marks pulse switch-off.","竖虚线标记关光时刻。"),"l01-chart-note"));
@@ -210,3 +252,4 @@
   changeCase("paper");
 })();
 /* Contributor: OpenAI Codex 2026-12-01 08:45 +08:00 */
+/* Contributor: OpenAI Codex 2026-12-01 11:31 +0800 */

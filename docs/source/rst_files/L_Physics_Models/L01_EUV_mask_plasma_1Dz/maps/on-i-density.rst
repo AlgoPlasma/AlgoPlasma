@@ -25,7 +25,7 @@ Total positive-ion density during illumination · 开光阶段总正离子密度
 
    F_w 为到达壁面的入射光子通量，n_g 为中性 H₂ 数密度，R 为壁反射率，κ 为每米吸收系数。σ₂、σ_p、σ_pp 分别是生成 H₂⁺、H⁺+H、两个 H⁺ 的事件截面；中性背景设为给定。 w 是有号出生速度，a 是飞行年龄，S 是光源上界；D、M 分别对存活年龄按 1 与 w 加权平均，K 为初级电子首碰概率密度，b 表示首碰通道概率，ν 为 H₂⁺ 的转化率。AB 开光离子输运忽略加速，采用直线回溯。 TS 中 m_j 为离子质量，e 为正元电荷，Z、V 为轨迹位置与速度。dℬ 表示每单位面积的反应加权出生数，χ_j 挑选终态 j 的存活者，W_i 是无量纲格心沉积权重，Δz_i 是格厚。
 
-**Manuscript equations · 论文式号**　:ref:`Eq. (3) <l01-eq-onions>`, :ref:`Eq. (4) <l01-eq-raymom>`, :ref:`Eq. (16) <l01-eq-bench-error>`.
+**Manuscript equations · 论文式号**　:ref:`Eq. (3∗) <l01-eq-onions>`, :ref:`Eq. (4∗) <l01-eq-raymom>`, :ref:`Eq. (16) <l01-eq-bench-error>`.
 
 
 .. raw:: html
@@ -162,16 +162,16 @@ Total positive-ion density during illumination · 开光阶段总正离子密度
 
 .. container:: ap-lang ap-lang-en
 
-   Compare the same spatial sample and time. Multiply density differences by physical cell thickness, so the stretched mesh weights actual column inventory. For scalar temperature weight by the PIC electron column density in valid cells. Restrict both numerator and denominator to the same window and validity mask.
+   Compare the same spatial sample and time. Weight each cell by the length hⱼ of its intersection with the observing window. For 0–3 mm, 22 full cells and part of the next cell contribute. For scalar temperature weight by the PIC electron column density in valid cells. Restrict both numerator and denominator to the same window and validity mask.
 
 .. container:: ap-lang ap-lang-zh
 
-   先统一采样区与时刻。密度误差乘实际网格厚度，才能按非均匀网格代表的柱库存计权。标量电子温度按有效格内 PIC 的电子柱密度加权。分子、分母应使用同一窗口与有效掩膜。
+   先统一采样区与时刻。各格按它与窗口的交叠长度 hⱼ 加权；0–3 mm 内计入 22 个完整格及下一格的一部分。标量电子温度按有效格内 PIC 的电子柱密度加权。分子、分母应使用同一窗口与有效掩膜。
 
 
 .. math::
 
-   \varepsilon_n=100\frac{\sum_{i\in\mathcal W}\Delta z_i|n_i-n_i^{\rm PIC}|}{\sum_{i\in\mathcal W}\Delta z_i n_i^{\rm PIC}}\,\%.
+   \varepsilon_n=100\frac{\sum_i h_i|n_i-n_i^{\rm PIC}|}{\sum_i h_i n_i^{\rm PIC}}\,\%.
 
 Physical check · 物理检验
 ------------------------------------------
@@ -205,3 +205,4 @@ Explore the original branches · 展开原导图
 .. Contributor: OpenAI Codex 2026-12-01 08:55 +0800
 
 .. Contributor: OpenAI Codex 2026-12-01 09:07 +0800
+.. Contributor: OpenAI Codex 2026-12-01 11:29 +0800

@@ -25,7 +25,7 @@ Illuminated electron scalar temperature · 开光阶段电子标量温度
 
    热电压为 k_B T/e（V）。nₛ 是该物种密度，mₛ 为其质量，尖括号是按粒子数加权的速度平均。热矩中的气体温度须从开尔文换成热电压。 掩模出射半麦氏分布，热电压为 V_s，数通量为 Γ₀；v_T 是单个分量的速度尺度，m_e 为电子质量，n_w⁺ 是出射半群的表面密度。N₀ 为局地气相离子背景。
 
-**Manuscript equations · 论文式号**　:ref:`Eq. (9) <l01-eq-temp>`, :ref:`Eq. (21) <l01-eq-heatmemory>`.
+**Manuscript equations · 论文式号**　:ref:`Eq. (9∗) <l01-eq-temp>`, :ref:`Eq. (21) <l01-eq-heatmemory>`.
 
 
 .. raw:: html
@@ -106,6 +106,14 @@ Illuminated electron scalar temperature · 开光阶段电子标量温度
 
    K_T(t_c)=N(t_c)[T_e(t_c^-)-T_{\rm mom}(t_c)],\quad K_T(t)=e^{-\nu_\epsilon\Delta t}\mathcal A_{\sigma^2/2}K_T(t_c),\quad T_e=T_{\rm mom}+K_T/N.
 
+.. container:: ap-lang ap-lang-en
+
+   At 10 ns the first millimeter supplies 72% of the PIC electron-column weight. The density-weighted mean absolute temperature errors over 0–20 mm are 4.11 eV for AB and 0.68 eV for TS. Weighting only by sampled thickness gives 15.58 and 2.05 eV. Thus a reader can distinguish agreement in the dense surface layer from agreement across height. :doc:`Benchmark diagnostics <../diagnostics>`.
+
+.. container:: ap-lang ap-lang-zh
+
+   在 10 ns，最靠壁的 1 mm 占 PIC 电子柱库存权重的 72%。0–20 mm 的温度绝对差按电子库存加权，AB 和 TS 分别为 4.11 与 0.68 eV；若仅按交叠厚度加权，则分别为 15.58 与 2.05 eV。两组误差分别侧重电子密集的壁层和全高度。:doc:`论文算例诊断 <../diagnostics>`。
+
 Physical check · 物理检验
 ------------------------------------------
 
@@ -138,3 +146,4 @@ Explore the original branches · 展开原导图
 .. Contributor: OpenAI Codex 2026-12-01 08:55 +0800
 
 .. Contributor: OpenAI Codex 2026-12-01 09:07 +0800
+.. Contributor: OpenAI Codex 2026-12-01 11:29 +0800

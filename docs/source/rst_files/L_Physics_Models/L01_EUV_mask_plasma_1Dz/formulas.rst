@@ -13,6 +13,14 @@ AB and TS formula atlas · AB 与 TS 公式总览
 
    可按物理量进入对应推导，也可按论文式号查找。高度从掩模向外量起，数通量向气体为正。热电压单位 V，数值等于以 eV 表示的热能。模型脚本页说明输入、可用的采样时窗与运行方法。
 
+.. container:: ap-lang ap-lang-en
+
+   **Using the profiles together.** During illumination each TS ion drift is the flux divided by the density of the same trajectory population. The electron density, electron energy and accelerating field each use their own closure. At switch-off both models inherit ion populations and directed flux. TS also carries the electron spectra and surface charge through reversal. Once ions respond, TS solves the spectrum, surface charge, Poisson field and ion motion together.
+
+.. container:: ap-lang ap-lang-zh
+
+   **怎样组合使用各量。** 开光期间，TS 中同一批离子轨道给出密度与通量，两者之比给出该物种漂移速度。电子密度、电子能量和离子驱动场分别采用各自的闭合。关光时，两种模型承接已有离子群及定向通量，TS 还承接电子谱和壁面电荷。离子开始响应后，TS 联立能谱、表面充电、泊松场及离子轨道。
+
 Look up a predicted quantity · 按物理量查阅
 --------------------------------------------------------------------------
 
@@ -107,11 +115,11 @@ Paper equations · 论文公式
 
 .. container:: ap-lang ap-lang-en
 
-   The numbered expressions follow the order of the manuscript. AB denotes the analytical baseline; TS denotes the trajectory-corrected semi-analytical model. Some AB expressions contain definite averages or an implicit potential inversion. A species subscript p, 2 or 3 denotes H⁺, H₂⁺ or H₃⁺. The symbol glossary gives the physical definitions and units.
+   The equation numbers follow the manuscript. A star (∗) marks a result formula used to evaluate an observable. AB denotes the analytical baseline; TS denotes the trajectory-corrected semi-analytical model. Some AB expressions contain definite averages or an implicit potential inversion. A species subscript p, 2 or 3 denotes H⁺, H₂⁺ or H₃⁺. The symbol glossary gives the physical definitions and units.
 
 .. container:: ap-lang ap-lang-zh
 
-   以下按论文顺序列出公式。AB 为解析基线，TS 为轨迹修正半解析模型；AB 的完整剖面仍可需定积分、谱平均和隐式势函数求逆。下标 p、2、3 分别表示质子、二氢与三氢离子。每条结果下方给出用到它的专题。符号的物理定义与单位见 `Symbol glossary · 符号表 <../../../_static/L_Physics_Models/L01_EUV_mask_plasma_1Dz/derivations/symbols.html>`__。
+   式号按论文顺序排列，星号（∗）标出用于求取观测量的结果公式。AB 为解析基线，TS 为轨迹修正半解析模型；AB 的完整剖面仍需求定积分、谱平均和隐式势函数求逆。下标 p、2、3 分别表示质子、二氢与三氢离子。每条结果下方给出用到它的专题。符号的物理定义与单位见 `Symbol glossary · 符号表 <../../../_static/L_Physics_Models/L01_EUV_mask_plasma_1Dz/derivations/symbols.html>`__。
 
 .. _l01-eq-source:
 
@@ -171,7 +179,7 @@ Paper equations · 论文公式
 
 .. _l01-eq-onions:
 
-(3) Illuminated AB ion densities · 开光 AB 离子密度
+(3∗) Illuminated AB ion densities · 开光 AB 离子密度
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 .. container:: ap-lang ap-lang-zh
@@ -201,7 +209,7 @@ Paper equations · 论文公式
 
 .. _l01-eq-raymom:
 
-(4) TS trajectory moments · TS 轨迹沉积
+(4∗) TS trajectory moments · TS 轨迹沉积
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 .. container:: ap-lang ap-lang-zh
@@ -228,7 +236,7 @@ Paper equations · 论文公式
 
 .. _l01-eq-early:
 
-(5) Ballistic electrons · 弹道发射电子
+(5∗) Ballistic electrons · 弹道发射电子
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 .. container:: ap-lang ap-lang-zh
@@ -291,7 +299,7 @@ Paper equations · 论文公式
 
 .. _l01-eq-ondensity:
 
-(7) Illuminated electron density · 开光电子密度
+(7∗) Illuminated electron density · 开光电子密度
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 .. container:: ap-lang ap-lang-zh
@@ -318,7 +326,7 @@ Paper equations · 论文公式
 
 .. _l01-eq-force:
 
-(8) Field driving the ions · 离子驱动场
+(8∗) Field driving the ions · 离子驱动场
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 .. container:: ap-lang ap-lang-zh
@@ -340,6 +348,15 @@ Paper equations · 论文公式
     \phi(z)-\phi(z_r)&=V_s[y(z)-y(z_r)] .
    \end{aligned}
 
+.. container:: ap-lang ap-lang-en
+
+   At 100 ns the driving field vanishes at both faces of the cell centered at 1.624 mm, while its reported TS charge gives e(nᵢ−nₑ)/ε₀ = 3.15 × 10⁶ V m⁻². Apply Eq. (8∗) to the illuminated trajectories. The coupled Poisson solve begins in the negative-sheath afterglow. :doc:`Benchmark diagnostics <diagnostics>`.
+
+.. container:: ap-lang ap-lang-zh
+
+   在 100 ns、中心位于 1.624 mm 的格子，离子驱动场在两格面均为零，而 TS 密度给出的 e(nᵢ−nₑ)/ε₀ 为 3.15 × 10⁶ V m⁻²。照光离子轨道使用式（8∗）的场；余辉负鞘中的联立泊松求解另见式（14∗）。:doc:`论文算例诊断 <diagnostics>`。
+
+
 .. container:: ap-lang ap-lang-zh
 
    推导　:doc:`开光阶段电势与法向电场 <maps/on-field>` · :doc:`首脉冲掩膜电位与电流 <maps/mask-voltage>`
@@ -350,7 +367,7 @@ Paper equations · 论文公式
 
 .. _l01-eq-temp:
 
-(9) Illuminated electron thermal voltage · 开光电子热电压
+(9∗) Illuminated electron thermal voltage · 开光电子热电压
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 .. container:: ap-lang ap-lang-zh
@@ -380,7 +397,7 @@ Paper equations · 论文公式
 
 .. _l01-eq-heatclock:
 
-(10) Cooling and spreading clock · 冷却与扩散时钟
+(10∗) Cooling and spreading clock · 冷却与扩散时钟
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 .. container:: ap-lang ap-lang-zh
@@ -410,7 +427,7 @@ Paper equations · 论文公式
 
 .. _l01-eq-aball:
 
-(11) AB afterglow ion density and flux · AB 余辉离子密度与通量
+(11∗) AB afterglow ion density and flux · AB 余辉离子密度与通量
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 .. container:: ap-lang ap-lang-zh
@@ -441,7 +458,7 @@ Paper equations · 论文公式
 
 .. _l01-eq-abdarkne:
 
-(12) AB afterglow electron moments · AB 余辉电子矩
+(12∗) AB afterglow electron moments · AB 余辉电子矩
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 .. container:: ap-lang ap-lang-zh
@@ -459,6 +476,15 @@ Paper equations · 论文公式
     u_e^{\rm AB}=\frac{-H'\partial_z n_i^{\rm AB}
                     +e^{-\nu_m\tau}\Gamma_{i,L}}{n_i^{\rm AB}} ,
 
+.. container:: ap-lang ap-lang-en
+
+   At the first cell center (0.041 mm) the illuminated AB endpoint gives 19.59 × 10¹⁵ m⁻³ at 100 ns. Applying the quasineutral closure to the same ion state gives 0.64 × 10¹⁵ m⁻³. AB treats the rapid return of excess emitted electrons as instantaneous on the ion time scale.
+
+.. container:: ap-lang ap-lang-zh
+
+   第一格中心距壁 0.041 mm。AB 在 100 ns 开光末态的电子密度为 19.59 × 10¹⁵ m⁻³；把关光后的准中性闭合应用于同一离子状态，结果为 0.64 × 10¹⁵ m⁻³。AB 将过量发射电子的快速返壁近似为离子时标上的瞬时过程。
+
+
 .. container:: ap-lang ap-lang-zh
 
    推导　:doc:`关光余辉电子密度 <maps/off-ne>` · :doc:`关光余辉电势与法向电场 <maps/off-field>` · :doc:`关光余辉电子法向速度 <maps/off-e-velocity>`
@@ -469,7 +495,7 @@ Paper equations · 论文公式
 
 .. _l01-eq-spectrum:
 
-(13) TS spectral electron closure · TS 电子能谱闭合
+(13∗) TS spectral electron closure · TS 电子能谱闭合
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 .. container:: ap-lang ap-lang-zh
@@ -501,7 +527,7 @@ Paper equations · 论文公式
 
 .. _l01-eq-feedback:
 
-(14) Local charge and current balance · 局地电荷与电流平衡
+(14∗) Local charge and current balance · 局地电荷与电流平衡
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 .. container:: ap-lang ap-lang-zh
@@ -533,7 +559,7 @@ Paper equations · 论文公式
 
 .. _l01-eq-ionmix:
 
-(15) TS afterglow ion moments · TS 余辉离子矩
+(15∗) TS afterglow ion moments · TS 余辉离子矩
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 .. container:: ap-lang ap-lang-zh
@@ -575,9 +601,18 @@ Paper equations · 论文公式
 .. math::
 
    \mathcal E_{n}=100\,
-    \frac{\sum_{j\in\mathcal W}\Delta z_j\,|n_j-n_j^{\rm PIC}|}
-         {\sum_{j\in\mathcal W}\Delta z_j\,n_j^{\rm PIC}}
+    \frac{\sum_j h_j\,|n_j-n_j^{\rm PIC}|}
+         {\sum_j h_j\,n_j^{\rm PIC}}
     \quad(\%).
+
+.. container:: ap-lang ap-lang-en
+
+   The overlap length hⱼ is the thickness of the part of cell j inside the height window. For 0–3 mm the sum uses 22 complete cells and part of the next one. The temperature-error weights are nₑᴾᴵᶜ hⱼ. Retain the same finite samples in the numerator and denominator. :doc:`Benchmark diagnostics <diagnostics>`.
+
+.. container:: ap-lang ap-lang-zh
+
+   hⱼ 表示第 j 格与选定高度区间的交叠长度。0–3 mm 区间包含 22 个完整格以及下一格的一部分。电子温度误差以各格的 PIC 电子密度乘 hⱼ 为权重；分子与分母使用共同有效样本。:doc:`论文算例诊断 <diagnostics>`。
+
 
 .. container:: ap-lang ap-lang-zh
 
@@ -671,6 +706,15 @@ Paper equations · 论文公式
     f_C&=\frac{\int_C g p\,dx}{\int_C g\,dx}.
    \end{aligned}
 
+.. container:: ap-lang ap-lang-en
+
+   In the mature TS branch the metal must support two thermal crossings and the displacement-to-particle current ratio must be below 0.1. A finite sheath edge additionally requires B_f > 0 and f > 1/2. At equality the edge lies asymptotically far away.
+
+.. container:: ap-lang ap-lang-zh
+
+   TS 采用成熟双向电子群闭合时，要满足两次热速横穿和位移电流与粒子电流之比小于 0.1 的判据。有限鞘缘还要求 B_f > 0 且 f > 1/2；f = 1/2 时仅在渐近意义下到达边缘。
+
+
 .. container:: ap-lang ap-lang-zh
 
    推导　:doc:`准稳反鞘电子密度 <maps/inverse-electrons>`
@@ -681,7 +725,7 @@ Paper equations · 论文公式
 
 .. _l01-eq-return:
 
-(20) Normal current with lateral return · 横向回流与法向流
+(20∗) Normal current with lateral return · 横向回流与法向流
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 .. container:: ap-lang ap-lang-zh
@@ -856,7 +900,7 @@ Paper equations · 论文公式
 
 .. _l01-eq-mat:
 
-(26) Frozen-ion reversal stage · 冻结离子鞘层
+(26∗) Frozen-ion reversal stage · 冻结离子鞘层
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 .. container:: ap-lang ap-lang-zh
@@ -902,6 +946,15 @@ Paper equations · 论文公式
     \left[1-\exp\!\left(-\int_{\tau_r}^\tau\!\frac{G_w^0}{N_{<z}}ds\right)\right]
     \frac{2\Delta V}{T_b+T_i+2\Delta V}.
 
+.. container:: ap-lang ap-lang-en
+
+   Replenishment and energy gain set a local weight inside three Debye lengths. Normalizing the molecular density enforces one column inventory per species. Checking local continuity additionally requires the source and boundary fluxes for each layer.
+
+.. container:: ap-lang ap-lang-zh
+
+   三个德拜长度内的补给率与加速能量决定局部权重。每种分子离子的归一化约束其沿柱积分的库存；逐层检验连续性还需核对该层的反应源及两侧通量。
+
+
 .. container:: ap-lang ap-lang-zh
 
    推导　:doc:`关光余辉分子离子密度 <maps/off-m-density>` · :doc:`关光余辉分子离子法向速度 <maps/off-m-velocity>`
@@ -912,7 +965,7 @@ Paper equations · 论文公式
 
 .. _l01-eq-angularT:
 
-(28) Angular moments of the escape spectrum · 逃逸谱角矩
+(28∗) Angular moments of the escape spectrum · 逃逸谱角矩
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 .. container:: ap-lang ap-lang-zh
@@ -1007,3 +1060,4 @@ Paper equations · 论文公式
 .. Contributor: OpenAI Codex, 2026-12-01 08:40 +0800
 
 .. Contributor: OpenAI Codex 2026-12-01 08:55 +0800
+.. Contributor: OpenAI Codex 2026-12-01 11:29 +0800

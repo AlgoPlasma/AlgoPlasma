@@ -43,6 +43,23 @@ class PublishedCurves(unittest.TestCase):
                         actual, expected, atol=2e-4 * np.max(expected), rtol=0
                     )
 
+    def test_revised_density_windows(self):
+        centers = np.asarray(self.paper["z_mm"])
+        faces = np.asarray(self.paper["z_faces_mm"])
+        np.testing.assert_array_equal(faces, self.ref["z_faces_mm"])
+        i = time_index(self.paper["t_ns"], 100)
+        observed = np.asarray(self.paper["PIC"]["ni"][i])
+        for upper_mm, expected in ((3.0, (25.1, 5.6)), (20.0, (9.9, 6.7))):
+            overlap = np.clip(upper_mm - faces[:-1], 0.0, np.diff(faces))
+            if upper_mm == 3.0:
+                self.assertEqual(np.count_nonzero(faces[1:] <= upper_mm), 22)
+                self.assertGreater(overlap[22], 0.0)
+                self.assertGreater(centers[22], upper_mm)
+            for model, reported in zip(("AB", "TS"), expected):
+                prediction = np.asarray(self.paper[model]["ni"][i])
+                error = 100 * (overlap @ np.abs(prediction - observed)) / (overlap @ observed)
+                self.assertEqual(round(error, 1), reported)
+
     def test_species_inventory_and_sheath_voltage(self):
         widths_m = np.diff(self.ref["z_faces_mm"]) * 1e-3
         z_mm = self.ref["z_mm"]
@@ -98,3 +115,4 @@ class PublishedCurves(unittest.TestCase):
 
 
 # Contributor: OpenAI Codex 2026-12-01 09:11 +0800
+# Contributor: OpenAI Codex 2026-12-01 11:32 +0800

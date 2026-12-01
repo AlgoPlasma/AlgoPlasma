@@ -25,7 +25,7 @@ Afterglow electron scalar temperature · 关光余辉电子标量温度
 
    热电压为 k_B T/e（V）。nₛ 是该物种密度，mₛ 为其质量，尖括号是按粒子数加权的速度平均。热矩中的气体温度须从开尔文换成热电压。 TS 以局地质子等离子体时标给出响应延时 τ_i。A 是单位为 V 的能量尺度，x 为以 eA 为单位的动能，ψ=−φ/A 为相对热库的势垒坐标，B 为壁面势垒。反馈场采用一维法向电流闭合。
 
-**Manuscript equations · 论文式号**　:ref:`Eq. (10) <l01-eq-heatclock>`, :ref:`Eq. (13) <l01-eq-spectrum>`, :ref:`Eq. (28) <l01-eq-angularT>`, :ref:`Eq. (29) <l01-eq-energy>`.
+**Manuscript equations · 论文式号**　:ref:`Eq. (10∗) <l01-eq-heatclock>`, :ref:`Eq. (13∗) <l01-eq-spectrum>`, :ref:`Eq. (28∗) <l01-eq-angularT>`, :ref:`Eq. (29) <l01-eq-energy>`.
 
 
 .. raw:: html
@@ -186,3 +186,4 @@ Explore the original branches · 展开原导图
 .. Contributor: OpenAI Codex 2026-12-01 08:55 +0800
 
 .. Contributor: OpenAI Codex 2026-12-01 09:07 +0800
+.. Contributor: OpenAI Codex 2026-12-01 11:29 +0800

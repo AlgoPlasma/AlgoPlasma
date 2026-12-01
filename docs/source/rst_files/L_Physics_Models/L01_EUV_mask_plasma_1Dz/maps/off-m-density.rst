@@ -25,7 +25,7 @@ Molecular-ion densities after switch-off · 关光余辉分子离子密度
 
    τ=t−t_L 是关光后时间，ν_m 为动量弛豫频率，μ 为有效迁移率，H 是积累扩散量（m²），D=dH/dτ 为扩散系数（m² s⁻¹），ξ 为源高度。AB 在半空间核的 z=0 处设吸收平板。 m_j 的两个分量为数密度和法向有号数通量；ω_j 为分子离子近壁补给权重，α_j 为保持柱库存的归一化因子。轨道群和补给群须取同一面积和时间窗。
 
-**Manuscript equations · 论文式号**　:ref:`Eq. (11) <l01-eq-aball>`, :ref:`Eq. (22) <l01-eq-images>`, :ref:`Eq. (23) <l01-eq-spread>`, :ref:`Eq. (24) <l01-eq-abmol>`, :ref:`Eq. (25) <l01-eq-cxtags>`, :ref:`Eq. (15) <l01-eq-ionmix>`, :ref:`Eq. (27) <l01-eq-turnover>`.
+**Manuscript equations · 论文式号**　:ref:`Eq. (11∗) <l01-eq-aball>`, :ref:`Eq. (22) <l01-eq-images>`, :ref:`Eq. (23) <l01-eq-spread>`, :ref:`Eq. (24) <l01-eq-abmol>`, :ref:`Eq. (25) <l01-eq-cxtags>`, :ref:`Eq. (15∗) <l01-eq-ionmix>`, :ref:`Eq. (27) <l01-eq-turnover>`.
 
 
 .. raw:: html
@@ -119,6 +119,14 @@ Molecular-ion densities after switch-off · 关光余辉分子离子密度
 
    \mathbf m_j=(n_j,\Gamma_j),\qquad\mathbf m_j^{\rm TS}=\omega_j\mathbf m_{j,\rm ref}+\alpha_j(1-\omega_j)\mathbf m_{j,\rm kin},\quad\omega_p=0.
 
+.. container:: ap-lang ap-lang-en
+
+   For each molecular species, the normalization preserves its column-integrated inventory after the near-wall turnover correction. Testing continuity in a single layer also requires the net reaction rate in that layer and the fluxes through its two faces.
+
+.. container:: ap-lang ap-lang-zh
+
+   对每种分子离子，近壁补给修正经归一化后保持该物种沿柱积分的库存。要检验单层的局部连续性，还须计算本层反应净速率以及两个格面的通量。
+
 Physical check · 物理检验
 ------------------------------------------
 
@@ -151,3 +159,4 @@ Explore the original branches · 展开原导图
 .. Contributor: OpenAI Codex 2026-12-01 08:55 +0800
 
 .. Contributor: OpenAI Codex 2026-12-01 09:07 +0800
+.. Contributor: OpenAI Codex 2026-12-01 11:29 +0800

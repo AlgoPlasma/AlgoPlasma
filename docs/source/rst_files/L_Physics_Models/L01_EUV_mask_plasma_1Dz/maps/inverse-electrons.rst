@@ -25,7 +25,7 @@ Electron density in the mature inverse sheath · 准稳反鞘电子密度
 
    fₛ 是速度分布，nₛ 为数密度（m⁻³），Γₛ 为有号数通量（m⁻² s⁻¹），uₛ 是平均法向速度（m s⁻¹），v_z 是单粒子的有号法向速度。 y=(φ−φ_b)/V_s 是相对鞘缘的电势除以发射热电压；N_b 为 10 mm 处的气相参考密度，f 为鞘缘出射比例，ε₀ 为真空介电常数。G_f 决定超额密度，积分 H_f 决定场强平方。开光形成反鞘时，壁面对邻近等离子体呈正势。
 
-**Manuscript equations · 论文式号**　:ref:`Eq. (6) <l01-eq-inv>`, :ref:`Eq. (7) <l01-eq-ondensity>`, :ref:`Eq. (19) <l01-eq-floatwindow>`.
+**Manuscript equations · 论文式号**　:ref:`Eq. (6) <l01-eq-inv>`, :ref:`Eq. (7∗) <l01-eq-ondensity>`, :ref:`Eq. (19) <l01-eq-floatwindow>`.
 
 
 .. raw:: html
@@ -119,6 +119,14 @@ Electron density in the mature inverse sheath · 准稳反鞘电子密度
 
    E_z=-V_sy^\prime=\sqrt{2eN_*V_sH_1/\epsilon_0},\qquad \phi(z)-\phi(z_r)=V_s[y(z)-y(z_r)].
 
+.. container:: ap-lang ap-lang-en
+
+   A finite edge requires B_f > 0 and f > 1/2. At f = 1/2 the edge recedes to infinity. At lower outward fractions H_f is negative close to y = 0, and the finite-edge square root loses its real branch. These conditions apply in addition to the crossing-time and current criteria for the mature TS density.
+
+.. container:: ap-lang ap-lang-zh
+
+   有限鞘缘解要求 B_f > 0、f > 1/2。f = 1/2 时达到鞘缘需要无穷远；f 更小时，H_f 在 y = 0 附近为负，有限鞘缘一次积分的根号失去实数解。这组存在性条件与成熟 TS 密度的横穿时间、电流判据须同时满足。
+
 Physical check · 物理检验
 ------------------------------------------
 
@@ -151,3 +159,4 @@ Explore the original branches · 展开原导图
 .. Contributor: OpenAI Codex 2026-12-01 08:55 +0800
 
 .. Contributor: OpenAI Codex 2026-12-01 09:07 +0800
+.. Contributor: OpenAI Codex 2026-12-01 11:29 +0800

@@ -11,7 +11,7 @@ Papers & Supplementary Materials
 
 .. rst-class:: ap-paper-list
 
-#. :doc:`A one-dimensional analytical fluid theory of EUV-induced hydrogen plasma near a photoemitting mask </rst_files/L_Physics_Models/L01_EUV_mask_plasma_1Dz>`
+#. :doc:`An analytical fluid model and a semi-analytical extension for EUV-induced hydrogen plasma near a photoemitting mask </rst_files/L_Physics_Models/L01_EUV_mask_plasma_1Dz>`
 
    .. container:: ap-lang ap-lang-zh
 
@@ -20,6 +20,7 @@ Papers & Supplementary Materials
       | Yinjian Zhao（通讯作者）、Zhe Liu
       | 哈尔滨工业大学能源科学与工程学院，中国哈尔滨 150001
       | 研究手稿 · 2026 年 11 月
+      | 补充材料贡献者 · 赵隐剑（Yinjian Zhao）
 
       .. rst-class:: ap-paper-resources
 
@@ -27,6 +28,7 @@ Papers & Supplementary Materials
       :doc:`公式与推导 </rst_files/L_Physics_Models/L01_EUV_mask_plasma_1Dz/formulas>` ·
       :doc:`Python 代码与算例 </rst_files/L_Physics_Models/L01_EUV_mask_plasma_1Dz/scripts>` ·
       :doc:`三维 PIC 设置 </rst_files/L_Physics_Models/L01_EUV_mask_plasma_1Dz/pic>` ·
+      :doc:`修订稿对照检验 </rst_files/L_Physics_Models/L01_EUV_mask_plasma_1Dz/diagnostics>` ·
       :doc:`基准数据 </tests/013_l01_euv/index>`
 
    .. container:: ap-lang ap-lang-en
@@ -36,6 +38,7 @@ Papers & Supplementary Materials
       | Yinjian Zhao (corresponding author) and Zhe Liu
       | School of Energy Science and Engineering, Harbin Institute of Technology, Harbin 150001, China
       | Research manuscript · November 2026
+      | Supplementary materials contributor · Yinjian Zhao (赵隐剑)
 
       .. rst-class:: ap-paper-resources
 
@@ -43,6 +46,7 @@ Papers & Supplementary Materials
       :doc:`Equations and derivations </rst_files/L_Physics_Models/L01_EUV_mask_plasma_1Dz/formulas>` ·
       :doc:`Python code and examples </rst_files/L_Physics_Models/L01_EUV_mask_plasma_1Dz/scripts>` ·
       :doc:`3D PIC setup </rst_files/L_Physics_Models/L01_EUV_mask_plasma_1Dz/pic>` ·
+      :doc:`Manuscript checks </rst_files/L_Physics_Models/L01_EUV_mask_plasma_1Dz/diagnostics>` ·
       :doc:`Benchmark data </tests/013_l01_euv/index>`
 
 ..
@@ -51,7 +55,8 @@ Papers & Supplementary Materials
    In both ap-paper-citation blocks, list the authors in byline order, then
    their affiliations. Preserve author–affiliation associations if several
    institutions appear. Give the month and year of the cited version and
-   identify it as a manuscript, preprint or journal publication. For a supplied arXiv reference,
+   identify it as a manuscript, preprint or journal publication. Credit the
+   contributors to the supplement independently of the manuscript byline. For a supplied arXiv reference,
    use a normal RST external link: `arXiv:IDENTIFIER <https://arxiv.org/abs/IDENTIFIER>`_.
    Add a DOI the same way when supplied. Keep only available materials in each
    ap-paper-resources paragraph. List numbering is automatic.
@@ -59,3 +64,4 @@ Papers & Supplementary Materials
 .. Contributor: OpenAI Codex 2026-12-01 08:37 +0800
 .. Contributor: OpenAI Codex 2026-12-01 10:03 +0800
 .. Contributor: OpenAI Codex 2026-12-01 10:35 +0800
+.. Contributor: OpenAI Codex 2026-12-01 11:27 +0800

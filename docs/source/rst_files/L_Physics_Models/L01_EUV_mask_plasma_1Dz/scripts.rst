@@ -51,6 +51,8 @@ Python model guide
 
    TS 在反馈期用 ``diagnostics["feedback_status"]`` 标为 ``converged``，同时返回 ``iterations`` 和 ``max_wall_current_relative``。只请求开光数据时，状态为 ``outside_feedback_interval``。无物理解或迭代未收敛时抛出 ``ArithmeticError``。
 
+   如要单独重算 100 ns 的离子密度峰并逐步比较零场、分段冻结场与时变场，见 :doc:`前向计算与独立评分 <diagnostics>`。
+
    :doc:`所有字段与公式 <formulas>` · :doc:`基准数据与检验 </tests/013_l01_euv/index>`
 
 .. container:: ap-lang ap-lang-en
@@ -95,6 +97,9 @@ Python model guide
 
    During field feedback the TS diagnostics report ``feedback_status="converged"``, ``iterations``, and ``max_wall_current_relative``. Illuminated-only calls return ``outside_feedback_interval``. A missing physical root or failed iteration raises ``ArithmeticError``.
 
+   For the independent 100 ns endpoint calculation and the controlled force histories, see :doc:`Forward calculation and independent scoring <diagnostics>`.
+
    :doc:`Fields and equations <formulas>` · :doc:`Benchmarks and checks </tests/013_l01_euv/index>`
 
 .. Contributor: OpenAI Codex 2026-12-01 08:39 +0800
+.. Contributor: OpenAI Codex 2026-12-01 11:27 +0800

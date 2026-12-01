@@ -25,7 +25,7 @@ Electron density after switch-off · 关光余辉电子密度
 
    τ=t−t_L 是关光后时间，ν_m 为动量弛豫频率，μ 为有效迁移率，H 是积累扩散量（m²），D=dH/dτ 为扩散系数（m² s⁻¹），ξ 为源高度。AB 在半空间核的 z=0 处设吸收平板。 TS 以局地质子等离子体时标给出响应延时 τ_i。A 是单位为 V 的能量尺度，x 为以 eA 为单位的动能，ψ=−φ/A 为相对热库的势垒坐标，B 为壁面势垒。反馈场采用一维法向电流闭合。
 
-**Manuscript equations · 论文式号**　:ref:`Eq. (12) <l01-eq-abdarkne>`, :ref:`Eq. (13) <l01-eq-spectrum>`, :ref:`Eq. (14) <l01-eq-feedback>`, :ref:`Eq. (26) <l01-eq-mat>`.
+**Manuscript equations · 论文式号**　:ref:`Eq. (12∗) <l01-eq-abdarkne>`, :ref:`Eq. (13∗) <l01-eq-spectrum>`, :ref:`Eq. (14∗) <l01-eq-feedback>`, :ref:`Eq. (26∗) <l01-eq-mat>`.
 
 
 .. raw:: html
@@ -143,6 +143,14 @@ Electron density after switch-off · 关光余辉电子密度
 
    \partial_zE_z=e(n_i-n_e)/\epsilon_0,\quad \epsilon_0\partial_tE_w=e(G_i-G_e),\quad n_eu_e=\sum_j\Gamma_j+(\epsilon_0/e)\partial_tE_z.
 
+.. container:: ap-lang ap-lang-en
+
+   At 0.041 mm the illuminated AB endpoint is 19.59 × 10¹⁵ m⁻³. Applying quasineutrality to the very same ions gives 0.64 × 10¹⁵ m⁻³. The ion inventory is inherited; the two electron closures omit the fast transit between these endpoint values. TS resolves early return before ion feedback.
+
+.. container:: ap-lang ap-lang-zh
+
+   在 0.041 mm 处，AB 开光末态的电子密度为 19.59 × 10¹⁵ m⁻³；给同一批离子施加准中性闭合则为 0.64 × 10¹⁵ m⁻³。离子库存由前一阶段继承。AB 两种电子闭合省略了这两个端点之间的快速返壁过程。TS 先描述回返电子，再进入离子反馈。
+
 Physical check · 物理检验
 ------------------------------------------
 
@@ -175,3 +183,4 @@ Explore the original branches · 展开原导图
 .. Contributor: OpenAI Codex 2026-12-01 08:55 +0800
 
 .. Contributor: OpenAI Codex 2026-12-01 09:07 +0800
+.. Contributor: OpenAI Codex 2026-12-01 11:29 +0800

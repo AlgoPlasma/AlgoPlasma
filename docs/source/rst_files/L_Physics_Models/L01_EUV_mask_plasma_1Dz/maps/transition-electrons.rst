@@ -25,7 +25,7 @@ Electron density as the sheath forms · 开光过渡电子密度
 
    掩模出射半麦氏分布，热电压为 V_s，数通量为 Γ₀；v_T 是单个分量的速度尺度，m_e 为电子质量，n_w⁺ 是出射半群的表面密度。N₀ 为局地气相离子背景。 y=(φ−φ_b)/V_s 是相对鞘缘的电势除以发射热电压；N_b 为 10 mm 处的气相参考密度，f 为鞘缘出射比例，ε₀ 为真空介电常数。G_f 决定超额密度，积分 H_f 决定场强平方。开光形成反鞘时，壁面对邻近等离子体呈正势。
 
-**Manuscript equations · 论文式号**　:ref:`Eq. (5) <l01-eq-early>`, :ref:`Eq. (6) <l01-eq-inv>`, :ref:`Eq. (7) <l01-eq-ondensity>`.
+**Manuscript equations · 论文式号**　:ref:`Eq. (5∗) <l01-eq-early>`, :ref:`Eq. (6) <l01-eq-inv>`, :ref:`Eq. (7∗) <l01-eq-ondensity>`.
 
 
 .. raw:: html
@@ -133,3 +133,4 @@ Explore the original branches · 展开原导图
 .. Contributor: OpenAI Codex 2026-12-01 08:55 +0800
 
 .. Contributor: OpenAI Codex 2026-12-01 09:07 +0800
+.. Contributor: OpenAI Codex 2026-12-01 11:29 +0800

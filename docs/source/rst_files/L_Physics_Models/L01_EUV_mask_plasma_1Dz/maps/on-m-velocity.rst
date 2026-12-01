@@ -25,7 +25,7 @@ Illuminated molecular-ion velocities and fluxes · 开光阶段分子离子法�
 
    fₛ 是速度分布，nₛ 为数密度（m⁻³），Γₛ 为有号数通量（m⁻² s⁻¹），uₛ 是平均法向速度（m s⁻¹），v_z 是单粒子的有号法向速度。 w 是有号出生速度，a 是飞行年龄，S 是光源上界；D、M 分别对存活年龄按 1 与 w 加权平均，K 为初级电子首碰概率密度，b 表示首碰通道概率，ν 为 H₂⁺ 的转化率。AB 开光离子输运忽略加速，采用直线回溯。 TS 中 m_j 为离子质量，e 为正元电荷，Z、V 为轨迹位置与速度。dℬ 表示每单位面积的反应加权出生数，χ_j 挑选终态 j 的存活者，W_i 是无量纲格心沉积权重，Δz_i 是格厚。
 
-**Manuscript equations · 论文式号**　:ref:`Eq. (2) <l01-eq-birthkernel>`, :ref:`Eq. (3) <l01-eq-onions>`, :ref:`Eq. (4) <l01-eq-raymom>`.
+**Manuscript equations · 论文式号**　:ref:`Eq. (2) <l01-eq-birthkernel>`, :ref:`Eq. (3∗) <l01-eq-onions>`, :ref:`Eq. (4∗) <l01-eq-raymom>`.
 
 
 .. raw:: html
@@ -155,6 +155,14 @@ Illuminated molecular-ion velocities and fluxes · 开光阶段分子离子法�
 
    \dot Z=V,\quad \dot V=eE_z/m_j,\qquad (n_{j,i},\Gamma_{j,i})=\frac{1}{\Delta z_i}\int\chi_jW_i(Z)(1,V)\,d\mathcal B.
 
+.. container:: ap-lang ap-lang-en
+
+   At 1.335 mm and 100 ns the paired refined trajectories give H₂⁺ drift velocities of −0.003, +4.00 and +4.34 km/s with zero field, a field frozen at each segment midpoint, and a time-resolved field, respectively. For the two accelerated runs, the total ion density peaks are at 1.200 and 1.335 mm. These controls use the same births and reactions. :doc:`Benchmark diagnostics <../diagnostics>`.
+
+.. container:: ap-lang ap-lang-zh
+
+   在 1.335 mm、100 ns 处，用相同出生和反应求积比较三种细化轨道：零场、每段中点冻结势、时间分辨势所得 H₂⁺ 漂移速度分别为 −0.003、+4.00、+4.34 km/s；后两组的总离子峰分别在 1.200 和 1.335 mm。:doc:`论文算例诊断 <../diagnostics>`。
+
 Physical check · 物理检验
 ------------------------------------------
 
@@ -187,3 +195,4 @@ Explore the original branches · 展开原导图
 .. Contributor: OpenAI Codex 2026-12-01 08:55 +0800
 
 .. Contributor: OpenAI Codex 2026-12-01 09:07 +0800
+.. Contributor: OpenAI Codex 2026-12-01 11:29 +0800

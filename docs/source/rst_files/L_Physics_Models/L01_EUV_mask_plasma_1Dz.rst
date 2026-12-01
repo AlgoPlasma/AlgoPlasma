@@ -9,15 +9,19 @@ L01 · EUV-induced hydrogen plasma near a mask
 
    .. rubric:: EUV 脉冲下掩模附近的氢等离子体
 
-   从掩模沿法向观察，100 ns 的脉冲结束前，电子与正离子的密度峰位于不同位置。选定一个时刻看剖面，或固定一个高度，追踪光源关闭前后的变化。AB 是解析基准，TS 对鞘场中的离子轨迹和电子速度矩作半解析修正。
+   在 100 ns 关光前，TS 半解析模型与三维 PIC 均给出近壁正离子密度峰，峰附近的 H₂⁺ 向远离掩模的方向流动。TS 中靠近掩模的离子受到较强的向外加速，逐渐追上前方的离子。对 0–3 mm 内的总离子密度剖面，AB 解析基准和 TS 相对 PIC 的积分绝对误差分别为 25.1% 和 5.6%。可切换到近壁视图查看两条曲线，也可固定高度追踪关光后的演化。
 
-   :doc:`公式与逐步推导 <L01_EUV_mask_plasma_1Dz/formulas>` · :doc:`三维 PIC 算例 <L01_EUV_mask_plasma_1Dz/pic>` · :doc:`Python 脚本与算例 <L01_EUV_mask_plasma_1Dz/scripts>`
+   **L01 补充材料贡献者** · 赵隐剑（Yinjian Zhao）
+
+   :doc:`公式与逐步推导 <L01_EUV_mask_plasma_1Dz/formulas>` · :doc:`修订稿对照检验 <L01_EUV_mask_plasma_1Dz/diagnostics>` · :doc:`三维 PIC 算例 <L01_EUV_mask_plasma_1Dz/pic>` · :doc:`Python 脚本与算例 <L01_EUV_mask_plasma_1Dz/scripts>`
 
 .. container:: ap-lang ap-lang-en
 
-   At the end of a 100 ns pulse the electron and positive-ion density peaks occupy different heights. Select a time for a spatial profile or fix a height to track switch-off and the afterglow. AB is the analytical baseline. TS follows ion trajectories in the sheath and evaluates electron velocity moments.
+   At the 100 ns illuminated endpoint, the semi-analytical extension (TS) and the three-dimensional PIC simulation both show a near-mask positive-ion density peak where H₂⁺ flows outward. In TS, ions nearer the mask feel a stronger outward force and gain on ions ahead. Over 0–3 mm, the integrated absolute total-ion density error relative to PIC is 25.1% for the analytical baseline (AB) and 5.6% for TS. Select the near-mask view to inspect the profiles or fix a height to follow the afterglow.
 
-   :doc:`Equations and derivations <L01_EUV_mask_plasma_1Dz/formulas>` · :doc:`3D PIC reference <L01_EUV_mask_plasma_1Dz/pic>` · :doc:`Python and examples <L01_EUV_mask_plasma_1Dz/scripts>`
+   **L01 supplement contributor** · Yinjian Zhao
+
+   :doc:`Equations and derivations <L01_EUV_mask_plasma_1Dz/formulas>` · :doc:`Manuscript checks <L01_EUV_mask_plasma_1Dz/diagnostics>` · :doc:`3D PIC reference <L01_EUV_mask_plasma_1Dz/pic>` · :doc:`Python and examples <L01_EUV_mask_plasma_1Dz/scripts>`
 
 .. raw:: html
 
@@ -31,6 +35,9 @@ L01 · EUV-induced hydrogen plasma near a mask
 
    L01_EUV_mask_plasma_1Dz/formulas
    L01_EUV_mask_plasma_1Dz/pic
+   L01_EUV_mask_plasma_1Dz/diagnostics
    L01_EUV_mask_plasma_1Dz/scripts
 
 .. Contributor: OpenAI Codex 2026-12-01 08:39 +0800
+.. 2026-12-01 11:26 +0800 | 赵隐剑 / Yinjian Zhao (Codex-assisted)
+.. Contributor: OpenAI Codex 2026-12-01 11:27 +0800
