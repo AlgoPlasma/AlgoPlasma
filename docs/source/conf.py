@@ -227,6 +227,10 @@ def keep_g03_navigation_shallow(app, pagename, templatename, context, doctree):
 
         root_uri = app.builder.get_relative_uri(pagename, root)
         for reference in list(tree.findall(nodes.reference)):
+            # The sidebar uses the English half of bilingual document and section titles.
+            english, separator, translation = reference.astext().partition(" · ")
+            if separator and re.search(r"[\u3400-\u9fff]", translation) and not re.search(r"[\u3400-\u9fff]", english):
+                reference[:] = [nodes.Text(english)]
             if reference.get("refuri") != root_uri or reference.get("anchorname"):
                 continue
             root_item = list_item_for(reference)
@@ -312,3 +316,4 @@ def setup(app):
 # 2026-11-19 16:28 +08:00 | Yinjian Zhao | edit (Codex-assisted)
 
 # Contributor: OpenAI Codex 2026-12-01 08:43 +0800
+# Contributor: OpenAI Codex 2026-12-01 09:24 +0800
