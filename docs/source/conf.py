@@ -95,6 +95,8 @@ html_show_copyright = False
 
 breathe_default_members = ()
 
+toc_object_entries = False
+
 html_theme_options = {
     'collapse_navigation': False,
     # Tests -> numbered group -> module group -> individual test page.
@@ -292,6 +294,12 @@ def track_g03_test_plot_inputs(app, docname, source):
                                         f"relaxation-{model}-{schedule}.csv"))
 
 
+def apply_api_toc_setting(app, _domain, _objtype, contentnode):
+    # Breathe adds signature names to the ToC even when Sphinx disables them.
+    if not app.config.toc_object_entries:
+        contentnode.parent["no-contents-entry"] = True
+
+
 def setup(app):
     app.add_css_file("custom.css")  # Sphinx >= 1.8
     app.add_css_file("ap-home-hero.css")
@@ -302,6 +310,7 @@ def setup(app):
     app.add_js_file("b04-reference-navigation.js")
     app.add_js_file("g02-display-titles.js")
     app.add_js_file("G_Collision/G03_DSMC/collision-embed.js")
+    app.connect("object-description-transform", apply_api_toc_setting)
     app.connect("html-page-context", keep_g03_navigation_shallow)
     app.connect("source-read", track_g03_test_plot_inputs)
     app.connect("build-finished", mark_reference_links_in_html)
@@ -309,3 +318,6 @@ def setup(app):
 # Plasma-wave contribution history (Git author dates; edit time includes timezone).
 # 2026-11-19 14:21 +08:00 | Yinjian Zhao | git ee4adc3c832f
 # 2026-11-19 16:28 +08:00 | Yinjian Zhao | edit (Codex-assisted)
+
+# Documentation navigation contribution history.
+# 2026-12-01 10:34 +08:00 | Zhongping Zhao | edit (Codex-assisted)
