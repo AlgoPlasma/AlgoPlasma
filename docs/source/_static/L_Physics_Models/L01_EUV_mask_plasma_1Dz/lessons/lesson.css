@@ -1,0 +1,33 @@
+/* Use the site's local KaTeX MathML, including when the CDN fonts are unavailable. */
+.l01-lesson .katex-html { display: none; }
+.l01-lesson .katex-mathml {
+  position: static;
+  display: inline;
+  width: auto;
+  height: auto;
+  padding: 0;
+  margin: 0;
+  clip: auto;
+  clip-path: none;
+  overflow: visible;
+  white-space: normal;
+}
+.l01-lesson .katex { font: inherit; }
+.l01-lesson div.math {
+  padding: 0;
+  max-width: 100%;
+  overflow-x: auto;
+}
+.l01-lesson .katex-display {
+  display: block;
+  margin: .85rem 0 1.1rem;
+}
+.l01-lesson .katex-display math {
+  width: max-content;
+  min-width: 100%;
+  font-size: 1.12em;
+}
+@media (max-width: 550px) {
+  .l01-lesson .katex-display math { font-size: 1em; }
+}
+/* Contributor: OpenAI Codex 2026-12-02 08:36 +0800 */
