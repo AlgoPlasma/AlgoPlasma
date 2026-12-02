@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 590 434" role="img" aria-labelledby="title desc">
+  <title id="title">Photon fraction and illuminated area of the central strip</title>
+  <desc id="desc">The transverse Gaussian has half its peak intensity at x = ±5 mm. The entire shaded area between −10 and +10 mm represents the incident pulse. The teal area between −2.083 and +2.083 mm contains 38.34 percent of its photons. The illuminated strip area is its width times the 110 mm illuminated length in y.</desc>
+  <defs>
+    <style>
+      text { font: 20px Arial, sans-serif; fill: #203a46; }
+      .axis { stroke: #455f6b; stroke-width: 1.8; fill: none; }
+      .tick { font-size: 18px; }
+      .teal { fill: #08665c; }
+      .label { font-size: 21px; font-weight: 600; }
+    </style>
+  </defs>
+  <rect width="590" height="434" fill="#fff"/>
+  <text x="18" y="29" class="label">Photon fluence across the short axis</text>
+  <text x="307" y="63" text-anchor="middle" class="teal">Central strip W = 4.167 mm</text>
+  <g stroke="#14776b" fill="none" stroke-width="1.8">
+    <path d="M260.50 86 V76 H355.50 V86"/>
+    <path d="M260.50 86 V260 M355.50 86 V260" stroke-dasharray="4 5" stroke-width="1"/>
+  </g>
+  <!-- Integrate the transverse profile over the finite 20 mm width. -->
+  <path d="M80 260 L80.00 249.81 L85.70 248.32 L91.40 246.65 L97.10 244.80 L102.80 242.75 L108.50 240.49 L114.20 238.01 L119.90 235.30 L125.60 232.36 L131.30 229.17 L137.00 225.73 L142.70 222.04 L148.40 218.10 L154.10 213.91 L159.80 209.48 L165.50 204.81 L171.20 199.92 L176.90 194.83 L182.60 189.54 L188.30 184.09 L194.00 178.50 L199.70 172.80 L205.40 167.03 L211.10 161.21 L216.80 155.40 L222.50 149.63 L228.20 143.94 L233.90 138.38 L239.60 133.00 L245.30 127.83 L251.00 122.93 L256.70 118.35 L262.40 114.11 L268.10 110.27 L273.80 106.86 L279.50 103.91 L285.20 101.46 L290.90 99.52 L296.60 98.13 L302.30 97.28 L308.00 97.00 L313.70 97.28 L319.40 98.13 L325.10 99.52 L330.80 101.46 L336.50 103.91 L342.20 106.86 L347.90 110.27 L353.60 114.11 L359.30 118.35 L365.00 122.93 L370.70 127.83 L376.40 133.00 L382.10 138.38 L387.80 143.94 L393.50 149.63 L399.20 155.40 L404.90 161.21 L410.60 167.03 L416.30 172.80 L422.00 178.50 L427.70 184.09 L433.40 189.54 L439.10 194.83 L444.80 199.92 L450.50 204.81 L456.20 209.48 L461.90 213.91 L467.60 218.10 L473.30 222.04 L479.00 225.73 L484.70 229.17 L490.40 232.36 L496.10 235.30 L501.80 238.01 L507.50 240.49 L513.20 242.75 L518.90 244.80 L524.60 246.65 L530.30 248.32 L536.00 249.81 L536 260 Z" fill="#dce6e9"/>
+  <!-- Central strip, |x| less than W/2. Gaussian ordinate is 2^[-(x/5 mm)^2]. -->
+  <path d="M260.50 260 L260.50 115.48 L264.46 112.68 L268.42 110.07 L272.38 107.67 L276.33 105.49 L280.29 103.54 L284.25 101.83 L288.21 100.37 L292.17 99.16 L296.13 98.22 L300.08 97.54 L304.04 97.14 L308.00 97.00 L311.96 97.14 L315.92 97.54 L319.88 98.22 L323.83 99.16 L327.79 100.37 L331.75 101.83 L335.71 103.54 L339.67 105.49 L343.63 107.67 L347.58 110.07 L351.54 112.68 L355.50 115.48 L355.50 260 Z" fill="#70c3b2"/>
+  <path d="M80.00 249.81 L85.70 248.32 L91.40 246.65 L97.10 244.80 L102.80 242.75 L108.50 240.49 L114.20 238.01 L119.90 235.30 L125.60 232.36 L131.30 229.17 L137.00 225.73 L142.70 222.04 L148.40 218.10 L154.10 213.91 L159.80 209.48 L165.50 204.81 L171.20 199.92 L176.90 194.83 L182.60 189.54 L188.30 184.09 L194.00 178.50 L199.70 172.80 L205.40 167.03 L211.10 161.21 L216.80 155.40 L222.50 149.63 L228.20 143.94 L233.90 138.38 L239.60 133.00 L245.30 127.83 L251.00 122.93 L256.70 118.35 L262.40 114.11 L268.10 110.27 L273.80 106.86 L279.50 103.91 L285.20 101.46 L290.90 99.52 L296.60 98.13 L302.30 97.28 L308.00 97.00 L313.70 97.28 L319.40 98.13 L325.10 99.52 L330.80 101.46 L336.50 103.91 L342.20 106.86 L347.90 110.27 L353.60 114.11 L359.30 118.35 L365.00 122.93 L370.70 127.83 L376.40 133.00 L382.10 138.38 L387.80 143.94 L393.50 149.63 L399.20 155.40 L404.90 161.21 L410.60 167.03 L416.30 172.80 L422.00 178.50 L427.70 184.09 L433.40 189.54 L439.10 194.83 L444.80 199.92 L450.50 204.81 L456.20 209.48 L461.90 213.91 L467.60 218.10 L473.30 222.04 L479.00 225.73 L484.70 229.17 L490.40 232.36 L496.10 235.30 L501.80 238.01 L507.50 240.49 L513.20 242.75 L518.90 244.80 L524.60 246.65 L530.30 248.32 L536.00 249.81" fill="none" stroke="#244d59" stroke-width="3"/>
+  <path d="M80 89 V260 H545" class="axis"/>
+  <path d="M74 97 H80 M74 178.5 H80 M74 260 H80 M80 260 V267 M194 260 V267 M308 260 V267 M422 260 V267 M536 260 V267" class="axis"/>
+  <g text-anchor="end" class="tick">
+    <text x="70" y="103">1</text><text x="70" y="185">0.5</text><text x="70" y="266">0</text>
+  </g>
+  <text x="28" y="178" transform="rotate(-90 28 178)" text-anchor="middle" class="tick">Relative fluence</text>
+  <path d="M80 178.5 H194" fill="none" stroke="#6c838d" stroke-width="1" stroke-dasharray="5 4"/>
+  <path d="M194 173.5 V183.5 M194 178.5 H422 M422 173.5 V183.5" class="axis"/>
+  <rect x="230" y="163.5" width="156" height="29" rx="2" fill="white"/>
+  <text x="308" y="184" text-anchor="middle" class="tick">FWHM = 10 mm</text>
+  <g text-anchor="middle" class="tick">
+    <text x="80" y="288">−10</text><text x="194" y="288">−5</text><text x="308" y="288">0</text><text x="422" y="288">5</text><text x="536" y="288">10</text>
+  </g>
+  <text x="308" y="315" text-anchor="middle">Distance from beam center, x (mm)</text>
+  <rect x="12" y="336" width="566" height="87" rx="5" fill="#f0f6f4"/>
+  <rect x="22" y="349" width="6" height="57" rx="2" fill="#268476"/>
+  <text x="41" y="367"><tspan class="teal" font-weight="bold">38.34%</tspan> of pulse photons in the strip</text>
+  <text x="41" y="399">Illuminated strip area = W × 110 mm</text>
+  <!-- Contributor: OpenAI Codex 2026-12-02 08:40 +0800 -->
+</svg>

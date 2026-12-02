@@ -126,7 +126,7 @@ Lesson 1 · The mask and the first electrons
 
       设刚开光时，柱内恰发生一次上述单电离，掩模又恰好发出一个光电子。在有粒子返回掩模或穿过柱的其余边界之前，气体中增加了 **2 个电子和 1 个正离子**。气体的电荷改变 :math:`-e`，金属的电荷改变 :math:`+e`，其中 :math:`e` 是元电荷。气相单电离在原地留下一对异号电荷；壁面发射把负电荷从金属搬进气体。随后，电子与离子的运动又会让电荷在空间分开。这就是求 :math:`n_e(z,t)` 时还要跟踪离子与电场的原因。
 
-      :doc:`查看三维 PIC 算例的几何与表面设置 <pic>`
+      :doc:`查看三维 PIC 算例的几何与表面设置 <pic>` · :doc:`继续学习第二课 · 从脉冲能量到粒子源 <lesson-02-photon-sources>`
 
    .. container:: ap-lang ap-lang-en
 
@@ -134,6 +134,7 @@ Lesson 1 · The mask and the first electrons
 
       Suppose one molecule undergoes the single ionization above and the mask emits one photoelectron. Before any particle returns to the mask or crosses another face of the column, the gas has gained **two electrons and one positive ion**. Its charge changes by :math:`-e` and the metal charge by :math:`+e`, where :math:`e` is the elementary charge. Gas ionization creates a neutral pair at the same point. Surface emission transfers negative charge from the metal into the gas. Subsequent electron and ion motion can separate charges in space. This is why predicting :math:`n_e(z,t)` also requires following the ions and the electric field.
 
-      :doc:`Geometry and surface settings of the three-dimensional PIC benchmark <pic>`
+      :doc:`Geometry and surface settings of the three-dimensional PIC benchmark <pic>` · :doc:`Continue to Lesson 2 · From pulse energy to particle sources <lesson-02-photon-sources>`
 
 .. Contributor: OpenAI Codex 2026-12-02 08:33 +0800
+.. Contributor: OpenAI Codex 2026-12-02 08:42 +0800
