@@ -176,4 +176,14 @@ Lesson 3 · Free flight of the first photoelectrons
 
       In the 100 ns benchmark pulse, (L3.4) therefore applies only to the first roughly 0.2 ns. As the wall potential develops, electrons slow down and some turn back. Reachability must then account for acceleration along their paths.
 
+   .. container:: ap-lang ap-lang-zh
+
+      :doc:`第四讲 · 开光期间，三种离子怎样积累？ <lesson-04-ion-birth-and-conversion>`
+
+   .. container:: ap-lang ap-lang-en
+
+      :doc:`Lesson 4 · Ion birth and conversion during illumination <lesson-04-ion-birth-and-conversion>`
+
 .. Contributor: OpenAI Codex 2026-12-02 09:15 +0800
+
+.. Contributor: OpenAI Codex 2026-12-02 09:44 +0800

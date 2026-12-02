@@ -1,0 +1,34 @@
+.l01-beams-demo {
+  box-sizing: border-box;
+  width: 29.5em;
+  max-width: 100%;
+  margin: 1rem auto 1.25rem;
+  padding: .85rem 1rem;
+  border: 1px solid #c3d4d7;
+  border-radius: .4rem;
+  background: #fbfdfc;
+  color: #203b44;
+  line-height: 1.45;
+  font-variant-numeric: tabular-nums;
+}
+.l01-beams-demo [lang=en] { display: none; }
+html[data-ap-lang=en] .l01-beams-demo [lang=zh-CN] { display: none; }
+html[data-ap-lang=en] .l01-beams-demo [lang=en] { display: inline; }
+.l01-beams-demo [hidden] { display: none!important; }
+.l01-beams-demo .l01-beams-inputs,
+.l01-beams-demo .l01-beams-key,
+.l01-beams-demo .l01-beams-note { margin: 0; font-size: .94rem; line-height: 1.5; }
+.l01-beams-control { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: .2rem .6rem; margin: .65rem 0; }
+.l01-beams-control label, .l01-beams-control output { font: inherit; }
+.l01-beams-control input { grid-column: 1/-1; width: 100%; margin: .3rem 0; accent-color: #176b65; }
+.l01-beams-control input:focus-visible { outline: 2px solid #216883; outline-offset: 3px; }
+.l01-beam-row { margin-top: .45rem; }
+.l01-beam-values, .l01-beams-results > div { display: flex; justify-content: space-between; gap: .25rem .65rem; flex-wrap: wrap; }
+.l01-beam-values { font-size: .95rem; }
+.l01-beam-name { font-weight: 600; }
+.l01-beam-track { height: .48rem; margin-top: .18rem; border-radius: .2rem; overflow: hidden; background: #e1e9e8; }
+.l01-beam-track i { display: block; height: 100%; background: #166b65; }
+.l01-beam-row[data-stream=in] .l01-beam-track i { background: #985225; }
+.l01-beams-results { display: grid; gap: .2rem; margin: .75rem 0 .4rem; padding-top: .55rem; border-top: 1px solid #c7d7d8; }
+.l01-beams-results > div > span:last-child { white-space: nowrap; }
+/* Contributor: OpenAI Codex 2026-12-02 09:39 +0800 */
