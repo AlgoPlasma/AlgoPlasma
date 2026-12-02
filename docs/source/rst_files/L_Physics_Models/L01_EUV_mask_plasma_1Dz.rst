@@ -9,7 +9,7 @@ L01 · EUV-induced hydrogen plasma near a mask
 
    .. rubric:: EUV 脉冲下掩模附近的氢等离子体
 
-   :doc:`从第一课开始 · 掩模、气体与第一批电子 <L01_EUV_mask_plasma_1Dz/lesson-01-initial-scene>` · :doc:`第二课 · 从脉冲能量到粒子源 <L01_EUV_mask_plasma_1Dz/lesson-02-photon-sources>`
+   :doc:`从第一课开始 · 掩模、气体与第一批电子 <L01_EUV_mask_plasma_1Dz/lesson-01-initial-scene>` · :doc:`第二课 · 从脉冲能量到粒子源 <L01_EUV_mask_plasma_1Dz/lesson-02-photon-sources>` · :doc:`第三讲 · 刚开光的电子自由飞行 <L01_EUV_mask_plasma_1Dz/lesson-03-electron-free-flight>`
 
    在 100 ns 关光前，TS 半解析模型与三维 PIC 均给出近壁正离子密度峰，峰附近的 H₂⁺ 向远离掩模的方向流动。TS 中靠近掩模的离子受到较强的向外加速，逐渐追上前方的离子。对 0–3 mm 内的总离子密度剖面，AB 解析基准和 TS 相对 PIC 的积分绝对误差分别为 25.1% 和 5.6%。可切换到近壁视图查看两条曲线，也可固定高度追踪关光后的演化。
 
@@ -19,7 +19,7 @@ L01 · EUV-induced hydrogen plasma near a mask
 
 .. container:: ap-lang ap-lang-en
 
-   :doc:`Start with Lesson 1 · The mask and the first electrons <L01_EUV_mask_plasma_1Dz/lesson-01-initial-scene>` · :doc:`Lesson 2 · From pulse energy to particle sources <L01_EUV_mask_plasma_1Dz/lesson-02-photon-sources>`
+   :doc:`Start with Lesson 1 · The mask and the first electrons <L01_EUV_mask_plasma_1Dz/lesson-01-initial-scene>` · :doc:`Lesson 2 · From pulse energy to particle sources <L01_EUV_mask_plasma_1Dz/lesson-02-photon-sources>` · :doc:`Lesson 3 · Electron free flight <L01_EUV_mask_plasma_1Dz/lesson-03-electron-free-flight>`
 
    At the 100 ns illuminated endpoint, the semi-analytical extension (TS) and the three-dimensional PIC simulation both show a near-mask positive-ion density peak where H₂⁺ flows outward. In TS, ions nearer the mask feel a stronger outward force and gain on ions ahead. Over 0–3 mm, the integrated absolute total-ion density error relative to PIC is 25.1% for the analytical baseline (AB) and 5.6% for TS. Select the near-mask view to inspect the profiles or fix a height to follow the afterglow.
 
@@ -39,6 +39,7 @@ L01 · EUV-induced hydrogen plasma near a mask
 
    L01_EUV_mask_plasma_1Dz/lesson-01-initial-scene
    L01_EUV_mask_plasma_1Dz/lesson-02-photon-sources
+   L01_EUV_mask_plasma_1Dz/lesson-03-electron-free-flight
    L01_EUV_mask_plasma_1Dz/formulas
    L01_EUV_mask_plasma_1Dz/pic
    L01_EUV_mask_plasma_1Dz/diagnostics
@@ -49,3 +50,4 @@ L01 · EUV-induced hydrogen plasma near a mask
 .. Contributor: OpenAI Codex 2026-12-01 11:27 +0800
 .. Contributor: OpenAI Codex 2026-12-02 08:33 +0800
 .. Contributor: OpenAI Codex 2026-12-02 08:42 +0800
+.. Contributor: OpenAI Codex 2026-12-02 09:15 +0800

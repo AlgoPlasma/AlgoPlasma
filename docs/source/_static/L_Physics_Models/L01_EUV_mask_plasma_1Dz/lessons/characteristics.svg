@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 590 350" role="img" aria-labelledby="title desc">
+  <title id="title">Tracing electrons back from the same observation point</title>
+  <desc id="desc">The mask is at zero height. Three straight trajectories meet at time 0.10 ns and height 0.073 mm. At the threshold speed the electron leaves the mask when the light turns on, at time zero. A faster electron leaves at 0.05 ns. The dashed slower trajectory would require emission at minus 0.05 ns, before illumination.</desc>
+  <defs>
+    <style>
+      text { font: 20px Arial, sans-serif; fill: #203a46; }
+      .tick { font-size: 18px; }
+      .axis { fill: none; stroke: #49616b; stroke-width: 1.8; }
+      .guide { fill: none; stroke: #90a5ac; stroke-dasharray: 4 5; stroke-width: 1.3; }
+      .slow { fill: none; stroke: #97623e; stroke-width: 3; stroke-dasharray: 9 6; }
+      .threshold { fill: none; stroke: #345b83; stroke-width: 3.2; }
+      .fast { fill: none; stroke: #117266; stroke-width: 4; }
+      @media (max-width: 400px) {
+        text { font-size: 26px; }
+        .tick { font-size: 23px; }
+      }
+      @media (max-width: 300px) {
+        text { font-size: 28px; }
+      }
+    </style>
+  </defs>
+  <rect width="590" height="350" fill="white"/>
+  <!-- 260 plot units = 0.10 ns horizontally; 150 plot units = 0.073 mm vertically. -->
+  <rect x="85" y="12" width="139" height="224" fill="#f0f1f2"/>
+  <rect x="224" y="12" width="334" height="224" fill="#f3f8f7"/>
+  <g text-anchor="middle">
+    <text x="154" y="42" fill="#58636b">Light off</text>
+    <text x="347" y="42" fill="#185d57">Light on</text>
+  </g>
+  <path d="M224 12V236 M85 86H484V236" class="guide"/>
+  <path d="M85 12V236H558 M78 86H85 M78 236H85" class="axis"/>
+  <g class="tick" text-anchor="end">
+    <text x="76" y="92" class="tick">0.073</text>
+    <text x="76" y="241" class="tick">0</text>
+  </g>
+  <text transform="translate(27 164) rotate(-90)" text-anchor="middle">z (mm)</text>
+
+  <!-- All slopes are velocities. The dashed trajectory would start before turn-on. -->
+  <path d="M94 236L484 86" class="slow"/>
+  <path d="M224 236L484 86" class="threshold"/>
+  <path d="M354 236L484 86" class="fast"/>
+  <circle cx="94" cy="236" r="5" fill="white" stroke="#97623e" stroke-width="2.5"/>
+  <circle cx="224" cy="236" r="4.5" fill="#345b83"/>
+  <circle cx="354" cy="236" r="4.5" fill="#117266"/>
+  <circle cx="484" cy="86" r="6" fill="#203a46" stroke="white" stroke-width="1.6"/>
+  <text x="488" y="76" font-style="italic">P</text>
+
+  <path d="M94 243V247 M224 243V247 M354 243V247 M484 236V247" class="axis"/>
+  <g text-anchor="middle">
+    <text x="94" y="271" class="tick">−0.05</text>
+    <text x="224" y="271" class="tick">0</text>
+    <text x="354" y="271" class="tick">0.05</text>
+    <text x="484" y="271" class="tick">0.10</text>
+    <text x="318" y="300">Time from turn-on, t (ns)</text>
+  </g>
+  <g>
+    <path d="M35 331h32" class="slow"/><text x="75" y="338">Too slow</text>
+    <path d="M209 331h32" class="threshold"/><text x="249" y="338">Threshold</text>
+    <path d="M409 331h32" class="fast"/><text x="449" y="338">Faster</text>
+  </g>
+  <!-- Contributor: OpenAI Codex 2026-12-02 09:12 +0800 -->
+</svg>
