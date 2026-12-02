@@ -23,6 +23,14 @@
       .charge { fill: #12665e; }
       .wire { fill: none; stroke: #758995; stroke-width: 1.5; stroke-linejoin: round; }
       .metal { fill: url(#metal); stroke: #4b616e; stroke-width: 1.5; }
+      @media (max-width: 400px) {
+        text, .heading { font-size: 27px; }
+        .axis-label { font-size: 24px; }
+      }
+      @media (max-width: 300px) {
+        text, .heading { font-size: 30px; }
+        .light { font-size: 27px; }
+      }
     </style>
   </defs>
   <rect width="600" height="374" fill="white"/>
@@ -48,7 +56,7 @@
   <text x="159" y="141" class="charge">Emitted e⁻</text>
 
   <!-- x=544 corresponds to 40 mm on the same scale. -->
-  <text x="23" y="197" class="heading">1D theory</text>
+  <text x="23" y="188" class="heading">1D theory</text>
   <text x="300" y="217" text-anchor="middle">Gas photoionization source</text>
   <path d="M56 233V225H544V233" class="wire"/>
   <rect x="56" y="239" width="244" height="39" fill="#e7f1f2"/>
@@ -71,4 +79,5 @@
     <text x="300" y="365" class="axis-label">Distance from the mask, z (mm)</text>
   </g>
   <!-- Contributor: OpenAI Codex 2026-12-02 08:29 +0800 -->
+  <!-- Contributor: OpenAI Codex 2026-12-02 09:07 +0800 -->
 </svg>

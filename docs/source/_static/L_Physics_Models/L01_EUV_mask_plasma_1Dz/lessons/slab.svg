@@ -13,6 +13,13 @@
       .math { font: italic 25px Georgia, 'Times New Roman', serif; }
       .flux { stroke: #17665f; stroke-width: 4; fill: none; }
       .wire { fill: none; stroke: #627c87; stroke-width: 1.6; stroke-linejoin: round; }
+      @media (max-width: 400px) {
+        text { font-size: 27px; }
+        .math { font-size: 30px; }
+      }
+      @media (max-width: 300px) {
+        text { font-size: 30px; }
+      }
     </style>
   </defs>
   <rect width="600" height="264" fill="white"/>
@@ -40,6 +47,7 @@
     <text x="396" y="194" class="math">z + Δz</text>
   </g>
   <path d="M66 231H115" fill="none" stroke="#435b67" stroke-width="2" marker-end="url(#axis-head)"/>
-  <text x="128" y="238"><tspan class="math">+z</tspan><tspan dx="10">Positive flux points away from the mask</tspan></text>
+  <text x="128" y="238"><tspan class="math">+z</tspan><tspan dx="10">Away from the mask</tspan></text>
   <!-- Contributor: OpenAI Codex 2026-12-02 08:29 +0800 -->
+  <!-- Contributor: OpenAI Codex 2026-12-02 09:07 +0800 -->
 </svg>

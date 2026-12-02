@@ -53,7 +53,8 @@ Lesson 2 · From pulse energy to gas and surface sources
 
    .. image:: /_static/L_Physics_Models/L01_EUV_mask_plasma_1Dz/lessons/footprint.svg
       :alt: A Gaussian beam on the 20 mm short axis. Its shaded central 4.167 mm strip supplies the photon count for the strip-averaged flux.
-      :width: 100%
+      :width: 29.5em
+      :align: center
 
    .. container:: ap-lang ap-lang-zh
 
@@ -214,3 +215,4 @@ Lesson 2 · From pulse energy to gas and surface sources
       **Put the numbers back into the balance from Lesson 1.** During the 100 ns rectangular pulse the near-wall gas produces :math:`7.31\times10^{14}` direct photoelectrons per cubic meter, and the mask emits :math:`1.14\times10^{15}` electrons per square meter. Both direct optical sources switch off at the end of the pulse. These integrals count births. Finding the electron density remaining at a given height at switch-off also requires tracking particle motion.
 
 .. Contributor: OpenAI Codex 2026-12-02 08:42 +0800
+.. Contributor: OpenAI Codex 2026-12-02 09:05 +0800

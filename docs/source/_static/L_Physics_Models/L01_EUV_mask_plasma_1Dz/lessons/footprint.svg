@@ -8,6 +8,13 @@
       .tick { font-size: 18px; }
       .teal { fill: #08665c; }
       .label { font-size: 21px; font-weight: 600; }
+      @media (max-width: 400px) {
+        text, .label { font-size: 27px; }
+        .tick, .tick text { font-size: 24px; }
+      }
+      @media (max-width: 300px) {
+        text, .label { font-size: 30px; }
+      }
     </style>
   </defs>
   <rect width="590" height="434" fill="#fff"/>
@@ -30,7 +37,7 @@
   <text x="28" y="178" transform="rotate(-90 28 178)" text-anchor="middle" class="tick">Relative fluence</text>
   <path d="M80 178.5 H194" fill="none" stroke="#6c838d" stroke-width="1" stroke-dasharray="5 4"/>
   <path d="M194 173.5 V183.5 M194 178.5 H422 M422 173.5 V183.5" class="axis"/>
-  <rect x="230" y="163.5" width="156" height="29" rx="2" fill="white"/>
+  <rect x="218" y="163.5" width="180" height="29" rx="2" fill="white"/>
   <text x="308" y="184" text-anchor="middle" class="tick">FWHM = 10 mm</text>
   <g text-anchor="middle" class="tick">
     <text x="80" y="288">−10</text><text x="194" y="288">−5</text><text x="308" y="288">0</text><text x="422" y="288">5</text><text x="536" y="288">10</text>
@@ -41,4 +48,5 @@
   <text x="41" y="367"><tspan class="teal" font-weight="bold">38.34%</tspan> of pulse photons in the strip</text>
   <text x="41" y="399">Illuminated strip area = W × 110 mm</text>
   <!-- Contributor: OpenAI Codex 2026-12-02 08:40 +0800 -->
+  <!-- Contributor: OpenAI Codex 2026-12-02 09:05 +0800 -->
 </svg>
