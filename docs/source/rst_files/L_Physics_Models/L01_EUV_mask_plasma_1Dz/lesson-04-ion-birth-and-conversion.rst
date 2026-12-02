@@ -252,4 +252,14 @@ Lesson 4 · Ion birth and conversion during illumination
 
       Inspect the 100 ns `total ion density profiles <maps/on-i-density.html?l01-t-ns=100#l01-on-i-density-comparison>`__ and `molecular-ion drift profiles <maps/on-m-velocity.html?l01-t-ns=100#l01-on-m-velocity-comparison>`__. See the manuscript's :ref:`two-stream example (18) <l01-eq-twobeam>`, :ref:`birth integrals (2) <l01-eq-birthkernel>`, :ref:`AB densities (3∗) <l01-eq-onions>`, and :ref:`TS moments (4∗) <l01-eq-raymom>`.
 
+   .. container:: ap-lang ap-lang-zh
+
+      :doc:`第五讲 · 电子为什么会折返，反鞘怎样形成？ <lesson-05-electron-return-and-inverse-sheath>`
+
+   .. container:: ap-lang ap-lang-en
+
+      :doc:`Lesson 5 · Electron return and inverse-sheath formation <lesson-05-electron-return-and-inverse-sheath>`
+
 .. Contributor: OpenAI Codex 2026-12-02 09:44 +0800
+
+.. Contributor: OpenAI Codex 2026-12-02 10:13 +0800
