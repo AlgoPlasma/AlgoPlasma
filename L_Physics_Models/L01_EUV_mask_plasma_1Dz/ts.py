@@ -37,7 +37,9 @@ def solve_ts(params, z_m, t_s):
 
     Fields use the same SI units, positive-z convention and relative potential as
     solve_ab(). The feedback trajectory is integrated from switch-off even for a
-    request containing only one late observation. Diagnostic data are never inputs.
+    request containing only one late observation. Illuminated-only queries tabulate
+    the driving field through their last sample. Delays within 1 fs of ion response
+    map to its frozen-ion endpoint on the diagnostic clock. Diagnostic data are never inputs.
     The waveform and discrete Poisson / surface-charge residuals are returned under
     diagnostics. A failure to obtain a physical root or to converge raises ArithmeticError.
     """
@@ -84,7 +86,7 @@ def solve_ts(params, z_m, t_s):
     if len(dark) == 0:
         return result
     switch = Switch(light)
-    delay = t[dark] - light.width
+    delay = switch.snap_ion_time(t[dark] - light.width)
     n_switch = light_density(light, CENTERS, light.width)
     T_switch, spectrum = illuminated_electrons(light, CENTERS, [light.width], True, n_switch)
     times, ions, ft, fb, diag, D = afterglow(light, switch, field, spectrum, delay, reference_ions)
@@ -117,12 +119,12 @@ def solve_ts(params, z_m, t_s):
             f["Ge"][i] = sample_cells(z, j)
             np.divide(f["Ge"][i], f["ne"][i], out=f["ue"][i], where=f["ne"][i] > 0)
             f["Te"][i] = sample_cells(z, T)
-    for i, tau in zip(dark, delay):
+    for i, tau, frozen in zip(dark, delay, early):
         k = np.abs(times - tau).argmin()
         ion_outputs(f, i, z, ions["n_cic"][k], ions["j_cic"][k])
         if "THp" in D:
             f["THp"][i] = sample_cells(z, D["THp"][k])
-        if tau <= switch.ion_time:
+        if frozen:
             pot = switch.voltage(Z, tau)
             f["phi"][i] = np.interp(z, Z, pot) - np.interp(Z_REF_M, Z, pot)
             ef = -np.gradient(pot, Z, edge_order=1)
@@ -139,4 +141,5 @@ def solve_ts(params, z_m, t_s):
     return result
 
 
-# Contributor: Codex, 2026-12-01 00:54 UTC
+# Contributor: Yinjian Zhao (Codex-assisted), 2026-12-01 00:54 UTC
+# Contributor: Yinjian Zhao (Codex-assisted) 2026-12-03 16:10 +0800

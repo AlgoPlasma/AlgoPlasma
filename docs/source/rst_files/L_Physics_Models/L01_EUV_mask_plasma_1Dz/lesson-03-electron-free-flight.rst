@@ -184,7 +184,8 @@ Lesson 3 · Free flight of the first photoelectrons
 
       :doc:`Lesson 4 · Ion birth and conversion during illumination <lesson-04-ion-birth-and-conversion>`
 
-.. Contributor: OpenAI Codex 2026-12-02 09:15 +0800
+.. Contributor: Yinjian Zhao (Codex-assisted) 2026-12-02 09:15 +0800
 
-.. Contributor: OpenAI Codex 2026-12-02 09:44 +0800
-.. Contributor: OpenAI Codex 2026-12-03 08:35 +0800
+.. Contributor: Yinjian Zhao (Codex-assisted) 2026-12-02 09:44 +0800
+.. Contributor: Yinjian Zhao (Codex-assisted) 2026-12-03 08:35 +0800
+.. Contributor: Yinjian Zhao (Codex-assisted) 2026-12-03 16:10 +0800

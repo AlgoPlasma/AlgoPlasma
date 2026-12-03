@@ -87,7 +87,8 @@ def setup(app):
     return {"parallel_read_safe": True, "parallel_write_safe": True}
 
 
-# Contributor: OpenAI Codex 2026-12-01 08:39 +0800
-# Contributor: OpenAI Codex 2026-12-01 11:36 +0800
-# Contributor: OpenAI Codex 2026-12-03 14:41 +0800
-# Contributor: OpenAI Codex 2026-12-03 15:09 +0800
+# Contributor: Yinjian Zhao (Codex-assisted) 2026-12-01 08:39 +0800
+# Contributor: Yinjian Zhao (Codex-assisted) 2026-12-01 11:36 +0800
+# Contributor: Yinjian Zhao (Codex-assisted) 2026-12-03 14:41 +0800
+# Contributor: Yinjian Zhao (Codex-assisted) 2026-12-03 15:09 +0800
+# Contributor: Yinjian Zhao (Codex-assisted) 2026-12-03 16:10 +0800

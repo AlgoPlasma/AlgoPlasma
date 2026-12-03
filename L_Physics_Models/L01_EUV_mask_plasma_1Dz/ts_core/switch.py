@@ -9,6 +9,10 @@ from scipy.special import erf, roots_legendre
 from ..ab_light import _sheath_function
 
 
+# Time nodes closer than this on the afterglow diagnostic clock are indistinguishable.
+CLOCK_RESOLUTION_S = 1e-15
+
+
 def matrix_sag(barrier, psi):
     """First integral of 1 - n_e/n_b for frozen ions (paper's matrix sheath)."""
     root = np.sqrt(barrier)
@@ -100,11 +104,17 @@ class Switch:
         if not self.solution.success:
             raise ArithmeticError(self.solution.message)
 
+    def snap_ion_time(self, delay):
+        """Map observations within one clock resolution of ion response to its frozen endpoint."""
+        delay = np.asarray(delay)
+        return np.where(abs(delay - self.ion_time) <= CLOCK_RESOLUTION_S, self.ion_time, delay)
+
     def voltage(self, z, tau):
         """Ion-driving potential relative to bulk (V)."""
+        tau = float(self.snap_ion_time(tau))
         if tau <= self.reversal:
             return self.light.force(z, self.light.width)[0] * max(0, 1 - tau / self.reversal)
-        if tau > self.ion_time * (1 + 1e-10):
+        if tau > self.ion_time:
             raise ValueError("Frozen-ion potential requested after ion response.")
         b = self.b_of_q(self.solution.sol(tau)[0])
         return -self.light.vs * negative_shape(z, b, self.ld)
@@ -115,4 +125,5 @@ class Switch:
         return np.exp(-psi) * (1 + erf(np.sqrt(np.maximum(b - psi, 0)))) / (1 + erf(np.sqrt(b)))
 
 
-# Contributor: Codex, 2026-12-01 00:40 UTC
+# Contributor: Yinjian Zhao (Codex-assisted), 2026-12-01 00:40 UTC
+# Contributor: Yinjian Zhao (Codex-assisted) 2026-12-03 16:10 +0800

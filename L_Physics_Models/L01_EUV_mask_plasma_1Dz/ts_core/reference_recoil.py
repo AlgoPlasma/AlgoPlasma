@@ -336,4 +336,5 @@ class ReferenceProtons:
         return temperature
 
 
-# Contributor: OpenAI Codex 2026-12-01 08:49 +0800
+# Contributor: Yinjian Zhao (Codex-assisted) 2026-12-01 08:49 +0800
+# Contributor: Yinjian Zhao (Codex-assisted) 2026-12-03 16:10 +0800

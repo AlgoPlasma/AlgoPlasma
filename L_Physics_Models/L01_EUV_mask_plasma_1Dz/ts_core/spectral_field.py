@@ -246,7 +246,7 @@ def feedback_fields(light, switch, initial_spectrum, times, initial_voltage, ion
     arrays["residual"] = np.full((nt, 2), np.nan)
     scale = np.full(nt, np.nan)
     for i, t in enumerate(times):
-        if t <= switch.ion_time * (1 + 1e-12):
+        if t <= switch.ion_time:
             continue
         ni = ions["n_cell"][i].sum(0)
         ji = ions["j_cell"][i].sum(0)
@@ -311,4 +311,5 @@ def feedback_fields(light, switch, initial_spectrum, times, initial_voltage, ion
     return arrays
 
 
-# Contributor: Codex, 2026-12-01 00:44 UTC
+# Contributor: Yinjian Zhao (Codex-assisted), 2026-12-01 00:44 UTC
+# Contributor: Yinjian Zhao (Codex-assisted) 2026-12-03 16:10 +0800

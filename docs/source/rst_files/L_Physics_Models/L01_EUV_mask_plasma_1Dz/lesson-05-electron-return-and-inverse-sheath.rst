@@ -287,5 +287,6 @@ Lesson 5 · Electron return and inverse-sheath formation
 
       Inspect the `1.0016 ns transition density <maps/transition-electrons.html?l01-t-ns=1.0016#l01-transition-electrons-comparison>`__, `100 ns electron density <maps/inverse-electrons.html?l01-t-ns=100#l01-inverse-electrons-comparison>`__, and `100 ns relative potential <maps/on-field.html?l01-t-ns=100#l01-on-field-comparison>`__. The corresponding manuscript results are the :ref:`inverse-sheath integral (6) <l01-eq-inv>`, :ref:`illuminated density (7∗) <l01-eq-ondensity>`, :ref:`ion-driving field (8∗) <l01-eq-force>`, and :ref:`floating-current condition (19) <l01-eq-floatwindow>`.
 
-.. Contributor: OpenAI Codex 2026-12-02 10:13 +0800
-.. Contributor: OpenAI Codex 2026-12-03 08:35 +0800
+.. Contributor: Yinjian Zhao (Codex-assisted) 2026-12-02 10:13 +0800
+.. Contributor: Yinjian Zhao (Codex-assisted) 2026-12-03 08:35 +0800
+.. Contributor: Yinjian Zhao (Codex-assisted) 2026-12-03 16:10 +0800

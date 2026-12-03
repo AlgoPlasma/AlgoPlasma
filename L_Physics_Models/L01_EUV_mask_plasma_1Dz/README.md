@@ -33,6 +33,23 @@ The independent forward example for the preprint and its regression test require
 
 Arrays in `result.fields` and `result.valid` are indexed `[time, height]`. NaN marks an undefined quantity or an unsampled face. `result.diagnostics` records validity and solver information. The mature TS density and accelerating field use separate positive-sheath closures. The modeled gas source extends to 40 mm. PIC closes the box with a grounded wall at 20 mm. Only the published 5 Pa, 100 ns, 1 mJ case includes matching PIC data.
 
+### Verify the published web presets
+
+From the repository or download root, run `OPENBLAS_NUM_THREADS=1 python examples/L01_euv_mask_plasma/build_presets.py --check`. Add `--case paper` to check only the paper case. The shipped seven-significant-digit curves were generated on Ubuntu 24.04 with Python 3.12.3, NumPy 1.26.4 and SciPy 1.11.4. The checker compares input parameters, coordinates, PIC samples, field names, array shapes, missing-value masks, TS convergence status and iteration counts exactly.
+
+For each model value the limit is `absolute tolerance + relative tolerance × |archived cell value|`. AB uses relative tolerance 2×10⁻⁶ and zero absolute tolerance. TS uses the following limits to accommodate the spread observed when repeating the three cases with different NumPy/SciPy versions. These bounds test reproducibility of the implementation. The separate PIC diagnostics measure physical agreement.
+
+| TS output | Relative tolerance | Absolute tolerance |
+| --- | ---: | --- |
+| Density | 5×10⁻⁵ | 10⁻¹⁰ m⁻³ |
+| Temperature | 5×10⁻⁵ | 10⁻⁸ eV |
+| Potential and electric field | 5×10⁻⁵ | 10⁻⁶ V and 10⁻³ V/m, respectively |
+| Electron and ion drift | 5×10⁻⁵ | 5 m/s for electrons, 0.05 m/s for ions |
+| Net particle flux | 10⁻⁴ | Local archived species density times its drift tolerance, in m⁻² s⁻¹ |
+| Maximum relative wall-current residual | 0 | 5×10⁻⁹ (dimensionless) |
+
+Flux uses the two relative error contributions from density and drift in `Γ = nu`. Its absolute tolerance scales with the local species density because the drift can pass through zero when opposing streams nearly cancel.
+
 ### Optional isothermal afterglow pressure diagnostic
 
 In a quasineutral, isothermal bulk with negligible electron inertia and friction, the AB density gives a relative potential through `Te * log(ne/ne_ref)`. The example accepts a height only when both `z/lambda_D` and `omega_pe*(t-t_L)` reach 10 there and at the reference. The paper gives asymptotic conditions; the numerical threshold is selected by the caller. The output arrays contain potential in V at the requested heights and mean field in V/m between adjacent accepted heights.
@@ -47,9 +64,11 @@ print(p["phi_bulk_v"][0], p["Ez_interval_v_m"][0])
 
 At 300 ns in the benchmark, the metal sample is undefined and the other three heights pass. Inspect `z_over_debye` and `omega_tau` to see how a different threshold affects the retained region.
 
-<!-- Contributor: OpenAI Codex 2026-12-01 09:01 +0800 -->
-<!-- Contributor: OpenAI Codex 2026-12-01 09:16 +0800 -->
+<!-- Contributor: Yinjian Zhao (Codex-assisted) 2026-12-01 09:01 +0800 -->
+<!-- Contributor: Yinjian Zhao (Codex-assisted) 2026-12-01 09:16 +0800 -->
 <!-- 2026-12-01 11:26 +0800 | 赵隐剑 / Yinjian Zhao (Codex-assisted) -->
-<!-- Contributor: OpenAI Codex 2026-12-01 11:27 +0800 -->
+<!-- Contributor: Yinjian Zhao (Codex-assisted) 2026-12-01 11:27 +0800 -->
 
-<!-- Contributor: OpenAI Codex 2026-12-03 14:38 +0800 -->
+<!-- Contributor: Yinjian Zhao (Codex-assisted) 2026-12-03 14:38 +0800 -->
+<!-- Contributor: Yinjian Zhao (Codex-assisted) 2026-12-03 16:10 +0800 -->
+<!-- Contributor: Yinjian Zhao (赵隐剑), Codex-assisted 2026-12-03 16:17 +0800 -->

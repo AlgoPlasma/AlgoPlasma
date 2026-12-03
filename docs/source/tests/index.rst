@@ -194,4 +194,5 @@ Tests
    K01–K03 are covered by ``tests/010_diagnostics``; K04 is covered by ``tests/011_K04_breathing_waveform``.
    ``H_MPI_Exchange`` is covered by ``tests/008_mpi_exchange``.
 
-.. Contributor: OpenAI Codex 2026-12-01 08:43 +0800
+.. Contributor: Yinjian Zhao (Codex-assisted) 2026-12-01 08:43 +0800
+.. Contributor: Yinjian Zhao (Codex-assisted) 2026-12-03 16:10 +0800

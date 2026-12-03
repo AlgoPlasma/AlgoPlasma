@@ -162,11 +162,11 @@ def early_temperature(
     calculation so sampling it cannot advance the feedback solver twice.
     """
     z = np.asarray(z_m, dtype=float)
-    tau = np.atleast_1d(np.asarray(tau_s, dtype=float))
+    tau = switch.snap_ion_time(np.atleast_1d(np.asarray(tau_s, dtype=float)))
     T0 = np.asarray(Te_switch)
     if not len(tau):
         return np.empty((0, len(z)))
-    if np.any(tau < 0) or np.any(tau > switch.ion_time * (1 + 1e-10)):
+    if np.any(tau < 0) or np.any(tau > switch.ion_time):
         raise ValueError("Early afterglow temperature requires 0 <= delay <= ion response time.")
     cool = _cooling_clock(light)
     spec = Spectrum(light, spectrum_init)
@@ -201,4 +201,6 @@ def early_temperature(
     return out
 
 
-# Contributor: OpenAI Codex 2026-12-01 09:02 +08:00
+# Contributor: Yinjian Zhao (Codex-assisted) 2026-12-01 09:02 +08:00
+# Contributor: Yinjian Zhao (Codex-assisted) 2026-12-03 16:10 +0800
+# Contributor: Yinjian Zhao (赵隐剑), Codex-assisted, 2026-12-03 16:18 +0800

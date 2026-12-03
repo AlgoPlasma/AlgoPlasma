@@ -13,6 +13,8 @@ Python model guide
 
    下方下载包解压后，在根目录运行示例。使用 Python 3、NumPy、SciPy；画图另需 Matplotlib。压缩包包含模型源码、算例、基准数据、版本信息和自测用到的文档源文件。在解压后的根目录运行 ``python -m unittest discover -s tests/013_l01_euv`` 即可检验模型与文档。
 
+   用 ``python examples/L01_euv_mask_plasma/build_presets.py --check`` 可从物理输入重算三个预设并核验网页数据。发布时使用 Python 3.12.3、NumPy 1.26.4 和 SciPy 1.11.4。采样坐标、缺测掩码和迭代次数须完全一致；模型输出按各自单位逐格检查。下载包模块中文 README 的「核验已发布的网页预设」表列出了各物理量的绝对和相对容差。
+
    .. raw:: html
 
       <a download href="../../../_static/L_Physics_Models/L01_EUV_mask_plasma_1Dz/l01-python.zip">下载 Python 模型、数据与示例</a>
@@ -51,6 +53,8 @@ Python model guide
       for result in (ts, higher):
           print(z[np.argmax(result.fields["ni"][0])] * 1e3, "mm")
 
+   只请求开光阶段时，TS 把离子加速场计算到所请求的最晚时刻。例如脉宽为 5 μs、只取 1 ns 时，场表止于 1 ns。若请求余辉，TS 先计算关光末态。余辉诊断中的 ``ion_response_delay_s`` 从关光时刻起算。要取离子开始响应时的剖面，可向 ``solve_ts`` 传入绝对时刻 ``p.pulse_width_s + ts.diagnostics["ion_response_delay_s"]``，其中 ``ts`` 为含余辉采样的结果。与该时刻相差不超过 1 fs 的采样按同一冻结离子末态处理。
+
    TS 在反馈期用 ``diagnostics["feedback_status"]`` 标为 ``converged``，同时返回 ``iterations`` 和 ``max_wall_current_relative``。只请求开光数据时，状态为 ``outside_feedback_interval``。无物理解或迭代未收敛时抛出 ``ArithmeticError``。
 
    如要单独重算 100 ns 的离子密度峰并逐步比较零场、分段冻结场与时变场，见 :doc:`前向计算与独立评分 <diagnostics>`。
@@ -62,6 +66,8 @@ Python model guide
    These scripts implement the first-pulse AB and TS models in Zhao and Liu, `arXiv:2612.01003v1 <https://arxiv.org/abs/2612.01003v1>`__.
 
    Extract the source bundle and run the example from its root. Use Python 3, NumPy and SciPy; plotting also requires Matplotlib. The download includes the model scripts, examples, reference data, version information and the documentation sources used by the tests. Run ``python -m unittest discover -s tests/013_l01_euv`` from the extracted root to check the model and documentation.
+
+   Recompute and verify all three presets with ``python examples/L01_euv_mask_plasma/build_presets.py --check``. The published data used Python 3.12.3, NumPy 1.26.4 and SciPy 1.11.4. Coordinates, missing samples and iteration counts must match exactly. The module README in the download lists the absolute and relative tolerances for each physical quantity under “Verify the published web presets.”
 
    .. raw:: html
 
@@ -99,15 +105,20 @@ Python model guide
       for result in (ts, higher):
           print(z[np.argmax(result.fields["ni"][0])] * 1e3, "mm")
 
+   For illuminated-only queries, TS constructs the ion acceleration field up to the last requested time. For example, a 1 ns sample of a 5 μs pulse needs field values only through 1 ns. An afterglow query first computes the state at switch-off. The afterglow diagnostic ``ion_response_delay_s`` measures time from switch-off. To sample the onset of ion response, pass the absolute time ``p.pulse_width_s + ts.diagnostics["ion_response_delay_s"]`` to ``solve_ts``, using a result ``ts`` that includes an afterglow sample. Samples within 1 fs of that time use the same frozen-ion endpoint.
+
    During field feedback the TS diagnostics report ``feedback_status="converged"``, ``iterations``, and ``max_wall_current_relative``. Illuminated-only calls return ``outside_feedback_interval``. A missing physical root or failed iteration raises ``ArithmeticError``.
 
    For the independent 100 ns endpoint calculation and the controlled force histories, see :doc:`Forward calculation and independent scoring <diagnostics>`.
 
    :doc:`Fields and equations <formulas>` · :doc:`Benchmarks and checks </tests/013_l01_euv/index>`
 
-.. Contributor: OpenAI Codex 2026-12-01 08:39 +0800
-.. Contributor: OpenAI Codex 2026-12-01 11:27 +0800
+.. Contributor: Yinjian Zhao (Codex-assisted) 2026-12-01 08:39 +0800
+.. Contributor: Yinjian Zhao (Codex-assisted) 2026-12-01 11:27 +0800
 
-.. Contributor: OpenAI Codex 2026-12-03 14:41 +0800
+.. Contributor: Yinjian Zhao (Codex-assisted) 2026-12-03 14:41 +0800
 
-.. Contributor: OpenAI Codex 2026-12-03 15:09 +0800
+.. Contributor: Yinjian Zhao (Codex-assisted) 2026-12-03 15:09 +0800
+.. Contributor: Yinjian Zhao (Codex-assisted) 2026-12-03 16:10 +0800
+.. Contributor: Yinjian Zhao (赵隐剑), Codex-assisted 2026-12-03 16:17 +0800
+.. Contributor: Yinjian Zhao (Codex-assisted) 2026-12-03 16:17 +0800

@@ -28,4 +28,5 @@ html[data-ap-lang=en] .l01-flight-demo [lang=en] { display: inline; }
 .l01-flight-demo .l01-flight-mark { display: flex; gap: .45rem; align-items: baseline; margin: .45rem 0; font-size: 1rem; }
 .l01-flight-mark i { width: .6rem; height: .6rem; border-radius: 50%; flex: none; }
 .l01-flight-demo .l01-flight-caption { margin: .4rem 0 1rem; font-size: .93rem; }
-/* Contributor: OpenAI Codex 2026-12-02 09:13 +0800 */
+/* Contributor: Yinjian Zhao (Codex-assisted) 2026-12-02 09:13 +0800 */
+/* Contributor: Yinjian Zhao (Codex-assisted) 2026-12-03 16:10 +0800 */

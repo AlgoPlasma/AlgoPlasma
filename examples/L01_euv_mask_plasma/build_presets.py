@@ -7,6 +7,7 @@ case, and --check to compare freshly calculated data to the shipped files.
 import argparse
 from dataclasses import asdict
 import json
+from math import isfinite
 from pathlib import Path
 import sys
 
@@ -15,7 +16,7 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 from L_Physics_Models.L01_EUV_mask_plasma_1Dz import ModelParams, solve_ab, solve_ts
-from L_Physics_Models.L01_EUV_mask_plasma_1Dz.common import Z_REF_M
+from L_Physics_Models.L01_EUV_mask_plasma_1Dz.common import UNITS, Z_REF_M
 
 REFERENCE = ROOT / "tests/013_l01_euv/reference"
 TARGET = ROOT / "docs/source/_static/L_Physics_Models/L01_EUV_mask_plasma_1Dz"
@@ -105,6 +106,93 @@ def calculate(case):
     return result
 
 
+# The serialized curves use seven significant digits. For TS, also allow
+# the library-dependent spread of the coupled numerical field and moments.
+AB_RTOL = 2e-6
+TS_RTOL = 5e-5
+TS_ATOL = {"m^-3": 1e-10, "eV": 1e-8, "V": 1e-6, "V m^-1": 1e-3}
+DRIFT_ATOL = {"ue": 5.0, "uHp": 0.05, "uH2": 0.05, "uH3": 0.05}  # m/s
+FLUX_MOMENTS = {
+    "Ge": ("ne", "ue"), "GHp": ("nHp", "uHp"),
+    "GH2": ("nH2", "uH2"), "GH3": ("nH3", "uH3"),
+}
+
+
+def read_preset(path, case):
+    """Read the generated data assignment without executing JavaScript."""
+    script = "\n".join(line for line in path.read_text(encoding="utf-8").splitlines()
+                       if not line.startswith("//")).strip()
+    prefix = f'globalThis.L01_CASES ??= {{}};\nglobalThis.L01_CASES["{case}"]='
+    if not script.startswith(prefix) or not script.endswith(";"):
+        raise ValueError(f"{path}: invalid L01 preset assignment for {case}")
+
+    def reject_nonfinite(token):
+        raise ValueError(f"{path}: expected a finite number or null, found {token}")
+
+    return json.loads(script[len(prefix):-1], parse_constant=reject_nonfinite)
+
+
+def compare_preset(case, fresh, archive):
+    """Compare model values cell by cell, retaining exact coordinates and masks."""
+    if fresh.keys() != archive.keys():
+        raise ValueError(f"{case}: preset sections differ")
+    for key in fresh.keys() - {"AB", "TS", "ts_feedback"}:
+        # Inputs, sampling grids and the independent PIC observations are fixed.
+        if fresh[key] != archive[key]:
+            raise ValueError(f"{case}: {key} differs")
+
+    feedback = fresh["ts_feedback"]
+    previous = archive["ts_feedback"]
+    if feedback.keys() != previous.keys():
+        raise ValueError(f"{case}: TS diagnostic fields differ")
+    for key, value in feedback.items():
+        if key == "max_wall_current_relative":
+            matches = np.isclose(value, previous[key], rtol=0, atol=5e-9)
+        else:
+            matches = value == previous[key]
+        if not matches:
+            raise ValueError(f"{case}: TS {key}: recomputed {value!r}, archived {previous[key]!r}")
+
+    shape = (len(fresh["t_ns"]), len(fresh["z_mm"]))
+    for model in ("AB", "TS"):
+        if fresh[model].keys() != archive[model].keys():
+            raise ValueError(f"{case}: {model} field names differ")
+        for field, values in fresh[model].items():
+            calculated = np.asarray(values, dtype=float)
+            rows = archive[model][field]
+            if any(value is not None and (type(value) not in (float, int) or not isfinite(value))
+                   for row in rows for value in row):
+                raise ValueError(f"{case}: {model}.{field}: expected numbers or null")
+            archived = np.asarray(rows, dtype=float)
+            if calculated.shape != shape or archived.shape != shape:
+                raise ValueError(f"{case}: {model}.{field}: expected shape {shape}")
+            rtol, atol = AB_RTOL, 0.0
+            if model == "TS":
+                rtol = TS_RTOL
+                if field in FLUX_MOMENTS:
+                    density, drift = FLUX_MOMENTS[field]
+                    n = np.asarray(archive[model][density], dtype=float)
+                    # Gamma = n*u. Propagate the local n and u tolerances.
+                    rtol = 2 * TS_RTOL
+                    atol = np.nan_to_num(n) * DRIFT_ATOL[drift]
+                elif field in DRIFT_ATOL:
+                    atol = DRIFT_ATOL[field]
+                else:
+                    atol = TS_ATOL[UNITS[field]]
+            valid = np.isfinite(archived) & np.isfinite(calculated)
+            matches = np.isnan(archived) & np.isnan(calculated)
+            matches |= valid & (np.abs(calculated - archived) <= atol + rtol * np.abs(archived))
+            failed = np.argwhere(~matches)
+            if failed.size:
+                i, j = failed[0]
+                limit = np.broadcast_to(atol, shape)[i, j] + rtol * abs(archived[i, j])
+                raise ValueError(
+                    f"{case}: {model}.{field} at t={fresh['t_ns'][i]:g} ns, "
+                    f"z={fresh['z_mm'][j]:.8g} mm: archived {archived[i, j]:.8g}, "
+                    f"recomputed {calculated[i, j]:.8g}, tolerance {limit:.3g} {UNITS[field]}"
+                )
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--case", choices=CASES)
@@ -114,26 +202,30 @@ def main():
     for case in [args.case] if args.case else CASES:
         result = calculate(case)
         target = args.output / f"case-{case}.js"
-        header = "// Generated by build_presets.py from the L01 solvers.\n"
-        export = (
-            "globalThis.L01_CASES ??= {};\nglobalThis.L01_CASES["
-            + json.dumps(case)
-            + "]="
-            + json.dumps(result, separators=(",", ":"), allow_nan=False)
-            + ";\n"
-        )
         if args.check:
-            if (
-                not target.is_file()
-                or target.read_text().split("globalThis.", 1)[1]
-                != export.split("globalThis.", 1)[1]
-            ):
-                raise RuntimeError(f"L01 preset differs from Python: {case}")
+            compare_preset(case, result, read_preset(target, case))
         else:
+            header = "// Generated by build_presets.py from the L01 solvers.\n"
+            export = (
+                "globalThis.L01_CASES ??= {};\nglobalThis.L01_CASES["
+                + json.dumps(case)
+                + "]="
+                + json.dumps(result, separators=(",", ":"), allow_nan=False)
+                + ";\n"
+            )
             from datetime import datetime
 
             stamp = datetime.now().astimezone().strftime("%Y-%m-%d %H:%M %z")
-            header += f"// Contributor: OpenAI Codex {stamp}\n"
+            # Keep the publishing history when refreshing a bundled preset.
+            if target.is_file():
+                with target.open(encoding="utf-8") as previous:
+                    for line in previous:
+                        if not line.startswith("//"):
+                            break
+                        if line.startswith("// Contributor:"):
+                            header += line
+            header += "// Generator contributor: Yinjian Zhao (Codex-assisted)\n"
+            header += f"// Generated: {stamp}\n"
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_text(header + export, encoding="utf-8")
         print(f"{case}: {len(result['t_ns'])} times × {len(result['z_mm'])} heights", flush=True)
@@ -142,5 +234,7 @@ def main():
 if __name__ == "__main__":
     main()
 
-# Contributor: OpenAI Codex 2026-12-01 08:51 +0800
-# Contributor: OpenAI Codex 2026-12-01 11:31 +0800
+# Contributor: Yinjian Zhao (Codex-assisted) 2026-12-01 08:51 +0800
+# Contributor: Yinjian Zhao (Codex-assisted) 2026-12-01 11:31 +0800
+# Contributor: Yinjian Zhao (Codex-assisted) 2026-12-03 16:10 +0800
+# Contributor: Yinjian Zhao (赵隐剑), Codex-assisted 2026-12-03 16:11 +0800

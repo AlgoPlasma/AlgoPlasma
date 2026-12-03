@@ -324,7 +324,8 @@ def setup(app):
 # 2026-11-19 14:21 +08:00 | Yinjian Zhao | git ee4adc3c832f
 # 2026-11-19 16:28 +08:00 | Yinjian Zhao | edit (Codex-assisted)
 
-# Contributor: OpenAI Codex 2026-12-01 08:43 +0800
-# Contributor: OpenAI Codex 2026-12-01 09:24 +0800
+# Contributor: Yinjian Zhao (Codex-assisted) 2026-12-01 08:43 +0800
+# Contributor: Yinjian Zhao (Codex-assisted) 2026-12-01 09:24 +0800
 # Documentation navigation contribution history.
 # 2026-12-01 10:34 +08:00 | Zhongping Zhao | edit (Codex-assisted)
+# Contributor: Yinjian Zhao (Codex-assisted) 2026-12-03 16:10 +0800

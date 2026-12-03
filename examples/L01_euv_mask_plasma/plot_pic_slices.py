@@ -44,7 +44,7 @@ def main():
             bar.set_label(r"$n_e$ (m$^{-3}$)" if density else r"$\phi$ (V)")
     OUT.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(
-        OUT, dpi=150, metadata={"Author": "OpenAI Codex; source: JAP first-pulse PIC slices"}
+        OUT, dpi=150, metadata={"Author": "Yinjian Zhao (Codex-assisted); source: JAP first-pulse PIC slices"}
     )
     plt.close(fig)
 
@@ -52,4 +52,5 @@ def main():
 if __name__ == "__main__":
     main()
 
-# Contributor: OpenAI Codex 2026-12-01 08:38 +0800
+# Contributor: Yinjian Zhao (Codex-assisted) 2026-12-01 08:38 +0800
+# Contributor: Yinjian Zhao (Codex-assisted) 2026-12-03 16:10 +0800

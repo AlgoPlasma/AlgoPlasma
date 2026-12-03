@@ -163,4 +163,5 @@ Per-file license headers are not yet uniform across the source tree. Original pr
 2026-11-20 10:25 +08:00 | Zhongping Zhao | edit (Codex-assisted)
 -->
 
-<!-- Contributor: OpenAI Codex 2026-12-01 08:43 +0800 -->
+<!-- Contributor: Yinjian Zhao (Codex-assisted) 2026-12-01 08:43 +0800 -->
+<!-- Contributor: Yinjian Zhao (Codex-assisted) 2026-12-03 16:10 +0800 -->

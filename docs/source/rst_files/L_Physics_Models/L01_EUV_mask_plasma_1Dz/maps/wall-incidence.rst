@@ -71,4 +71,5 @@ One-way wall flux and PIC hit counts
    </section>
    <script defer src="../../../../_static/L_Physics_Models/L01_EUV_mask_plasma_1Dz/derivations/topic-results.js"></script>
 
-.. Contributor: OpenAI Codex 2026-12-03 13:59 +0800
+.. Contributor: Yinjian Zhao (Codex-assisted) 2026-12-03 13:59 +0800
+.. Contributor: Yinjian Zhao (Codex-assisted) 2026-12-03 16:10 +0800

@@ -101,6 +101,7 @@ html:has(.l01-map-dialog[open]) { overflow: hidden; }
 .l01-equation-hint { display: block; color: #4c616c; font-size: .72rem; font-weight: 400; }
 .l01-equation:focus-visible { outline: 2px solid #286caa; }
 
-/* Contributor: OpenAI Codex 2026-12-01 08:53 +0800 */
-/* Contributor: OpenAI Codex 2026-12-01 09:46 +0800 */
-/* Contributor: OpenAI Codex 2026-12-01 20:08 +0800 */
+/* Contributor: Yinjian Zhao (Codex-assisted) 2026-12-01 08:53 +0800 */
+/* Contributor: Yinjian Zhao (Codex-assisted) 2026-12-01 09:46 +0800 */
+/* Contributor: Yinjian Zhao (Codex-assisted) 2026-12-01 20:08 +0800 */
+/* Contributor: Yinjian Zhao (Codex-assisted) 2026-12-03 16:10 +0800 */

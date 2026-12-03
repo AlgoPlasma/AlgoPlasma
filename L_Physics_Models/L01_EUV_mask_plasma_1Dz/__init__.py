@@ -13,4 +13,5 @@ def solve_ts(params, z_m, t_s):
 
 __all__ = ["ModelParams", "ModelResult", "solve_ab", "solve_ts"]
 
-# Contributor: OpenAI Codex 2026-12-01 08:46 +0800
+# Contributor: Yinjian Zhao (Codex-assisted) 2026-12-01 08:46 +0800
+# Contributor: Yinjian Zhao (Codex-assisted) 2026-12-03 16:10 +0800

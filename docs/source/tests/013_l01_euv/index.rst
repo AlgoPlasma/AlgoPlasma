@@ -33,8 +33,9 @@ L01 · First-pulse reference data
 
    :download:`benchmarks.npz </../../tests/013_l01_euv/reference/benchmarks.npz>` · :download:`additional-moments.npz </../../tests/013_l01_euv/reference/additional-moments.npz>` · :download:`pic-slices.npz </../../tests/013_l01_euv/reference/pic-slices.npz>` · :doc:`PIC setup </rst_files/L_Physics_Models/L01_EUV_mask_plasma_1Dz/pic>` · :doc:`Python model </rst_files/L_Physics_Models/L01_EUV_mask_plasma_1Dz/scripts>`
 
-.. Contributor: OpenAI Codex 2026-12-01 08:39 +0800
-.. Contributor: OpenAI Codex 2026-12-01 09:47 +0800
-.. Contributor: OpenAI Codex 2026-12-01 11:27 +0800
-.. Contributor: OpenAI Codex 2026-12-01 13:54 +0800
-.. Contributor: OpenAI Codex 2026-12-03 14:37 +0800
+.. Contributor: Yinjian Zhao (Codex-assisted) 2026-12-01 08:39 +0800
+.. Contributor: Yinjian Zhao (Codex-assisted) 2026-12-01 09:47 +0800
+.. Contributor: Yinjian Zhao (Codex-assisted) 2026-12-01 11:27 +0800
+.. Contributor: Yinjian Zhao (Codex-assisted) 2026-12-01 13:54 +0800
+.. Contributor: Yinjian Zhao (Codex-assisted) 2026-12-03 14:37 +0800
+.. Contributor: Yinjian Zhao (Codex-assisted) 2026-12-03 16:10 +0800

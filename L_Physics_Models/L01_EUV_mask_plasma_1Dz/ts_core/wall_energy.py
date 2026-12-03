@@ -190,4 +190,5 @@ class WallOrbits:
         return out, hist
 
 
-# Contributor: OpenAI Codex 2026-12-01 08:45 +0800
+# Contributor: Yinjian Zhao (Codex-assisted) 2026-12-01 08:45 +0800
+# Contributor: Yinjian Zhao (Codex-assisted) 2026-12-03 16:10 +0800

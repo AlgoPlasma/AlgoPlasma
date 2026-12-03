@@ -197,4 +197,5 @@ class GasEnsemble:
         return sums, None if hist is None else np.maximum(0, hist)
 
 
-# Contributor: OpenAI Codex 2026-12-01 08:44 +0800
+# Contributor: Yinjian Zhao (Codex-assisted) 2026-12-01 08:44 +0800
+# Contributor: Yinjian Zhao (Codex-assisted) 2026-12-03 16:10 +0800

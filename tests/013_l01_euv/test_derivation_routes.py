@@ -72,5 +72,6 @@ class DerivationRoutes(unittest.TestCase):
                         self.assertIn(link[key], target.ids)
 
 
-# Contributor: OpenAI Codex 2026-12-03 14:06 +0800
-# Contributor: OpenAI Codex 2026-12-03 15:02 +0800
+# Contributor: Yinjian Zhao (Codex-assisted) 2026-12-03 14:06 +0800
+# Contributor: Yinjian Zhao (Codex-assisted) 2026-12-03 15:02 +0800
+# Contributor: Yinjian Zhao (Codex-assisted) 2026-12-03 16:10 +0800

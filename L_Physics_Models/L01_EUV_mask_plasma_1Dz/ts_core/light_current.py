@@ -295,4 +295,5 @@ def illumination_flux(light, z_m, time, ne):
     return steady(light, z, time) + later * np.exp(-thermal * (time - cross))
 
 
-# Contributor: OpenAI Codex 2026-12-01 08:53 +08:00
+# Contributor: Yinjian Zhao (Codex-assisted) 2026-12-01 08:53 +08:00
+# Contributor: Yinjian Zhao (Codex-assisted) 2026-12-03 16:10 +0800

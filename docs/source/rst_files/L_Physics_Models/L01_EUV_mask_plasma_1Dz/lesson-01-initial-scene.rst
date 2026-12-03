@@ -136,7 +136,8 @@ Lesson 1 · The mask and the first electrons
 
       :doc:`Geometry and surface settings of the three-dimensional PIC benchmark <pic>` · :doc:`Continue to Lesson 2 · From pulse energy to particle sources <lesson-02-photon-sources>`
 
-.. Contributor: OpenAI Codex 2026-12-02 08:33 +0800
-.. Contributor: OpenAI Codex 2026-12-02 08:42 +0800
-.. Contributor: OpenAI Codex 2026-12-02 08:51 +0800
-.. Contributor: OpenAI Codex 2026-12-03 08:35 +0800
+.. Contributor: Yinjian Zhao (Codex-assisted) 2026-12-02 08:33 +0800
+.. Contributor: Yinjian Zhao (Codex-assisted) 2026-12-02 08:42 +0800
+.. Contributor: Yinjian Zhao (Codex-assisted) 2026-12-02 08:51 +0800
+.. Contributor: Yinjian Zhao (Codex-assisted) 2026-12-03 08:35 +0800
+.. Contributor: Yinjian Zhao (Codex-assisted) 2026-12-03 16:10 +0800

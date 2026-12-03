@@ -167,4 +167,5 @@ Lesson 6 · Profiles just before switch-off
 
       When viewing the full column, recall that PIC has a grounded wall at 20 mm. The theory lets particles pass this height and extends its gas photoionization source to 40 mm. See the manuscript's :ref:`trajectory moments (4∗) <l01-eq-raymom>`, :ref:`ion-driving field (8∗) <l01-eq-force>`, :ref:`electron thermal voltage (9∗) <l01-eq-temp>`, and :ref:`thickness-weighted comparison (16) <l01-eq-bench-error>`.
 
-.. Contributor: OpenAI Codex 2026-12-03 08:58 +0800
+.. Contributor: Yinjian Zhao (Codex-assisted) 2026-12-03 08:58 +0800
+.. Contributor: Yinjian Zhao (Codex-assisted) 2026-12-03 16:10 +0800

@@ -1,10 +1,14 @@
 """Check the reader's published curves against independent manuscript diagnostics."""
 
 import json
+from copy import deepcopy
 import unittest
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 import numpy as np
+
+from examples.L01_euv_mask_plasma.build_presets import compare_preset, read_preset
 
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -21,6 +25,61 @@ def load_case(name):
 def time_index(times, time_ns):
     (index,) = np.flatnonzero(np.isclose(times, time_ns, rtol=1e-9, atol=1e-10))
     return index
+
+
+class PortablePresetCheck(unittest.TestCase):
+    def setUp(self):
+        self.shipped = {
+            "params": {"pressure_pa": 5.0}, "z_mm": [0.0405548], "t_ns": [105.0],
+            "AB": {"phi": [[None]]},
+            "TS": {"phi": [[-8.851791]], "ne": [[2.0]], "Ge": [[0.0]]},
+            "ts_feedback": {"feedback_status": "converged", "iterations": 6,
+                            "max_wall_current_relative": 2e-7},
+        }
+
+    def test_ts_potential_at_105_ns_across_libraries(self):
+        fresh = deepcopy(self.shipped)
+        fresh["TS"]["phi"][0][0] = -8.851912
+        compare_preset("paper", fresh, self.shipped)
+        fresh["TS"]["phi"][0][0] = -8.861791
+        with self.assertRaisesRegex(ValueError, r"TS\.phi at t=105 ns, z=0.0405548 mm"):
+            compare_preset("paper", fresh, self.shipped)
+
+    def test_field_structure_null_masks_and_diagnostics(self):
+        for section, key, replacement in (
+            ("AB", "phi", [[0.0]]), ("TS", "phi", [[None]]),
+            ("TS", "phi", [[-8.851791, -8.851791]]),
+            ("ts_feedback", "iterations", 5), ("ts_feedback", "feedback_status", "failed"),
+            ("ts_feedback", "max_wall_current_relative", 1e-3),
+            ("params", "pressure_pa", 5.000001),
+        ):
+            with self.subTest(section=section, key=key, value=replacement):
+                fresh = deepcopy(self.shipped)
+                fresh[section][key] = replacement
+                with self.assertRaises(ValueError):
+                    compare_preset("paper", fresh, self.shipped)
+        fresh = deepcopy(self.shipped)
+        del fresh["TS"]["phi"]
+        with self.assertRaisesRegex(ValueError, "field names"):
+            compare_preset("paper", fresh, self.shipped)
+
+    def test_only_json_null_can_mask_a_sample(self):
+        with TemporaryDirectory() as folder:
+            path = Path(folder) / "case-paper.js"
+            for invalid in (float("nan"), "NaN", False):
+                bad = deepcopy(self.shipped)
+                bad["AB"]["phi"][0][0] = invalid
+                script = 'globalThis.L01_CASES ??= {};\nglobalThis.L01_CASES["paper"]='
+                path.write_text(script + json.dumps(bad) + ";", encoding="utf-8")
+                with self.subTest(value=invalid), self.assertRaises(ValueError):
+                    compare_preset("paper", self.shipped, read_preset(path, "paper"))
+
+    def test_low_density_flux_uses_local_species_density(self):
+        fresh = deepcopy(self.shipped)
+        # A 20 m^-2 s^-1 error here implies 10 m/s at n_e=2 m^-3.
+        fresh["TS"]["Ge"][0][0] = 20.0
+        with self.assertRaisesRegex(ValueError, r"TS\.Ge"):
+            compare_preset("paper", fresh, self.shipped)
 
 
 class PublishedCurves(unittest.TestCase):
@@ -128,6 +187,8 @@ class PublishedCurves(unittest.TestCase):
                     )
 
 
-# Contributor: OpenAI Codex 2026-12-01 09:11 +0800
-# Contributor: OpenAI Codex 2026-12-01 11:32 +0800
-# Contributor: OpenAI Codex 2026-12-01 13:56 +0800
+# Contributor: Yinjian Zhao (Codex-assisted) 2026-12-01 09:11 +0800
+# Contributor: Yinjian Zhao (Codex-assisted) 2026-12-01 11:32 +0800
+# Contributor: Yinjian Zhao (Codex-assisted) 2026-12-01 13:56 +0800
+# Contributor: Yinjian Zhao (Codex-assisted) 2026-12-03 16:10 +0800
+# Contributor: Yinjian Zhao (赵隐剑), Codex-assisted 2026-12-03 16:15 +0800

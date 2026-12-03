@@ -8,6 +8,7 @@ from ..ab_light import TG
 from .dark_ions import SUB, SUBFACES, WIDTH, IonResponse
 from .rays import CENTERS, DZ, light_ions
 from .spectral_field import Z, feedback_fields
+from .switch import CLOCK_RESOLUTION_S
 
 
 class ZeroAcceleration:
@@ -61,9 +62,9 @@ def diagnostic_clock(targets, stop, switch):
         * ns
     )
     base = np.r_[0, archive, targets, switch.reversal, switch.ion_time, stop]
-    # The author diagnostics and a requested 100-ns snapshot can have picosecond roundoff.
-    times = np.sort(base[(base >= 0) & (base <= stop)])
-    keep = np.r_[True, np.diff(times) > 1e-15]
+    # Preserve the physical phase boundary when a requested or archive node coincides with it.
+    times = np.sort(switch.snap_ion_time(base[(base >= 0) & (base <= stop)]))
+    keep = np.r_[True, np.diff(times) > CLOCK_RESOLUTION_S]
     return times[keep]
 
 
@@ -85,7 +86,7 @@ def field_clock(ions, stop, switch):
     ]
     nodes = nodes[(nodes >= start) & (nodes <= stop)]
     times = np.unique(np.r_[start, nodes, stop])
-    times = times[np.r_[True, np.diff(times) > 1e-15]]
+    times = times[np.r_[True, np.diff(times) > CLOCK_RESOLUTION_S]]
     times[-1] = stop
     return times
 
@@ -106,11 +107,11 @@ def afterglow(light, switch, field, spectrum, targets, references):
     prior = response.phi
     stop = t[-1]
     niter = 0
-    if stop <= switch.ion_time * (1 + 1e-12):
+    if stop <= switch.ion_time:
         ions = response(prior)
         return t, ions, None, None, dict(iterations=0), D
     ft = field_clock(t, stop, switch)
-    tref = t[t < switch.ion_time - 1e-15]
+    tref = t[t < switch.ion_time]
     drive_t = np.r_[tref, ft]
     reference = resample(t, prior, drive_t)
     phi_initial = reference[len(tref)].copy()
@@ -175,4 +176,5 @@ def afterglow(light, switch, field, spectrum, targets, references):
     return t, ions, ft, feedback, report, D
 
 
-# Contributor: Codex, 2026-12-01 00:51 UTC
+# Contributor: Yinjian Zhao (Codex-assisted), 2026-12-01 00:51 UTC
+# Contributor: Yinjian Zhao (Codex-assisted) 2026-12-03 16:10 +0800

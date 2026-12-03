@@ -37,4 +37,5 @@ class FormulaHtmlTests(unittest.TestCase):
                     self.assertEqual("".join(dom.text), expected)
 
 
-# Contributor: OpenAI Codex 2026-12-03 14:42 +0800
+# Contributor: Yinjian Zhao (Codex-assisted) 2026-12-03 14:42 +0800
+# Contributor: Yinjian Zhao (Codex-assisted) 2026-12-03 16:10 +0800

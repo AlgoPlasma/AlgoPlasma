@@ -50,5 +50,6 @@ python run.py --fine --mode ballistic --output ballistic.csv
 
 Both controls split the birth integration at 0.2004 ns after turn-on (22 ages on each side), split crossing orbit steps at that time, add 33 startup field time nodes including both ends, and use orbit steps of at most one twenty-fourth of the free-flight time within that interval. The `matched` control uses Eq. (8*) throughout. The `ballistic` control uses the planar field of the free-flight electrons through the cutoff and Eq. (8*) afterwards. With η = z/(√2 v_T t), the former field is eΓ₀t/ε₀ times [exp(−η²) − √π η erfc(η)]. At the cutoff the control changes to the same subsequent field without smoothing. It tests the integrated effect on ions of this early force choice. Comparing two runs with the same refined integration matters because changing the birth quadrature alone also changes the end profile. At 100 ns the normalized integrated density difference, ΣΔz |n_ballistic − n_matched| / ΣΔz n_matched over the full column, is 2.92 × 10⁻⁹. The largest change in the H₂⁺ drift over the 64 cells is 0.0021 m/s. This endpoint test does not establish the accuracy of the electron dynamics during startup.
 
-<!-- Manuscript source: supplement/forward/README.md; Contributor: OpenAI Codex 2026-12-01 11:27 +0800 -->
-<!-- Contributor: OpenAI Codex 2026-12-01 13:57 +0800 -->
+<!-- Manuscript source: supplement/forward/README.md; Contributor: Yinjian Zhao (Codex-assisted) 2026-12-01 11:27 +0800 -->
+<!-- Contributor: Yinjian Zhao (Codex-assisted) 2026-12-01 13:57 +0800 -->
+<!-- Contributor: Yinjian Zhao (Codex-assisted) 2026-12-03 16:10 +0800 -->

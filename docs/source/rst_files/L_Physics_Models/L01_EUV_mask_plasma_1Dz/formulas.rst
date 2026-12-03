@@ -1097,11 +1097,12 @@ Paper equations · 论文公式
 
    Derivation　`Afterglow electron scalar temperature <maps/afterglow-electrons.html?quantity=off-e-temperature#result-off-e-temperature>`__
 
-.. Contributor: OpenAI Codex, 2026-12-01 08:40 +0800
+.. Contributor: Yinjian Zhao (Codex-assisted), 2026-12-01 08:40 +0800
 
-.. Contributor: OpenAI Codex 2026-12-01 08:55 +0800
-.. Contributor: OpenAI Codex 2026-12-01 11:29 +0800
+.. Contributor: Yinjian Zhao (Codex-assisted) 2026-12-01 08:55 +0800
+.. Contributor: Yinjian Zhao (Codex-assisted) 2026-12-01 11:29 +0800
 
-.. Contributor: OpenAI Codex 2026-12-03 13:59 +0800
+.. Contributor: Yinjian Zhao (Codex-assisted) 2026-12-03 13:59 +0800
 
-.. Contributor: OpenAI Codex 2026-12-03 14:41 +0800
+.. Contributor: Yinjian Zhao (Codex-assisted) 2026-12-03 14:41 +0800
+.. Contributor: Yinjian Zhao (Codex-assisted) 2026-12-03 16:10 +0800

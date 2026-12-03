@@ -65,11 +65,12 @@ Papers & Supplementary Materials
    Add a DOI the same way when supplied. Keep only available materials in each
    ap-paper-resources paragraph. List numbering is automatic.
 
-.. Contributor: OpenAI Codex 2026-12-01 08:37 +0800
-.. Contributor: OpenAI Codex 2026-12-01 10:03 +0800
-.. Contributor: OpenAI Codex 2026-12-01 10:35 +0800
-.. Contributor: OpenAI Codex 2026-12-01 11:27 +0800
+.. Contributor: Yinjian Zhao (Codex-assisted) 2026-12-01 08:37 +0800
+.. Contributor: Yinjian Zhao (Codex-assisted) 2026-12-01 10:03 +0800
+.. Contributor: Yinjian Zhao (Codex-assisted) 2026-12-01 10:35 +0800
+.. Contributor: Yinjian Zhao (Codex-assisted) 2026-12-01 11:27 +0800
 
-.. Contributor: OpenAI Codex 2026-12-03 13:59 +0800
+.. Contributor: Yinjian Zhao (Codex-assisted) 2026-12-03 13:59 +0800
 
-.. Contributor: OpenAI Codex 2026-12-03 14:38 +0800
+.. Contributor: Yinjian Zhao (Codex-assisted) 2026-12-03 14:38 +0800
+.. Contributor: Yinjian Zhao (Codex-assisted) 2026-12-03 16:10 +0800

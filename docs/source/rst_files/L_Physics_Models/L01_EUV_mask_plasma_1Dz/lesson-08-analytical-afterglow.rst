@@ -229,6 +229,7 @@ Lesson 8 · Analytical transport in the afterglow
 
       Inspect the `1 μs total ion density <maps/afterglow-ion-transport.html?quantity=off-i-density&l01-t-ns=1000#comparison>`__ and `20 μs electron density <maps/afterglow-electrons.html?quantity=off-ne&l01-t-ns=20000#comparison>`__. The manuscript lists :ref:`cooling and accumulated diffusivity (10∗) <l01-eq-heatclock>`, :ref:`image kernels (22) <l01-eq-images>`, :ref:`ion density and flux (11∗) <l01-eq-aball>`, and the :ref:`electron closure (12∗) <l01-eq-abdarkne>`.
 
-.. Contributor: OpenAI Codex 2026-12-03 08:58 +0800
+.. Contributor: Yinjian Zhao (Codex-assisted) 2026-12-03 08:58 +0800
 
-.. Contributor: OpenAI Codex 2026-12-03 13:59 +0800
+.. Contributor: Yinjian Zhao (Codex-assisted) 2026-12-03 13:59 +0800
+.. Contributor: Yinjian Zhao (Codex-assisted) 2026-12-03 16:10 +0800

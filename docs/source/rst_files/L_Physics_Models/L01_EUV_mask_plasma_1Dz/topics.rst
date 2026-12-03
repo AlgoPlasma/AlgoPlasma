@@ -91,6 +91,7 @@ Derivation topics
    maps/wall-incidence
    maps/floating-mask
 
-.. Contributor: OpenAI Codex 2026-12-03 13:59 +0800
+.. Contributor: Yinjian Zhao (Codex-assisted) 2026-12-03 13:59 +0800
 
-.. Contributor: OpenAI Codex 2026-12-03 14:41 +0800
+.. Contributor: Yinjian Zhao (Codex-assisted) 2026-12-03 14:41 +0800
+.. Contributor: Yinjian Zhao (Codex-assisted) 2026-12-03 16:10 +0800

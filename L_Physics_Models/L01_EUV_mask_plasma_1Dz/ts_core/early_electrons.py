@@ -143,4 +143,5 @@ def evaluate(light, switch, spectrum, delays, n_charge, n_ions, Te_switch, n_swi
     return ne, flux, temperatures
 
 
-# Contributor: Codex, 2026-12-01 01:05 UTC
+# Contributor: Yinjian Zhao (Codex-assisted), 2026-12-01 01:05 UTC
+# Contributor: Yinjian Zhao (Codex-assisted) 2026-12-03 16:10 +0800

@@ -237,4 +237,5 @@ def compute(field, geometry, speeds, mode, fine):
 
 
 # Manuscript source: supplement/forward/transport.py
-# Contributor: OpenAI Codex 2026-12-01 11:27 +0800
+# Contributor: Yinjian Zhao (Codex-assisted) 2026-12-01 11:27 +0800
+# Contributor: Yinjian Zhao (Codex-assisted) 2026-12-03 16:10 +0800

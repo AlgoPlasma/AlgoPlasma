@@ -218,6 +218,7 @@ Lesson 9 · The coupled negative sheath in the afterglow
 
       Manuscript counterparts are the :ref:`electron spectrum (13∗) <l01-eq-spectrum>`, :ref:`charge and current (14∗) <l01-eq-feedback>`, :ref:`ion moments (15∗) <l01-eq-ionmix>`, and :ref:`reservoir energy (29) <l01-eq-energy>`.
 
-.. Contributor: OpenAI Codex 2026-12-03 08:58 +0800
+.. Contributor: Yinjian Zhao (Codex-assisted) 2026-12-03 08:58 +0800
 
-.. Contributor: OpenAI Codex 2026-12-03 13:59 +0800
+.. Contributor: Yinjian Zhao (Codex-assisted) 2026-12-03 13:59 +0800
+.. Contributor: Yinjian Zhao (Codex-assisted) 2026-12-03 16:10 +0800

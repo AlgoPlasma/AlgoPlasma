@@ -329,9 +329,10 @@ Lesson 4 · Ion birth and conversion during illumination
 
       :doc:`Lesson 5 · Electron return and inverse-sheath formation <lesson-05-electron-return-and-inverse-sheath>`
 
-.. Contributor: OpenAI Codex 2026-12-02 09:44 +0800
+.. Contributor: Yinjian Zhao (Codex-assisted) 2026-12-02 09:44 +0800
 
-.. Contributor: OpenAI Codex 2026-12-02 10:13 +0800
-.. Contributor: OpenAI Codex 2026-12-02 10:19 +0800
-.. Contributor: OpenAI Codex 2026-12-02 10:29 +0800
-.. Contributor: OpenAI Codex 2026-12-03 08:35 +0800
+.. Contributor: Yinjian Zhao (Codex-assisted) 2026-12-02 10:13 +0800
+.. Contributor: Yinjian Zhao (Codex-assisted) 2026-12-02 10:19 +0800
+.. Contributor: Yinjian Zhao (Codex-assisted) 2026-12-02 10:29 +0800
+.. Contributor: Yinjian Zhao (Codex-assisted) 2026-12-03 08:35 +0800
+.. Contributor: Yinjian Zhao (Codex-assisted) 2026-12-03 16:10 +0800

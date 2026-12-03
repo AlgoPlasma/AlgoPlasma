@@ -200,7 +200,8 @@ Lesson 2 · From pulse energy to gas and surface sources
 
       **Put the numbers back into the balance from Lesson 1.** During the 100 ns rectangular pulse the near-wall gas produces :math:`7.31\times10^{14}` direct photoelectrons per cubic meter, and the mask emits :math:`1.14\times10^{15}` electrons per square meter. Both direct optical sources switch off at the end of the pulse. These integrals count births. Finding the electron density remaining at a given height at switch-off also requires tracking particle motion.
 
-.. Contributor: OpenAI Codex 2026-12-02 08:42 +0800
-.. Contributor: OpenAI Codex 2026-12-02 09:05 +0800
-.. Contributor: OpenAI Codex 2026-12-02 09:11 +0800
-.. Contributor: OpenAI Codex 2026-12-03 08:35 +0800
+.. Contributor: Yinjian Zhao (Codex-assisted) 2026-12-02 08:42 +0800
+.. Contributor: Yinjian Zhao (Codex-assisted) 2026-12-02 09:05 +0800
+.. Contributor: Yinjian Zhao (Codex-assisted) 2026-12-02 09:11 +0800
+.. Contributor: Yinjian Zhao (Codex-assisted) 2026-12-03 08:35 +0800
+.. Contributor: Yinjian Zhao (Codex-assisted) 2026-12-03 16:10 +0800

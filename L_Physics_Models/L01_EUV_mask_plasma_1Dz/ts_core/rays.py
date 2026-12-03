@@ -56,10 +56,18 @@ CIC_FRACTION = (
 
 
 class Acceleration:
-    """401-snapshot outward-field table on a uniform 8 µm mesh during illumination."""
+    """Outward-field table on the pulse time grid and an 8 µm spatial mesh."""
+
+    intervals = 400
 
     def __init__(self, light, stop=None):
-        self.times = np.linspace(0, light.width, 401)
+        self.width = light.width
+        self.times = np.linspace(0, light.width, self.intervals + 1)
+        if stop is not None and stop < light.width:
+            if stop <= 0:
+                raise ValueError("Acceleration table needs a positive observation time.")
+            # Retain the paper's grid up to stop, including the requested partial final cell.
+            self.times = np.r_[self.times[self.times < stop], stop]
         self.z = np.arange(0, SOURCE_END + 4e-6, 8e-6)
         self.table = np.zeros((len(self.times), len(self.z)))
         for i, t in enumerate(self.times[1:], 1):
@@ -85,9 +93,12 @@ class Acceleration:
             self.table[i] = E * (e / proton_mass)
 
     def field(self, z, time):
-        f = time * (len(self.times) - 1) / self.times[-1]
+        f = time * self.intervals / self.width
         i = min(int(f), len(self.times) - 2)
-        row = self.table[i] + (f - i) * (self.table[i + 1] - self.table[i])
+        weight = f - i
+        if i == len(self.times) - 2 and self.times[-1] < self.width:
+            weight = (time - self.times[i]) / (self.times[i + 1] - self.times[i])
+        row = self.table[i] + weight * (self.table[i + 1] - self.table[i])
         return np.interp(z.ravel(), self.z, row, right=0.0).reshape(z.shape)
 
     def march_minimum(self, x, v, minimum, start, end, mass):
@@ -223,8 +234,8 @@ def light_ions(light, time, field, centers=CENTERS, faces=FACES, *, wall_counts=
     return projected
 
 
-# Contributor: Codex, 2026-12-01 00:36 UTC
-# Contributor: OpenAI Codex, 2026-12-01 01:07 UTC
+# Contributor: Yinjian Zhao (Codex-assisted), 2026-12-01 00:36 UTC
+# Contributor: Yinjian Zhao (Codex-assisted), 2026-12-01 01:07 UTC
 
 def light_wall_flux(light, field):
     """Inward wall number flux [H+, H2+, H3+] just before switch-off, in m^-2 s^-1.
@@ -237,5 +248,6 @@ def light_wall_flux(light, field):
     after = light_ions(light, light.width, field, wall_counts=True)
     return (after - before) / delta
 
-# Contributor: OpenAI Codex 2026-12-01 09:15 +0800
-# Contributor: OpenAI Codex 2026-12-01 13:56 +0800
+# Contributor: Yinjian Zhao (Codex-assisted) 2026-12-01 09:15 +0800
+# Contributor: Yinjian Zhao (Codex-assisted) 2026-12-01 13:56 +0800
+# Contributor: Yinjian Zhao (Codex-assisted) 2026-12-03 16:10 +0800

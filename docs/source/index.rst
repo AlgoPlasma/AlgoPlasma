@@ -245,4 +245,5 @@ AlgoPlasma
    2026-11-25 10:15 +08:00 | Yinjian Zhao | edit (Codex-assisted)
    2026-11-25 10:19 +08:00 | Yinjian Zhao | edit (Codex-assisted)
 
-.. Contributor: OpenAI Codex 2026-12-01 08:43 +0800
+.. Contributor: Yinjian Zhao (Codex-assisted) 2026-12-01 08:43 +0800
+.. Contributor: Yinjian Zhao (Codex-assisted) 2026-12-03 16:10 +0800

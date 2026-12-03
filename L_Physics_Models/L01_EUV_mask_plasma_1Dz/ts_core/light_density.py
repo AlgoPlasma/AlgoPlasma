@@ -68,4 +68,5 @@ def light_density(light, z_m, time):
     return ne
 
 
-# Contributor: Codex, 2026-12-01 00:49 UTC
+# Contributor: Yinjian Zhao (Codex-assisted), 2026-12-01 00:49 UTC
+# Contributor: Yinjian Zhao (Codex-assisted) 2026-12-03 16:10 +0800

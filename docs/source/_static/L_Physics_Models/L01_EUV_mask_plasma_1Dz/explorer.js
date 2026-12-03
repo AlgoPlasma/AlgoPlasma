@@ -368,9 +368,10 @@
   new MutationObserver(()=>render()).observe(document.documentElement,{attributes:true,attributeFilter:["data-ap-lang","lang"]});
   changeCase("paper");
 })();
-/* Contributor: OpenAI Codex 2026-12-01 08:45 +08:00 */
-/* Contributor: OpenAI Codex 2026-12-01 11:31 +0800 */
-/* Contributor: OpenAI Codex 2026-12-01 20:14 +0800 */
+/* Contributor: Yinjian Zhao (Codex-assisted) 2026-12-01 08:45 +08:00 */
+/* Contributor: Yinjian Zhao (Codex-assisted) 2026-12-01 11:31 +0800 */
+/* Contributor: Yinjian Zhao (Codex-assisted) 2026-12-01 20:14 +0800 */
 
-// Contributor: OpenAI Codex 2026-12-03 13:53 +0800
-// Contributor: OpenAI Codex 2026-12-03 14:37 +0800
+// Contributor: Yinjian Zhao (Codex-assisted) 2026-12-03 13:53 +0800
+// Contributor: Yinjian Zhao (Codex-assisted) 2026-12-03 14:37 +0800
+// Contributor: Yinjian Zhao (Codex-assisted) 2026-12-03 16:10 +0800

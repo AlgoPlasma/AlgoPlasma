@@ -224,4 +224,5 @@ def illuminated_electrons(light, z_m, t_s, initial_spectrum=True, switch_density
     return out, init
 
 
-# Contributor: OpenAI Codex 2026-12-01 08:47 +0800
+# Contributor: Yinjian Zhao (Codex-assisted) 2026-12-01 08:47 +0800
+# Contributor: Yinjian Zhao (Codex-assisted) 2026-12-03 16:10 +0800

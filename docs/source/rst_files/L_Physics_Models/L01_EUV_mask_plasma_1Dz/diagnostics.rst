@@ -305,5 +305,6 @@ Model checks against PIC
 
    :doc:`Benchmark files </tests/013_l01_euv/index>` · :doc:`3D PIC sampling <pic>` · :doc:`Formula atlas <formulas>`
 
-.. Contributor: OpenAI Codex 2026-12-01 11:33 +0800
-.. Contributor: OpenAI Codex 2026-12-03 14:37 +0800
+.. Contributor: Yinjian Zhao (Codex-assisted) 2026-12-01 11:33 +0800
+.. Contributor: Yinjian Zhao (Codex-assisted) 2026-12-03 14:37 +0800
+.. Contributor: Yinjian Zhao (Codex-assisted) 2026-12-03 16:10 +0800

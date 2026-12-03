@@ -68,20 +68,21 @@ L01 · EUV-induced hydrogen plasma near a mask
    L01_EUV_mask_plasma_1Dz/diagnostics
    L01_EUV_mask_plasma_1Dz/scripts
 
-.. Contributor: OpenAI Codex 2026-12-01 08:39 +0800
+.. Contributor: Yinjian Zhao (Codex-assisted) 2026-12-01 08:39 +0800
 .. 2026-12-01 11:26 +0800 | 赵隐剑 / Yinjian Zhao (Codex-assisted)
-.. Contributor: OpenAI Codex 2026-12-01 11:27 +0800
-.. Contributor: OpenAI Codex 2026-12-02 08:33 +0800
-.. Contributor: OpenAI Codex 2026-12-02 08:42 +0800
-.. Contributor: OpenAI Codex 2026-12-02 09:15 +0800
+.. Contributor: Yinjian Zhao (Codex-assisted) 2026-12-01 11:27 +0800
+.. Contributor: Yinjian Zhao (Codex-assisted) 2026-12-02 08:33 +0800
+.. Contributor: Yinjian Zhao (Codex-assisted) 2026-12-02 08:42 +0800
+.. Contributor: Yinjian Zhao (Codex-assisted) 2026-12-02 09:15 +0800
 
-.. Contributor: OpenAI Codex 2026-12-02 09:44 +0800
+.. Contributor: Yinjian Zhao (Codex-assisted) 2026-12-02 09:44 +0800
 
-.. Contributor: OpenAI Codex 2026-12-02 10:13 +0800
+.. Contributor: Yinjian Zhao (Codex-assisted) 2026-12-02 10:13 +0800
 
-.. Contributor: OpenAI Codex 2026-12-03 09:00 +0800
+.. Contributor: Yinjian Zhao (Codex-assisted) 2026-12-03 09:00 +0800
 
-.. Contributor: OpenAI Codex 2026-12-03 13:59 +0800
-.. Contributor: OpenAI Codex 2026-12-03 14:37 +0800
+.. Contributor: Yinjian Zhao (Codex-assisted) 2026-12-03 13:59 +0800
+.. Contributor: Yinjian Zhao (Codex-assisted) 2026-12-03 14:37 +0800
 
-.. Contributor: OpenAI Codex 2026-12-03 14:41 +0800
+.. Contributor: Yinjian Zhao (Codex-assisted) 2026-12-03 14:41 +0800
+.. Contributor: Yinjian Zhao (Codex-assisted) 2026-12-03 16:10 +0800

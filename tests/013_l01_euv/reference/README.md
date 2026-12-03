@@ -10,7 +10,7 @@ The central-column profiles and three-dimensional plane cuts accompany *An analy
 
 The distributed profile and moment archives use AB and TS in their array names and descriptions. Each numerical array and status mask has the same NPY payload as the corresponding upstream member. The manuscript profile archive has SHA-256 `b03af07aee65bf544e15e159baeabd512101717a3ef40959bfe1e3e30f6c41d0`. The source moment subset has SHA-256 `6332ef34c64da84be9bd814c099723b3de3da2e3f3b14b9a5f4e5bafcdaf1d59`. The plane-cut file is byte-identical to the manuscript file. The cell matrices are indexed [time, z]; archived densities are in 10^15 m^-3, molecular velocity in km/s. For example, `full_ni_AB` and `full_ni_TS` contain the total-ion densities; the corresponding `_status` arrays describe their support. PIC effective-count masks and the nonuniform cell faces must accompany aggregate comparisons. PIC and TS potentials are stored in independent gauges.
 
-<!-- Contributor: OpenAI Codex 2026-12-01 08:38 +0800 -->
+<!-- Contributor: Yinjian Zhao (Codex-assisted) 2026-12-01 08:38 +0800 -->
 
 See [inputs for model and PIC checks](revised-checks.md) for the independent force controls, wall-hit counts and native charge-balance inputs. The incident-flux figure on the diagnostic page reproduces the archived source figure `mask-flux.pdf` (SHA-256 `d7211655240932d2084f379bcc249bdd8b0c1127edd904540b4261ea8dcf741d`).
 
@@ -20,17 +20,18 @@ The following records identify the contributor who packaged each local supplemen
 
 | Asset | Source or operation | Recorded by |
 | --- | --- | --- |
-| ab_inputs.npz | AB birth quadrature and gas reaction/transport tables. See its provenance entry. | OpenAI Codex, 2026-12-01 09:14 +0800 |
-| h2_loss.npz | Hydrogen electron loss and collision tables. See its provenance entry. | OpenAI Codex, 2026-12-01 09:14 +0800 |
-| electron_material.npz | Optical sources and thermal integral tables. See ts_core/MATERIALS.md. | OpenAI Codex, 2026-12-01 09:14 +0800 |
-| geometry.png | PIC and model geometry from the manuscript schematic. | OpenAI Codex, 2026-12-01 09:14 +0800 |
-| slices.png | Redrawn from pic-slices.npz by plot_pic_slices.py. | OpenAI Codex, 2026-12-01 09:14 +0800 |
-| additional-moments.npz | Manuscript moment arrays with published model identifiers. | OpenAI Codex, 2026-12-01 09:14 +0800 |
-| benchmarks.npz | Manuscript profile arrays with published model identifiers. | OpenAI Codex, 2026-12-01 09:14 +0800 |
-| pic-slices.npz | Frozen manuscript reference data listed above. | OpenAI Codex, 2026-12-01 09:14 +0800 |
+| ab_inputs.npz | AB birth quadrature and gas reaction/transport tables. See its provenance entry. | Yinjian Zhao (Codex-assisted), 2026-12-01 09:14 +0800 |
+| h2_loss.npz | Hydrogen electron loss and collision tables. See its provenance entry. | Yinjian Zhao (Codex-assisted), 2026-12-01 09:14 +0800 |
+| electron_material.npz | Optical sources and thermal integral tables. See ts_core/MATERIALS.md. | Yinjian Zhao (Codex-assisted), 2026-12-01 09:14 +0800 |
+| geometry.png | PIC and model geometry from the manuscript schematic. | Yinjian Zhao (Codex-assisted), 2026-12-01 09:14 +0800 |
+| slices.png | Redrawn from pic-slices.npz by plot_pic_slices.py. | Yinjian Zhao (Codex-assisted), 2026-12-01 09:14 +0800 |
+| additional-moments.npz | Manuscript moment arrays with published model identifiers. | Yinjian Zhao (Codex-assisted), 2026-12-01 09:14 +0800 |
+| benchmarks.npz | Manuscript profile arrays with published model identifiers. | Yinjian Zhao (Codex-assisted), 2026-12-01 09:14 +0800 |
+| pic-slices.npz | Frozen manuscript reference data listed above. | Yinjian Zhao (Codex-assisted), 2026-12-01 09:14 +0800 |
 
-<!-- Contributor: OpenAI Codex 2026-12-01 09:13 +0800 -->
-<!-- Contributor: OpenAI Codex 2026-12-01 09:47 +0800 -->
-<!-- Contributor: OpenAI Codex 2026-12-01 11:27 +0800 -->
-<!-- Contributor: OpenAI Codex 2026-12-01 13:56 +0800 -->
-<!-- Contributor: OpenAI Codex 2026-12-03 14:41 +0800 -->
+<!-- Contributor: Yinjian Zhao (Codex-assisted) 2026-12-01 09:13 +0800 -->
+<!-- Contributor: Yinjian Zhao (Codex-assisted) 2026-12-01 09:47 +0800 -->
+<!-- Contributor: Yinjian Zhao (Codex-assisted) 2026-12-01 11:27 +0800 -->
+<!-- Contributor: Yinjian Zhao (Codex-assisted) 2026-12-01 13:56 +0800 -->
+<!-- Contributor: Yinjian Zhao (Codex-assisted) 2026-12-03 14:41 +0800 -->
+<!-- Contributor: Yinjian Zhao (Codex-assisted) 2026-12-03 16:10 +0800 -->

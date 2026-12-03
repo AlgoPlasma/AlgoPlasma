@@ -254,9 +254,10 @@
   }
   document.querySelectorAll(".l01-special-plot").forEach(attach);
 })();
-// Contributor: OpenAI Codex 2026-12-01 20:12 +0800
+// Contributor: Yinjian Zhao (Codex-assisted) 2026-12-01 20:12 +0800
 
-// Contributor: OpenAI Codex 2026-12-01 20:26 +0800
+// Contributor: Yinjian Zhao (Codex-assisted) 2026-12-01 20:26 +0800
 
-// Contributor: OpenAI Codex 2026-12-03 13:53 +0800
-// Contributor: OpenAI Codex 2026-12-03 14:37 +0800
+// Contributor: Yinjian Zhao (Codex-assisted) 2026-12-03 13:53 +0800
+// Contributor: Yinjian Zhao (Codex-assisted) 2026-12-03 14:37 +0800
+// Contributor: Yinjian Zhao (Codex-assisted) 2026-12-03 16:10 +0800

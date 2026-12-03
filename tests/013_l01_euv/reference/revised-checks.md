@@ -13,5 +13,6 @@ The first archive contains 10 ns raw electron moments, refined force controls, t
 
 Use `examples/L01_euv_mask_plasma/paper_checks.py` with NumPy to recalculate the diagnostic tables. It uses the same physical-cell definitions and optical sheath constants as the manuscript's `build_bench_figures.py`, `supplement/gauss-check.py` and `supplement/check_feedback.py`. The independent optical forward/scoring scripts and their two input tables are under `examples/L01_euv_mask_plasma/paper_forward/`. Physical inputs and numerical quadrature follow the manuscript release. The bundled version computes the cumulative Simpson primitive explicitly on the same uniform grid and resolves its scorer's default archive path relative to the package.
 
-<!-- Contributor: OpenAI Codex 2026-12-01 11:34 +0800 -->
-<!-- Contributor: OpenAI Codex 2026-12-03 14:41 +0800 -->
+<!-- Contributor: Yinjian Zhao (Codex-assisted) 2026-12-01 11:34 +0800 -->
+<!-- Contributor: Yinjian Zhao (Codex-assisted) 2026-12-03 14:41 +0800 -->
+<!-- Contributor: Yinjian Zhao (Codex-assisted) 2026-12-03 16:10 +0800 -->

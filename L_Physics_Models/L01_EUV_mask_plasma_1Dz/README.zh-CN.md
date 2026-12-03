@@ -33,6 +33,23 @@ print(ts.diagnostics)
 
 `result.fields` 和 `result.valid` 以“时间、高度”为轴。无定义的量或网格面上缺少独立采样的位置用 NaN 表示。`result.diagnostics` 记录模型适用性和求解诊断。TS 成熟正壁鞘阶段对电子密度和离子驱动场采用两种闭合。模型中气体光源延伸到 40 mm，PIC 在 20 mm 设接地实体壁。只有 5 Pa、100 ns、1 mJ 的论文基准有相应的 PIC 数据。
 
+### 核验已发布的网页预设
+
+在仓库或下载包根目录运行 `OPENBLAS_NUM_THREADS=1 python examples/L01_euv_mask_plasma/build_presets.py --check`。加上 `--case paper` 可单独核验论文工况。发布曲线保存七位有效数字，生成环境为 Ubuntu 24.04、Python 3.12.3、NumPy 1.26.4 和 SciPy 1.11.4。校验要求输入参数、采样坐标、PIC 数据、物理量名称、数组形状、缺测掩码、TS 收敛状态和迭代次数完全一致。
+
+每个模型采样点允许的差值为「绝对容差 + 相对容差 × 该格点归档值的绝对值」。AB 采用 2×10⁻⁶ 的相对容差，绝对容差为零。TS 根据三组工况跨 NumPy/SciPy 版本复算的差异，采用下表的限值。这些容差用于检验计算的可复现性。模型与 PIC 的物理偏差另见对照检验。
+
+| TS 输出 | 相对容差 | 绝对容差 |
+| --- | ---: | --- |
+| 密度 | 5×10⁻⁵ | 10⁻¹⁰ m⁻³ |
+| 温度 | 5×10⁻⁵ | 10⁻⁸ eV |
+| 电势、电场 | 5×10⁻⁵ | 分别为 10⁻⁶ V、10⁻³ V/m |
+| 电子、离子漂移速度 | 5×10⁻⁵ | 电子为 5 m/s，离子为 0.05 m/s |
+| 净粒子通量 | 10⁻⁴ | 该物种当地的归档密度乘以漂移速度的绝对容差，单位为 m⁻² s⁻¹ |
+| 最大相对壁面电流残差 | 0 | 5×10⁻⁹，无量纲 |
+
+由 `Γ = nu`，通量含有密度和漂移速度两项相对误差。相向运动的粒子流接近抵消时，净漂移可过零，通量的绝对容差随该格点的物种密度缩放。
+
 ### 余辉体区的等温压强诊断
 
 若体区准中性、电子等温，且电子惯性与摩擦可以忽略，AB 密度给出的相对电势为 `Te * log(ne/ne_ref)`。下面的示例要求观测点和参考点的 `z/lambda_D`、`omega_pe*(t-t_L)` 都达到 10。原推导给出渐近条件，具体数值门限由调用者选择。返回的电势以 V 计，法向场是相邻有效位置间的平均值，单位为 V/m。
@@ -47,9 +64,11 @@ print(p["phi_bulk_v"][0], p["Ez_interval_v_m"][0])
 
 基准工况在 300 ns 时，金属壁处无定义，其他三个高度均通过筛选。可查看 `z_over_debye` 和 `omega_tau`，判断改变门限后有效区域怎样变化。
 
-<!-- Contributor: OpenAI Codex 2026-12-01 09:01 +0800 -->
-<!-- Contributor: OpenAI Codex 2026-12-01 09:16 +0800 -->
+<!-- Contributor: Yinjian Zhao (Codex-assisted) 2026-12-01 09:01 +0800 -->
+<!-- Contributor: Yinjian Zhao (Codex-assisted) 2026-12-01 09:16 +0800 -->
 <!-- 2026-12-01 11:26 +0800 | 赵隐剑 / Yinjian Zhao (Codex-assisted) -->
-<!-- Contributor: OpenAI Codex 2026-12-01 11:27 +0800 -->
+<!-- Contributor: Yinjian Zhao (Codex-assisted) 2026-12-01 11:27 +0800 -->
 
-<!-- Contributor: OpenAI Codex 2026-12-03 14:38 +0800 -->
+<!-- Contributor: Yinjian Zhao (Codex-assisted) 2026-12-03 14:38 +0800 -->
+<!-- Contributor: Yinjian Zhao (Codex-assisted) 2026-12-03 16:10 +0800 -->
+<!-- Contributor: Yinjian Zhao (赵隐剑), Codex-assisted 2026-12-03 16:17 +0800 -->

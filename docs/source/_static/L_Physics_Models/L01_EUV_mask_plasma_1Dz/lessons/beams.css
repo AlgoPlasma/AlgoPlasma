@@ -31,4 +31,5 @@ html[data-ap-lang=en] .l01-beams-demo [lang=en] { display: inline; }
 .l01-beam-row[data-stream=in] .l01-beam-track i { background: #985225; }
 .l01-beams-results { display: grid; gap: .2rem; margin: .75rem 0 .4rem; padding-top: .55rem; border-top: 1px solid #c7d7d8; }
 .l01-beams-results > div > span:last-child { white-space: nowrap; }
-/* Contributor: OpenAI Codex 2026-12-02 09:39 +0800 */
+/* Contributor: Yinjian Zhao (Codex-assisted) 2026-12-02 09:39 +0800 */
+/* Contributor: Yinjian Zhao (Codex-assisted) 2026-12-03 16:10 +0800 */

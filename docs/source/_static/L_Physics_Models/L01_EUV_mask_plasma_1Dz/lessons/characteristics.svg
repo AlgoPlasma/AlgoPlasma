@@ -58,5 +58,6 @@
     <path d="M209 331h32" class="threshold"/><text x="249" y="338">Threshold</text>
     <path d="M409 331h32" class="fast"/><text x="449" y="338">Faster</text>
   </g>
-  <!-- Contributor: OpenAI Codex 2026-12-02 09:12 +0800 -->
+  <!-- Contributor: Yinjian Zhao (Codex-assisted) 2026-12-02 09:12 +0800 -->
 </svg>
+<!-- Contributor: Yinjian Zhao (Codex-assisted) 2026-12-03 16:10 +0800 -->

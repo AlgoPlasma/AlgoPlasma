@@ -183,6 +183,7 @@ Lesson 7 · Switch-off and reversal of the wall field
 
       Inspect the initial cell in the `100 ns electron density profiles <maps/illuminated-electrons.html?quantity=inverse-electrons&l01-t-ns=100#comparison>`__. Find the frozen-ion closure in :ref:`manuscript Eq. (26∗) <l01-eq-mat>`. To interpret an afterglow sample, subtract 100 ns from its absolute time before comparing it with :math:`\tau_r` and :math:`\tau_i`.
 
-.. Contributor: OpenAI Codex 2026-12-03 08:59 +0800
+.. Contributor: Yinjian Zhao (Codex-assisted) 2026-12-03 08:59 +0800
 
-.. Contributor: OpenAI Codex 2026-12-03 13:59 +0800
+.. Contributor: Yinjian Zhao (Codex-assisted) 2026-12-03 13:59 +0800
+.. Contributor: Yinjian Zhao (Codex-assisted) 2026-12-03 16:10 +0800

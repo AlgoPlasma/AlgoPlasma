@@ -94,7 +94,8 @@ def field_reference(light, switch, times, D, axis):
         if len(crossings):
             j = crossings[0]
             zmatch = np.interp(0, off[j : j + 2], CENTERS[j : j + 2])
-        if tau < switch.ion_time - 1e-16:
+        # The response node itself seeds the Bohm reference field for feedback.
+        if tau < switch.ion_time:
             field = switch.voltage(axis, tau)
         else:
             b = max(0, np.log(np.sqrt(T * mbar / (2 * np.pi * ME * (T + TG)))))
@@ -366,4 +367,6 @@ class IonResponse:
         )
 
 
-# Contributor: Codex, 2026-12-01 00:47 UTC
+# Contributor: Yinjian Zhao (Codex-assisted), 2026-12-01 00:47 UTC
+# Contributor: Yinjian Zhao (Codex-assisted) 2026-12-03 16:10 +0800
+# Contributor: Yinjian Zhao (赵隐剑), Codex-assisted, 2026-12-03 16:18 +0800
