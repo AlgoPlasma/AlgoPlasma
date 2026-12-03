@@ -1,0 +1,13 @@
+.l01-cone-demo { width: 29em; max-width: 100%; margin: 1rem auto; padding: 1rem; box-sizing: border-box; border: 1px solid #a9c1c1; border-radius: .4rem; color: #203a40; background: #f8fbfa; }
+.l01-cone-demo [lang=en], html[data-ap-lang=en] .l01-cone-demo [lang=zh-CN] { display: none; }
+html[data-ap-lang=en] .l01-cone-demo [lang=en] { display: inline; }
+.l01-cone-demo label { display: flex; gap: .5em; justify-content: space-between; align-items: baseline; }
+.l01-cone-demo input { width: 100%; accent-color: #176b65; margin: .5rem 0 .8rem; }
+.l01-cone-demo input:focus-visible { outline: 2px solid #186c85; outline-offset: 3px; }
+.l01-cone-labels { display: flex; justify-content: space-between; font-size: .92em; }
+.l01-cone-bar { height: 1.3em; position: relative; margin: .2rem 0; border: 1px solid #85989d; background: repeating-linear-gradient(135deg,#fff 0 4px,#c8d4d6 4px 6px); }
+.l01-cone-bar::after { content: ""; position: absolute; top: 0; bottom: 0; left: 50%; border-left: 1px solid #132e32; }
+.l01-cone-bar > div { height: 100%; background: #4d9694; }
+.l01-cone-demo p { margin: .6rem 0 0; line-height: 1.5; }
+.l01-cone-demo b, .l01-cone-demo output { font-variant-numeric: tabular-nums; }
+/* Contributor: OpenAI Codex 2026-12-03 08:58 +0800 */
