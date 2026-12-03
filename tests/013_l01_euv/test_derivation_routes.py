@@ -1,6 +1,7 @@
 """Public observable bookmarks must select a published formula and its PIC panel."""
 from html.parser import HTMLParser
 from pathlib import Path
+import re
 import unittest
 from urllib.parse import parse_qs, urlsplit
 
@@ -20,6 +21,7 @@ class TopicMarkup(HTMLParser):
         super().__init__()
         self.ids = set()
         self.quantities = []
+        self.atlas_links = []
         self.destination = None
         self.feed(source)
 
@@ -29,11 +31,27 @@ class TopicMarkup(HTMLParser):
             self.ids.add(attr["id"])
         if tag == "template" and "data-quantity" in attr:
             self.quantities.append(attr["data-quantity"])
+        if tag == "a":
+            href = urlsplit(attr.get("href", ""))
+            if href.path == "../formulas.html" and href.fragment.startswith("l01-eq-"):
+                self.atlas_links.append(href.fragment)
         if tag == "a" and "l01-topic-destination" in attr.get("class", "").split():
             self.destination = attr
 
 
 class DerivationRoutes(unittest.TestCase):
+    def test_map_links_match_published_atlas_anchors(self):
+        atlas = (MODULE / "formulas.rst").read_text(encoding="utf-8")
+        # Sphinx emits lowercase HTML ids for these ASCII equation labels.
+        labels = {name.lower() for name in re.findall(r"^\.\. _(l01-eq-[\w-]+):$", atlas, re.M)}
+        checked = 0
+        for page in (MODULE / "maps").glob("*.rst"):
+            for fragment in TopicMarkup(page.read_text(encoding="utf-8")).atlas_links:
+                with self.subTest(page=page.name, fragment=fragment):
+                    self.assertIn(fragment, labels)
+                checked += 1
+        self.assertGreater(checked, 0)
+
     def test_published_bookmarks_reach_their_own_result_and_chart(self):
         for slug in BOOKMARKS:
             with self.subTest(slug=slug):
@@ -55,3 +73,4 @@ class DerivationRoutes(unittest.TestCase):
 
 
 # Contributor: OpenAI Codex 2026-12-03 14:06 +0800
+# Contributor: OpenAI Codex 2026-12-03 15:02 +0800

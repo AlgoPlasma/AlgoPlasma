@@ -11,7 +11,7 @@ Python model guide
 
    以下脚本实现 Zhao 和 Liu 在 `arXiv:2612.01003v1 <https://arxiv.org/abs/2612.01003v1>`__ 中用于首个光脉冲的 AB 和 TS 模型。
 
-   下方下载包解压后，在根目录运行示例。使用 Python 3、NumPy、SciPy；画图另需 Matplotlib。压缩包带有源码、算例、基准数据与版本信息。
+   下方下载包解压后，在根目录运行示例。使用 Python 3、NumPy、SciPy；画图另需 Matplotlib。压缩包包含模型源码、算例、基准数据、版本信息和自测用到的文档源文件。在解压后的根目录运行 ``python -m unittest discover -s tests/013_l01_euv`` 即可检验模型与文档。
 
    .. raw:: html
 
@@ -61,7 +61,7 @@ Python model guide
 
    These scripts implement the first-pulse AB and TS models in Zhao and Liu, `arXiv:2612.01003v1 <https://arxiv.org/abs/2612.01003v1>`__.
 
-   Extract the source bundle and run the example from its root. Use Python 3, NumPy and SciPy; plotting also requires Matplotlib. The download includes the scripts, examples, reference data and version information.
+   Extract the source bundle and run the example from its root. Use Python 3, NumPy and SciPy; plotting also requires Matplotlib. The download includes the model scripts, examples, reference data, version information and the documentation sources used by the tests. Run ``python -m unittest discover -s tests/013_l01_euv`` from the extracted root to check the model and documentation.
 
    .. raw:: html
 
@@ -109,3 +109,5 @@ Python model guide
 .. Contributor: OpenAI Codex 2026-12-01 11:27 +0800
 
 .. Contributor: OpenAI Codex 2026-12-03 14:41 +0800
+
+.. Contributor: OpenAI Codex 2026-12-03 15:09 +0800

@@ -185,6 +185,13 @@ html[data-ap-lang="en"] .ap-lang-en {
     display: block;
 }
 
+/* Keep localized L01 link and heading text inline in the selected language. */
+.l01-label.ap-lang-zh,
+html[data-ap-lang="zh"] .l01-label.ap-lang-zh,
+html[data-ap-lang="en"] .l01-label.ap-lang-en {
+    display: inline;
+}
+
 .ap-home-preload {
     display: none;
 }
@@ -1190,3 +1197,4 @@ html[data-ap-lang="en"] .ap-lang-en {
 }
 
 /* Contributor: OpenAI Codex 2026-12-01 10:03 +0800 */
+/* Contributor: OpenAI Codex 2026-12-03 15:09 +0800 */
