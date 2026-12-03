@@ -1,4 +1,4 @@
-"""Recompute the revised paper's diagnostics from its frozen benchmark and physical-cell data."""
+"""Recompute the diagnostics of Zhao and Liu (arXiv:2612.01003v1) from the archived benchmark and physical-cell data."""
 
 from math import erf, pi
 from pathlib import Path
@@ -212,3 +212,5 @@ if __name__ == "__main__":
 
 # Contributor: OpenAI Codex 2026-12-01 11:31 +0800
 # Contributor: OpenAI Codex 2026-12-01 13:56 +0800
+
+# Contributor: OpenAI Codex 2026-12-03 14:41 +0800

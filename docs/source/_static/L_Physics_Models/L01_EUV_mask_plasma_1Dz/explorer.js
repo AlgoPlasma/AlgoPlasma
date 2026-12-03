@@ -261,7 +261,7 @@
       : tr("Displayed profiles · PIC-density-weighted mean absolute temperature error", "当前剖面按 PIC 电子密度加权的平均绝对温度误差");
     const note = el("p", method + " · 0–" + upper + " mm · " + scores.join(" / "), "l01-chart-note");
     note.classList.add("l01-profile-score");
-    const reference = el("a", tr("Archived manuscript comparisons", "论文存档的对照值"));
+    const reference = el("a", tr("Model checks against PIC", "模型与 PIC 对照检验"));
     reference.href = diagnosticsPage;
     note.append(" · ", reference);
     return note;
@@ -373,3 +373,4 @@
 /* Contributor: OpenAI Codex 2026-12-01 20:14 +0800 */
 
 // Contributor: OpenAI Codex 2026-12-03 13:53 +0800
+// Contributor: OpenAI Codex 2026-12-03 14:37 +0800

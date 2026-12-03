@@ -1,5 +1,7 @@
-Manuscript benchmarks and consistency checks
-============================================
+.. _manuscript-benchmarks-and-consistency-checks:
+
+Model checks against PIC
+========================
 
 .. raw:: html
 
@@ -7,7 +9,11 @@ Manuscript benchmarks and consistency checks
 
 .. container:: ap-lang ap-lang-zh
 
-   .. rubric:: 从物理输入计算，再与 PIC 评分
+   .. rubric:: 模型与 PIC 对照检验
+
+   本页给出 AB 和 TS 的剖面与三维 PIC 基准的比较，并列出模型自身的粒子数收支、高斯定律残差与分辨率检验。模型方程和基准算例见 `arXiv:2612.01003v1 <https://arxiv.org/abs/2612.01003v1>`__。
+
+   .. rubric:: 从物理输入计算，再与 PIC 对照
 
    在下载包或仓库根目录运行以下命令。前向计算使用 Python 3.10 或以上、NumPy 和 SciPy 1.12 或以上。第一条使用光脉冲、氢气、壁面参数、出生速度分布和网格，得到 100 ns 的 64 个格心剖面。第二条才读取数值归档，逐格核对 AB、TS 的总离子密度和 H₂⁺ 漂移，然后用 PIC 作为独立参照评分。第三条只需 NumPy，可重算本页的表格和守恒残差。完整首周期接口见 :doc:`Python 脚本 <scripts>`。
 
@@ -19,7 +25,7 @@ Manuscript benchmarks and consistency checks
 
    .. rubric:: 剖面误差取决于观测窗口
 
-   密度误差取各格点绝对差乘以该格与观测窗的重叠厚度，再除以同一窗口的 PIC 库存。0–3 mm 包含 22 个完整单元和一个部分单元。温度误差以 PIC 电子柱密度加权，单位为 eV；速度和温度比较要求有效粒子数至少为 10。表中每对数依次为 AB / TS，采用修订稿存档剖面，对照一次 PIC 实现。互动页即时评分使用 Python 移植版的重算曲线，特别是温度的能量求积可带来小幅差异。
+   密度误差取各格点绝对差乘以该格与观测窗的重叠厚度，再除以同一窗口的 PIC 库存。0–3 mm 包含 22 个完整单元和一个部分单元。温度误差以 PIC 电子柱密度加权，单位为 eV；速度和温度比较要求有效粒子数至少为 10。表中每对数依次为 AB / TS，由存档的 AB 和 TS 剖面与一次 PIC 模拟在对应时刻的剖面计算得出。互动页即时评分使用 Python 移植版的重算曲线，特别是温度的能量求积可带来小幅差异。
 
    .. list-table::
       :header-rows: 1
@@ -61,7 +67,7 @@ Manuscript benchmarks and consistency checks
 
    .. rubric:: 离子加速的对照
 
-   100 ns 的论文分辨率预测在 1.335183 mm 得到总密度 1.224844 × 10¹⁵ m⁻³，H₂⁺ 漂移为 +4.279 km/s。相邻的 PIC 峰值格心位于 1.476 mm，两格 PIC 离子密度仅差 0.72%。下表使用相同的加密出生、反应和速度积分，三次只改变离子所受的力。冻结场取每一段飞行的中点时刻，并保留空间梯度。
+   在基准积分分辨率下，100 ns 时 TS 的总离子密度在 1.335183 mm 达到峰值 1.224844 × 10¹⁵ m⁻³，H₂⁺ 漂移为 +4.279 km/s。相邻的 PIC 峰值格心位于 1.476 mm，两格 PIC 离子密度仅差 0.72%。下表使用相同的加密出生、反应和速度积分，三次只改变离子所受的力。冻结场取每一段飞行的中点时刻，并保留空间梯度。
 
    .. list-table::
       :header-rows: 1
@@ -128,7 +134,7 @@ Manuscript benchmarks and consistency checks
 
    .. rubric:: 关光后耦合场的反馈与分辨率
 
-   关光后 26.084 ns 起，按修订稿归档检查到 20 µs 的 248 次场更新。高斯残差按瞬时参考密度归一化，掩模电流残差按入壁离子通量归一化，两者最大绝对值分别为 1.30 × 10⁻⁹ 和 5.99 × 10⁻⁸。固定已收敛的离子历史，将电子目标步长减半、能量格由 192 增至 384、势表由 128 增至 256，得到下表。百分数是以格厚加权的绝对变化之和除以原剖面绝对值积分。这些量检验离散方程内部一致性与电子积分精度。
+   从关光后 26.084 ns 开始，对 TS 存档计算中的 248 次场更新逐次检查，直到从开光计时的 20 µs。高斯残差按瞬时参考密度归一化，掩模电流残差按入壁离子通量归一化，两者最大绝对值分别为 1.30 × 10⁻⁹ 和 5.99 × 10⁻⁸。固定已收敛的离子历史，将电子目标步长减半、能量格由 192 增至 384、势表由 128 增至 256，得到下表。百分数是以格厚加权的绝对变化之和除以原剖面绝对值积分。这些量检验离散方程内部一致性与电子积分精度。
 
    .. list-table::
       :header-rows: 1
@@ -153,7 +159,9 @@ Manuscript benchmarks and consistency checks
 
 .. container:: ap-lang ap-lang-en
 
-   .. rubric:: Predict from physical inputs, then score against PIC
+   Compare the AB and TS profiles with the three-dimensional PIC benchmark. Separate checks below quantify particle balance, Gauss-law residuals and sensitivity to numerical resolution. The model equations and benchmark setup are described in `arXiv:2612.01003v1 <https://arxiv.org/abs/2612.01003v1>`__.
+
+   .. rubric:: Predict from physical inputs, then compare with PIC
 
    Run from the repository or extracted bundle root. The forward calculation requires Python 3.10 or later, NumPy and SciPy 1.12 or later. The first uses the pulse, gas and surface parameters, prescribed birth velocities and mesh to predict 64 cell-center samples at 100 ns. The second reads the numerical archive to compare AB and TS totals and H₂⁺ drift point by point, then scores the density against PIC. The last command needs only NumPy and recalculates the tables and balance residuals on this page. The full-period functions are described in the :doc:`Python guide <scripts>`.
 
@@ -165,7 +173,7 @@ Manuscript benchmarks and consistency checks
 
    .. rubric:: Profile errors depend on the observation window
 
-   Multiply the cellwise absolute density differences by the thickness intersecting the observation window and divide their sum by the PIC inventory there. The 0–3 mm window contains 22 whole cells and part of the next. Temperature errors are mean absolute differences in eV, weighted by PIC electron column density. Velocity and temperature comparisons require at least ten effective particles. Each pair in the table is AB / TS, scored on one frame of one kinetic realization. These figures use the archived manuscript profiles. The explorer scores freshly computed Python profiles, whose numerical energy quadrature can shift the temperature errors slightly.
+   Multiply the cellwise absolute density differences by the thickness intersecting the observation window and divide their sum by the PIC inventory there. The 0–3 mm window contains 22 whole cells and part of the next. Temperature errors are mean absolute differences in eV, weighted by PIC electron column density. Velocity and temperature comparisons require at least ten effective particles. Each pair in the table is AB / TS, scored on one frame of one kinetic realization. These errors use the archived AB and TS profiles. The explorer scores freshly computed Python profiles, whose numerical energy quadrature can shift the temperature errors slightly.
 
    .. list-table::
       :header-rows: 1
@@ -207,7 +215,7 @@ Manuscript benchmarks and consistency checks
 
    .. rubric:: Ion acceleration controls
 
-   At manuscript resolution the 100 ns peak lies at 1.335183 mm, with 1.224844 × 10¹⁵ positive ions m⁻³ and +4.279 km/s H₂⁺ drift there. The PIC peak is at the adjacent 1.476 mm center. The PIC ion densities in those two cells differ by 0.72%. The controls below use identical refined birth, reaction and velocity integrals. Only the ion force changes. The midpoint control fixes the field in time for each flight segment and retains its spatial gradient.
+   At the benchmark integration resolution the 100 ns TS ion density peak lies at 1.335183 mm, with 1.224844 × 10¹⁵ positive ions m⁻³ and +4.279 km/s H₂⁺ drift there. The PIC peak is at the adjacent 1.476 mm center. The PIC ion densities in those two cells differ by 0.72%. The controls below use identical refined birth, reaction and velocity integrals. Only the ion force changes. The midpoint control fixes the field in time for each flight segment and retains its spatial gradient.
 
    .. list-table::
       :header-rows: 1
@@ -274,7 +282,7 @@ Manuscript benchmarks and consistency checks
 
    .. rubric:: Afterglow feedback and resolution
 
-   Starting 26.084 ns after switch-off, the manuscript archive covers 248 subsequent field updates through 20 µs. The largest absolute Gauss residual normalized to instantaneous reference density is 1.30 × 10⁻⁹. The largest mask-current residual normalized to incident ion flux is 5.99 × 10⁻⁸. At fixed converged ion history, halve the target electron time step and increase the energy and potential tables from 192 and 128 to 384 and 256. The entries below give absolute changes integrated with cell thickness, normalized to the corresponding baseline profile integral. These values test discrete equation balance and electron integration accuracy.
+   The archived TS solution contains 248 field updates from 26.084 ns after switch-off through 20 µs after turn-on. The largest absolute Gauss residual normalized to instantaneous reference density is 1.30 × 10⁻⁹. The largest mask-current residual normalized to incident ion flux is 5.99 × 10⁻⁸. At fixed converged ion history, halve the target electron time step and increase the energy and potential tables from 192 and 128 to 384 and 256. The entries below give absolute changes integrated with cell thickness, normalized to the corresponding baseline profile integral. These values test discrete equation balance and electron integration accuracy.
 
    .. list-table::
       :header-rows: 1
@@ -298,3 +306,4 @@ Manuscript benchmarks and consistency checks
    :doc:`Benchmark files </tests/013_l01_euv/index>` · :doc:`3D PIC sampling <pic>` · :doc:`Formula atlas <formulas>`
 
 .. Contributor: OpenAI Codex 2026-12-01 11:33 +0800
+.. Contributor: OpenAI Codex 2026-12-03 14:37 +0800

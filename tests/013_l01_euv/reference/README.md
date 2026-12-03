@@ -1,6 +1,6 @@
 # First-pulse comparison data
 
-The central-column profiles and three-dimensional plane cuts accompany *An analytical fluid model and a semi-analytical extension for EUV-induced hydrogen plasma near a photoemitting mask*, revised JAP manuscript, clean PDF (PDF SHA-256 `a02e3b073cda146a82bd18330411f4109a14eb47407f51d6dad4d5fa4b0ea7e9`). The figure in the PIC setup page is redrawn from the supplied cuts. The box diagram reproduces the corresponding manuscript schematic. We built the three-dimensional PIC simulation on AlgoPlasma. The benchmark uses the `five-cycle-main` run at revision `b5043dbe27bf`.
+The central-column profiles and three-dimensional plane cuts accompany *An analytical fluid model and a semi-analytical extension for EUV-induced hydrogen plasma near a photoemitting mask*, by Yinjian Zhao and Zhe Liu ([arXiv:2612.01003v1](https://arxiv.org/abs/2612.01003v1)). The archived author PDF used when packaging these data has SHA-256 `a02e3b073cda146a82bd18330411f4109a14eb47407f51d6dad4d5fa4b0ea7e9`. The figure in the PIC setup page is redrawn from the supplied cuts. The box diagram reproduces the corresponding manuscript schematic. We built the three-dimensional PIC simulation on AlgoPlasma. The benchmark uses the `five-cycle-main` run at revision `b5043dbe27bf`.
 
 | Distributed file | SHA-256 | Contents |
 | --- | --- | --- |
@@ -12,7 +12,7 @@ The distributed profile and moment archives use AB and TS in their array names a
 
 <!-- Contributor: OpenAI Codex 2026-12-01 08:38 +0800 -->
 
-See [revision diagnostics](revised-checks.md) for the independent force controls, wall-hit counts and native charge-balance inputs. The incident-flux figure on the diagnostic page reproduces the revised manuscript figure `mask-flux.pdf` (SHA-256 `d7211655240932d2084f379bcc249bdd8b0c1127edd904540b4261ea8dcf741d`).
+See [inputs for model and PIC checks](revised-checks.md) for the independent force controls, wall-hit counts and native charge-balance inputs. The incident-flux figure on the diagnostic page reproduces the archived source figure `mask-flux.pdf` (SHA-256 `d7211655240932d2084f379bcc249bdd8b0c1127edd904540b4261ea8dcf741d`).
 
 ## Binary sources and preparation
 
@@ -33,3 +33,4 @@ The following records identify the contributor who packaged each local supplemen
 <!-- Contributor: OpenAI Codex 2026-12-01 09:47 +0800 -->
 <!-- Contributor: OpenAI Codex 2026-12-01 11:27 +0800 -->
 <!-- Contributor: OpenAI Codex 2026-12-01 13:56 +0800 -->
+<!-- Contributor: OpenAI Codex 2026-12-03 14:41 +0800 -->

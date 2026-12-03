@@ -9,6 +9,8 @@ Python model guide
 
    .. rubric:: 从输入参数到一条曲线
 
+   以下脚本实现 Zhao 和 Liu 在 `arXiv:2612.01003v1 <https://arxiv.org/abs/2612.01003v1>`__ 中用于首个光脉冲的 AB 和 TS 模型。
+
    下方下载包解压后，在根目录运行示例。使用 Python 3、NumPy、SciPy；画图另需 Matplotlib。压缩包带有源码、算例、基准数据与版本信息。
 
    .. raw:: html
@@ -57,6 +59,8 @@ Python model guide
 
 .. container:: ap-lang ap-lang-en
 
+   These scripts implement the first-pulse AB and TS models in Zhao and Liu, `arXiv:2612.01003v1 <https://arxiv.org/abs/2612.01003v1>`__.
+
    Extract the source bundle and run the example from its root. Use Python 3, NumPy and SciPy; plotting also requires Matplotlib. The download includes the scripts, examples, reference data and version information.
 
    .. raw:: html
@@ -103,3 +107,5 @@ Python model guide
 
 .. Contributor: OpenAI Codex 2026-12-01 08:39 +0800
 .. Contributor: OpenAI Codex 2026-12-01 11:27 +0800
+
+.. Contributor: OpenAI Codex 2026-12-03 14:41 +0800

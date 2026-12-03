@@ -19,7 +19,8 @@ Papers & Supplementary Materials
 
       | Yinjian Zhao（通讯作者）、Zhe Liu
       | 哈尔滨工业大学能源科学与工程学院，中国哈尔滨 150001
-      | 研究手稿 · 2026 年 11 月
+      | arXiv 预印本 · 2026 年 12 月 1 日
+      | `arXiv:2612.01003v1 <https://arxiv.org/abs/2612.01003v1>`__ · `DOI 10.48550/arXiv.2612.01003 <https://doi.org/10.48550/arXiv.2612.01003>`__
       | 补充材料贡献者 · 赵隐剑（Yinjian Zhao）
 
       .. rst-class:: ap-paper-resources
@@ -29,7 +30,7 @@ Papers & Supplementary Materials
       :doc:`推导专题 </rst_files/L_Physics_Models/L01_EUV_mask_plasma_1Dz/topics>` ·
       :doc:`Python 代码与算例 </rst_files/L_Physics_Models/L01_EUV_mask_plasma_1Dz/scripts>` ·
       :doc:`三维 PIC 设置 </rst_files/L_Physics_Models/L01_EUV_mask_plasma_1Dz/pic>` ·
-      :doc:`修订稿对照检验 </rst_files/L_Physics_Models/L01_EUV_mask_plasma_1Dz/diagnostics>` ·
+      :doc:`模型与 PIC 对照检验 </rst_files/L_Physics_Models/L01_EUV_mask_plasma_1Dz/diagnostics>` ·
       :doc:`基准数据 </tests/013_l01_euv/index>`
 
    .. container:: ap-lang ap-lang-en
@@ -38,7 +39,8 @@ Papers & Supplementary Materials
 
       | Yinjian Zhao (corresponding author) and Zhe Liu
       | School of Energy Science and Engineering, Harbin Institute of Technology, Harbin 150001, China
-      | Research manuscript · November 2026
+      | arXiv preprint · 1 December 2026
+      | `arXiv:2612.01003v1 <https://arxiv.org/abs/2612.01003v1>`__ · `DOI 10.48550/arXiv.2612.01003 <https://doi.org/10.48550/arXiv.2612.01003>`__
       | Supplementary materials contributor · Yinjian Zhao (赵隐剑)
 
       .. rst-class:: ap-paper-resources
@@ -48,7 +50,7 @@ Papers & Supplementary Materials
       :doc:`Derivation topics </rst_files/L_Physics_Models/L01_EUV_mask_plasma_1Dz/topics>` ·
       :doc:`Python code and examples </rst_files/L_Physics_Models/L01_EUV_mask_plasma_1Dz/scripts>` ·
       :doc:`3D PIC setup </rst_files/L_Physics_Models/L01_EUV_mask_plasma_1Dz/pic>` ·
-      :doc:`Manuscript checks </rst_files/L_Physics_Models/L01_EUV_mask_plasma_1Dz/diagnostics>` ·
+      :doc:`Model checks against PIC </rst_files/L_Physics_Models/L01_EUV_mask_plasma_1Dz/diagnostics>` ·
       :doc:`Benchmark data </tests/013_l01_euv/index>`
 
 ..
@@ -69,3 +71,5 @@ Papers & Supplementary Materials
 .. Contributor: OpenAI Codex 2026-12-01 11:27 +0800
 
 .. Contributor: OpenAI Codex 2026-12-03 13:59 +0800
+
+.. Contributor: OpenAI Codex 2026-12-03 14:38 +0800

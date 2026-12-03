@@ -246,7 +246,7 @@
       hover(cfg.data[selected]);mount.append(title,graph,selectSample,read);
       const foot=element("p",cfg.note);
       const source=element("small",text("Source · ","数据来源 · ")+cfg.source+" · ");
-      const link=element("a",text("Benchmark diagnostics","论文基准诊断"));link.href=mount.dataset.diagnostics || "../diagnostics.html";
+      const link=element("a",text("Model checks against PIC","模型与 PIC 对照检验"));link.href=mount.dataset.diagnostics || "../diagnostics.html";
       source.append(link);mount.append(foot,source);
     };
     new MutationObserver(render).observe(document.documentElement,{attributes:true,attributeFilter:["data-ap-lang","lang"]});
@@ -259,3 +259,4 @@
 // Contributor: OpenAI Codex 2026-12-01 20:26 +0800
 
 // Contributor: OpenAI Codex 2026-12-03 13:53 +0800
+// Contributor: OpenAI Codex 2026-12-03 14:37 +0800

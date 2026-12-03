@@ -9,6 +9,8 @@ L01 · EUV-induced hydrogen plasma near a mask
 
    .. rubric:: EUV 脉冲下掩模附近的氢等离子体
 
+   本页是 Yinjian Zhao 和 Zhe Liu 的 EUV 掩模等离子体论文补充材料。计算、公式编号与 PIC 对照对应 `arXiv:2612.01003v1 <https://arxiv.org/abs/2612.01003v1>`__ （2026 年 12 月 1 日）。
+
    .. rubric:: 九讲学习路线
 
    * **初态与出生** · :doc:`从第一课开始 · 掩模、气体与第一批电子 <L01_EUV_mask_plasma_1Dz/lesson-01-initial-scene>` · :doc:`第二课 · 从脉冲能量到粒子源 <L01_EUV_mask_plasma_1Dz/lesson-02-photon-sources>`
@@ -21,9 +23,11 @@ L01 · EUV-induced hydrogen plasma near a mask
 
    **L01 补充材料贡献者** · 赵隐剑（Yinjian Zhao）
 
-   :doc:`公式总览 <L01_EUV_mask_plasma_1Dz/formulas>` · :doc:`推导专题 <L01_EUV_mask_plasma_1Dz/topics>` · :doc:`修订稿对照检验 <L01_EUV_mask_plasma_1Dz/diagnostics>` · :doc:`三维 PIC 算例 <L01_EUV_mask_plasma_1Dz/pic>` · :doc:`Python 脚本与算例 <L01_EUV_mask_plasma_1Dz/scripts>`
+   :doc:`公式总览 <L01_EUV_mask_plasma_1Dz/formulas>` · :doc:`推导专题 <L01_EUV_mask_plasma_1Dz/topics>` · :doc:`模型与 PIC 对照检验 <L01_EUV_mask_plasma_1Dz/diagnostics>` · :doc:`三维 PIC 算例 <L01_EUV_mask_plasma_1Dz/pic>` · :doc:`Python 脚本与算例 <L01_EUV_mask_plasma_1Dz/scripts>`
 
 .. container:: ap-lang ap-lang-en
+
+   Supplement to Yinjian Zhao and Zhe Liu, *An analytical fluid model and a semi-analytical extension for EUV-induced hydrogen plasma near a photoemitting mask*, `arXiv:2612.01003v1 <https://arxiv.org/abs/2612.01003v1>`__ (1 December 2026).
 
    .. rubric:: Nine-lesson course
 
@@ -37,7 +41,7 @@ L01 · EUV-induced hydrogen plasma near a mask
 
    **L01 supplement contributor** · Yinjian Zhao
 
-   :doc:`Formula atlas <L01_EUV_mask_plasma_1Dz/formulas>` · :doc:`Derivation topics <L01_EUV_mask_plasma_1Dz/topics>` · :doc:`Manuscript checks <L01_EUV_mask_plasma_1Dz/diagnostics>` · :doc:`3D PIC reference <L01_EUV_mask_plasma_1Dz/pic>` · :doc:`Python and examples <L01_EUV_mask_plasma_1Dz/scripts>`
+   :doc:`Formula atlas <L01_EUV_mask_plasma_1Dz/formulas>` · :doc:`Derivation topics <L01_EUV_mask_plasma_1Dz/topics>` · :doc:`Model checks against PIC <L01_EUV_mask_plasma_1Dz/diagnostics>` · :doc:`3D PIC reference <L01_EUV_mask_plasma_1Dz/pic>` · :doc:`Python and examples <L01_EUV_mask_plasma_1Dz/scripts>`
 
 .. raw:: html
 
@@ -78,3 +82,6 @@ L01 · EUV-induced hydrogen plasma near a mask
 .. Contributor: OpenAI Codex 2026-12-03 09:00 +0800
 
 .. Contributor: OpenAI Codex 2026-12-03 13:59 +0800
+.. Contributor: OpenAI Codex 2026-12-03 14:37 +0800
+
+.. Contributor: OpenAI Codex 2026-12-03 14:41 +0800

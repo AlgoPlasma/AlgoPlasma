@@ -10,11 +10,11 @@ AB and TS formula atlas · AB 与 TS 公式总览
 
 .. container:: ap-lang ap-lang-en
 
-   Use a physical quantity to find its derivation, or follow a numbered equation from the manuscript. Heights are measured outward from the mask. Number flux is positive toward the gas. Temperatures are thermal voltages in V, with the same numerical value as energy in eV. The model scripts and sampling windows are described in :doc:`Model scripts · 模型脚本 <scripts>`.
+   Use a physical quantity to find its derivation, or look up the equation numbers in Zhao and Liu, `arXiv:2612.01003v1 <https://arxiv.org/abs/2612.01003v1>`__. Heights are measured outward from the mask. Number flux is positive toward the gas. Temperatures are thermal voltages in V, with the same numerical value as energy in eV. The model scripts and sampling windows are described in :doc:`Model scripts · 模型脚本 <scripts>`.
 
 .. container:: ap-lang ap-lang-zh
 
-   可按物理量进入对应推导，也可按论文式号查找。高度从掩模向外量起，数通量向气体为正。热电压单位 V，数值等于以 eV 表示的热能。模型脚本页说明输入、可用的采样时窗与运行方法。
+   可按物理量进入推导，也可按 Zhao 和 Liu 的 `arXiv:2612.01003v1 <https://arxiv.org/abs/2612.01003v1>`__ 式号查找。高度从掩模向外量起，数通量向气体为正。热电压单位 V，数值等于以 eV 表示的热能。模型脚本页说明输入、可用的采样时窗与运行方法。
 
 .. container:: ap-lang ap-lang-en
 
@@ -209,7 +209,7 @@ Paper equations · 论文公式
 
 .. math::
 
-   Q(z)=n_g F_w\big(e^{\kappa z}+R e^{-\kappa z}\big),\qquad 0<z<S .
+   Q(z)=n_g F_w\big(e^{\kappa z}+R e^{-\kappa z}\big),\qquad 0\lt z\lt S .
 
 .. container:: ap-lang ap-lang-zh
 
@@ -1015,7 +1015,7 @@ Paper equations · 论文公式
 .. math::
 
    \omega_s=
-    \left[1-\exp\!\left(-\int_{\tau_r}^\tau\!\frac{G_w^0}{N_{<z}}ds\right)\right]
+    \left[1-\exp\!\left(-\int_{\tau_r}^\tau\!\frac{G_w^0}{N_{\lt z}}ds\right)\right]
     \frac{2\Delta V}{T_b+T_i+2\Delta V}.
 
 .. container:: ap-lang ap-lang-en
@@ -1103,3 +1103,5 @@ Paper equations · 论文公式
 .. Contributor: OpenAI Codex 2026-12-01 11:29 +0800
 
 .. Contributor: OpenAI Codex 2026-12-03 13:59 +0800
+
+.. Contributor: OpenAI Codex 2026-12-03 14:41 +0800

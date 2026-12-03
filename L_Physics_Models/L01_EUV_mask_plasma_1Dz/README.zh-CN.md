@@ -2,7 +2,9 @@
 
 [English](README.md) · [Python 算例](../../examples/L01_euv_mask_plasma/plot_column.py) · [回归基准](../../tests/013_l01_euv/reference/README.md)
 
-本模块配套稿件 *An analytical fluid model and a semi-analytical extension for EUV-induced hydrogen plasma near a photoemitting mask*。AB 计算出生飞行时间及反应积分，TS 追踪鞘场加速的离子，并计算电子能谱和带电余辉。两者均从中性氢气开始，处理单次矩形 EUV 脉冲。材料输入对应 13.5 nm、300 K。
+本模块配套 Yinjian Zhao 与 Zhe Liu 的预印本 *An analytical fluid model and a semi-analytical extension for EUV-induced hydrogen plasma near a photoemitting mask*（2026 年 12 月 1 日）。[arXiv:2612.01003v1](https://arxiv.org/abs/2612.01003v1) · [DOI 10.48550/arXiv.2612.01003](https://doi.org/10.48550/arXiv.2612.01003)
+
+AB 计算出生飞行时间及反应积分，TS 追踪鞘场加速的离子，并计算电子能谱和带电余辉。两者均从中性氢气开始，处理单次矩形 EUV 脉冲。材料输入对应 13.5 nm、300 K。
 
 **L01 补充材料贡献者** · 赵隐剑（Yinjian Zhao）
 
@@ -49,3 +51,5 @@ print(p["phi_bulk_v"][0], p["Ez_interval_v_m"][0])
 <!-- Contributor: OpenAI Codex 2026-12-01 09:16 +0800 -->
 <!-- 2026-12-01 11:26 +0800 | 赵隐剑 / Yinjian Zhao (Codex-assisted) -->
 <!-- Contributor: OpenAI Codex 2026-12-01 11:27 +0800 -->
+
+<!-- Contributor: OpenAI Codex 2026-12-03 14:38 +0800 -->

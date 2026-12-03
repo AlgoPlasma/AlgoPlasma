@@ -9,9 +9,13 @@ Derivation topics
 
    .. rubric:: 公式推导专题
 
+   各专题的结果节点标有 `arXiv:2612.01003v1 <https://arxiv.org/abs/2612.01003v1>`__ 中对应的式号。
+
    从要解释的物理量选一个专题。展开节点看推导，在末端公式旁打开同一物理量的 PIC 对比。
 
 .. container:: ap-lang ap-lang-en
+
+   Each result node links to the equation numbering of `arXiv:2612.01003v1 <https://arxiv.org/abs/2612.01003v1>`__.
 
    Choose the topic containing the quantity of interest. Open its steps, then use the comparison beside the final equation to inspect the same observable in PIC.
 
@@ -88,3 +92,5 @@ Derivation topics
    maps/floating-mask
 
 .. Contributor: OpenAI Codex 2026-12-03 13:59 +0800
+
+.. Contributor: OpenAI Codex 2026-12-03 14:41 +0800
