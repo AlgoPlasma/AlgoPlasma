@@ -1,5 +1,6 @@
 """Illuminated ion characteristics. Manuscript ion-trajectory sources: prepare.py and Lift.cs."""
 
+from functools import lru_cache, partial
 from pathlib import Path
 
 import numpy as np
@@ -55,51 +56,74 @@ CIC_FRACTION = (
 ).clip(0, 1)
 
 
-class Acceleration:
-    """Outward-field table on the pulse time grid and an 8 µm spatial mesh."""
+def _acceleration_profile(light, mesh, t):
+    """Outward acceleration on the spatial mesh, or None outside the emitting branch."""
+    if t == 0:
+        return np.zeros_like(mesh)
+    nb = light.ion_total([0.010], t)[0][0]
+    ballistic = (
+        e * light.emission * light.vt * np.sqrt(np.pi / 8) * t * t / (EPS * light.vs)
+    )
+    barrier = min(ballistic, np.log(light.wall_density / nb))
+    if barrier <= 0:
+        return None
+    nb = light.wall_density * np.exp(-barrier)
+    h = np.linspace(0, barrier**0.25, 801)
+    g = _sheath_function(h)
+    dx = 4 * np.sqrt(EPS * light.vs / (2 * e * nb)) / g
+    # Integrate the quadratic interpolant over both halves of each Simpson panel.
+    segment = np.empty(len(h) - 1)
+    a, b, c = dx[:-2:2], dx[1::2], dx[2::2]
+    segment[::2] = (h[1] / 12) * (5 * a + 8 * b - c)
+    segment[1::2] = (h[1] / 12) * (-a + 8 * b + 5 * c)
+    distance = np.r_[0, np.cumsum(segment)]
+    local_h = np.interp(np.maximum(distance[-1] - mesh, 0.0), distance, h)
+    E = np.sqrt(2 * e * nb * light.vs / EPS) * np.interp(local_h, h, g) * local_h**3
+    return E * (e / proton_mass)
 
-    intervals = 400
+
+class Acceleration:
+    """Fixed pulse time grid, at least 400 intervals and at most 0.25 ns per step."""
 
     def __init__(self, light, stop=None):
         self.width = light.width
-        self.times = np.linspace(0, light.width, self.intervals + 1)
-        if stop is not None and stop < light.width:
-            if stop <= 0:
-                raise ValueError("Acceleration table needs a positive observation time.")
-            # Retain the paper's grid up to stop, including the requested partial final cell.
-            self.times = np.r_[self.times[self.times < stop], stop]
+        self.intervals = max(400, int(np.ceil(self.width / 0.25e-9)))
+        self.times = np.linspace(0, self.width, self.intervals + 1)
         self.z = np.arange(0, SOURCE_END + 4e-6, 8e-6)
-        self.table = np.zeros((len(self.times), len(self.z)))
-        for i, t in enumerate(self.times[1:], 1):
-            nb = light.ion_total([0.010], t)[0][0]
-            ballistic = (
-                e * light.emission * light.vt * np.sqrt(np.pi / 8) * t * t / (EPS * light.vs)
-            )
-            barrier = min(ballistic, np.log(light.wall_density / nb))
-            if barrier <= 0:
-                raise ValueError("the emitting-sheath branch requires a positive barrier")
-            nb = light.wall_density * np.exp(-barrier)
-            h = np.linspace(0, barrier**0.25, 801)
-            g = _sheath_function(h)
-            dx = 4 * np.sqrt(EPS * light.vs / (2 * e * nb)) / g
-            # Integrate the quadratic interpolant over both halves of each Simpson panel.
-            segment = np.empty(len(h) - 1)
-            a, b, c = dx[:-2:2], dx[1::2], dx[2::2]
-            segment[::2] = (h[1] / 12) * (5 * a + 8 * b - c)
-            segment[1::2] = (h[1] / 12) * (-a + 8 * b + 5 * c)
-            distance = np.r_[0, np.cumsum(segment)]
-            local_h = np.interp(np.maximum(distance[-1] - self.z, 0.0), distance, h)
-            E = np.sqrt(2 * e * nb * light.vs / EPS) * np.interp(local_h, h, g) * local_h**3
-            self.table[i] = E * (e / proton_mass)
+        # Only the nodes used by a trajectory need a spatial profile. Bound memory
+        # for long pulses at the size of the paper's original 401-row field table.
+        self._profile = lru_cache(maxsize=401)(partial(_acceleration_profile, light, self.z))
+        end = self.width if stop is None else stop
+        if not 0 < end <= self.width:
+            raise ValueError("Acceleration requires an observation within the pulse.")
+        if self._profile(end) is None:
+            raise ValueError("the emitting-sheath branch requires a positive barrier")
 
     def field(self, z, time):
         f = time * self.intervals / self.width
-        i = min(int(f), len(self.times) - 2)
-        weight = f - i
-        if i == len(self.times) - 2 and self.times[-1] < self.width:
-            weight = (time - self.times[i]) / (self.times[i + 1] - self.times[i])
-        row = self.table[i] + weight * (self.table[i + 1] - self.table[i])
+        i = min(int(f), self.intervals - 1)
+        left = self._profile(self.times[i])
+        right = self._profile(self.times[i + 1])
+        if left is None or right is None:
+            # A bracketing node may lie beyond the positive-sheath interval.
+            # Evaluate the closure at the trajectory time inside that boundary cell.
+            row = self._profile(time)
+            if row is None:
+                raise ValueError("the emitting-sheath branch requires a positive barrier")
+        else:
+            row = left + (f - i) * (right - left)
         return np.interp(z.ravel(), self.z, row, right=0.0).reshape(z.shape)
+
+    def sheath_fraction(self, z):
+        """Fraction of pulse time nodes for which heights lie within the sheath."""
+        counts = np.zeros(z.shape, dtype=int)
+        for time in self.times:
+            field = self._profile(time)
+            if field is None:
+                raise ValueError("the emitting-sheath branch requires a positive barrier")
+            edge = self.z[max(0, np.count_nonzero(field > 0) - 1)]
+            counts += z < edge
+        return counts / len(self.times)
 
     def march_minimum(self, x, v, minimum, start, end, mass):
         n = max(1, int(np.ceil((end - start) / 1.8e-9)))
@@ -251,3 +275,4 @@ def light_wall_flux(light, field):
 # Contributor: Yinjian Zhao (Codex-assisted) 2026-12-01 09:15 +0800
 # Contributor: Yinjian Zhao (Codex-assisted) 2026-12-01 13:56 +0800
 # Contributor: Yinjian Zhao (Codex-assisted) 2026-12-03 16:10 +0800
+# Contributor: Yinjian Zhao (Codex-assisted) 2026-12-03 19:33 +0800

@@ -96,9 +96,11 @@ class Switch:
             rhs,
             (self.reversal, self.ion_time),
             [0.0],
-            rtol=2e-7,
-            atol=1e-14,
-            max_step=self.ion_time / 100,
+            # Resolve the charge-dependent return current through its piecewise-linear
+            # interpolation knots. Near-wall net flux is sensitive to errors in this charge.
+            rtol=1e-10,
+            atol=5e-18,  # wall charge density, C/m²
+            max_step=self.ion_time / 800,
             dense_output=True,
         )
         if not self.solution.success:
@@ -127,3 +129,4 @@ class Switch:
 
 # Contributor: Yinjian Zhao (Codex-assisted), 2026-12-01 00:40 UTC
 # Contributor: Yinjian Zhao (Codex-assisted) 2026-12-03 16:10 +0800
+# Contributor: Yinjian Zhao (Codex-assisted) 2026-12-03 19:34 +0800

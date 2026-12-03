@@ -5,13 +5,18 @@ from scipy.integrate import cumulative_trapezoid, trapezoid
 from scipy.special import erf, erfc, ndtr, roots_hermitenorm
 from ..ab_light import E, EPS, ME, MP, TG, SOURCE_DEPTH, STRIP, BEAM_RADIUS
 from ..ab_dark import MG, quad, legendre
+from ..common import PERIOD_S
 from .switch import negative_shape
 
 
 class Donor:
-    def __init__(self, heat, stop):
+    def __init__(self, heat, stop, afterglow_duration):
         self.heat = heat
-        self.t = np.r_[0, np.geomspace(1e-12, max(stop * 1.001, 2e-12), 1200)]
+        # All calls use the paper's full-period donor mesh. Advance only through
+        # the first node at or beyond stop so edge() and map() can interpolate.
+        grid = np.geomspace(1e-12, max(afterglow_duration * 1.001, 2e-12), 1200)
+        end = grid.searchsorted(stop) + 1
+        self.t = np.r_[0, grid[:end]]
         self.h = heat(self.t)
         t = self.t
         cs = np.sqrt(E * heat.clock.temperature(t) / heat.mass)
@@ -169,7 +174,7 @@ class ReferenceProtons:
         self.groups = [
             EnergyGroup(recoil, ix) for ix in np.array_split(np.argsort(recoil.energy), 24)
         ]
-        self.donor = Donor(heat, stop)
+        self.donor = Donor(heat, stop, PERIOD_S - self.light.width)
 
     def moments(self, z, t, slow_n, slow_j):
         """Return D reference density/flux, zonal temperatures and two CX daughter moments."""
@@ -338,3 +343,4 @@ class ReferenceProtons:
 
 # Contributor: Yinjian Zhao (Codex-assisted) 2026-12-01 08:49 +0800
 # Contributor: Yinjian Zhao (Codex-assisted) 2026-12-03 16:10 +0800
+# Contributor: Yinjian Zhao (Codex-assisted) 2026-12-03 19:45 +0800

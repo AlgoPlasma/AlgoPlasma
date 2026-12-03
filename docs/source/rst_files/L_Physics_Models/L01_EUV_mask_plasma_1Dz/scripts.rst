@@ -53,7 +53,7 @@ Python model guide
       for result in (ts, higher):
           print(z[np.argmax(result.fields["ni"][0])] * 1e3, "mm")
 
-   只请求开光阶段时，TS 把离子加速场计算到所请求的最晚时刻。例如脉宽为 5 μs、只取 1 ns 时，场表止于 1 ns。若请求余辉，TS 先计算关光末态。余辉诊断中的 ``ion_response_delay_s`` 从关光时刻起算。要取离子开始响应时的剖面，可向 ``solve_ts`` 传入绝对时刻 ``p.pulse_width_s + ts.diagnostics["ion_response_delay_s"]``，其中 ``ts`` 为含余辉采样的结果。与该时刻相差不超过 1 fs 的采样按同一冻结离子末态处理。
+   开光阶段的离子加速场使用固定时间网格。一个脉冲至少分成 400 个等长区间，每步至多 0.25 ns；积分沿离子轨迹按需计算相邻节点的场。以 5 μs 脉冲为例，单独请求 1 ns，或同时请求 1 和 10 ns，在 1 ns 都得到相同的离子速度。若请求余辉，TS 先计算关光末态。余辉诊断中的 ``ion_response_delay_s`` 从关光时刻起算。要取离子开始响应时的剖面，可向 ``solve_ts`` 传入绝对时刻 ``p.pulse_width_s + ts.diagnostics["ion_response_delay_s"]``，其中 ``ts`` 为含余辉采样的结果。与该时刻相差不超过 1 fs 的采样按同一冻结离子末态处理。
 
    TS 在反馈期用 ``diagnostics["feedback_status"]`` 标为 ``converged``，同时返回 ``iterations`` 和 ``max_wall_current_relative``。只请求开光数据时，状态为 ``outside_feedback_interval``。无物理解或迭代未收敛时抛出 ``ArithmeticError``。
 
@@ -105,7 +105,7 @@ Python model guide
       for result in (ts, higher):
           print(z[np.argmax(result.fields["ni"][0])] * 1e3, "mm")
 
-   For illuminated-only queries, TS constructs the ion acceleration field up to the last requested time. For example, a 1 ns sample of a 5 μs pulse needs field values only through 1 ns. An afterglow query first computes the state at switch-off. The afterglow diagnostic ``ion_response_delay_s`` measures time from switch-off. To sample the onset of ion response, pass the absolute time ``p.pulse_width_s + ts.diagnostics["ion_response_delay_s"]`` to ``solve_ts``, using a result ``ts`` that includes an afterglow sample. Samples within 1 fs of that time use the same frozen-ion endpoint.
+   During illumination the ion acceleration field uses a fixed time grid with at least 400 equal intervals per pulse and a step of at most 0.25 ns. The trajectory integrator evaluates neighboring grid nodes as needed. For a 5 μs pulse, sampling at 1 ns gives the same ion velocity whether that time is requested alone or together with 10 ns. An afterglow query first computes the state at switch-off. The afterglow diagnostic ``ion_response_delay_s`` measures time from switch-off. To sample the onset of ion response, pass the absolute time ``p.pulse_width_s + ts.diagnostics["ion_response_delay_s"]`` to ``solve_ts``, using a result ``ts`` that includes an afterglow sample. Samples within 1 fs of that time use the same frozen-ion endpoint.
 
    During field feedback the TS diagnostics report ``feedback_status="converged"``, ``iterations``, and ``max_wall_current_relative``. Illuminated-only calls return ``outside_feedback_interval``. A missing physical root or failed iteration raises ``ArithmeticError``.
 
@@ -122,3 +122,4 @@ Python model guide
 .. Contributor: Yinjian Zhao (Codex-assisted) 2026-12-03 16:10 +0800
 .. Contributor: Yinjian Zhao (赵隐剑), Codex-assisted 2026-12-03 16:17 +0800
 .. Contributor: Yinjian Zhao (Codex-assisted) 2026-12-03 16:17 +0800
+.. Contributor: Yinjian Zhao (Codex-assisted) 2026-12-03 19:35 +0800

@@ -247,9 +247,7 @@ class IonResponse:
         )
         self.base_field = (axis, full_E, self.phi)
         # Mark the fraction of the light pulse during which the birth location is in the sheath.
-        counts = (field_table.table > 0).sum(axis=1)
-        borders = field_table.z[np.maximum(0, counts - 1).clip(0, len(field_table.z) - 1)]
-        self.mark = np.mean(SUB[:, None] < borders[None, :], axis=1)
+        self.mark = field_table.sheath_fraction(SUB)
         self.theta = Clock(light).temperature(times)
         clock = Clock(light)
         self.trans = np.array([aperture(clock.values(t)[0]) for t in times])
@@ -370,3 +368,4 @@ class IonResponse:
 # Contributor: Yinjian Zhao (Codex-assisted), 2026-12-01 00:47 UTC
 # Contributor: Yinjian Zhao (Codex-assisted) 2026-12-03 16:10 +0800
 # Contributor: Yinjian Zhao (赵隐剑), Codex-assisted, 2026-12-03 16:18 +0800
+# Contributor: Yinjian Zhao (Codex-assisted) 2026-12-03 19:36 +0800

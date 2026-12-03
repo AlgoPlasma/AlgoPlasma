@@ -15,6 +15,7 @@ UNITS = {
     "Ez": "V m^-1",
 }
 Z_REF_M = 0.009842
+PERIOD_S = 20e-6
 
 
 @dataclass(frozen=True)
@@ -33,7 +34,7 @@ class ModelParams:
                 or value <= 0
             ):
                 raise ValueError(f"{name} must be a positive finite number")
-        if self.pulse_width_s >= 20e-6:
+        if self.pulse_width_s >= PERIOD_S:
             raise ValueError("The first pulse must end before the 20 microsecond period.")
 
 
@@ -53,7 +54,7 @@ def prepare(params, z_m, t_s):
         params = ModelParams(**params)
     if not isinstance(params, ModelParams):
         raise TypeError("params must be ModelParams, a mapping of SI inputs, or None")
-    return params, _axis(z_m, "z_m", 0.020), _axis(t_s, "t_s", 20e-6)
+    return params, _axis(z_m, "z_m", 0.020), _axis(t_s, "t_s", PERIOD_S)
 
 
 @dataclass
@@ -81,3 +82,4 @@ class ModelResult:
 
 # Contributor: Yinjian Zhao (Codex-assisted) 2026-12-01 08:35 +0800
 # Contributor: Yinjian Zhao (Codex-assisted) 2026-12-03 16:10 +0800
+# Contributor: Yinjian Zhao (Codex-assisted) 2026-12-03 19:45 +0800

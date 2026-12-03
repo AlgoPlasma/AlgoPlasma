@@ -50,6 +50,8 @@ For each model value the limit is `absolute tolerance + relative tolerance × |a
 
 Flux uses the two relative error contributions from density and drift in `Γ = nu`. Its absolute tolerance scales with the local species density because the drift can pass through zero when opposing streams nearly cancel.
 
+For the 50 ns pulse, the 70 ns sample lies in the frozen-ion afterglow. The near-wall net electron flux combines the sheath-loss contribution with a residual current from illumination. The sheath barrier follows from the integrated wall charge. TS resolves this charge with relative tolerance 10⁻¹⁰, absolute tolerance 5×10⁻¹⁸ C/m² and a maximum step of one 800th of the ion response time. At this sample, a finer charge integration gives a dimensionless barrier of 4.040617334, which the regression checks to within 2×10⁻⁷.
+
 ### Optional isothermal afterglow pressure diagnostic
 
 In a quasineutral, isothermal bulk with negligible electron inertia and friction, the AB density gives a relative potential through `Te * log(ne/ne_ref)`. The example accepts a height only when both `z/lambda_D` and `omega_pe*(t-t_L)` reach 10 there and at the reference. The paper gives asymptotic conditions; the numerical threshold is selected by the caller. The output arrays contain potential in V at the requested heights and mean field in V/m between adjacent accepted heights.
@@ -72,3 +74,4 @@ At 300 ns in the benchmark, the metal sample is undefined and the other three he
 <!-- Contributor: Yinjian Zhao (Codex-assisted) 2026-12-03 14:38 +0800 -->
 <!-- Contributor: Yinjian Zhao (Codex-assisted) 2026-12-03 16:10 +0800 -->
 <!-- Contributor: Yinjian Zhao (赵隐剑), Codex-assisted 2026-12-03 16:17 +0800 -->
+<!-- Contributor: Yinjian Zhao (Codex-assisted) 2026-12-03 19:41 +0800 -->
