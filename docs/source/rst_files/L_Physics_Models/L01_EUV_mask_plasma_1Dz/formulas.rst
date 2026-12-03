@@ -1,8 +1,11 @@
+.. rst-class:: l01-lesson
+
 AB and TS formula atlas · AB 与 TS 公式总览
 ============================================================================
 
 .. raw:: html
 
+   <link rel="stylesheet" href="../../../_static/L_Physics_Models/L01_EUV_mask_plasma_1Dz/lessons/lesson.css?v=223edd3ca2">
    <div class="ap-language-switch" role="group" aria-label="Language"><button type="button" class="ap-lang-button" data-ap-set-lang="zh">中文</button><button type="button" class="ap-lang-button" data-ap-set-lang="en">English</button></div>
 
 .. container:: ap-lang ap-lang-en
@@ -28,7 +31,7 @@ Look up a predicted quantity · 按物理量查阅
 
 **Electron density · 电子密度**
 
-:doc:`Free-flight electron density · 开光初段电子密度 <maps/early-electrons>` · :doc:`Electron density as the sheath forms · 开光过渡电子密度 <maps/transition-electrons>` · :doc:`Electron density in the mature inverse sheath · 准稳反鞘电子密度 <maps/inverse-electrons>` · :doc:`Electron density after switch-off · 关光余辉电子密度 <maps/off-ne>`
+`Free-flight electron density · 开光初段电子密度 <maps/illuminated-electrons.html?quantity=early-electrons#result-early-electrons>`__ · `Electron density as the sheath forms · 开光过渡电子密度 <maps/illuminated-electrons.html?quantity=transition-electrons#result-transition-electrons>`__ · `Electron density in the mature inverse sheath · 准稳反鞘电子密度 <maps/illuminated-electrons.html?quantity=inverse-electrons#result-inverse-electrons>`__ · `Electron density after switch-off · 关光余辉电子密度 <maps/afterglow-electrons.html?quantity=off-ne#result-off-ne>`__
 
 .. _l01-field-phi:
 
@@ -36,19 +39,19 @@ Look up a predicted quantity · 按物理量查阅
 
 **Relative potential and normal electric field · 相对电势与法向电场**
 
-:doc:`Illuminated potential and normal field · 开光阶段电势与法向电场 <maps/on-field>` · :doc:`Afterglow potential and normal field · 关光余辉电势与法向电场 <maps/off-field>`
+`Illuminated potential and normal field · 开光阶段电势与法向电场 <maps/illuminated-electrons.html?quantity=on-field#result-on-field>`__ · `Afterglow potential and normal field · 关光余辉电势与法向电场 <maps/afterglow-electrons.html?quantity=off-field#result-off-field>`__
 
 .. _l01-field-ni:
 
 **Total positive-ion density · 总正离子密度**
 
-:doc:`Total positive-ion density during illumination · 开光阶段总正离子密度 <maps/on-i-density>` · :doc:`Total positive-ion density after switch-off · 关光余辉总正离子密度 <maps/off-i-density>`
+`Total positive-ion density during illumination · 开光阶段总正离子密度 <maps/illuminated-ion-transport.html?quantity=on-i-density#result-on-i-density>`__ · `Total positive-ion density after switch-off · 关光余辉总正离子密度 <maps/afterglow-ion-transport.html?quantity=off-i-density#result-off-i-density>`__
 
 .. _l01-field-nhp:
 
 **Proton density · 质子密度**
 
-:doc:`Proton production and density during illumination · 开光阶段质子密度 <maps/on-p-density>` · :doc:`Proton density after switch-off · 关光余辉质子密度 <maps/off-p-density>`
+`Proton production and density during illumination · 开光阶段质子密度 <maps/illuminated-ion-transport.html?quantity=on-p-density#result-on-p-density>`__ · `Proton density after switch-off · 关光余辉质子密度 <maps/afterglow-ion-transport.html?quantity=off-p-density#result-off-p-density>`__
 
 .. _l01-field-nh2:
 
@@ -56,7 +59,7 @@ Look up a predicted quantity · 按物理量查阅
 
 **Molecular-ion densities · 分子离子密度**
 
-:doc:`Molecular-ion densities during illumination · 开光阶段分子离子密度 <maps/on-m-density>` · :doc:`Molecular-ion densities after switch-off · 关光余辉分子离子密度 <maps/off-m-density>`
+`Molecular-ion densities during illumination · 开光阶段分子离子密度 <maps/illuminated-ion-transport.html?quantity=on-m-density#result-on-m-density>`__ · `Molecular-ion densities after switch-off · 关光余辉分子离子密度 <maps/afterglow-ion-transport.html?quantity=off-m-density#result-off-m-density>`__
 
 .. _l01-field-ue:
 
@@ -64,7 +67,7 @@ Look up a predicted quantity · 按物理量查阅
 
 **Electron velocity and number flux · 电子速度与数通量**
 
-:doc:`Illuminated electron velocity and net flux · 开光阶段电子法向速度 <maps/on-e-velocity>` · :doc:`Afterglow electron velocity and net flux · 关光余辉电子法向速度 <maps/off-e-velocity>`
+`Illuminated electron velocity and net flux · 开光阶段电子法向速度 <maps/electron-moments.html?quantity=on-e-velocity#result-on-e-velocity>`__ · `Afterglow electron velocity and net flux · 关光余辉电子法向速度 <maps/afterglow-electrons.html?quantity=off-e-velocity#result-off-e-velocity>`__
 
 .. _l01-field-uhp:
 
@@ -72,7 +75,7 @@ Look up a predicted quantity · 按物理量查阅
 
 **Proton velocity and number flux · 质子速度与数通量**
 
-:doc:`Illuminated proton velocity and flux · 开光阶段质子法向速度 <maps/on-p-velocity>` · :doc:`Afterglow proton velocity and flux · 关光余辉质子法向速度 <maps/off-p-velocity>`
+`Illuminated proton velocity and flux · 开光阶段质子法向速度 <maps/illuminated-ion-transport.html?quantity=on-p-velocity#result-on-p-velocity>`__ · `Afterglow proton velocity and flux · 关光余辉质子法向速度 <maps/afterglow-ion-transport.html?quantity=off-p-velocity#result-off-p-velocity>`__
 
 .. _l01-field-uh2:
 
@@ -84,19 +87,19 @@ Look up a predicted quantity · 按物理量查阅
 
 **Molecular-ion velocities and fluxes · 分子离子速度与数通量**
 
-:doc:`Illuminated molecular-ion velocities and fluxes · 开光阶段分子离子法向速度 <maps/on-m-velocity>` · :doc:`Afterglow molecular-ion velocities and fluxes · 关光余辉分子离子法向速度 <maps/off-m-velocity>`
+`Illuminated molecular-ion velocities and fluxes · 开光阶段分子离子法向速度 <maps/illuminated-ion-transport.html?quantity=on-m-velocity#result-on-m-velocity>`__ · `Afterglow molecular-ion velocities and fluxes · 关光余辉分子离子法向速度 <maps/afterglow-ion-transport.html?quantity=off-m-velocity#result-off-m-velocity>`__
 
 .. _l01-field-te:
 
 **Electron scalar temperature · 电子标量温度**
 
-:doc:`Illuminated electron scalar temperature · 开光阶段电子标量温度 <maps/on-e-temperature>` · :doc:`Afterglow electron scalar temperature · 关光余辉电子标量温度 <maps/off-e-temperature>`
+`Illuminated electron scalar temperature · 开光阶段电子标量温度 <maps/electron-moments.html?quantity=on-e-temperature#result-on-e-temperature>`__ · `Afterglow electron scalar temperature · 关光余辉电子标量温度 <maps/afterglow-electrons.html?quantity=off-e-temperature#result-off-e-temperature>`__
 
 .. _l01-field-thp:
 
 **Proton thermal diagnostic · 质子热诊断**
 
-:doc:`Illuminated proton scalar temperature · 开光阶段质子标量温度 <maps/on-p-temperature>` · :doc:`Afterglow proton scalar temperature · 关光余辉质子标量温度 <maps/off-p-temperature>`
+`Illuminated proton scalar temperature · 开光阶段质子标量温度 <maps/illuminated-ion-transport.html?quantity=on-p-temperature#result-on-p-temperature>`__ · `Afterglow proton scalar temperature · 关光余辉质子标量温度 <maps/afterglow-ion-transport.html?quantity=off-p-temperature#result-off-p-temperature>`__
 
 .. _l01-field-th2:
 
@@ -104,11 +107,80 @@ Look up a predicted quantity · 按物理量查阅
 
 **Molecular-ion temperature and its closure limit · 分子离子温度及其闭合限制**
 
-:doc:`Molecular-ion temperature during illumination · 开光阶段分子离子标量温度 <maps/on-m-temperature>` · :doc:`Molecular-ion temperature after switch-off · 关光余辉分子离子标量温度 <maps/off-m-temperature>`
+`Molecular-ion temperature during illumination · 开光阶段分子离子标量温度 <formulas.html?quantity=on-m-temperature#result-on-m-temperature>`__ · `Molecular-ion temperature after switch-off · 关光余辉分子离子标量温度 <formulas.html?quantity=off-m-temperature#result-off-m-temperature>`__
 
 **Wall and composition diagnostics · 表面与组分诊断**
 
-:doc:`Fraction of positive ions present as H₃⁺ · 首脉冲H₃⁺占比 <maps/triatomic-fraction>` · :doc:`One-way particle fluxes onto the mask · 首脉冲入壁粒子通量 <maps/wall-flux>` · :doc:`Mask voltage and charging current · 首脉冲掩膜电位与电流 <maps/mask-voltage>`
+`Fraction of positive ions present as H₃⁺ · 首脉冲H₃⁺占比 <formulas.html?quantity=triatomic-fraction#result-triatomic-fraction>`__ · `One-way particle fluxes onto the mask · 首脉冲入壁粒子通量 <maps/wall-incidence.html?quantity=wall-flux#result-wall-flux>`__ · `Mask voltage and charging current · 首脉冲掩膜电位与电流 <maps/floating-mask.html?quantity=mask-voltage#result-mask-voltage>`__
+
+.. container:: ap-lang ap-lang-zh
+
+   :doc:`按物理问题浏览七个推导专题 <topics>`
+
+.. container:: ap-lang ap-lang-en
+
+   :doc:`Browse the seven derivation topics <topics>`
+
+Diagnostics and closure limits · 派生量与闭合范围
+------------------------------------------------------------------------------
+
+.. _result-triatomic-fraction:
+
+**H₃⁺ fraction · 三氢离子占比**
+
+.. math::
+
+   f_3(z,t)=\frac{n_3(z,t)}{n_p(z,t)+n_2(z,t)+n_3(z,t)},\qquad n_i(z,t)>0.
+
+.. container:: ap-lang ap-lang-zh
+
+   AB、TS 均用同一时刻、同一格心的三种单价离子密度相除。分母为零时占比无定义。`查看组分占比对比 <?quantity=triatomic-fraction#comparison>`__。
+
+.. container:: ap-lang ap-lang-en
+
+   Use the three singly charged species densities from the same cell and time for each model. The fraction is undefined at zero total ion density. `Compare the composition diagnostic <?quantity=triatomic-fraction#comparison>`__.
+
+.. _result-on-m-temperature:
+
+.. _result-off-m-temperature:
+
+**Molecular-ion scalar temperature · 分子离子标量温度**
+
+.. math::
+
+   T_j=\frac{m_j}{3e}\sum_{a=x,y,z}\mathrm{Var}_j(v_a),\qquad j=\mathrm H_2^+,\,\mathrm H_3^+ .
+
+.. container:: ap-lang ap-lang-zh
+
+   这是热电压定义（V）。开光轨迹给出法向速度方差；余辉分子补给闭合推进密度和法向通量。两者都缺少横向方差，AB 与 TS 的标量温度输出留空。PIC 可直接取三维中心矩。查看 `开光期 <?quantity=on-m-temperature#comparison>`__ 或 `余辉期 <?quantity=off-m-temperature#comparison>`__ 的诊断。
+
+.. container:: ap-lang ap-lang-en
+
+   This thermal voltage is in volts. Illuminated trajectories supply the normal variance, while the afterglow molecular closure advances density and normal flux. Transverse variances are missing, so both scalar model outputs are undefined. PIC can sample the three-dimensional central moment. Inspect `illumination <?quantity=on-m-temperature#comparison>`__ or `afterglow <?quantity=off-m-temperature#comparison>`__ samples.
+
+.. raw:: html
+
+   <section id="comparison" class="l01-topic-comparison" data-default="triatomic-fraction">
+   <label><span lang="zh-CN">对比量</span><span lang="en">Compare</span> <select></select></label>
+   <template data-quantity="triatomic-fraction" data-en="Fraction of positive ions present as H₃⁺" data-zh="首脉冲H₃⁺占比">
+   <link rel="stylesheet" href="../../../_static/L_Physics_Models/L01_EUV_mask_plasma_1Dz/explorer.css">
+   <div class="l01-special-plot" data-diagnostics="diagnostics.html" data-topic="triatomic-fraction" data-base="../../../_static/L_Physics_Models/L01_EUV_mask_plasma_1Dz/"></div>
+   <script defer src="../../../_static/L_Physics_Models/L01_EUV_mask_plasma_1Dz/derivations/special-plots.js"></script>
+   </template>
+   <template data-quantity="on-m-temperature" data-en="Molecular-ion temperature during illumination" data-zh="开光阶段分子离子标量温度">
+   <link rel="stylesheet" href="../../../_static/L_Physics_Models/L01_EUV_mask_plasma_1Dz/explorer.css">
+   <script defer src="../../../_static/L_Physics_Models/L01_EUV_mask_plasma_1Dz/derivations/topic-pic.js"></script>
+   <div id="l01-explorer" data-fields="TH2,TH3" data-stage="on" data-window="full" data-time-ns="100" data-atlas="formulas.html" data-diagnostics="diagnostics.html"></div>
+   <script defer src="../../../_static/L_Physics_Models/L01_EUV_mask_plasma_1Dz/explorer.js"></script>
+   </template>
+   <template data-quantity="off-m-temperature" data-en="Molecular-ion temperature after switch-off" data-zh="关光余辉分子离子标量温度">
+   <link rel="stylesheet" href="../../../_static/L_Physics_Models/L01_EUV_mask_plasma_1Dz/explorer.css">
+   <script defer src="../../../_static/L_Physics_Models/L01_EUV_mask_plasma_1Dz/derivations/topic-pic.js"></script>
+   <div id="l01-explorer" data-fields="TH2,TH3" data-stage="off" data-window="full" data-time-ns="300" data-atlas="formulas.html" data-diagnostics="diagnostics.html"></div>
+   <script defer src="../../../_static/L_Physics_Models/L01_EUV_mask_plasma_1Dz/explorer.js"></script>
+   </template>
+   </section>
+   <script defer src="../../../_static/L_Physics_Models/L01_EUV_mask_plasma_1Dz/derivations/topic-results.js"></script>
 
 Paper equations · 论文公式
 --------------------------------------------
@@ -141,11 +213,11 @@ Paper equations · 论文公式
 
 .. container:: ap-lang ap-lang-zh
 
-   推导　:doc:`开光阶段质子密度 <maps/on-p-density>` · :doc:`开光阶段分子离子密度 <maps/on-m-density>`
+   推导　:doc:`开光期的离子输运 <maps/illuminated-ion-transport>`
 
 .. container:: ap-lang ap-lang-en
 
-   Derivation　:doc:`Proton production and density during illumination <maps/on-p-density>` · :doc:`Molecular-ion densities during illumination <maps/on-m-density>`
+   Derivation　:doc:`Ion transport during illumination <maps/illuminated-ion-transport>`
 
 .. _l01-eq-birthkernel:
 
@@ -171,11 +243,11 @@ Paper equations · 论文公式
 
 .. container:: ap-lang ap-lang-zh
 
-   推导　:doc:`开光阶段质子密度 <maps/on-p-density>` · :doc:`开光阶段分子离子密度 <maps/on-m-density>` · :doc:`开光阶段质子法向速度 <maps/on-p-velocity>` · :doc:`开光阶段分子离子法向速度 <maps/on-m-velocity>` · :doc:`开光阶段质子标量温度 <maps/on-p-temperature>`
+   推导　:doc:`开光期的离子输运 <maps/illuminated-ion-transport>`
 
 .. container:: ap-lang ap-lang-en
 
-   Derivation　:doc:`Proton production and density during illumination <maps/on-p-density>` · :doc:`Molecular-ion densities during illumination <maps/on-m-density>` · :doc:`Illuminated proton velocity and flux <maps/on-p-velocity>` · :doc:`Illuminated molecular-ion velocities and fluxes <maps/on-m-velocity>` · :doc:`Illuminated proton scalar temperature <maps/on-p-temperature>`
+   Derivation　:doc:`Ion transport during illumination <maps/illuminated-ion-transport>`
 
 .. _l01-eq-onions:
 
@@ -201,11 +273,11 @@ Paper equations · 论文公式
 
 .. container:: ap-lang ap-lang-zh
 
-   推导　:doc:`开光阶段质子密度 <maps/on-p-density>` · :doc:`开光阶段分子离子密度 <maps/on-m-density>` · :doc:`开光阶段总正离子密度 <maps/on-i-density>` · :doc:`开光阶段质子法向速度 <maps/on-p-velocity>` · :doc:`开光阶段分子离子法向速度 <maps/on-m-velocity>` · :doc:`首脉冲H₃⁺占比 <maps/triatomic-fraction>`
+   推导　:doc:`开光期的离子输运 <maps/illuminated-ion-transport>` · `首脉冲H₃⁺占比 <formulas.html?quantity=triatomic-fraction#result-triatomic-fraction>`__
 
 .. container:: ap-lang ap-lang-en
 
-   Derivation　:doc:`Proton production and density during illumination <maps/on-p-density>` · :doc:`Molecular-ion densities during illumination <maps/on-m-density>` · :doc:`Total positive-ion density during illumination <maps/on-i-density>` · :doc:`Illuminated proton velocity and flux <maps/on-p-velocity>` · :doc:`Illuminated molecular-ion velocities and fluxes <maps/on-m-velocity>` · :doc:`Fraction of positive ions present as H₃⁺ <maps/triatomic-fraction>`
+   Derivation　:doc:`Ion transport during illumination <maps/illuminated-ion-transport>` · `Fraction of positive ions present as H₃⁺ <formulas.html?quantity=triatomic-fraction#result-triatomic-fraction>`__
 
 .. _l01-eq-raymom:
 
@@ -228,11 +300,11 @@ Paper equations · 论文公式
 
 .. container:: ap-lang ap-lang-zh
 
-   推导　:doc:`开光阶段质子密度 <maps/on-p-density>` · :doc:`开光阶段分子离子密度 <maps/on-m-density>` · :doc:`开光阶段总正离子密度 <maps/on-i-density>` · :doc:`开光阶段质子法向速度 <maps/on-p-velocity>` · :doc:`开光阶段分子离子法向速度 <maps/on-m-velocity>` · :doc:`开光阶段分子离子标量温度 <maps/on-m-temperature>` · :doc:`首脉冲H₃⁺占比 <maps/triatomic-fraction>` · :doc:`首脉冲入壁粒子通量 <maps/wall-flux>`
+   推导　:doc:`开光期的离子输运 <maps/illuminated-ion-transport>` · `开光阶段分子离子标量温度 <formulas.html?quantity=on-m-temperature#result-on-m-temperature>`__ · `首脉冲H₃⁺占比 <formulas.html?quantity=triatomic-fraction#result-triatomic-fraction>`__ · `首脉冲入壁粒子通量 <maps/wall-incidence.html?quantity=wall-flux#result-wall-flux>`__
 
 .. container:: ap-lang ap-lang-en
 
-   Derivation　:doc:`Proton production and density during illumination <maps/on-p-density>` · :doc:`Molecular-ion densities during illumination <maps/on-m-density>` · :doc:`Total positive-ion density during illumination <maps/on-i-density>` · :doc:`Illuminated proton velocity and flux <maps/on-p-velocity>` · :doc:`Illuminated molecular-ion velocities and fluxes <maps/on-m-velocity>` · :doc:`Molecular-ion temperature during illumination <maps/on-m-temperature>` · :doc:`Fraction of positive ions present as H₃⁺ <maps/triatomic-fraction>` · :doc:`One-way particle fluxes onto the mask <maps/wall-flux>`
+   Derivation　:doc:`Ion transport during illumination <maps/illuminated-ion-transport>` · `Molecular-ion temperature during illumination <formulas.html?quantity=on-m-temperature#result-on-m-temperature>`__ · `Fraction of positive ions present as H₃⁺ <formulas.html?quantity=triatomic-fraction#result-triatomic-fraction>`__ · `One-way particle fluxes onto the mask <maps/wall-incidence.html?quantity=wall-flux#result-wall-flux>`__
 
 .. _l01-eq-early:
 
@@ -259,11 +331,11 @@ Paper equations · 论文公式
 
 .. container:: ap-lang ap-lang-zh
 
-   推导　:doc:`开光初段电子密度 <maps/early-electrons>` · :doc:`开光过渡电子密度 <maps/transition-electrons>` · :doc:`开光阶段电势与法向电场 <maps/on-field>` · :doc:`开光阶段电子法向速度 <maps/on-e-velocity>`
+   推导　:doc:`电子从自由飞行到反鞘 <maps/illuminated-electrons>` · `开光阶段电子法向速度 <maps/electron-moments.html?quantity=on-e-velocity#result-on-e-velocity>`__
 
 .. container:: ap-lang ap-lang-en
 
-   Derivation　:doc:`Free-flight electron density <maps/early-electrons>` · :doc:`Electron density as the sheath forms <maps/transition-electrons>` · :doc:`Illuminated potential and normal field <maps/on-field>` · :doc:`Illuminated electron velocity and net flux <maps/on-e-velocity>`
+   Derivation　:doc:`Electron flight and inverse-sheath formation <maps/illuminated-electrons>` · `Illuminated electron velocity and net flux <maps/electron-moments.html?quantity=on-e-velocity#result-on-e-velocity>`__
 
 .. _l01-eq-inv:
 
@@ -291,11 +363,11 @@ Paper equations · 论文公式
 
 .. container:: ap-lang ap-lang-zh
 
-   推导　:doc:`开光过渡电子密度 <maps/transition-electrons>` · :doc:`准稳反鞘电子密度 <maps/inverse-electrons>` · :doc:`开光阶段电势与法向电场 <maps/on-field>`
+   推导　:doc:`电子从自由飞行到反鞘 <maps/illuminated-electrons>`
 
 .. container:: ap-lang ap-lang-en
 
-   Derivation　:doc:`Electron density as the sheath forms <maps/transition-electrons>` · :doc:`Electron density in the mature inverse sheath <maps/inverse-electrons>` · :doc:`Illuminated potential and normal field <maps/on-field>`
+   Derivation　:doc:`Electron flight and inverse-sheath formation <maps/illuminated-electrons>`
 
 .. _l01-eq-ondensity:
 
@@ -318,11 +390,11 @@ Paper equations · 论文公式
 
 .. container:: ap-lang ap-lang-zh
 
-   推导　:doc:`开光过渡电子密度 <maps/transition-electrons>` · :doc:`准稳反鞘电子密度 <maps/inverse-electrons>` · :doc:`开光阶段电子法向速度 <maps/on-e-velocity>`
+   推导　:doc:`电子从自由飞行到反鞘 <maps/illuminated-electrons>` · `开光阶段电子法向速度 <maps/electron-moments.html?quantity=on-e-velocity#result-on-e-velocity>`__
 
 .. container:: ap-lang ap-lang-en
 
-   Derivation　:doc:`Electron density as the sheath forms <maps/transition-electrons>` · :doc:`Electron density in the mature inverse sheath <maps/inverse-electrons>` · :doc:`Illuminated electron velocity and net flux <maps/on-e-velocity>`
+   Derivation　:doc:`Electron flight and inverse-sheath formation <maps/illuminated-electrons>` · `Illuminated electron velocity and net flux <maps/electron-moments.html?quantity=on-e-velocity#result-on-e-velocity>`__
 
 .. _l01-eq-force:
 
@@ -359,11 +431,11 @@ Paper equations · 论文公式
 
 .. container:: ap-lang ap-lang-zh
 
-   推导　:doc:`开光阶段电势与法向电场 <maps/on-field>` · :doc:`首脉冲掩膜电位与电流 <maps/mask-voltage>`
+   推导　`开光阶段电势与法向电场 <maps/illuminated-electrons.html?quantity=on-field#result-on-field>`__ · `首脉冲掩膜电位与电流 <maps/floating-mask.html?quantity=mask-voltage#result-mask-voltage>`__
 
 .. container:: ap-lang ap-lang-en
 
-   Derivation　:doc:`Illuminated potential and normal field <maps/on-field>` · :doc:`Mask voltage and charging current <maps/mask-voltage>`
+   Derivation　`Illuminated potential and normal field <maps/illuminated-electrons.html?quantity=on-field#result-on-field>`__ · `Mask voltage and charging current <maps/floating-mask.html?quantity=mask-voltage#result-mask-voltage>`__
 
 .. _l01-eq-temp:
 
@@ -389,11 +461,11 @@ Paper equations · 论文公式
 
 .. container:: ap-lang ap-lang-zh
 
-   推导　:doc:`开光阶段电子标量温度 <maps/on-e-temperature>`
+   推导　`开光阶段电子标量温度 <maps/electron-moments.html?quantity=on-e-temperature#result-on-e-temperature>`__
 
 .. container:: ap-lang ap-lang-en
 
-   Derivation　:doc:`Illuminated electron scalar temperature <maps/on-e-temperature>`
+   Derivation　`Illuminated electron scalar temperature <maps/electron-moments.html?quantity=on-e-temperature#result-on-e-temperature>`__
 
 .. _l01-eq-heatclock:
 
@@ -419,11 +491,11 @@ Paper equations · 论文公式
 
 .. container:: ap-lang ap-lang-zh
 
-   推导　:doc:`关光余辉质子密度 <maps/off-p-density>` · :doc:`关光余辉电子标量温度 <maps/off-e-temperature>`
+   推导　`关光余辉质子密度 <maps/afterglow-ion-transport.html?quantity=off-p-density#result-off-p-density>`__ · `关光余辉电子标量温度 <maps/afterglow-electrons.html?quantity=off-e-temperature#result-off-e-temperature>`__
 
 .. container:: ap-lang ap-lang-en
 
-   Derivation　:doc:`Proton density after switch-off <maps/off-p-density>` · :doc:`Afterglow electron scalar temperature <maps/off-e-temperature>`
+   Derivation　`Proton density after switch-off <maps/afterglow-ion-transport.html?quantity=off-p-density#result-off-p-density>`__ · `Afterglow electron scalar temperature <maps/afterglow-electrons.html?quantity=off-e-temperature#result-off-e-temperature>`__
 
 .. _l01-eq-aball:
 
@@ -450,11 +522,11 @@ Paper equations · 论文公式
 
 .. container:: ap-lang ap-lang-zh
 
-   推导　:doc:`关光余辉质子密度 <maps/off-p-density>` · :doc:`关光余辉分子离子密度 <maps/off-m-density>` · :doc:`关光余辉总正离子密度 <maps/off-i-density>` · :doc:`关光余辉质子法向速度 <maps/off-p-velocity>` · :doc:`关光余辉分子离子法向速度 <maps/off-m-velocity>` · :doc:`首脉冲H₃⁺占比 <maps/triatomic-fraction>`
+   推导　:doc:`余辉离子的扩散、转化与入壁前输运 <maps/afterglow-ion-transport>` · `首脉冲H₃⁺占比 <formulas.html?quantity=triatomic-fraction#result-triatomic-fraction>`__
 
 .. container:: ap-lang ap-lang-en
 
-   Derivation　:doc:`Proton density after switch-off <maps/off-p-density>` · :doc:`Molecular-ion densities after switch-off <maps/off-m-density>` · :doc:`Total positive-ion density after switch-off <maps/off-i-density>` · :doc:`Afterglow proton velocity and flux <maps/off-p-velocity>` · :doc:`Afterglow molecular-ion velocities and fluxes <maps/off-m-velocity>` · :doc:`Fraction of positive ions present as H₃⁺ <maps/triatomic-fraction>`
+   Derivation　:doc:`Ion spreading and conversion in the afterglow <maps/afterglow-ion-transport>` · `Fraction of positive ions present as H₃⁺ <formulas.html?quantity=triatomic-fraction#result-triatomic-fraction>`__
 
 .. _l01-eq-abdarkne:
 
@@ -487,11 +559,11 @@ Paper equations · 论文公式
 
 .. container:: ap-lang ap-lang-zh
 
-   推导　:doc:`关光余辉电子密度 <maps/off-ne>` · :doc:`关光余辉电势与法向电场 <maps/off-field>` · :doc:`关光余辉电子法向速度 <maps/off-e-velocity>`
+   推导　:doc:`余辉电子与负鞘的电场反馈 <maps/afterglow-electrons>`
 
 .. container:: ap-lang ap-lang-en
 
-   Derivation　:doc:`Electron density after switch-off <maps/off-ne>` · :doc:`Afterglow potential and normal field <maps/off-field>` · :doc:`Afterglow electron velocity and net flux <maps/off-e-velocity>`
+   Derivation　:doc:`Afterglow electrons and negative-sheath feedback <maps/afterglow-electrons>`
 
 .. _l01-eq-spectrum:
 
@@ -519,11 +591,11 @@ Paper equations · 论文公式
 
 .. container:: ap-lang ap-lang-zh
 
-   推导　:doc:`关光余辉电子密度 <maps/off-ne>` · :doc:`关光余辉电势与法向电场 <maps/off-field>` · :doc:`关光余辉电子标量温度 <maps/off-e-temperature>`
+   推导　:doc:`余辉电子与负鞘的电场反馈 <maps/afterglow-electrons>`
 
 .. container:: ap-lang ap-lang-en
 
-   Derivation　:doc:`Electron density after switch-off <maps/off-ne>` · :doc:`Afterglow potential and normal field <maps/off-field>` · :doc:`Afterglow electron scalar temperature <maps/off-e-temperature>`
+   Derivation　:doc:`Afterglow electrons and negative-sheath feedback <maps/afterglow-electrons>`
 
 .. _l01-eq-feedback:
 
@@ -551,11 +623,11 @@ Paper equations · 论文公式
 
 .. container:: ap-lang ap-lang-zh
 
-   推导　:doc:`关光余辉电子密度 <maps/off-ne>` · :doc:`关光余辉电势与法向电场 <maps/off-field>` · :doc:`关光余辉电子法向速度 <maps/off-e-velocity>` · :doc:`首脉冲入壁粒子通量 <maps/wall-flux>` · :doc:`首脉冲掩膜电位与电流 <maps/mask-voltage>`
+   推导　:doc:`余辉电子与负鞘的电场反馈 <maps/afterglow-electrons>` · `首脉冲入壁粒子通量 <maps/wall-incidence.html?quantity=wall-flux#result-wall-flux>`__ · `首脉冲掩膜电位与电流 <maps/floating-mask.html?quantity=mask-voltage#result-mask-voltage>`__
 
 .. container:: ap-lang ap-lang-en
 
-   Derivation　:doc:`Electron density after switch-off <maps/off-ne>` · :doc:`Afterglow potential and normal field <maps/off-field>` · :doc:`Afterglow electron velocity and net flux <maps/off-e-velocity>` · :doc:`One-way particle fluxes onto the mask <maps/wall-flux>` · :doc:`Mask voltage and charging current <maps/mask-voltage>`
+   Derivation　:doc:`Afterglow electrons and negative-sheath feedback <maps/afterglow-electrons>` · `One-way particle fluxes onto the mask <maps/wall-incidence.html?quantity=wall-flux#result-wall-flux>`__ · `Mask voltage and charging current <maps/floating-mask.html?quantity=mask-voltage#result-mask-voltage>`__
 
 .. _l01-eq-ionmix:
 
@@ -578,11 +650,11 @@ Paper equations · 论文公式
 
 .. container:: ap-lang ap-lang-zh
 
-   推导　:doc:`关光余辉质子密度 <maps/off-p-density>` · :doc:`关光余辉分子离子密度 <maps/off-m-density>` · :doc:`关光余辉总正离子密度 <maps/off-i-density>` · :doc:`关光余辉质子法向速度 <maps/off-p-velocity>` · :doc:`关光余辉分子离子法向速度 <maps/off-m-velocity>` · :doc:`关光余辉分子离子标量温度 <maps/off-m-temperature>` · :doc:`首脉冲H₃⁺占比 <maps/triatomic-fraction>`
+   推导　:doc:`余辉离子的扩散、转化与入壁前输运 <maps/afterglow-ion-transport>` · `关光余辉分子离子标量温度 <formulas.html?quantity=off-m-temperature#result-off-m-temperature>`__ · `首脉冲H₃⁺占比 <formulas.html?quantity=triatomic-fraction#result-triatomic-fraction>`__
 
 .. container:: ap-lang ap-lang-en
 
-   Derivation　:doc:`Proton density after switch-off <maps/off-p-density>` · :doc:`Molecular-ion densities after switch-off <maps/off-m-density>` · :doc:`Total positive-ion density after switch-off <maps/off-i-density>` · :doc:`Afterglow proton velocity and flux <maps/off-p-velocity>` · :doc:`Afterglow molecular-ion velocities and fluxes <maps/off-m-velocity>` · :doc:`Molecular-ion temperature after switch-off <maps/off-m-temperature>` · :doc:`Fraction of positive ions present as H₃⁺ <maps/triatomic-fraction>`
+   Derivation　:doc:`Ion spreading and conversion in the afterglow <maps/afterglow-ion-transport>` · `Molecular-ion temperature after switch-off <formulas.html?quantity=off-m-temperature#result-off-m-temperature>`__ · `Fraction of positive ions present as H₃⁺ <formulas.html?quantity=triatomic-fraction#result-triatomic-fraction>`__
 
 .. _l01-eq-bench-error:
 
@@ -616,11 +688,11 @@ Paper equations · 论文公式
 
 .. container:: ap-lang ap-lang-zh
 
-   推导　:doc:`开光阶段总正离子密度 <maps/on-i-density>`
+   推导　`开光阶段总正离子密度 <maps/illuminated-ion-transport.html?quantity=on-i-density#result-on-i-density>`__
 
 .. container:: ap-lang ap-lang-en
 
-   Derivation　:doc:`Total positive-ion density during illumination <maps/on-i-density>`
+   Derivation　`Total positive-ion density during illumination <maps/illuminated-ion-transport.html?quantity=on-i-density#result-on-i-density>`__
 
 .. _l01-eq-momentstart:
 
@@ -648,11 +720,11 @@ Paper equations · 论文公式
 
 .. container:: ap-lang ap-lang-zh
 
-   推导　:doc:`开光初段电子密度 <maps/early-electrons>` · :doc:`开光阶段质子标量温度 <maps/on-p-temperature>` · :doc:`开光阶段分子离子标量温度 <maps/on-m-temperature>` · :doc:`关光余辉质子标量温度 <maps/off-p-temperature>` · :doc:`关光余辉分子离子标量温度 <maps/off-m-temperature>`
+   推导　`开光初段电子密度 <maps/illuminated-electrons.html?quantity=early-electrons#result-early-electrons>`__ · `开光阶段质子标量温度 <maps/illuminated-ion-transport.html?quantity=on-p-temperature#result-on-p-temperature>`__ · `开光阶段分子离子标量温度 <formulas.html?quantity=on-m-temperature#result-on-m-temperature>`__ · `关光余辉分子离子标量温度 <formulas.html?quantity=off-m-temperature#result-off-m-temperature>`__ · `关光余辉质子标量温度 <maps/afterglow-ion-transport.html?quantity=off-p-temperature#result-off-p-temperature>`__
 
 .. container:: ap-lang ap-lang-en
 
-   Derivation　:doc:`Free-flight electron density <maps/early-electrons>` · :doc:`Illuminated proton scalar temperature <maps/on-p-temperature>` · :doc:`Molecular-ion temperature during illumination <maps/on-m-temperature>` · :doc:`Afterglow proton scalar temperature <maps/off-p-temperature>` · :doc:`Molecular-ion temperature after switch-off <maps/off-m-temperature>`
+   Derivation　`Free-flight electron density <maps/illuminated-electrons.html?quantity=early-electrons#result-early-electrons>`__ · `Illuminated proton scalar temperature <maps/illuminated-ion-transport.html?quantity=on-p-temperature#result-on-p-temperature>`__ · `Molecular-ion temperature during illumination <formulas.html?quantity=on-m-temperature#result-on-m-temperature>`__ · `Molecular-ion temperature after switch-off <formulas.html?quantity=off-m-temperature#result-off-m-temperature>`__ · `Afterglow proton scalar temperature <maps/afterglow-ion-transport.html?quantity=off-p-temperature#result-off-p-temperature>`__
 
 .. _l01-eq-twobeam:
 
@@ -678,11 +750,11 @@ Paper equations · 论文公式
 
 .. container:: ap-lang ap-lang-zh
 
-   推导　:doc:`开光阶段质子密度 <maps/on-p-density>` · :doc:`开光阶段质子法向速度 <maps/on-p-velocity>`
+   推导　:doc:`开光期的离子输运 <maps/illuminated-ion-transport>`
 
 .. container:: ap-lang ap-lang-en
 
-   Derivation　:doc:`Proton production and density during illumination <maps/on-p-density>` · :doc:`Illuminated proton velocity and flux <maps/on-p-velocity>`
+   Derivation　:doc:`Ion transport during illumination <maps/illuminated-ion-transport>`
 
 .. _l01-eq-floatwindow:
 
@@ -717,11 +789,11 @@ Paper equations · 论文公式
 
 .. container:: ap-lang ap-lang-zh
 
-   推导　:doc:`准稳反鞘电子密度 <maps/inverse-electrons>`
+   推导　`准稳反鞘电子密度 <maps/illuminated-electrons.html?quantity=inverse-electrons#result-inverse-electrons>`__
 
 .. container:: ap-lang ap-lang-en
 
-   Derivation　:doc:`Electron density in the mature inverse sheath <maps/inverse-electrons>`
+   Derivation　`Electron density in the mature inverse sheath <maps/illuminated-electrons.html?quantity=inverse-electrons#result-inverse-electrons>`__
 
 .. _l01-eq-return:
 
@@ -746,11 +818,11 @@ Paper equations · 论文公式
 
 .. container:: ap-lang ap-lang-zh
 
-   推导　:doc:`开光阶段电子法向速度 <maps/on-e-velocity>`
+   推导　`开光阶段电子法向速度 <maps/electron-moments.html?quantity=on-e-velocity#result-on-e-velocity>`__
 
 .. container:: ap-lang ap-lang-en
 
-   Derivation　:doc:`Illuminated electron velocity and net flux <maps/on-e-velocity>`
+   Derivation　`Illuminated electron velocity and net flux <maps/electron-moments.html?quantity=on-e-velocity#result-on-e-velocity>`__
 
 .. _l01-eq-heatmemory:
 
@@ -775,11 +847,11 @@ Paper equations · 论文公式
 
 .. container:: ap-lang ap-lang-zh
 
-   推导　:doc:`开光阶段电子标量温度 <maps/on-e-temperature>`
+   推导　`开光阶段电子标量温度 <maps/electron-moments.html?quantity=on-e-temperature#result-on-e-temperature>`__
 
 .. container:: ap-lang ap-lang-en
 
-   Derivation　:doc:`Illuminated electron scalar temperature <maps/on-e-temperature>`
+   Derivation　`Illuminated electron scalar temperature <maps/electron-moments.html?quantity=on-e-temperature#result-on-e-temperature>`__
 
 .. _l01-eq-images:
 
@@ -804,11 +876,11 @@ Paper equations · 论文公式
 
 .. container:: ap-lang ap-lang-zh
 
-   推导　:doc:`关光余辉分子离子密度 <maps/off-m-density>` · :doc:`关光余辉总正离子密度 <maps/off-i-density>` · :doc:`首脉冲入壁粒子通量 <maps/wall-flux>`
+   推导　:doc:`余辉离子的扩散、转化与入壁前输运 <maps/afterglow-ion-transport>` · `首脉冲入壁粒子通量 <maps/wall-incidence.html?quantity=wall-flux#result-wall-flux>`__
 
 .. container:: ap-lang ap-lang-en
 
-   Derivation　:doc:`Molecular-ion densities after switch-off <maps/off-m-density>` · :doc:`Total positive-ion density after switch-off <maps/off-i-density>` · :doc:`One-way particle fluxes onto the mask <maps/wall-flux>`
+   Derivation　:doc:`Ion spreading and conversion in the afterglow <maps/afterglow-ion-transport>` · `One-way particle fluxes onto the mask <maps/wall-incidence.html?quantity=wall-flux#result-wall-flux>`__
 
 .. _l01-eq-spread:
 
@@ -831,11 +903,11 @@ Paper equations · 论文公式
 
 .. container:: ap-lang ap-lang-zh
 
-   推导　:doc:`关光余辉分子离子密度 <maps/off-m-density>`
+   推导　`关光余辉分子离子密度 <maps/afterglow-ion-transport.html?quantity=off-m-density#result-off-m-density>`__
 
 .. container:: ap-lang ap-lang-en
 
-   Derivation　:doc:`Molecular-ion densities after switch-off <maps/off-m-density>`
+   Derivation　`Molecular-ion densities after switch-off <maps/afterglow-ion-transport.html?quantity=off-m-density#result-off-m-density>`__
 
 .. _l01-eq-abmol:
 
@@ -862,11 +934,11 @@ Paper equations · 论文公式
 
 .. container:: ap-lang ap-lang-zh
 
-   推导　:doc:`关光余辉分子离子密度 <maps/off-m-density>` · :doc:`关光余辉分子离子法向速度 <maps/off-m-velocity>`
+   推导　:doc:`余辉离子的扩散、转化与入壁前输运 <maps/afterglow-ion-transport>`
 
 .. container:: ap-lang ap-lang-en
 
-   Derivation　:doc:`Molecular-ion densities after switch-off <maps/off-m-density>` · :doc:`Afterglow molecular-ion velocities and fluxes <maps/off-m-velocity>`
+   Derivation　:doc:`Ion spreading and conversion in the afterglow <maps/afterglow-ion-transport>`
 
 .. _l01-eq-cxtags:
 
@@ -892,11 +964,11 @@ Paper equations · 论文公式
 
 .. container:: ap-lang ap-lang-zh
 
-   推导　:doc:`关光余辉质子密度 <maps/off-p-density>` · :doc:`关光余辉分子离子密度 <maps/off-m-density>` · :doc:`关光余辉质子法向速度 <maps/off-p-velocity>` · :doc:`关光余辉质子标量温度 <maps/off-p-temperature>`
+   推导　:doc:`余辉离子的扩散、转化与入壁前输运 <maps/afterglow-ion-transport>`
 
 .. container:: ap-lang ap-lang-en
 
-   Derivation　:doc:`Proton density after switch-off <maps/off-p-density>` · :doc:`Molecular-ion densities after switch-off <maps/off-m-density>` · :doc:`Afterglow proton velocity and flux <maps/off-p-velocity>` · :doc:`Afterglow proton scalar temperature <maps/off-p-temperature>`
+   Derivation　:doc:`Ion spreading and conversion in the afterglow <maps/afterglow-ion-transport>`
 
 .. _l01-eq-mat:
 
@@ -920,11 +992,11 @@ Paper equations · 论文公式
 
 .. container:: ap-lang ap-lang-zh
 
-   推导　:doc:`关光余辉电子密度 <maps/off-ne>` · :doc:`关光余辉电势与法向电场 <maps/off-field>`
+   推导　:doc:`余辉电子与负鞘的电场反馈 <maps/afterglow-electrons>`
 
 .. container:: ap-lang ap-lang-en
 
-   Derivation　:doc:`Electron density after switch-off <maps/off-ne>` · :doc:`Afterglow potential and normal field <maps/off-field>`
+   Derivation　:doc:`Afterglow electrons and negative-sheath feedback <maps/afterglow-electrons>`
 
 .. _l01-eq-turnover:
 
@@ -957,11 +1029,11 @@ Paper equations · 论文公式
 
 .. container:: ap-lang ap-lang-zh
 
-   推导　:doc:`关光余辉分子离子密度 <maps/off-m-density>` · :doc:`关光余辉分子离子法向速度 <maps/off-m-velocity>`
+   推导　:doc:`余辉离子的扩散、转化与入壁前输运 <maps/afterglow-ion-transport>`
 
 .. container:: ap-lang ap-lang-en
 
-   Derivation　:doc:`Molecular-ion densities after switch-off <maps/off-m-density>` · :doc:`Afterglow molecular-ion velocities and fluxes <maps/off-m-velocity>`
+   Derivation　:doc:`Ion spreading and conversion in the afterglow <maps/afterglow-ion-transport>`
 
 .. _l01-eq-angularT:
 
@@ -988,11 +1060,11 @@ Paper equations · 论文公式
 
 .. container:: ap-lang ap-lang-zh
 
-   推导　:doc:`关光余辉电子法向速度 <maps/off-e-velocity>` · :doc:`关光余辉电子标量温度 <maps/off-e-temperature>` · :doc:`首脉冲入壁粒子通量 <maps/wall-flux>` · :doc:`首脉冲掩膜电位与电流 <maps/mask-voltage>`
+   推导　:doc:`余辉电子与负鞘的电场反馈 <maps/afterglow-electrons>` · `首脉冲入壁粒子通量 <maps/wall-incidence.html?quantity=wall-flux#result-wall-flux>`__ · `首脉冲掩膜电位与电流 <maps/floating-mask.html?quantity=mask-voltage#result-mask-voltage>`__
 
 .. container:: ap-lang ap-lang-en
 
-   Derivation　:doc:`Afterglow electron velocity and net flux <maps/off-e-velocity>` · :doc:`Afterglow electron scalar temperature <maps/off-e-temperature>` · :doc:`One-way particle fluxes onto the mask <maps/wall-flux>` · :doc:`Mask voltage and charging current <maps/mask-voltage>`
+   Derivation　:doc:`Afterglow electrons and negative-sheath feedback <maps/afterglow-electrons>` · `One-way particle fluxes onto the mask <maps/wall-incidence.html?quantity=wall-flux#result-wall-flux>`__ · `Mask voltage and charging current <maps/floating-mask.html?quantity=mask-voltage#result-mask-voltage>`__
 
 .. _l01-eq-energy:
 
@@ -1019,45 +1091,15 @@ Paper equations · 论文公式
 
 .. container:: ap-lang ap-lang-zh
 
-   推导　:doc:`关光余辉电子标量温度 <maps/off-e-temperature>`
+   推导　`关光余辉电子标量温度 <maps/afterglow-electrons.html?quantity=off-e-temperature#result-off-e-temperature>`__
 
 .. container:: ap-lang ap-lang-en
 
-   Derivation　:doc:`Afterglow electron scalar temperature <maps/off-e-temperature>`
-
-.. toctree::
-   :hidden:
-   :maxdepth: 1
-
-   maps/early-electrons
-   maps/transition-electrons
-   maps/inverse-electrons
-   maps/on-field
-   maps/on-e-velocity
-   maps/on-e-temperature
-   maps/on-p-density
-   maps/on-m-density
-   maps/on-i-density
-   maps/on-p-velocity
-   maps/on-m-velocity
-   maps/on-p-temperature
-   maps/on-m-temperature
-   maps/off-p-density
-   maps/off-m-density
-   maps/off-i-density
-   maps/off-p-velocity
-   maps/off-m-velocity
-   maps/off-ne
-   maps/off-field
-   maps/off-e-velocity
-   maps/off-e-temperature
-   maps/off-p-temperature
-   maps/off-m-temperature
-   maps/triatomic-fraction
-   maps/wall-flux
-   maps/mask-voltage
+   Derivation　`Afterglow electron scalar temperature <maps/afterglow-electrons.html?quantity=off-e-temperature#result-off-e-temperature>`__
 
 .. Contributor: OpenAI Codex, 2026-12-01 08:40 +0800
 
 .. Contributor: OpenAI Codex 2026-12-01 08:55 +0800
 .. Contributor: OpenAI Codex 2026-12-01 11:29 +0800
+
+.. Contributor: OpenAI Codex 2026-12-03 13:59 +0800

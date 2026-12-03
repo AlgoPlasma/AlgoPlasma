@@ -293,7 +293,7 @@
     if (isTopic && stage === "transition" && state.region !== "strip" && data.PIC && !rows.some(r => Number.isFinite(r.PIC))) {
       const note=el("p",tr("The full central column has no archived PIC profile at the 1 ns transition sample.", "完整中央柱在过渡阶段的 1 ns 样本没有对应的 PIC 剖面。"), "l01-chart-note");
       const link=el("a",tr("Compare electron density at 10 ns in the mature sheath", "查看成熟反鞘 10 ns 的电子密度对比"));
-      link.href="inverse-electrons.html?l01-t-ns=10#l01-explorer";
+      link.href="illuminated-electrons.html?quantity=inverse-electrons&l01-t-ns=10#comparison";
       if (regions.includes("strip")) note.append(tr(" Select the central strip for six time-matched profiles. "," 可切换至中央窄条查看六组同窗剖面。"));
       note.append(" ",link); chart.append(note);
     }
@@ -371,3 +371,5 @@
 /* Contributor: OpenAI Codex 2026-12-01 08:45 +08:00 */
 /* Contributor: OpenAI Codex 2026-12-01 11:31 +0800 */
 /* Contributor: OpenAI Codex 2026-12-01 20:14 +0800 */
+
+// Contributor: OpenAI Codex 2026-12-03 13:53 +0800

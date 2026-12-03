@@ -37,3 +37,9 @@
  #l01-explorer .l01-tools {gap:.6rem}
  #l01-explorer .l01-svg text {font-size:16px}
 }/* Contributor: OpenAI Codex 2026-12-01 08:45 +08:00 */
+.l01-topic-comparison > label { display: flex; align-items: center; gap: .6em; flex-wrap: wrap; margin-block: 1rem .5rem; }
+.l01-topic-comparison > label > select { min-width: 0; max-width: 100%; font: inherit; }
+.l01-topic-comparison > label > [lang=en],
+html[data-ap-lang=en] .l01-topic-comparison > label > [lang=zh-CN] { display: none; }
+html[data-ap-lang=en] .l01-topic-comparison > label > [lang=en] { display: inline; }
+/* Contributor: OpenAI Codex 2026-12-03 13:58 +0800 */

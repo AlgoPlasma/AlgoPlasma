@@ -204,18 +204,20 @@ Lesson 9 · The coupled negative sheath in the afterglow
 
    .. container:: ap-lang ap-lang-zh
 
-      **300 ns，检验近壁势差。** 在两种计算中都取 :math:`\Delta\phi=\phi(1.335\,\mathrm{mm})-\phi(9.842\,\mathrm{mm})`。TS 给出 −1.98 V，PIC 给出 −1.95 V，相差约 0.03 V。这个量只用两个气体格心，消除了电势零点选择的影响。AB 在余辉采用准中性闭合，不能独立给出负鞘势差。`查看此时的势差剖面 <maps/off-field.html?l01-t-ns=300#l01-off-field-comparison>`__。
+      **300 ns，检验近壁势差。** 在两种计算中都取 :math:`\Delta\phi=\phi(1.335\,\mathrm{mm})-\phi(9.842\,\mathrm{mm})`。TS 给出 −1.98 V，PIC 给出 −1.95 V，相差约 0.03 V。这个量只用两个气体格心，消除了电势零点选择的影响。AB 在余辉采用准中性闭合，不能独立给出负鞘势差。`查看此时的势差剖面 <maps/afterglow-electrons.html?quantity=off-field&l01-t-ns=300#comparison>`__。
 
-      **20 μs，检验还剩多少离子。** 对 0–20 mm 的 :math:`n_i(z)` 沿高度积分，每平方米柱中剩下的离子数，AB、TS、PIC 依次为 :math:`(3.08,3.14,1.24)\times10^{12}\,\mathrm{m^{-2}}`。同一对格心的势差此时为 TS −0.127 V、PIC −0.004 V。TS 在较早时刻算准了一处势差，晚期却保留了过多离子。理论的光电离源延伸到 40 mm；PIC 在 20 mm 设接地壁。要区分上边界、横向粒子损失和输运近似各自的影响，还需匹配这些条件。`查看周期末的总离子密度 <maps/off-i-density.html?l01-t-ns=20000#l01-off-i-density-comparison>`__。两处时刻均从开光计时。
+      **20 μs，检验还剩多少离子。** 对 0–20 mm 的 :math:`n_i(z)` 沿高度积分，每平方米柱中剩下的离子数，AB、TS、PIC 依次为 :math:`(3.08,3.14,1.24)\times10^{12}\,\mathrm{m^{-2}}`。同一对格心的势差此时为 TS −0.127 V、PIC −0.004 V。TS 在较早时刻算准了一处势差，晚期却保留了过多离子。理论的光电离源延伸到 40 mm；PIC 在 20 mm 设接地壁。要区分上边界、横向粒子损失和输运近似各自的影响，还需匹配这些条件。`查看周期末的总离子密度 <maps/afterglow-ion-transport.html?quantity=off-i-density&l01-t-ns=20000#comparison>`__。两处时刻均从开光计时。
 
       论文对应 :ref:`电子能谱（13∗） <l01-eq-spectrum>`、:ref:`电荷与电流（14∗） <l01-eq-feedback>`、:ref:`离子矩（15∗） <l01-eq-ionmix>` 和 :ref:`储库能量（29） <l01-eq-energy>`。
 
    .. container:: ap-lang ap-lang-en
 
-      **At 300 ns, test the near-wall voltage.** Use the same two gas cells in both calculations, :math:`\Delta\phi=\phi(1.335\,\mathrm{mm})-\phi(9.842\,\mathrm{mm})`. TS gives −1.98 V and PIC gives −1.95 V, a difference of about 0.03 V. This difference removes the choice of potential zero. AB uses quasineutral afterglow electrons and does not independently resolve the negative sheath voltage. `Inspect the voltage profile at this time <maps/off-field.html?l01-t-ns=300#l01-off-field-comparison>`__.
+      **At 300 ns, test the near-wall voltage.** Use the same two gas cells in both calculations, :math:`\Delta\phi=\phi(1.335\,\mathrm{mm})-\phi(9.842\,\mathrm{mm})`. TS gives −1.98 V and PIC gives −1.95 V, a difference of about 0.03 V. This difference removes the choice of potential zero. AB uses quasineutral afterglow electrons and does not independently resolve the negative sheath voltage. `Inspect the voltage profile at this time <maps/afterglow-electrons.html?quantity=off-field&l01-t-ns=300#comparison>`__.
 
-      **At 20 μs, count the ions left in the column.** Integrate :math:`n_i(z)` over 0–20 mm. The ion inventories per unit area for AB, TS, and PIC are :math:`(3.08,3.14,1.24)\times10^{12}\,\mathrm{m^{-2}}`. The voltage between the same cells is now −0.127 V in TS and −0.004 V in PIC. TS captured the earlier voltage at these cells, yet retains too many late ions. The theoretical source extends to 40 mm, while PIC has a grounded wall at 20 mm. Separating the effects of that boundary, lateral losses, and transport approximations requires matching the geometry and source. `Inspect the end-of-period ion density <maps/off-i-density.html?l01-t-ns=20000#l01-off-i-density-comparison>`__. Both times are measured from turn-on.
+      **At 20 μs, count the ions left in the column.** Integrate :math:`n_i(z)` over 0–20 mm. The ion inventories per unit area for AB, TS, and PIC are :math:`(3.08,3.14,1.24)\times10^{12}\,\mathrm{m^{-2}}`. The voltage between the same cells is now −0.127 V in TS and −0.004 V in PIC. TS captured the earlier voltage at these cells, yet retains too many late ions. The theoretical source extends to 40 mm, while PIC has a grounded wall at 20 mm. Separating the effects of that boundary, lateral losses, and transport approximations requires matching the geometry and source. `Inspect the end-of-period ion density <maps/afterglow-ion-transport.html?quantity=off-i-density&l01-t-ns=20000#comparison>`__. Both times are measured from turn-on.
 
       Manuscript counterparts are the :ref:`electron spectrum (13∗) <l01-eq-spectrum>`, :ref:`charge and current (14∗) <l01-eq-feedback>`, :ref:`ion moments (15∗) <l01-eq-ionmix>`, and :ref:`reservoir energy (29) <l01-eq-energy>`.
 
 .. Contributor: OpenAI Codex 2026-12-03 08:58 +0800
+
+.. Contributor: OpenAI Codex 2026-12-03 13:59 +0800

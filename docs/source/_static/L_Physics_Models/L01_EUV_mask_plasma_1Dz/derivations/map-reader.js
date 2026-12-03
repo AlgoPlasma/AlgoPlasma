@@ -216,26 +216,29 @@
     updateControls();
   });
 
-  function openNote(hash) {
-    if (!hash.startsWith("#orig-")) return;
-    const target = document.getElementById(hash.slice(1));
-    if (!target) return;
-    for (let el = target; el; el = el.parentElement) {
-      if (el.tagName === "DETAILS") el.open = true;
+  function revealResult() {
+    const target = document.getElementById(location.hash.slice(1));
+    if (!target || !frame.contains(target)) return;
+    const disclosure = target.matches("details") ? target : target.querySelector("details");
+    if (!disclosure) return;
+    const end = disclosure.closest(".l01-end");
+    if (end?.hidden) {
+      model.value = "both";
+      model.dispatchEvent(new Event("change"));
     }
-    target.scrollIntoView({block: "start"});
+    disclosure.open = true;
+    disclosure.scrollIntoView({block: "nearest"});
   }
   frame.addEventListener("click", async event => {
-    const link = event.target.closest('a[href^="#orig-"], .l01-compare-link');
-    if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    const link = event.target.closest(".l01-compare-link");
+    if (!link || !expanded() || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
-    if (expanded()) await exitExpanded();
-    location.hash = link.hash;
-    if (link.classList.contains("l01-compare-link")) document.getElementById(link.hash.slice(1))?.scrollIntoView();
-    else openNote(link.hash);
+    await exitExpanded();
+    location.assign(link.href);
   });
-  window.addEventListener("hashchange", () => openNote(location.hash));
-  if (location.hash.startsWith("#orig-")) openNote(location.hash);
+  window.addEventListener("hashchange", revealResult);
+  if (document.readyState === "complete") revealResult();
+  else window.addEventListener("load", revealResult, {once: true});
   new ResizeObserver(sizeSurface).observe(pane);
   new MutationObserver(updateControls).observe(document.documentElement, {attributes: true, attributeFilter: ["data-ap-lang"]});
   sizeSurface();
@@ -246,3 +249,4 @@
 // Contributor: OpenAI Codex 2026-12-01 09:46 +0800
 // Contributor: OpenAI Codex 2026-12-01 13:54 +0800
 // Contributor: OpenAI Codex 2026-12-01 20:09 +0800
+// Contributor: OpenAI Codex 2026-12-03 13:58 +0800

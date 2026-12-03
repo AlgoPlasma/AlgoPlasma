@@ -21,7 +21,7 @@ L01 · EUV-induced hydrogen plasma near a mask
 
    **L01 补充材料贡献者** · 赵隐剑（Yinjian Zhao）
 
-   :doc:`公式与逐步推导 <L01_EUV_mask_plasma_1Dz/formulas>` · :doc:`修订稿对照检验 <L01_EUV_mask_plasma_1Dz/diagnostics>` · :doc:`三维 PIC 算例 <L01_EUV_mask_plasma_1Dz/pic>` · :doc:`Python 脚本与算例 <L01_EUV_mask_plasma_1Dz/scripts>`
+   :doc:`公式总览 <L01_EUV_mask_plasma_1Dz/formulas>` · :doc:`推导专题 <L01_EUV_mask_plasma_1Dz/topics>` · :doc:`修订稿对照检验 <L01_EUV_mask_plasma_1Dz/diagnostics>` · :doc:`三维 PIC 算例 <L01_EUV_mask_plasma_1Dz/pic>` · :doc:`Python 脚本与算例 <L01_EUV_mask_plasma_1Dz/scripts>`
 
 .. container:: ap-lang ap-lang-en
 
@@ -37,7 +37,7 @@ L01 · EUV-induced hydrogen plasma near a mask
 
    **L01 supplement contributor** · Yinjian Zhao
 
-   :doc:`Equations and derivations <L01_EUV_mask_plasma_1Dz/formulas>` · :doc:`Manuscript checks <L01_EUV_mask_plasma_1Dz/diagnostics>` · :doc:`3D PIC reference <L01_EUV_mask_plasma_1Dz/pic>` · :doc:`Python and examples <L01_EUV_mask_plasma_1Dz/scripts>`
+   :doc:`Formula atlas <L01_EUV_mask_plasma_1Dz/formulas>` · :doc:`Derivation topics <L01_EUV_mask_plasma_1Dz/topics>` · :doc:`Manuscript checks <L01_EUV_mask_plasma_1Dz/diagnostics>` · :doc:`3D PIC reference <L01_EUV_mask_plasma_1Dz/pic>` · :doc:`Python and examples <L01_EUV_mask_plasma_1Dz/scripts>`
 
 .. raw:: html
 
@@ -58,7 +58,8 @@ L01 · EUV-induced hydrogen plasma near a mask
    L01_EUV_mask_plasma_1Dz/lesson-07-switch-off-and-reversal
    L01_EUV_mask_plasma_1Dz/lesson-08-analytical-afterglow
    L01_EUV_mask_plasma_1Dz/lesson-09-coupled-negative-sheath
-   L01_EUV_mask_plasma_1Dz/formulas
+   Formula atlas <L01_EUV_mask_plasma_1Dz/formulas>
+   L01_EUV_mask_plasma_1Dz/topics
    L01_EUV_mask_plasma_1Dz/pic
    L01_EUV_mask_plasma_1Dz/diagnostics
    L01_EUV_mask_plasma_1Dz/scripts
@@ -75,3 +76,5 @@ L01 · EUV-induced hydrogen plasma near a mask
 .. Contributor: OpenAI Codex 2026-12-02 10:13 +0800
 
 .. Contributor: OpenAI Codex 2026-12-03 09:00 +0800
+
+.. Contributor: OpenAI Codex 2026-12-03 13:59 +0800

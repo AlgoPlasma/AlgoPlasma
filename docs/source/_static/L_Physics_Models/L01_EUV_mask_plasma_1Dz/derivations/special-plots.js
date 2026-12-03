@@ -183,6 +183,8 @@
     if (!keys || mount.dataset.specialReady) return;
     mount.dataset.specialReady="true";
     const base=new URL(mount.dataset.base,document.baseURI);
+    const timeParam = new URLSearchParams(location.search).get("l01-t-ns");
+    const requestedTime = timeParam && Number.isFinite(Number(timeParam)) ? Number(timeParam) : null;
     const shown=new Set(models);
     let paper, pending=false, failed=false, field=Object.keys(keys)[0];
     let tIdx, zIdx, selected=-1;
@@ -197,7 +199,7 @@
       if(needCase&&!paper){
         if(!failed&&!pending){
           pending=true;
-          caseData(base).then(d=>{paper=d;tIdx=near(d.t_ns,100);zIdx=near(d.z_mm,1.335);pending=false;render();},
+          caseData(base).then(d=>{paper=d;tIdx=near(d.t_ns,requestedTime ?? 100);zIdx=near(d.z_mm,1.335);pending=false;render();},
             ()=>{failed=true;pending=false;render();});
         }
         const status=element("p",failed?text("The local paper preset could not be loaded.","未能载入本地论文算例。"):text("Loading paper profiles…","正在载入论文剖面…"));
@@ -226,15 +228,25 @@
       const unitX=cfg.profile?" mm":" ns";
       const sampleLabel=r=>r.lo==null ? format(r.x)+unitX : format(r.lo)+"–"+format(r.hi)+unitX;
       const hover=r=>{read.textContent=sampleLabel(r)+"   ·   "+series.map(m=>m+" "+format(r[m])+(Number.isFinite(r[m])?" "+cfg.unit:"")).join("   ·   ");};
-      if(selected<0) selected=topic==="mask-voltage"?near(cfg.data.map(r=>r.x),300):
-        topic==="triatomic-fraction"?near(cfg.data.map(r=>r.x),cfg.profile?1.335:100):0;
+      if (selected < 0) {
+        // For a temporal window use the bin containing the requested time.
+        // At a shared boundary the newer bin starts there.
+        const times = cfg.data.map(row => row.x);
+        if (cfg.profile) selected = near(times, 1.335);
+        else if (requestedTime !== null) {
+          const bin = cfg.data.findIndex(row =>
+            row.lo != null && row.lo <= requestedTime && requestedTime < row.hi);
+          selected = bin >= 0 ? bin : near(times, requestedTime);
+        } else if (topic === "wall-flux") selected = 0;
+        else selected = near(times, topic === "mask-voltage" ? 300 : 100);
+      }
       const selectSample=choice(text("Read sample","读取样本"),cfg.data.map((r,i)=>[String(i),sampleLabel(r)]),String(selected),key=>{selected=Number(key);hover(cfg.data[selected]);});
       const graph=draw(cfg,series,row=>{selected=cfg.data.indexOf(row);selectSample.querySelector("select").value=String(selected);hover(row);},window.matchMedia("(max-width:600px)").matches);
       const title=element("strong",cfg.name);title.style.cssText="display:block;margin:.55rem 0 0";
       hover(cfg.data[selected]);mount.append(title,graph,selectSample,read);
       const foot=element("p",cfg.note);
       const source=element("small",text("Source · ","数据来源 · ")+cfg.source+" · ");
-      const link=element("a",text("Benchmark diagnostics","论文基准诊断"));link.href="../diagnostics.html";
+      const link=element("a",text("Benchmark diagnostics","论文基准诊断"));link.href=mount.dataset.diagnostics || "../diagnostics.html";
       source.append(link);mount.append(foot,source);
     };
     new MutationObserver(render).observe(document.documentElement,{attributes:true,attributeFilter:["data-ap-lang","lang"]});
@@ -245,3 +257,5 @@
 // Contributor: OpenAI Codex 2026-12-01 20:12 +0800
 
 // Contributor: OpenAI Codex 2026-12-01 20:26 +0800
+
+// Contributor: OpenAI Codex 2026-12-03 13:53 +0800

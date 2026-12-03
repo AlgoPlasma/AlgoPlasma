@@ -25,7 +25,8 @@ Papers & Supplementary Materials
       .. rst-class:: ap-paper-resources
 
       :doc:`L01 互动模型 </rst_files/L_Physics_Models/L01_EUV_mask_plasma_1Dz>` ·
-      :doc:`公式与推导 </rst_files/L_Physics_Models/L01_EUV_mask_plasma_1Dz/formulas>` ·
+      :doc:`公式总览 </rst_files/L_Physics_Models/L01_EUV_mask_plasma_1Dz/formulas>` ·
+      :doc:`推导专题 </rst_files/L_Physics_Models/L01_EUV_mask_plasma_1Dz/topics>` ·
       :doc:`Python 代码与算例 </rst_files/L_Physics_Models/L01_EUV_mask_plasma_1Dz/scripts>` ·
       :doc:`三维 PIC 设置 </rst_files/L_Physics_Models/L01_EUV_mask_plasma_1Dz/pic>` ·
       :doc:`修订稿对照检验 </rst_files/L_Physics_Models/L01_EUV_mask_plasma_1Dz/diagnostics>` ·
@@ -43,7 +44,8 @@ Papers & Supplementary Materials
       .. rst-class:: ap-paper-resources
 
       :doc:`L01 interactive model </rst_files/L_Physics_Models/L01_EUV_mask_plasma_1Dz>` ·
-      :doc:`Equations and derivations </rst_files/L_Physics_Models/L01_EUV_mask_plasma_1Dz/formulas>` ·
+      :doc:`Formula atlas </rst_files/L_Physics_Models/L01_EUV_mask_plasma_1Dz/formulas>` ·
+      :doc:`Derivation topics </rst_files/L_Physics_Models/L01_EUV_mask_plasma_1Dz/topics>` ·
       :doc:`Python code and examples </rst_files/L_Physics_Models/L01_EUV_mask_plasma_1Dz/scripts>` ·
       :doc:`3D PIC setup </rst_files/L_Physics_Models/L01_EUV_mask_plasma_1Dz/pic>` ·
       :doc:`Manuscript checks </rst_files/L_Physics_Models/L01_EUV_mask_plasma_1Dz/diagnostics>` ·
@@ -65,3 +67,5 @@ Papers & Supplementary Materials
 .. Contributor: OpenAI Codex 2026-12-01 10:03 +0800
 .. Contributor: OpenAI Codex 2026-12-01 10:35 +0800
 .. Contributor: OpenAI Codex 2026-12-01 11:27 +0800
+
+.. Contributor: OpenAI Codex 2026-12-03 13:59 +0800

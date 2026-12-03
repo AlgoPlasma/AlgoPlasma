@@ -175,12 +175,14 @@ Lesson 7 · Switch-off and reversal of the wall field
 
       **图 1.** 沿任一条线从左向右读，是从库中 :math:`\psi=0` 读到壁面 :math:`\psi=B`。横轴表示已经历的电势降份额；要换成米，还需由场解得到 :math:`\psi(z)`。例如取教学值 :math:`B=1`，走过一半势降时仍有 :math:`0.554N_{\rm bg}` 的电子，到壁面只剩 :math:`0.200N_{\rm bg}`。式（L7.5）给出冻结离子近似的背景解。论文在关光后约 0.5 和 1 ns 保存的两个近壁样本，另以含钌表面相互作用的局部电子轨道计算密度和通量。
 
-      可在 `100 ns 的电子密度图 <maps/inverse-electrons.html?l01-t-ns=100#l01-inverse-electrons-comparison>`__ 检查起始格心，在 :ref:`论文式（26∗） <l01-eq-mat>` 查冻结离子闭合。判读任何余辉样本时，先从绝对时刻减去 100 ns，再与 :math:`\tau_r` 和 :math:`\tau_i` 比较。
+      可在 `100 ns 的电子密度图 <maps/illuminated-electrons.html?quantity=inverse-electrons&l01-t-ns=100#comparison>`__ 检查起始格心，在 :ref:`论文式（26∗） <l01-eq-mat>` 查冻结离子闭合。判读任何余辉样本时，先从绝对时刻减去 100 ns，再与 :math:`\tau_r` 和 :math:`\tau_i` 比较。
 
    .. container:: ap-lang ap-lang-en
 
       **Figure 1.** Read each curve from the reservoir (:math:`\psi=0`) toward the wall (:math:`\psi=B`). The horizontal axis measures the fraction of the voltage drop traversed. A field solution supplies :math:`\psi(z)` to convert this coordinate to meters. For the illustrative barrier :math:`B=1`, density is :math:`0.554N_{\rm bg}` halfway through the potential drop and :math:`0.200N_{\rm bg}` at the wall. Equation (L7.5) gives the frozen-ion background closure. At the two saved near-wall samples around 0.5 and 1 ns after switch-off, the paper additionally uses a local electron-orbit calculation with ruthenium surface interactions for density and flux.
 
-      Inspect the initial cell in the `100 ns electron density profiles <maps/inverse-electrons.html?l01-t-ns=100#l01-inverse-electrons-comparison>`__. Find the frozen-ion closure in :ref:`manuscript Eq. (26∗) <l01-eq-mat>`. To interpret an afterglow sample, subtract 100 ns from its absolute time before comparing it with :math:`\tau_r` and :math:`\tau_i`.
+      Inspect the initial cell in the `100 ns electron density profiles <maps/illuminated-electrons.html?quantity=inverse-electrons&l01-t-ns=100#comparison>`__. Find the frozen-ion closure in :ref:`manuscript Eq. (26∗) <l01-eq-mat>`. To interpret an afterglow sample, subtract 100 ns from its absolute time before comparing it with :math:`\tau_r` and :math:`\tau_i`.
 
 .. Contributor: OpenAI Codex 2026-12-03 08:59 +0800
+
+.. Contributor: OpenAI Codex 2026-12-03 13:59 +0800

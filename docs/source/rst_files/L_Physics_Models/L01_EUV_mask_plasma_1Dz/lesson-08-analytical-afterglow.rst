@@ -221,12 +221,14 @@ Lesson 8 · Analytical transport in the afterglow
 
       这一闭合消去了形成负鞘所需的局部电荷差，所以 AB 可以预测气体中的电子密度，却无法由此给出独立的近壁负鞘电势。看一个直接可验的量：从开光计时 :math:`t=20\,\mu\mathrm{s}` 时，在 0–20 mm 积分正离子密度，AB 为 :math:`3.08\times10^{12}\,\mathrm{m^{-2}}`，PIC 为 :math:`1.24\times10^{12}\,\mathrm{m^{-2}}`。AB 允许离子穿过 20 mm，光源区曾延伸至 40 mm；PIC 在 20 mm 有实体壁。这个库存差还受到横向损失和输运近似影响。
 
-      查看 `1 μs 总正离子密度 <maps/off-i-density.html?l01-t-ns=1000#l01-off-i-density-comparison>`__ 和 `20 μs 电子密度 <maps/off-ne.html?l01-t-ns=20000#l01-off-ne-comparison>`__。论文对应 :ref:`冷却和累计扩散量（10∗） <l01-eq-heatclock>`、:ref:`镜像核（22） <l01-eq-images>`、:ref:`离子密度和通量（11∗） <l01-eq-aball>`、:ref:`电子闭合（12∗） <l01-eq-abdarkne>`。
+      查看 `1 μs 总正离子密度 <maps/afterglow-ion-transport.html?quantity=off-i-density&l01-t-ns=1000#comparison>`__ 和 `20 μs 电子密度 <maps/afterglow-electrons.html?quantity=off-ne&l01-t-ns=20000#comparison>`__。论文对应 :ref:`冷却和累计扩散量（10∗） <l01-eq-heatclock>`、:ref:`镜像核（22） <l01-eq-images>`、:ref:`离子密度和通量（11∗） <l01-eq-aball>`、:ref:`电子闭合（12∗） <l01-eq-abdarkne>`。
 
    .. container:: ap-lang ap-lang-en
 
       This closure removes the local charge imbalance needed to resolve a negative sheath. AB thus predicts the gas electron density but supplies no independent near-wall negative-sheath potential. Consider a measurable inventory. At :math:`t=20\,\mu\mathrm{s}` from turn-on, the positive-ion density integrated over 0–20 mm is :math:`3.08\times10^{12}\,\mathrm{m^{-2}}` in AB and :math:`1.24\times10^{12}\,\mathrm{m^{-2}}` in PIC. AB allows transport through 20 mm and was illuminated out to 40 mm. PIC has a solid wall at 20 mm. Lateral losses and approximate transport also affect this discrepancy.
 
-      Inspect the `1 μs total ion density <maps/off-i-density.html?l01-t-ns=1000#l01-off-i-density-comparison>`__ and `20 μs electron density <maps/off-ne.html?l01-t-ns=20000#l01-off-ne-comparison>`__. The manuscript lists :ref:`cooling and accumulated diffusivity (10∗) <l01-eq-heatclock>`, :ref:`image kernels (22) <l01-eq-images>`, :ref:`ion density and flux (11∗) <l01-eq-aball>`, and the :ref:`electron closure (12∗) <l01-eq-abdarkne>`.
+      Inspect the `1 μs total ion density <maps/afterglow-ion-transport.html?quantity=off-i-density&l01-t-ns=1000#comparison>`__ and `20 μs electron density <maps/afterglow-electrons.html?quantity=off-ne&l01-t-ns=20000#comparison>`__. The manuscript lists :ref:`cooling and accumulated diffusivity (10∗) <l01-eq-heatclock>`, :ref:`image kernels (22) <l01-eq-images>`, :ref:`ion density and flux (11∗) <l01-eq-aball>`, and the :ref:`electron closure (12∗) <l01-eq-abdarkne>`.
 
 .. Contributor: OpenAI Codex 2026-12-03 08:58 +0800
+
+.. Contributor: OpenAI Codex 2026-12-03 13:59 +0800
