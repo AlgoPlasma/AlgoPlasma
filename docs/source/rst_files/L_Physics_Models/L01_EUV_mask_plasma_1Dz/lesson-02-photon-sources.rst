@@ -5,8 +5,7 @@ Lesson 2 · From pulse energy to gas and surface sources
 
    .. raw:: html
 
-      <link rel="stylesheet" href="../../../_static/L_Physics_Models/L01_EUV_mask_plasma_1Dz/lessons/lesson.css">
-      <link rel="stylesheet" href="../../../_static/L_Physics_Models/L01_EUV_mask_plasma_1Dz/lessons/source-demo.css">
+      <link rel="stylesheet" href="../../../_static/L_Physics_Models/L01_EUV_mask_plasma_1Dz/lessons/lesson.css?v=223edd3ca2">
       <div class="ap-language-switch" role="group" aria-label="Language"><button type="button" class="ap-lang-button" data-ap-set-lang="zh">中文</button><button type="button" class="ap-lang-button" data-ap-set-lang="en">English</button></div>
 
    .. container:: ap-lang ap-lang-zh
@@ -195,19 +194,6 @@ Lesson 2 · From pulse energy to gas and surface sources
 
    .. container:: ap-lang ap-lang-zh
 
-      在下图切换是否计入反射光，保持入射束和产额不变。近壁分子同时看得到入射束和返程束，金属表面的入射光子只计一次。两行的单位分别按体积和面积计算。
-
-   .. container:: ap-lang ap-lang-en
-
-      Toggle the reflected beam below while keeping the incident beam and yield fixed. A molecule next to the wall sees both beams; an incident photon reaching the metal is counted once for emission. The two rates are reported per volume and per area, respectively.
-
-   .. raw:: html
-
-      <div class="l01-source-demo"></div>
-      <script defer src="../../../_static/L_Physics_Models/L01_EUV_mask_plasma_1Dz/lessons/source-demo.js"></script>
-
-   .. container:: ap-lang ap-lang-zh
-
       **读到这里，可以给第一课的方程填数了。** 在 100 ns 矩形脉冲内，近壁气体每立方米累计直接产生 :math:`7.31\times10^{14}` 个电子；掩模每平方米累计发出 :math:`1.14\times10^{15}` 个光电子。关光后这两项直接光源同时归零。这两个累计数记录的是出生；要得到关光时刻仍留在高度 :math:`z` 的电子密度，还需追踪粒子在脉冲期间的运动。
 
    .. container:: ap-lang ap-lang-en
@@ -216,3 +202,5 @@ Lesson 2 · From pulse energy to gas and surface sources
 
 .. Contributor: OpenAI Codex 2026-12-02 08:42 +0800
 .. Contributor: OpenAI Codex 2026-12-02 09:05 +0800
+.. Contributor: OpenAI Codex 2026-12-02 09:11 +0800
+.. Contributor: OpenAI Codex 2026-12-03 08:35 +0800

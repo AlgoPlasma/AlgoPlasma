@@ -5,7 +5,7 @@ Lesson 5 · Electron return and inverse-sheath formation
 
    .. raw:: html
 
-      <link rel="stylesheet" href="../../../_static/L_Physics_Models/L01_EUV_mask_plasma_1Dz/lessons/lesson.css">
+      <link rel="stylesheet" href="../../../_static/L_Physics_Models/L01_EUV_mask_plasma_1Dz/lessons/lesson.css?v=223edd3ca2">
       <link rel="stylesheet" href="../../../_static/L_Physics_Models/L01_EUV_mask_plasma_1Dz/lessons/orbit.css">
       <div class="ap-language-switch" role="group" aria-label="Language"><button type="button" class="ap-lang-button" data-ap-set-lang="zh">中文</button><button type="button" class="ap-lang-button" data-ap-set-lang="en">English</button></div>
 
@@ -29,16 +29,18 @@ Lesson 5 · Electron return and inverse-sheath formation
 
    .. container:: ap-lang ap-lang-zh
 
-      掩模在 :math:`z=0`，正方向指向气体。一个电子离开浮置金属，就在金属上留下一个正的元电荷 :math:`e`。把发射、离子入壁和电子入壁的粒子通量都记为非负大小，分别为 :math:`\Gamma_0,\Gamma_{i,\rm in},\Gamma_{e,\rm in}` （m⁻² s⁻¹）。用横线表示在金属面积上的平均。由电荷收支，平均表面电荷密度 :math:`\bar\sigma_w` （C m⁻²）满足
+      掩模在 :math:`z=0`，正方向指向气体。一个电子离开浮置金属，就在金属上留下一个正的元电荷 :math:`e`。把发射、离子入壁和电子入壁的粒子通量都记为非负大小，分别为 :math:`\Gamma_0,\Gamma_{i,\rm in},\Gamma_{e,\rm in}` （m⁻² s⁻¹）。用横线表示在金属面积上的平均。由电荷收支，平均表面电荷密度 :math:`\overline{\sigma}_w` （C m⁻²）满足
 
    .. container:: ap-lang ap-lang-en
 
-      The mask is at :math:`z=0`, with the positive normal pointing into the gas. Each electron leaving the floating metal leaves one positive elementary charge :math:`e` behind. Let :math:`\Gamma_0,\Gamma_{i,\rm in},\Gamma_{e,\rm in}` be positive magnitudes for emission, ion incidence, and electron incidence (m⁻² s⁻¹). A bar denotes an average over the metal area. The mean surface charge density :math:`\bar\sigma_w` (C m⁻²) obeys
+      The mask is at :math:`z=0`, with the positive normal pointing into the gas. Each electron leaving the floating metal leaves one positive elementary charge :math:`e` behind. Let :math:`\Gamma_0,\Gamma_{i,\rm in},\Gamma_{e,\rm in}` be positive magnitudes for emission, ion incidence, and electron incidence (m⁻² s⁻¹). A bar denotes an average over the metal area. The mean surface charge density :math:`\overline{\sigma}_w` (C m⁻²) obeys
+
+   .. _l01-mask-charge-balance:
 
    .. math::
 
-      \frac{d\bar\sigma_w}{dt}
-      =e\big(\bar\Gamma_0+\bar\Gamma_{i,\rm in}-\bar\Gamma_{e,\rm in}\big).\tag{L5.1}
+      \frac{d\overline{\sigma}_w}{dt}
+      =e\big(\overline{\Gamma}_0+\overline{\Gamma}_{i,\rm in}-\overline{\Gamma}_{e,\rm in}\big).\tag{L5.1}
 
    .. container:: ap-lang ap-lang-zh
 
@@ -124,6 +126,7 @@ Lesson 5 · Electron return and inverse-sheath formation
 
    .. raw:: html
 
+      <div class="l01-disclosure-end"><hr><span class="ap-lang ap-lang-zh">推导结束</span><span class="ap-lang ap-lang-en">End of derivation</span></div>
       </details>
 
    .. container:: ap-lang ap-lang-zh
@@ -234,6 +237,7 @@ Lesson 5 · Electron return and inverse-sheath formation
 
    .. raw:: html
 
+      <div class="l01-disclosure-end"><hr><span class="ap-lang ap-lang-zh">补充说明结束</span><span class="ap-lang ap-lang-en">End of note</span></div>
       </details>
 
    .. container:: ap-lang ap-lang-zh
@@ -284,3 +288,4 @@ Lesson 5 · Electron return and inverse-sheath formation
       Inspect the `1.0016 ns transition density <maps/transition-electrons.html?l01-t-ns=1.0016#l01-transition-electrons-comparison>`__, `100 ns electron density <maps/inverse-electrons.html?l01-t-ns=100#l01-inverse-electrons-comparison>`__, and `100 ns relative potential <maps/on-field.html?l01-t-ns=100#l01-on-field-comparison>`__. The corresponding manuscript results are the :ref:`inverse-sheath integral (6) <l01-eq-inv>`, :ref:`illuminated density (7∗) <l01-eq-ondensity>`, :ref:`ion-driving field (8∗) <l01-eq-force>`, and :ref:`floating-current condition (19) <l01-eq-floatwindow>`.
 
 .. Contributor: OpenAI Codex 2026-12-02 10:13 +0800
+.. Contributor: OpenAI Codex 2026-12-03 08:35 +0800

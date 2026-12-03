@@ -5,7 +5,7 @@ Lesson 4 · Ion birth and conversion during illumination
 
    .. raw:: html
 
-      <link rel="stylesheet" href="../../../_static/L_Physics_Models/L01_EUV_mask_plasma_1Dz/lessons/lesson.css">
+      <link rel="stylesheet" href="../../../_static/L_Physics_Models/L01_EUV_mask_plasma_1Dz/lessons/lesson.css?v=223edd3ca2">
       <link rel="stylesheet" href="../../../_static/L_Physics_Models/L01_EUV_mask_plasma_1Dz/lessons/beams.css">
       <div class="ap-language-switch" role="group" aria-label="Language"><button type="button" class="ap-lang-button" data-ap-set-lang="zh">中文</button><button type="button" class="ap-lang-button" data-ap-set-lang="en">English</button></div>
 
@@ -45,17 +45,29 @@ Lesson 4 · Ion birth and conversion during illumination
       \end{cases}\tag{L4.1}
 
    .. image:: /_static/L_Physics_Models/L01_EUV_mask_plasma_1Dz/derivations/ion-characteristics.svg
-      :alt: Birth height against ion age. The outward stream reaches the mask when traced back, while the inward stream reaches turn-on inside the gas.
+      :alt: Both proton streams cross the black observation point. Tracing backward, the orange dashed line goes down to the mask and the teal solid line goes up to the birth height at turn-on.
       :width: 29.5em
       :align: center
 
    .. container:: ap-lang ap-lang-zh
 
-      **图 1.** 从左端同一观测高度出发，向右读表示向过去追溯。离壁运动的质子越早出生，出生点就越靠近掩模。到达掩模后，再沿虚线回推就进入金属，那里没有气相出生。向壁运动的质子则来自更高处，图中这一束一直能追溯到开光。
+      **图 1. 从同一个观测点，倒查两群质子各在哪里出生。** 左端黑点是我们在时刻 :math:`t`、距掩模 :math:`z` 处数质子的位置。沿任一条线向右读，横轴 :math:`a` 表示往回数了多久。线上每一点都对应一个可能的出生事件，其出生时刻为 :math:`t-a`，出生高度为纵轴 :math:`\xi=z_b=z-wa`。从这个点向左读回黑点，就是质子从出生到被观测的实际飞行过程。
+
+      * **橙色虚线，离壁质子** （:math:`w=+v`）。它出生在黑点下方的气体中，随后向上飞到观测高度。倒查时从黑点沿橙线向右下走，在 :math:`a=z/v` 处碰到掩模表面的空心圆。圆圈标出气相出生的边界。再往前推，灰色点线已进入金属，这一段对质子数的贡献为零。
+      * **蓝绿色实线，向壁质子** （:math:`w=-v`）。它出生在黑点上方的气体中，随后向掩模飞，在途中经过观测高度。倒查时从黑点沿实线向右上走。图中 :math:`z+vt\lt S`，所以到开光时刻就停止，此时 :math:`a=t`，出生高度为 :math:`z+vt`。若先到光源上沿 :math:`S`，式（L4.1）给出的截止年龄是 :math:`(S-z)/v`。
+
+      **把图中的示意线换成具体数值。** 取 :math:`z=0.50` mm、:math:`t=100` ns、:math:`v=10` km/s。若两个质子都在开光后 75 ns 出生，它们各飞了 25 ns，也就是 0.25 mm。离壁质子从 **0.25 mm** 飞到 **0.50 mm**，向壁质子从 **0.75 mm** 飞到 **0.50 mm**。沿两条线继续往回查，在这组参数下，橙线回查 50 ns 就到掩模，蓝绿线回查 100 ns 则到开光时距掩模 1.50 mm 的气体中。
 
    .. container:: ap-lang ap-lang-en
 
-      **Figure 1.** Both lines start at the observation height. Read to the right to look further into the past. For an outward-moving proton, earlier births lie closer to the mask. The dotted extension enters the metal, where gas-phase births are impossible. The inward stream comes from higher in the gas and, in this example, can be traced all the way back to turn-on.
+      **Figure 1. Where were the protons crossing the observation point born?** The black dot on the left marks the height :math:`z` where we count protons at time :math:`t`. Read either line to the right. The horizontal coordinate :math:`a` tells how far back to look. Each point on a line gives a possible birth at time :math:`t-a` and height :math:`\xi=z_b=z-wa` on the vertical axis. Reading from that point back to the black dot follows the proton forward in time from birth to observation.
+
+      * **Orange dashed line, outward protons** (:math:`w=+v`). A proton is born in the gas below the observation height and flies up to it. Trace the orange line down and to the right from the black dot. The open circle at :math:`a=z/v` marks the mask surface and the limit of gas-phase births. The gray dotted extension lies inside the metal and contributes no protons.
+      * **Teal solid line, inward protons** (:math:`w=-v`). A proton is born higher in the gas and passes the observation height on its way toward the mask. Trace the solid line up and to the right from the black dot. Here :math:`z+vt\lt S`, so the trace ends at turn-on, at age :math:`a=t` and birth height :math:`z+vt`. If it reaches the source edge :math:`S` first, Eq. (L4.1) gives the cutoff age :math:`(S-z)/v`.
+
+      **To put numbers on the schematic, take two protons born 75 ns after turn-on.** Let :math:`z=0.50` mm, :math:`t=100` ns, and :math:`v=10` km/s. Each proton has traveled 0.25 mm in 25 ns. The outward proton flew from **0.25 mm to 0.50 mm**. The inward proton flew from **0.75 mm to 0.50 mm**. For these parameters the orange trace reaches the mask after looking back 50 ns. The teal trace reaches turn-on after looking back 100 ns, at a height of 1.50 mm.
+
+   .. _l01-lesson4-two-streams:
 
    .. container:: ap-lang ap-lang-zh
 
@@ -67,11 +79,19 @@ Lesson 4 · Ion birth and conversion during illumination
 
    .. container:: ap-lang ap-lang-zh
 
-      取均匀、恒定的质子总出生率 :math:`q` （m⁻³ s⁻¹）。两束各占一半，速度为 :math:`+v` 和 :math:`-v`。选在离光源上沿足够远的位置，使 :math:`S-z>vt`，向壁束能积累 :math:`t`，离壁束只能积累 :math:`a_+=\min(t,z/v)`。出生率乘可达时长给出每束密度；再按运动方向加权，就得到带符号的法向通量 :math:`\Gamma_z` 和平均速度 :math:`u_z`。
+      想象在距掩模 :math:`z=0.50` mm 处放一个观察面，在开光后 :math:`t=100` ns 时数穿过它的质子。气体中各处的出生率相同，总出生率为 :math:`q` （m⁻³ s⁻¹）。其中一半以 :math:`+v` 离壁飞行，另一半以 :math:`-v` 向壁飞行。两束速率都是 10 km/s，100 ns 能飞 1 mm。
+
+      沿图 1 的橙线倒查。若一个离壁质子在开光时就出生，它必须从观察面下方 1 mm 处出发，那里已经在掩模里面。气体中能飞到这里的离壁质子，最早也只能在开光约 50 ns 时、紧靠掩模处出生。因此离壁束只有最近 50 ns 的气相出生能贡献。沿蓝绿线倒查，开光时在 1.50 mm 高处出生的向壁质子恰好能到达观察面，后来在更近处出生的也能到。向壁束因此可以计入整整 100 ns 的出生。
+
+      把例子推广到任意观察高度 :math:`z` 和时刻 :math:`t`，仍取 :math:`S-z>vt`，使光源上沿足够远。沿每条轨迹，可计入的每小段出生时间 :math:`da` 都贡献密度 :math:`(q/2)\,da`。离壁束的时间上限是 :math:`a_+=\min(t,z/v)`，向壁束的时间上限是 :math:`t`。把两束的密度相加得到总密度。要数每秒穿过单位面积的净粒子数，则把各束密度乘以各自带符号的速度再相加。
 
    .. container:: ap-lang ap-lang-en
 
-      Take a uniform, constant total proton birth rate :math:`q` (m⁻³ s⁻¹). Half the births have velocity :math:`+v` and half have :math:`-v`. Choose a point far enough from the upper source edge that :math:`S-z>vt`. The inward stream accumulates for :math:`t` and the outward stream for :math:`a_+=\min(t,z/v)`. Birth rate times reachable duration gives each density. Weight those densities by their signed velocities to obtain the normal flux :math:`\Gamma_z` and drift :math:`u_z`.
+      Place an observation plane 0.50 mm above the mask and count the protons crossing it at :math:`t=100` ns. The gas produces protons everywhere at the same constant rate :math:`q` (m⁻³ s⁻¹). Half are born with outward velocity :math:`+v` and half with inward velocity :math:`-v`. At 10 km/s either stream can travel 1 mm in 100 ns.
+
+      Trace the orange line in Fig. 1 backward. An outward proton born at turn-on would have had to start 1 mm below the plane, inside the mask. The earliest gas births that can reach the plane occurred close to the mask about 50 ns after turn-on. Only the most recent 50 ns of births contribute to this stream. For the teal line, an inward proton born 1.50 mm above the mask at turn-on reaches the plane at 100 ns. Younger protons born closer to the plane can also reach it. The inward stream draws on the full 100 ns of births.
+
+      For a general height :math:`z` and time :math:`t`, keep :math:`S-z>vt` so the upper source edge is out of reach. Each small birth interval :math:`da` contributes :math:`(q/2)\,da` to the density along a reachable path. The outward stream has :math:`a_+=\min(t,z/v)` of such intervals and the inward stream has :math:`t`. Add the two densities to count all protons. To count net crossings per unit area and time, multiply each density by its signed velocity before adding.
 
    .. math::
 
@@ -83,11 +103,15 @@ Lesson 4 · Ion birth and conversion during illumination
 
    .. container:: ap-lang ap-lang-zh
 
-      用 :math:`v=10\,\mathrm{km\,s^{-1}}` 做一个算得出的例子。100 ns 内可飞行 1 mm。在 0.50 mm 处，离壁束只能积累 50 ns，向壁束却有 100 ns，故 :math:`n=0.75qt`、:math:`u_z=-v/3`。把滑块拖到 1 mm，留意是哪一束的密度在增长，以及净通量何时消失。
+      **代入 0.50 mm 的数值。** 以 :math:`qt` 为密度单位，离壁束给出 :math:`n_+/(qt)=0.25`，向壁束给出 :math:`n_-/(qt)=0.50`。因此总密度是 :math:`0.75qt`，净通量是 :math:`-0.25qtv`，平均速度是 :math:`-v/3`。负号表示每秒向掩模方向穿过观察面的质子更多。每个质子仍以速率 :math:`v` 飞行。
+
+      把下方滑块从 0.50 mm 移到 1.00 mm。观察面离掩模越远，离壁束能计入的出生时间越长，向壁束始终保有 100 ns。到 1.00 mm 时，两束各贡献 :math:`0.50qt`，两个方向仍有质子穿过，净通量恰好为零。
 
    .. container:: ap-lang ap-lang-en
 
-      For illustration set :math:`v=10\,\mathrm{km\,s^{-1}}`. A proton travels 1 mm in 100 ns. At 0.50 mm the outward stream has 50 ns of births and the inward stream has 100 ns, giving :math:`n=0.75qt` and :math:`u_z=-v/3`. Move the slider to 1 mm. Watch which density grows and where the flux cancels.
+      **At 0.50 mm**, the outward density is :math:`0.25qt` and the inward density is :math:`0.50qt`. Their sum is :math:`0.75qt`, their signed flux is :math:`-0.25qtv`, and the mean velocity is :math:`-v/3`. The negative sign tells us that more protons cross toward the mask each second. Each individual proton still travels at speed :math:`v`.
+
+      Move the slider from 0.50 to 1.00 mm. As the plane moves away from the mask, the outward stream draws on a longer birth interval. The inward interval stays at 100 ns. At 1.00 mm both streams contribute :math:`0.50qt`. Protons still cross in both directions and the net flux is zero.
 
    .. raw:: html
 
@@ -104,11 +128,15 @@ Lesson 4 · Ion birth and conversion during illumination
 
    .. container:: ap-lang ap-lang-zh
 
-      一个光子可以直接产生 :math:`\mathrm{H_2^+}`。这个离子与背景氢分子反应后，正电荷由 :math:`\mathrm{H_3^+}` 携带。本模型中它是 :math:`\mathrm{H_3^+}` 的来源。基准气压 5 Pa 下，转化频率近似为常数 :math:`\nu=2.73\times10^6\,\mathrm{s^{-1}}`。年龄为 :math:`a` 的一批母离子中，仍为母离子的比例为 :math:`e^{-\nu a}`，其余已转化。
+      接下来数 :math:`\mathrm{H_2^+}`。沿图 1 的方法找到一个可能的出生点后，还要判断这个正离子到达观察点时是否仍是原来的物种。氢分子被光电离时可产生一个 :math:`\mathrm{H_2^+}` （母离子）。它若在途中与一个中性 :math:`\mathrm{H_2}` 发生下式的反应，就在反应处产生一个 :math:`\mathrm{H_3^+}` （子离子）。基准模型 AB 让子离子沿母离子原来的轨迹继续飞行，因此这次转化改变的是到达时的物种计数。
+
+      在 5 Pa 氢气中取恒定转化频率 :math:`\nu=2.73\times10^6\,\mathrm{s^{-1}}`。对于同一时刻出生、都已经飞了 :math:`a` 秒的一批离子，仍以母离子到达的比例是 :math:`e^{-\nu a}`，以子离子到达的比例是 :math:`1-e^{-\nu a}`。气体一直在产生新离子，要把从零到 :math:`a_*` 的每个可达年龄按各自的比例计入。
 
    .. container:: ap-lang ap-lang-en
 
-      Direct photoionization can produce :math:`\mathrm{H_2^+}`. After it reacts with background hydrogen, :math:`\mathrm{H_3^+}` carries its charge. This reaction supplies the triatomic ions in the model. At the benchmark pressure of 5 Pa the conversion frequency is approximately constant at :math:`\nu=2.73\times10^6\,\mathrm{s^{-1}}`. A fraction :math:`e^{-\nu a}` of a cohort of age :math:`a` is still molecular hydrogen ions; the remainder has converted.
+      Now count :math:`\mathrm{H_2^+}`. After tracing a possible birth as in Fig. 1, we need to know which species carries the positive charge when it reaches the observation point. Photoionization can create a parent :math:`\mathrm{H_2^+}`. If it reacts with a neutral :math:`\mathrm{H_2}` along the way, a daughter :math:`\mathrm{H_3^+}` is born at the reaction site. The analytical baseline (AB) lets the daughter continue on the parent's original path, so conversion changes which species we count at arrival.
+
+      Take the conversion frequency to be constant at :math:`\nu=2.73\times10^6\,\mathrm{s^{-1}}` in hydrogen at 5 Pa. Among ions born together and followed for :math:`a` seconds, a fraction :math:`e^{-\nu a}` arrive as parents and a fraction :math:`1-e^{-\nu a}` as daughters. With continuous births, every reachable age from zero to :math:`a_*` contributes with its own fraction.
 
    .. math::
 
@@ -120,11 +148,11 @@ Lesson 4 · Ion birth and conversion during illumination
 
    .. container:: ap-lang ap-lang-zh
 
-      刚开光就产生的那批母离子，到 100 ns 时约有 23.9% 已转化。持续开光时，还有许多较年轻的离子。所以对连续出生的粒子要沿年龄积分。式（L4.3）的 :math:`W_\nu` 是母离子的有效积累时长，单位为秒。AB 让子离子沿原轨迹继续运动，子离子的有效时长就是 :math:`a_*-W_\nu`。两者相加回到 :math:`a_*`，每次转化仍只留下一个正离子。
+      **100 ns 对哪一批离子而言？** 只看开光时出生的那一批，经过 100 ns 已有 23.9% 转化。现在改为统计某一速度组内、可回溯 100 ns 的所有出生。刚出生的离子几乎都还是母离子。将各年龄相加，式（L4.3）给出母离子的有效时长 :math:`W_\nu(100\,\mathrm{ns})=87.5\,\mathrm{ns}`，子离子的有效时长为 :math:`100-87.5=12.5` ns。把该速度组恒定的出生率乘以这两个时长，就得到观察点处两种离子的密度贡献。这一组连续出生的离子中，子离子约占 12.5%。两个时长相加仍为 100 ns，因为每次转化前后都只有一个正离子。
 
    .. container:: ap-lang ap-lang-en
 
-      By 100 ns about 23.9% of the cohort born at turn-on has converted. Continuous illumination also supplies younger ions, so we integrate over ages. In (L4.3), :math:`W_\nu` is the effective time in seconds for accumulating parent ions. AB lets the daughter continue on the same path, giving it the complementary time :math:`a_*-W_\nu`. The two weights add to :math:`a_*` because each conversion preserves one positive ion.
+      **Which ions have had 100 ns to convert?** Of the ions born at turn-on, 23.9% have converted after 100 ns. Now take a velocity group with 100 ns of reachable births and count all birth times. Almost all of the youngest ions are still parents. Adding the ages in (L4.3) gives an effective parent interval :math:`W_\nu(100\,\mathrm{ns})=87.5\,\mathrm{ns}` and a daughter interval of :math:`100-87.5=12.5` ns. Multiplying each interval by the constant birth rate for this group gives its density contribution at the observation point. Daughters make up about 12.5% of this continuously produced group. The intervals add back to 100 ns because each conversion leaves one positive ion.
 
    .. container:: ap-lang ap-lang-zh
 
@@ -136,11 +164,15 @@ Lesson 4 · Ion birth and conversion during illumination
 
    .. container:: ap-lang ap-lang-zh
 
-      实际出生速度有一个分布。记 :math:`\langle\cdot\rangle_k` 为对通道 :math:`k` 的出生速度分布取平均，:math:`k=p,d,m` 分别表示单质子通道、双质子通道和分子离子通道。用一般频率 :math:`\lambda` 表示零损失或以 :math:`\nu` 转化。对刚才的可达时长取平均得到 :math:`D` （秒）；用速度再加权得到 :math:`M` （米）。
+      回看第 2 节，两个可能的出生速度 :math:`+v` 和 :math:`-v` 各占一半。实际光电离产生的离子有一系列出生速度。计算时仍可逐个速度 :math:`w` 倒查，先用式（L4.1）求它能回看多久，再用式（L4.3）求应计入母离子或未损失粒子的有效时长 :math:`W_\lambda`。上标 :math:`\lambda=0` 表示全数保留，:math:`\lambda=\nu` 表示只保留尚未转化的母离子。
+
+      式（L4.4）的尖括号表示按该出生通道的速度分布取平均。:math:`k=p,d,m` 分别代表单质子、双质子和分子离子通道。对 :math:`W_\lambda` 直接取平均得到 :math:`D`，单位是秒。出生率乘 :math:`D` 给出密度。若在取平均前先乘带符号的 :math:`w`，就得到 :math:`M`，单位是米。出生率乘 :math:`M` 给出净通量。两个方向的粒子都会增加 :math:`D`，它们对 :math:`M` 的贡献则可相互抵消。
 
    .. container:: ap-lang ap-lang-en
 
-      The actual birth velocities have a distribution. Write :math:`\langle\cdot\rangle_k` for an average over the birth velocities of channel :math:`k`. The labels :math:`p,d,m` denote single-proton, double-proton, and molecular recoil. Use :math:`\lambda=0` for no loss or :math:`\lambda=\nu` for conversion. Averaging the reachable durations gives :math:`D` in seconds. Weighting the same durations by velocity gives :math:`M` in meters.
+      In Sec. 2 the two velocities :math:`+v` and :math:`-v` were equally likely. Actual photoionization channels produce a distribution of birth velocities. For each normal velocity :math:`w`, first use (L4.1) to find its reachable birth interval, then use (L4.3) to weight that interval by survival. The superscript :math:`\lambda=0` counts every age in the interval. The choice :math:`\lambda=\nu` counts only surviving parents.
+
+      The brackets in (L4.4) denote an average over the velocity distribution of channel :math:`k`. The labels :math:`p,d,m` denote the single-proton, double-proton and molecular-ion channels. Averaging :math:`W_\lambda` gives :math:`D` in seconds. Multiplying a birth rate by :math:`D` gives density. Weight each term by its signed velocity :math:`w` before taking the same average and the result is :math:`M` in meters. Multiplying the birth rate by :math:`M` gives net flux. Both directions add to :math:`D`, while opposite directions can cancel in :math:`M`.
 
    .. math::
 
@@ -149,23 +181,31 @@ Lesson 4 · Ion birth and conversion during illumination
 
    .. container:: ap-lang ap-lang-zh
 
-      沿用 :doc:`第二讲 <lesson-02-photon-sources>` 的光源因子 :math:`Q(z)`，即氢分子密度乘入射和反射光子通量之和。乘上事件截面 :math:`\sigma_p,\sigma_{pp},\sigma_2` （m²），分别得到产生一个质子、两个质子和一个分子离子的事件率。光学薄近似允许沿短轨迹使用当地的 :math:`Q`。还有一项延迟出生：分子光电离释放的电子首次碰撞时，以概率 :math:`b_p` 或 :math:`b_2` 产生慢质子或慢分子离子。:math:`J_\lambda` 是这类离子的有效积累时长。
+      这些离子的出生率来自 :doc:`第二讲 <lesson-02-photon-sources>`。光源因子 :math:`Q(z)` 是氢分子密度乘入射与反射光子通量之和。乘一个通道的事件截面 :math:`\sigma_p`、:math:`\sigma_{pp}` 或 :math:`\sigma_2` （m²），就得到该通道每单位体积每秒的事件数。一次事件分别产生一个质子、两个质子或一个分子离子。气体在这些短轨迹上光学很薄，因此用观察高度处的 :math:`Q(z)` 近似沿途的光源因子。
+
+      **还有一些离子出生得更晚。** 设一次分子光电离先产生一个 :math:`\mathrm{H_2^+}` 和一个光电子。这个光电子先在气体里飞行，首次碰撞才有可能再产生一个慢离子。:math:`b_p` 和 :math:`b_2` 分别是首次碰撞产生慢质子和慢 :math:`\mathrm{H_2^+}` 的分支概率。:math:`J_\lambda` （秒）把这段等待计入慢离子的有效积累时长。
 
    .. container:: ap-lang ap-lang-en
 
-      Use the optical factor :math:`Q(z)` from :doc:`Lesson 2 <lesson-02-photon-sources>`, the neutral density times the combined incident and reflected photon flux. Multiply by the event cross sections :math:`\sigma_p,\sigma_{pp},\sigma_2` (m²) for the rates of producing one proton, two protons, or one molecular ion per event. The optically thin approximation allows the local value of :math:`Q` along short trajectories. There is also delayed production. An electron released by molecular photoionization can produce a slow proton or molecular ion at its first collision, with probabilities :math:`b_p` and :math:`b_2`, respectively. :math:`J_\lambda` is the effective accumulation time for those slow ions.
+      The birth rates come from :doc:`Lesson 2 <lesson-02-photon-sources>`. The optical factor :math:`Q(z)` is the hydrogen molecular density times the sum of incident and reflected photon flux magnitudes. Multiplying by a channel cross section :math:`\sigma_p`, :math:`\sigma_{pp}` or :math:`\sigma_2` (m²) gives its event rate per unit volume. One event produces one proton, two protons or one molecular ion, respectively. Since these short paths are optically thin, the model uses :math:`Q(z)` at the observation height along each path.
+
+      **Some ions are born later.** Suppose molecular photoionization first produces an :math:`\mathrm{H_2^+}` ion and a photoelectron. The electron flies through the gas before its first collision can produce another, slow ion. The first-collision branching probabilities for a slow proton and a slow :math:`\mathrm{H_2^+}` are :math:`b_p` and :math:`b_2`. The effective accumulation time :math:`J_\lambda`, in seconds, accounts for the wait.
 
    .. raw:: html
 
-      <details class="l01-birth-delay"><summary><span class="ap-lang ap-lang-zh">展开推导 · 首次碰撞为何引入另一个时间积分？</span><span class="ap-lang ap-lang-en">Derivation · Why does the first collision introduce another time integral?</span></summary>
+      <details class="l01-birth-delay" id="l01-first-collision"><summary><span class="ap-lang ap-lang-zh">展开推导 · 首次碰撞为何引入另一个时间积分？</span><span class="ap-lang ap-lang-en">Derivation · Why does the first collision introduce another time integral?</span></summary>
 
    .. container:: ap-lang ap-lang-zh
 
-      先让初级光电子飞行 :math:`s` 秒。它以恒定频率 :math:`\beta` 发生首次碰撞，概率密度为 :math:`\beta e^{-\beta s}`。电子速率为 :math:`v_g`，速度与正法向夹角为 :math:`\theta`。指示函数 :math:`\mathbf 1_{(0,S)}` 在倒推出生点位于光源内时取 1，其他位置取 0；角括号表示对发射方向平均。于是 :math:`K(z,s)` （s⁻¹）给出可达光电子的首碰时间权重。对恒定光源，延迟 :math:`s` 后还留下 :math:`t-s` 供次生离子积累，再对所有可能延迟求和。
+      这里要倒查的是光电子。固定首次碰撞的位置 :math:`z`，假设电子以速率 :math:`v_g`、沿与正法向夹角为 :math:`\theta` 的方向飞了 :math:`s` 秒。倒推得到电子出生高度 :math:`z-v_gs\cos\theta`。只有这个位置落在光源区 :math:`(0,S)` 内，该方向才对碰撞有贡献，这就是指示函数取 1 的条件。:math:`\langle\cdot\rangle_\Omega` 对各向同性的出生方向取平均。再乘恒定碰撞频率 :math:`\beta` 对应的首碰延迟概率密度 :math:`\beta e^{-\beta s}`，得到 :math:`K(z,s)` （s⁻¹）。
+
+      例如在开光后 100 ns 观测，若电子要飞 20 ns 才首次碰撞，那么即使它在开光时就出生，碰撞产生的慢离子也最多只有 80 ns 大。后来出生的电子还能产生更年轻的慢离子。因此给定延迟 :math:`s` 后，慢离子可计入的年龄从 0 到 :math:`t-s`，由 :math:`W_\lambda(t-s)` 求和。式（L4.5）再对各个可能的电子飞行时长 :math:`s` 求和，得到 :math:`J_\lambda`。
 
    .. container:: ap-lang ap-lang-en
 
-      First let the primary photoelectron fly for :math:`s` seconds. At a constant first-collision frequency :math:`\beta`, the probability density of this delay is :math:`\beta e^{-\beta s}`. Its speed is :math:`v_g` and its angle to the positive normal is :math:`\theta`. The indicator :math:`\mathbf 1_{(0,S)}` is one if the traced birth lies in the optical source and zero otherwise. Averaging it over emission directions gives the geometrical factor in the first-collision kernel :math:`K(z,s)` (s⁻¹). With a constant light source, a delay :math:`s` leaves :math:`t-s` for the secondary ions to accumulate. Sum over the possible delays.
+      Here we trace a photoelectron. Fix its first collision at height :math:`z`. If the electron has flown for :math:`s` seconds at speed :math:`v_g` and angle :math:`\theta` to the positive normal, its birth height was :math:`z-v_gs\cos\theta`. The indicator is one only if that point lies in the optical source :math:`(0,S)`. The brackets :math:`\langle\cdot\rangle_\Omega` average this test over isotropic birth directions. Multiplying by the first-collision delay density :math:`\beta e^{-\beta s}` for a constant collision frequency :math:`\beta` gives :math:`K(z,s)` in s⁻¹.
+
+      For example, observe the ions at 100 ns and consider electrons that fly for 20 ns before their first collision. Even an electron born at turn-on can then produce a slow ion at most 80 ns old. Electrons born later can produce younger ions. For a given delay :math:`s`, the possible slow-ion ages thus run from zero to :math:`t-s`, with effective interval :math:`W_\lambda(t-s)`. Equation (L4.5) sums these contributions over possible electron flight times to obtain :math:`J_\lambda`.
 
    .. math::
 
@@ -177,15 +217,16 @@ Lesson 4 · Ion birth and conversion during illumination
 
    .. raw:: html
 
+      <div class="l01-disclosure-end"><hr><span class="ap-lang ap-lang-zh">推导结束</span><span class="ap-lang ap-lang-en">End of derivation</span></div>
       </details>
 
    .. container:: ap-lang ap-lang-zh
 
-      下标 :math:`p,2,3` 分别表示 :math:`\mathrm{H^+,H_2^+,H_3^+}`。先数每种离子能留下多少，再用同一批粒子的速度求通量。AB 将首碰产生的慢离子的定向通量近似为零。
+      把出生率和有效时长相乘，就能在给定的 :math:`(z,t)` 分别数出质子 :math:`\mathrm{H^+}`、母离子 :math:`\mathrm{H_2^+}` 和子离子 :math:`\mathrm{H_3^+}`。式（L4.6）按这个顺序写三行，下标分别是 :math:`p,2,3`。
 
    .. container:: ap-lang ap-lang-en
 
-      Subscripts :math:`p,2,3` stand for :math:`\mathrm{H^+,H_2^+,H_3^+}`. Count the survivors of each species and weight those same particles by velocity for the flux. AB assigns zero directed flux to the slow ions born in first collisions.
+      Multiply each birth rate by the appropriate effective interval to count each species at :math:`(z,t)`. The three rows of (L4.6) give protons :math:`\mathrm{H^+}`, parents :math:`\mathrm{H_2^+}` and daughters :math:`\mathrm{H_3^+}`, with subscripts :math:`p,2,3` in that order.
 
    .. math::
 
@@ -194,6 +235,22 @@ Lesson 4 · Ion birth and conversion during illumination
       n_2/(Q\sigma_2)&=D_m^\nu+b_2J_\nu,\\
       n_3/(Q\sigma_2)&=D_m^0-D_m^\nu+b_2(J_0-J_\nu).
       \end{aligned}\tag{L4.6}
+
+   .. container:: ap-lang ap-lang-zh
+
+      * **质子。** 第一项数单质子通道。第二项里，一个双电离事件生出两个质子，所以 :math:`\sigma_{pp}` 前乘 2。第三项数由光电子首次碰撞产生的慢质子。
+      * **母离子。** :math:`D_m^\nu` 数直接光生且飞到观察点时仍为 :math:`\mathrm{H_2^+}` 的部分。:math:`b_2J_\nu` 数稍后由首次碰撞产生、到观测时仍未转化的慢母离子。
+      * **子离子。** 对上述两个来源分别做一次减法。:math:`D_m^0-D_m^\nu` 是直接光生的分子离子中已转化的部分，:math:`b_2(J_0-J_\nu)` 是慢分子离子中已转化的部分。
+
+      同一套计数也给出式（L4.7）的净通量。对有出生速度分布的粒子，把 :math:`D` 换成带方向的 :math:`M`。AB 近似取首次碰撞产生的慢离子的定向通量为零，所以 :math:`J` 出现在密度式里。慢离子依然计入平均速度 :math:`u_j=\Gamma_j/n_j` 的分母。
+
+   .. container:: ap-lang ap-lang-en
+
+      * **Protons.** The first term counts the single-proton channel. The second carries a factor of two because each double-ionization event produces two protons. The third counts slow protons born in photoelectron collisions.
+      * **Parents.** :math:`D_m^\nu` counts prompt molecular ions that arrive as :math:`\mathrm{H_2^+}`. The term :math:`b_2J_\nu` counts slow parents born later in first collisions and still unconverted at observation.
+      * **Daughters.** Subtract the surviving parents from the total for each source. The converted prompt contribution is :math:`D_m^0-D_m^\nu`. The converted slow contribution is :math:`b_2(J_0-J_\nu)`.
+
+      To obtain the fluxes in (L4.7), apply the same count with the signed factor :math:`M` in place of :math:`D` for the birth-velocity distributions. AB assigns zero directed flux to the slow first-collision products. Their :math:`J` terms enter the densities, so these ions still contribute to the denominator of the mean velocity :math:`u_j=\Gamma_j/n_j`.
 
    .. math::
 
@@ -206,11 +263,11 @@ Lesson 4 · Ion birth and conversion during illumination
 
    .. container:: ap-lang ap-lang-zh
 
-      例如，:math:`2\sigma_{pp}` 中的 2 数的是一次事件出生的两个质子。另一个检查是把后两种密度相加：转化项逐项抵消，AB 给出 :math:`n_2+n_3=Q\sigma_2(D_m^0+b_2J_0)`。再加 :math:`n_p` 就是总正离子密度 :math:`n_i` （m⁻³）。通量的单位是 m⁻² s⁻¹，平均速度的单位是 m s⁻¹。
+      可以用正离子总数检查这三行。将母、子离子密度相加，所有转化项相消，剩下 :math:`n_2+n_3=Q\sigma_2(D_m^0+b_2J_0)`。它正好是两个来源留下的分子离子总密度。再加质子密度 :math:`n_p` 就得到总正离子密度 :math:`n_i` （m⁻³）。对应的粒子通量单位为 m⁻² s⁻¹，平均速度单位为 m s⁻¹。
 
    .. container:: ap-lang ap-lang-en
 
-      The factor two in :math:`2\sigma_{pp}` counts two protons in one event. As a second check, add the molecular densities. The conversion terms cancel, giving :math:`n_2+n_3=Q\sigma_2(D_m^0+b_2J_0)` in AB. Add :math:`n_p` for the total positive-ion density :math:`n_i` (m⁻³). Flux is in m⁻² s⁻¹ and drift is in m s⁻¹.
+      Check the count by adding parents and daughters. The conversion terms cancel, giving :math:`n_2+n_3=Q\sigma_2(D_m^0+b_2J_0)`, the total molecular-ion density from both sources. Add the proton density :math:`n_p` to obtain the total positive-ion density :math:`n_i` (m⁻³). The corresponding particle fluxes are in m⁻² s⁻¹ and mean velocities in m s⁻¹.
 
    .. container:: ap-lang ap-lang-zh
 
@@ -222,11 +279,19 @@ Lesson 4 · Ion birth and conversion during illumination
 
    .. container:: ap-lang ap-lang-zh
 
-      当掩模附近出现向外的电场，正离子会加速。TS 半解析模型保留上述出生通道，用给定的开光期电场 :math:`E_z` 推进每个离子的位置 :math:`Z` 和法向速度 :math:`V`。离子带一个元电荷 :math:`e`，:math:`m_j` 是该物种的质量。转化时子离子在反应处出生并取得新的速度；撞到掩模的轨迹终止。近壁离子若比前方离子加速更快，就能追上前方离子，使局部密度升高，同时净流动仍指向气体。
+      AB 用出生速度把图 1 画成直线。现在设想两个正离子都朝远离掩模的方向飞，后一个更靠近掩模。若后一个受到的向外加速更强，它们之间的距离就可能缩短。这样，单位厚度的气体中能聚集更多正离子，同时它们的平均速度仍然向外。要检验这个机制，需要知道每批离子到观测时飞到了哪里、速度变成了多少。
+
+      TS 半解析模型沿用前面的出生通道，从每批离子的出生位置、出生时刻和出生速度出发，沿时间向前计算。式（L4.8）第一行给出位置 :math:`Z` 和法向速度 :math:`V` 的变化。已知开光期驱动场 :math:`E_z(Z,t)`，电荷为 :math:`+e`、质量为 :math:`m_j` 的离子受到的加速度为 :math:`eE_z/m_j`。例如 :math:`E_z>0` 时速度向正方向变化，原本向壁飞的离子会先减速。离子若撞到掩模，它的轨迹就到此终止。
+
+      如果在途中发生分子转化，TS 在反应位置结束母离子的轨迹，并从那里继续算子离子。在这里采用的反应模型中，:math:`\mathrm{H_3^+}` 的初始法向速度是母离子速度的一半加上反应给它的法向反冲速度。此后用子离子的质量推进。这样，子离子可以在与母离子原直线预测不同的位置被观测到。
 
    .. container:: ap-lang ap-lang-en
 
-      A positive ion accelerates when an outward field develops near the mask. The trajectory-corrected semi-analytical model (TS) keeps the same birth channels and advances ion position :math:`Z` and normal velocity :math:`V` in the prescribed illuminated-phase field :math:`E_z`. Each ion carries one elementary charge :math:`e` and has species mass :math:`m_j`. A daughter starts at the reaction site with a new velocity, and an ion is removed when it hits the mask. If ions nearer the mask accelerate faster than those ahead, they can catch up. This raises the local density even as the ions flow outward.
+      AB draws straight lines in Fig. 1 using the birth velocity. Now consider two positive ions moving away from the mask, one behind the other. If the trailing ion accelerates outward more strongly, the gap between them can shrink. More ions can occupy a layer of given thickness while their mean velocity still points outward. To test this mechanism we need both the positions and the velocities of the ions at observation.
+
+      The trajectory-corrected semi-analytical model (TS) uses the same birth channels. Starting at each cohort's birth time with its birth position and velocity, it follows the motion forward in time. The first line of (L4.8) updates position :math:`Z` and normal velocity :math:`V`. In the prescribed illuminated-phase driving field :math:`E_z(Z,t)`, an ion of charge :math:`+e` and mass :math:`m_j` has acceleration :math:`eE_z/m_j`. For example, a positive field increases the signed velocity, so an initially wallward ion first slows down. An ion that hits the mask ends its trajectory there.
+
+      If molecular conversion occurs in flight, TS ends the parent track at the reaction site and starts the daughter there. In this reaction model the initial normal velocity of :math:`\mathrm{H_3^+}` is half the parent velocity plus the normal component of the reaction recoil. Subsequent acceleration uses the daughter's mass. The daughter can therefore reach a different location from that predicted by continuing the parent's original straight line.
 
    .. math::
 
@@ -238,17 +303,21 @@ Lesson 4 · Ion birth and conversion during illumination
 
    .. container:: ap-lang ap-lang-zh
 
-      怎样读第二行？把每批出生的离子数按单位面积记为 :math:`d\mathcal B` （m⁻²）。:math:`\chi_j` 选出观测时仍存活且属于物种 :math:`j` 的部分，:math:`W_i(Z)` 给出落入第 :math:`i` 个网格的权重。用该格宽度 :math:`\Delta z_i` 去除，得到格内密度；同一权重再乘当时的 :math:`V`，就得到格内通量。两者之比仍是平均速度。
+      **在一个观测格里怎样数离子？** 取第 :math:`i` 个薄层，厚度为 :math:`\Delta z_i`。每一批出生粒子的权重 :math:`d\mathcal B` 表示每单位面积出生了多少个离子（m⁻²）。先用 :math:`\chi_j` 选出观测时仍在气体中、且属于物种 :math:`j` 的部分，再用 :math:`W_i(Z)` 把这一批在当前位置的粒子数分给相邻格心。这里的 :math:`W_i` 是空间分配权重，无量纲。
 
-      **对照一个实际格心。** 在关光前一刻（100 ns）、距掩模 1.335 mm 处，:math:`n_i` 按 AB、TS、PIC 的次序分别为 0.848、1.225、1.232（单位 10¹⁵ m⁻³）。同一点的 :math:`\mathrm{H_2^+}` 法向速度分别为 −0.0025、+4.28、+4.67 km/s。密度只告诉我们这里聚集了多少粒子；速度的符号还表明 TS 在这个格心给出了 PIC 看到的向外流动。
+      式（L4.8）中的 :math:`(1,V)` 表示把同一批离子数两遍。第一遍每个离子按 1 计，累加后除以格宽得到体密度 :math:`n_{j,i}`。第二遍按观测时的带符号速度 :math:`V` 加权，向外为正、向壁为负，得到净通量 :math:`\Gamma_{j,i}`。用净通量除以密度，就得到该格中该物种的平均法向速度。
+
+      **用 PIC 同时检验聚集和流向。** 在关光前一刻（100 ns）、距掩模 1.335 mm 的格心，PIC 给出的总正离子密度是 1.232（单位 10¹⁵ m⁻³）。AB 给出 0.848，TS 给出 1.225。再看同一格内 :math:`\mathrm{H_2^+}` 的平均法向速度。PIC 为 +4.67 km/s，表示分子离子整体向外流。AB 给出 −0.0025 km/s，几乎没有净流动。TS 给出 +4.28 km/s。在这个格心，计入离子的加速历史后，模型既给出了接近 PIC 的局部总密度，也给出了分子离子的向外流向。
 
       查看 100 ns 的 `总离子密度剖面 <maps/on-i-density.html?l01-t-ns=100#l01-on-i-density-comparison>`__ 和 `分子离子速度剖面 <maps/on-m-velocity.html?l01-t-ns=100#l01-on-m-velocity-comparison>`__。对照论文可从 :ref:`双束例子（18） <l01-eq-twobeam>`、:ref:`出生积分（2） <l01-eq-birthkernel>`、:ref:`AB 密度（3∗） <l01-eq-onions>` 或 :ref:`TS 轨迹矩（4∗） <l01-eq-raymom>` 进入。
 
    .. container:: ap-lang ap-lang-en
 
-      To read the second line, take :math:`d\mathcal B` as the number born in a cohort per unit area (m⁻²). The factor :math:`\chi_j` selects survivors belonging to species :math:`j` at observation. The weight :math:`W_i(Z)` assigns their positions to cell :math:`i`. Divide by the cell width :math:`\Delta z_i` for density. Use the same weights multiplied by the current :math:`V` for flux. Their ratio gives the cell's drift.
+      **How are ions counted in one observation cell?** Take cell :math:`i` of thickness :math:`\Delta z_i`. The birth weight :math:`d\mathcal B` is the number of ions born in a cohort per unit area (m⁻²). The factor :math:`\chi_j` selects the fraction still in the gas and belonging to species :math:`j` at observation. The dimensionless spatial weight :math:`W_i(Z)` assigns a share to cell :math:`i` according to the cohort's current position between neighboring cell centers.
 
-      **One sampled cell.** Just before switch-off (100 ns), 1.335 mm above the mask, AB, TS, and PIC give total densities of 0.848, 1.225, and 1.232 in units of 10¹⁵ m⁻³. At the same cell the :math:`\mathrm{H_2^+}` normal drifts are −0.0025, +4.28, and +4.67 km/s. Density measures how many ions have collected there. The sign of the drift also shows that TS recovers the outward motion seen in PIC at this cell.
+      The pair :math:`(1,V)` in (L4.8) counts the same ions twice. Giving each ion a weight of one, summing and dividing by cell thickness gives the volume density :math:`n_{j,i}`. Using each ion's current signed velocity :math:`V` as its weight gives the net flux :math:`\Gamma_{j,i}`, positive outward and negative toward the mask. Dividing flux by density gives the mean normal velocity of that species in the cell.
+
+      **Test both accumulation and flow against PIC.** Just before switch-off (100 ns), in the cell centered 1.335 mm above the mask, PIC gives a total positive-ion density of 1.232 in units of 10¹⁵ m⁻³. AB gives 0.848 and TS gives 1.225. Now consider just :math:`\mathrm{H_2^+}` in that cell. Its mean normal velocity in PIC is +4.67 km/s, an outward flow. AB gives −0.0025 km/s, close to zero. TS gives +4.28 km/s. Including the acceleration history thus brings the total density close to PIC at this cell and reproduces the outward molecular-ion flow there.
 
       Inspect the 100 ns `total ion density profiles <maps/on-i-density.html?l01-t-ns=100#l01-on-i-density-comparison>`__ and `molecular-ion drift profiles <maps/on-m-velocity.html?l01-t-ns=100#l01-on-m-velocity-comparison>`__. See the manuscript's :ref:`two-stream example (18) <l01-eq-twobeam>`, :ref:`birth integrals (2) <l01-eq-birthkernel>`, :ref:`AB densities (3∗) <l01-eq-onions>`, and :ref:`TS moments (4∗) <l01-eq-raymom>`.
 
@@ -263,3 +332,6 @@ Lesson 4 · Ion birth and conversion during illumination
 .. Contributor: OpenAI Codex 2026-12-02 09:44 +0800
 
 .. Contributor: OpenAI Codex 2026-12-02 10:13 +0800
+.. Contributor: OpenAI Codex 2026-12-02 10:19 +0800
+.. Contributor: OpenAI Codex 2026-12-02 10:29 +0800
+.. Contributor: OpenAI Codex 2026-12-03 08:35 +0800

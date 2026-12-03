@@ -5,7 +5,7 @@ Lesson 1 · The mask and the first electrons
 
    .. raw:: html
 
-      <link rel="stylesheet" href="../../../_static/L_Physics_Models/L01_EUV_mask_plasma_1Dz/lessons/lesson.css">
+      <link rel="stylesheet" href="../../../_static/L_Physics_Models/L01_EUV_mask_plasma_1Dz/lessons/lesson.css?v=223edd3ca2">
       <div class="ap-language-switch" role="group" aria-label="Language"><button type="button" class="ap-lang-button" data-ap-set-lang="zh">中文</button><button type="button" class="ap-lang-button" data-ap-set-lang="en">English</button></div>
 
    .. container:: ap-lang ap-lang-zh
@@ -32,7 +32,7 @@ Lesson 1 · The mask and the first electrons
 
    .. image:: /_static/L_Physics_Models/L01_EUV_mask_plasma_1Dz/lessons/geometry.svg
       :alt: EUV travels toward the mask. The 20 mm grounded PIC wall is an interior plane of the one-dimensional theory, whose optical source extends to 40 mm.
-      :width: 100%
+      :class: l01-scene-figure
 
    .. container:: ap-lang ap-lang-zh
 
@@ -88,7 +88,7 @@ Lesson 1 · The mask and the first electrons
 
    .. image:: /_static/L_Physics_Models/L01_EUV_mask_plasma_1Dz/lessons/slab.svg
       :alt: A gas layer with fluxes at its two faces and reactions in its interior. The positive direction for both fluxes is away from the mask.
-      :width: 100%
+      :class: l01-scene-figure
 
    .. container:: ap-lang ap-lang-zh
 
@@ -138,3 +138,5 @@ Lesson 1 · The mask and the first electrons
 
 .. Contributor: OpenAI Codex 2026-12-02 08:33 +0800
 .. Contributor: OpenAI Codex 2026-12-02 08:42 +0800
+.. Contributor: OpenAI Codex 2026-12-02 08:51 +0800
+.. Contributor: OpenAI Codex 2026-12-03 08:35 +0800

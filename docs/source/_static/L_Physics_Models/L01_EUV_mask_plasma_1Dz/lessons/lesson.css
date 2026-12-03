@@ -1,33 +1,121 @@
-/* Use the site's local KaTeX MathML, including when the CDN fonts are unavailable. */
-.l01-lesson .katex-html { display: none; }
-.l01-lesson .katex-mathml {
-  position: static;
-  display: inline;
-  width: auto;
-  height: auto;
-  padding: 0;
-  margin: 0;
-  clip: auto;
-  clip-path: none;
-  overflow: visible;
-  white-space: normal;
-}
-.l01-lesson .katex { font: inherit; }
+@import url("./katex-0.16.22/katex.min.css");
+
+/* Local KaTeX 0.16.22 styles and WOFF2 fonts for offline equation rendering.
+   Upstream release: https://github.com/KaTeX/KaTeX/releases/tag/v0.16.22
+   The stylesheet uses the WOFF2 distributions. See katex-0.16.22/LICENSE-KaTeX.txt
+   (MIT) and katex-0.16.22/LICENSE-fonts.txt (SIL Open Font License 1.1). */
+
+/* TeX supplies the visual glyphs, accents and metrics. KaTeX retains MathML
+   for assistive technology. Let the equation box handle narrow viewports. */
 .l01-lesson div.math {
-  padding: 0;
   max-width: 100%;
+  padding: 0;
   overflow-x: auto;
 }
 .l01-lesson .katex-display {
-  display: block;
-  margin: .85rem 0 1.1rem;
+  margin: .9rem 0 1.1rem;
+  min-width: max-content;
 }
-.l01-lesson .katex-display math {
-  width: max-content;
-  min-width: 100%;
-  font-size: 1.12em;
+.l01-lesson .katex-display > .katex,
+.l01-lesson .katex-display > .katex > .katex-html {
+  max-width: none;
 }
-@media (max-width: 550px) {
-  .l01-lesson .katex-display math { font-size: 1em; }
+.l01-lesson .katex-display > .katex > .katex-html {
+  padding: .2em .1em;
+  overflow: visible;
+}
+.l01-lesson .katex-display > .katex > .katex-html:has(> .tag) {
+  padding-inline: 4.4em;
+}
+.l01-lesson .katex-display .tag { right: .15em; }
+@media (max-width: 600px) {
+  .l01-lesson .katex-display > .katex > .katex-html:has(> .tag) {
+    padding-inline: .15em;
+  }
+  .l01-lesson .katex-display > .katex > .katex-html > .tag {
+    position: static;
+    display: block;
+    text-align: right;
+  }
 }
 /* Contributor: OpenAI Codex 2026-12-02 08:36 +0800 */
+
+/* A 20-unit label in the 600-unit viewBox is one em at this width. */
+.l01-lesson img.l01-scene-figure {
+  display: block;
+  width: 30em;
+  max-width: 100%;
+  height: auto;
+  margin-inline: auto;
+}
+/* Contributor: OpenAI Codex 2026-12-02 08:51 +0800 */
+
+/* Keep the optional derivation and its equations inside the same panel. */
+.l01-lesson details {
+  --panel-pad: clamp(.7rem, 2vw, 1rem);
+  box-sizing: border-box;
+  min-width: 0;
+  margin: 1rem 0 1.5rem;
+  padding: 0 var(--panel-pad);
+  border: 1px solid #9cb8ba;
+  border-inline-start: 3px solid #327774;
+  border-radius: .35rem;
+  background: #f2f7f6;
+}
+.l01-lesson details > summary {
+  display: flex;
+  align-items: baseline;
+  gap: .65rem;
+  margin-inline: calc(0px - var(--panel-pad));
+  padding: .65rem var(--panel-pad);
+  border-radius: .25rem;
+  background: #eaf3f2;
+  color: #214c4b;
+  font-weight: 600;
+  line-height: 1.5;
+  list-style: none;
+  cursor: pointer;
+}
+.l01-lesson details > summary::-webkit-details-marker { display: none; }
+.l01-lesson details > summary::before {
+  content: "";
+  flex: none;
+  align-self: flex-start;
+  width: .5em;
+  height: .5em;
+  margin-top: .44em;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(-45deg);
+}
+.l01-lesson details > summary:hover { background: #deecea; }
+.l01-lesson details > summary:focus-visible {
+  outline: 2px solid #216883;
+  outline-offset: 2px;
+}
+.l01-lesson details[open] { padding-bottom: .6rem; }
+.l01-lesson details[open] > summary {
+  margin-bottom: .85rem;
+  border-bottom: 1px solid #b8cecd;
+  border-radius: .25rem .25rem 0 0;
+}
+.l01-lesson details[open] > summary::before { transform: rotate(45deg); }
+/* Contributor: OpenAI Codex 2026-12-03 08:16 +0800 */
+
+.l01-lesson .l01-disclosure-end {
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+  margin: .8rem 0 0;
+  color: #315b59;
+  font-size: .9rem;
+  font-weight: 600;
+}
+.l01-lesson .l01-disclosure-end hr {
+  flex: 1;
+  margin: 0;
+  border: 0;
+  border-top: 1px solid #91b0ac;
+}
+/* Contributor: OpenAI Codex 2026-12-03 08:35 +0800 */
+/* Contributor: OpenAI Codex 2026-12-03 15:10 +0800 */

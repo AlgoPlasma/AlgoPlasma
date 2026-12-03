@@ -5,7 +5,7 @@ Lesson 3 · Free flight of the first photoelectrons
 
    .. raw:: html
 
-      <link rel="stylesheet" href="../../../_static/L_Physics_Models/L01_EUV_mask_plasma_1Dz/lessons/lesson.css">
+      <link rel="stylesheet" href="../../../_static/L_Physics_Models/L01_EUV_mask_plasma_1Dz/lessons/lesson.css?v=223edd3ca2">
       <link rel="stylesheet" href="../../../_static/L_Physics_Models/L01_EUV_mask_plasma_1Dz/lessons/flight.css">
       <div class="ap-language-switch" role="group" aria-label="Language"><button type="button" class="ap-lang-button" data-ap-set-lang="zh">中文</button><button type="button" class="ap-lang-button" data-ap-set-lang="en">English</button></div>
 
@@ -187,3 +187,4 @@ Lesson 3 · Free flight of the first photoelectrons
 .. Contributor: OpenAI Codex 2026-12-02 09:15 +0800
 
 .. Contributor: OpenAI Codex 2026-12-02 09:44 +0800
+.. Contributor: OpenAI Codex 2026-12-03 08:35 +0800
