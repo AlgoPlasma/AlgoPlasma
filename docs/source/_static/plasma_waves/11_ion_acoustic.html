@@ -162,6 +162,26 @@
         </div>
       </section>
       <section class="lab-slide" hidden>
+        <h1 tabindex="-1"><span class="zh" lang="zh-CN">密度几乎相等，电场从哪里来？</span><span class="en" lang="en">If the densities nearly match, what produces the field?</span></h1>
+        <p class="narration"><span class="zh" lang="zh-CN">第 5 页用离子密度梯度近似电子密度梯度。如果在泊松方程中也把两个密度扰动写成完全相等，还能得到推动离子的电场吗？</span><span class="en" lang="en">On slide 5 we used the ion density gradient in place of the electron density gradient. What would happen to the field that pushes the ions if we also set the two density perturbations exactly equal in Poisson’s equation?</span></p>
+        <div class="slide-layout" data-visual="none">
+          <div class="slide-content">
+            <div class="build-block">
+              <p><span class="zh" lang="zh-CN">离子和电子都贡献电荷。两者的密度扰动之差决定电场沿 x 怎样变化。若它们处处严格相等，电场就是空间常量。开场的局部脉冲在远处满足 E₁ = 0，这时电场就会处处为零。</span><span class="en" lang="en">Ions and electrons both contribute charge. The difference between their density perturbations determines how the field varies with x. Exact equality everywhere would make the field spatially uniform. For our localized pulse the field vanishes far away, so it would vanish everywhere.</span></p>
+              <p class="math">ε<sub>0</sub> ∂ₓE₁ = e(n<sub>i1</sub> − n<sub>e1</sub>)</p>
+            </div>
+            <div class="build-block" hidden>
+              <p><span class="zh" lang="zh-CN">保留这个差值。把第 4 页的电场代入上式，对电子密度再求一次空间导数。将系数写成 λ<sub>D</sub>²，其中 λ<sub>D</sub> 是电子德拜长度 [m]，ε<sub>0</sub> 是真空介电常数 [F/m]。</span><span class="en" lang="en">Keep the small difference. Substitute the field from slide 4 into the equation above, taking one more spatial derivative of the electron density. Write the coefficient as λ<sub>D</sub>², where λ<sub>D</sub> is the electron Debye length [m] and ε<sub>0</sub> is the vacuum permittivity [F/m].</span></p>
+              <p class="math">E₁ = −<span class="eq-frac"><span>k<sub>B</sub>Tₑ</span><span class="sr-only"> / </span><span class="eq-den">en₀</span></span> ∂ₓn<sub>e1</sub><br>n<sub>i1</sub> − n<sub>e1</sub> = −λ<sub>D</sub>² ∂ₓ²n<sub>e1</sub><br>λ<sub>D</sub>² = <span class="eq-frac"><span>ε<sub>0</sub>k<sub>B</sub>Tₑ</span><span class="sr-only"> / </span><span class="eq-den">n₀e²</span></span></p>
+            </div>
+            <div class="build-block" hidden>
+              <p><span class="zh" lang="zh-CN">对一个正弦波，∂ₓ²n<sub>e1</sub> = −k²n<sub>e1</sub>。取 kλ<sub>D</sub> = 0.1，离子密度扰动的振幅就是电子的 1.01 倍。在力平衡式里用离子密度梯度算电场，振幅只差 1%。在泊松方程里，两者相减后留下的这 1% 却给出了全部净电荷扰动。</span><span class="en" lang="en">For a sinusoid, ∂ₓ²n<sub>e1</sub> = −k²n<sub>e1</sub>. Take kλ<sub>D</sub> = 0.1. The ion density perturbation then has 1.01 times the electron amplitude. Using the ion gradient in the force balance changes the field amplitude by just 1%. In Poisson’s equation, that same 1% accounts for the entire net charge perturbation.</span></p>
+              <p class="math">n<sub>i1</sub> − n<sub>e1</sub> = (kλ<sub>D</sub>)² n<sub>e1</sub></p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="lab-slide" hidden>
         <h1 tabindex="-1"><span class="zh" lang="zh-CN">同一个密度包，可以只向右走吗？</span><span class="en" lang="en">Can the same density pulse travel only to the right?</span></h1>
         <p class="narration"><span class="zh" lang="zh-CN">仍取静止的背景。起初在 6 cm 处做出相同的密度隆起，只改变隆起处离子的初始速度。先猜哪一种设置会让左边的峰消失。</span><span class="en" lang="en">Keep the background at rest and prepare the same density hump at 6 cm. Change only the initial ion velocity within the hump. Which setting makes the left peak disappear?</span></p>
         <div class="slide-layout" data-visual="direction">
@@ -251,7 +271,7 @@
               <p class="math">−ε<sub>0</sub> ∂ₓ²φ₁ = e(n<sub>i1</sub> − n<sub>e1</sub>)<br>n<sub>i1</sub> − n<sub>e1</sub> = <span class="eq-frac"><span>ε<sub>0</sub>k²</span><span class="sr-only"> / </span><span class="eq-den">e</span></span> φ₁</p>
             </div>
             <div class="build-block" hidden>
-              <p><span class="zh" lang="zh-CN">用电子响应消去 φ₁。出现的长度 λ<sub>D</sub> 称为电子德拜长度 [m]。当 kλ<sub>D</sub> ≪ 1 时，维持有限电场只需要很小的相对密度差。</span><span class="en" lang="en">Eliminate φ₁ using the electron response. The length λ<sub>D</sub> is the electron Debye length [m]. If kλ<sub>D</sub> ≪ 1, a small relative imbalance suffices to sustain the field.</span></p>
+              <p><span class="zh" lang="zh-CN">用电子响应消去 φ₁，就得到第 8 页求出的密度差。当 kλ<sub>D</sub> ≪ 1 时，维持有限电场只需要很小的相对密度差。</span><span class="en" lang="en">Eliminate φ₁ using the electron response to recover the density difference from slide 8. If kλ<sub>D</sub> ≪ 1, a small relative imbalance suffices to sustain the field.</span></p>
               <p class="math">λ<sub>D</sub>² = <span class="eq-frac"><span>ε<sub>0</sub>k<sub>B</sub>Tₑ</span><span class="sr-only"> / </span><span class="eq-den">n₀e²</span></span><br>n<sub>i1</sub> − n<sub>e1</sub> = (kλ<sub>D</sub>)² n<sub>e1</sub></p>
             </div>
           </div>
@@ -338,4 +358,5 @@
 2026-12-04 10:13 +08:00 | Yinjian Zhao | edit (Codex-assisted)
 2026-12-04 12:25 +08:00 | Yinjian Zhao | edit (Codex-assisted)
 2026-12-04 12:37 +08:00 | Yinjian Zhao | edit (Codex-assisted)
+2026-12-04 12:55 +08:00 | Yinjian Zhao | edit (Codex-assisted)
 -->
