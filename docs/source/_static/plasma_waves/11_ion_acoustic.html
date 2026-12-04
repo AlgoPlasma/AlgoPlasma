@@ -12,6 +12,11 @@
   <script defer src="wave-navigation.js"></script>
   <script defer src="wave-ion-acoustic.js"></script>
   <script defer src="wave-lab-deck.js"></script>
+  <style>
+    @media screen {
+      #lesson[data-build] [data-visual="direction"] .build-block:has(~ .build-block:not([hidden])) { display: none; }
+    }
+  </style>
   <noscript><style>.lesson .lab-slide[hidden], .lesson .build-block[hidden],html[lang] .en { display:block !important; } .lab-slide{margin-bottom:3em} .lesson .scene,.lesson .controls,.lesson .lab-settings,.language-switch {display:none!important} .lab-lesson .slide-layout{display:block}</style></noscript>
 </head>
 <body>
@@ -205,43 +210,48 @@
       </section>
       <section class="lab-slide" hidden>
         <h1 tabindex="-1"><span class="zh" lang="zh-CN">同一个密度包，可以只向右走吗？</span><span class="en" lang="en">Can the same density pulse travel only to the right?</span></h1>
-        <p class="narration"><span class="zh" lang="zh-CN">仍取静止的背景。起初在 6 cm 处做出相同的密度隆起，只改变隆起处离子的初始速度。先猜哪一种设置会让左边的峰消失。</span><span class="en" lang="en">Keep the background at rest and prepare the same density hump at 6 cm. Change only the initial ion velocity within the hump. Which setting makes the left peak disappear?</span></p>
+        <p class="narration"><span class="zh" lang="zh-CN">保持背景静止，在 6 cm 处放入同一个密度隆起。滑块只改变离子的初始速度。为什么 α = +1 时，左边的峰会完全消失？</span><span class="en" lang="en">Keep the background at rest and prepare the same density hump at 6 cm. The slider changes only the initial ion velocity. Why does the left peak disappear completely at α = +1?</span></p>
         <div class="slide-layout" data-visual="direction">
-          <figure class="scene" data-kind="direction">
-            <canvas role="img"></canvas>
-            <p class="canvas-fallback" hidden><span class="zh" lang="zh-CN">可用下方公式比较传播方向。</span><span class="en" lang="en">Use the equations below to compare directions.</span></p>
-            <figcaption><span class="zh" lang="zh-CN">灰色虚线是初始密度，绿线是 10 微秒后的密度。横轴是位置，纵轴是相对密度扰动。</span><span class="en" lang="en">The dashed line is the initial density profile. Green shows the profile 10 µs later. The axes show position and relative density perturbation.</span></figcaption>
-          </figure>
-          <div class="slide-content">
-            <div class="build-block">
-              <p><span class="zh" lang="zh-CN">用 α 调节初始速度。α = 0 时离子处处静止，两个波峰等高。把滑块从 0 推到 +1，看看初始隆起有多少传到了右边。</span><span class="en" lang="en">The slider sets the initial velocity. At α = 0 the ions start at rest and the two peaks have equal height. Move from 0 to +1 and see how much of the initial hump reaches the right.</span></p>
-              <p class="math">uᵢ(x,0) = α cₛ n₁(x,0) / n₀</p>
-            </div>
+          <div>
+            <figure class="scene" data-kind="direction">
+              <canvas role="img"></canvas>
+              <p class="canvas-fallback" hidden><span class="zh" lang="zh-CN">可用下方公式比较传播方向。</span><span class="en" lang="en">Use the equations below to compare directions.</span></p>
+              <figcaption><span class="zh" lang="zh-CN">灰色虚线为初始高斯包 F(x)/n₀，绿线为 10 微秒后的 n₁(x,t)/n₀。纵轴以百分数表示。</span><span class="en" lang="en">The dashed line shows the initial Gaussian F(x)/n₀. Green shows n₁(x,t)/n₀ at 10 µs. Both are plotted as percentages.</span></figcaption>
+            </figure>
             <div class="lab-settings"><label class="lab-control"><span class="zh" lang="zh-CN">初始速度系数 α</span><span class="en" lang="en">Initial velocity factor α</span><output data-value="bias"></output><input type="range" data-param="bias" min="-1" max="1" step="0.1" value="0"></label><p class="reading"></p></div>
           </div>
-        </div>
-        <div class="slide-content">
-          <div class="build-block" hidden>
-            <div class="slide-layout">
-              <div>
-                <p><span class="zh" lang="zh-CN">先跟着向右平移的密度包走。令 ξ = x − cₛt，密度写成 n₁(x,t) = F(ξ)。同一个 ξ 对应波形上的同一点。F′(ξ) 表示波形在那里的斜率。</span><span class="en" lang="en">Follow a density pulse that translates to the right. Set ξ = x − cₛt and write n₁(x,t) = F(ξ). A fixed ξ labels the same point on the pulse. F′(ξ) is the local slope of its profile.</span></p>
-                <p><span class="zh" lang="zh-CN">固定 x 时，ξ 对时间的变化率是 −cₛ。固定 t 时，ξ 对位置的变化率是 1。对 F 分别使用链式法则，就得到</span><span class="en" lang="en">At fixed x, the time derivative of ξ is −cₛ. At fixed t, its spatial derivative is 1. Apply the chain rule to F in each case.</span></p>
-                <p class="math">∂ₜn₁ = F′(ξ) ∂ₜξ = −cₛ F′(ξ)<br>∂ₓn₁ = F′(ξ) ∂ₓξ = F′(ξ)<br>∂ₜn₁ = −cₛ ∂ₓn₁</p>
-              </div>
-              <div>
-                <p><span class="zh" lang="zh-CN">再看离子怎样流动。把刚求出的 ∂ₜn₁ 代入第 6 页的连续性方程，移项后除以 n₀。</span><span class="en" lang="en">Now find the ion flow. Insert the time derivative into continuity from slide 6. Rearrange and divide by n₀.</span></p>
-                <p class="math">∂ₜn₁ + n₀ ∂ₓuᵢ = 0<br>−cₛ ∂ₓn₁ + n₀ ∂ₓuᵢ = 0<br>∂ₓuᵢ = (cₛ / n₀) ∂ₓn₁</p>
-                <p><span class="zh" lang="zh-CN">固定 t，对 x 积分，积分常数 C(t) 只与时间有关。远离密度包处 uᵢ 和 n₁ 都为零，代入便有 C(t) = 0。</span><span class="en" lang="en">Integrate over x at fixed t. The integration constant C(t) may depend on time. Far from the pulse both uᵢ and n₁ vanish, so C(t) = 0.</span></p>
-                <p class="math">uᵢ = cₛ n₁ / n₀ + C(t)<br>uᵢ(x,0) = cₛ n₁(x,0) / n₀</p>
-              </div>
+          <div class="slide-content" data-sequence="true">
+            <div class="build-block">
+              <p><strong><span class="zh" lang="zh-CN">先把密度写成两支行波</span><span class="en" lang="en">Write the density as two traveling pulses</span></strong></p>
+              <p><span class="zh" lang="zh-CN">把初始密度隆起记作 F(x) = n₁(x,0)。第 7 页的波动方程允许两种行波。设 R 是向右走的那部分密度，L 是向左走的那部分。两个波形都以声速 cₛ 平移。</span><span class="en" lang="en">Call the initial density hump F(x) = n₁(x,0). The wave equation on slide 7 admits waves in both directions. Let R be the density profile traveling right and L the one traveling left. Both move at the sound speed cₛ.</span></p>
+              <p class="math">n₁(x,t) = R(x − cₛt) + L(x + cₛt)</p>
+              <p><span class="zh" lang="zh-CN">在 t = 0，两支都还没有移动。线性叠加告诉我们它们的和，单凭这条灰色虚线，还不能确定各占多少。要分开它们，还需要初始速度。</span><span class="en" lang="en">At t = 0 neither profile has shifted. Linear superposition gives their sum. Many different pairs can produce the same dashed curve. To find the pair, we also need the initial ion velocity.</span></p>
+              <p class="math">F(x) = R(x) + L(x)</p>
             </div>
-            <p><span class="zh" lang="zh-CN">与滑块设定的初始速度逐点比较，α = +1 恰好给出纯右行解所需的密度和速度。</span><span class="en" lang="en">Compare this initial velocity with the slider setting point by point. At α = +1 both the initial density and the initial velocity match the purely right-going solution.</span></p>
-          </div>
-          <div class="build-block" hidden>
-            <p><span class="zh" lang="zh-CN">还可以算出左行部分有多少。左行波形依赖 x + cₛt，同样的推导给出相反的速度符号。把初始密度的右行、左行部分分别记作 R、L，两支的密度相加，速度贡献相减。</span><span class="en" lang="en">We can also calculate how much travels left. A left-going profile depends on x + cₛt, which reverses the velocity sign in the same derivation. Call the right- and left-going parts of the initial density R and L. Their densities add, while their velocities have opposite signs.</span></p>
-            <p class="math">n₁ = R + L<br>n₀uᵢ / cₛ = R − L = α n₁<br>L = (1 − α)n₁ / 2</p>
-            <p><span class="zh" lang="zh-CN">取 α = +1，初始密度包中每一点都有 L = 0，因而整团密度都向右传播。</span><span class="en" lang="en">At α = +1, L vanishes at every point in the initial pulse. The entire density profile therefore travels to the right.</span></p>
-              <p><span class="zh" lang="zh-CN">把 α 调到 −1，隆起就只向左走。对于 +1 的右行波，波峰到达前，前坡的电场使当地正离子向右加速；波峰经过后，后坡的电场使它们减速。两侧受力相反，一个波峰仍可始终向右。</span><span class="en" lang="en">At α = −1 the hump travels entirely to the left. Now consider the right-going crest at +1. At a fixed point its leading slope accelerates positive ions to the right. After the crest passes, its trailing slope slows them down. The two field directions are consistent with one traveling crest.</span></p>
+            <div class="build-block" hidden>
+              <p><strong><span class="zh" lang="zh-CN">密度相加，速度为什么相减？</span><span class="en" lang="en">Why do the two profiles enter the velocity with opposite signs?</span></strong></p>
+              <p><span class="zh" lang="zh-CN">密度是右行波形 R(x − cₛt) 与左行波形 L(x + cₛt) 之和。对这个和用链式法则。固定 x 时，两个自变量对 t 的导数分别是 −cₛ 和 +cₛ。撇号表示波形对各自自变量的导数。</span><span class="en" lang="en">The density is the sum of a right-going profile R(x − cₛt) and a left-going profile L(x + cₛt). Apply the chain rule to their sum. At fixed x the time derivatives of the two arguments are −cₛ and +cₛ. A prime denotes a derivative with respect to the profile’s own argument.</span></p>
+              <p class="math">∂ₜR = −cₛ R′ = −cₛ ∂ₓR<br>∂ₜL = +cₛ L′ = +cₛ ∂ₓL<br>∂ₜn₁ = −cₛ R′ + cₛ L′</p>
+              <p><span class="zh" lang="zh-CN">第 6 页给出 ∂ₜn₁ = −n₀∂ₓuᵢ。把连续性方程代入上式，再消去负号。</span><span class="en" lang="en">Continuity on slide 6 gives ∂ₜn₁ = −n₀∂ₓuᵢ. Equate the two expressions and cancel the minus sign.</span></p>
+              <p class="math">−n₀ ∂ₓuᵢ = −cₛ R′ + cₛ L′<br>n₀ ∂ₓuᵢ = cₛ (R′ − L′)</p>
+              <p><span class="zh" lang="zh-CN">固定 t，对 x 积分。两个自变量对 x 的导数都是 1，所以 R′、L′ 分别积回 R、L。远离密度包，uᵢ、R、L 都为零，故积分常数 C(t) = 0。</span><span class="en" lang="en">Integrate over x at fixed t. Both arguments have spatial derivative 1, so integrating R′ and L′ recovers R and L. Far from the pulse uᵢ, R and L all vanish, which fixes the integration constant C(t) = 0.</span></p>
+              <p class="math">n₀uᵢ(x,t) / cₛ<br>= R(x − cₛt) − L(x + cₛt)</p>
+            </div>
+            <div class="build-block" hidden>
+              <p><strong><span class="zh" lang="zh-CN">代入初始速度，解出两支各占多少</span><span class="en" lang="en">Use the initial velocity to separate the two profiles</span></strong></p>
+              <p><span class="zh" lang="zh-CN">取 t = 0。在每个位置，已知的初始密度给出 R 和 L 的和，初始速度给出它们的差。用第一式减去第二式，就能单独算出左行分量。</span><span class="en" lang="en">Set t = 0. At each position the initial density gives the sum of R and L, and the initial velocity gives their difference. Subtract the second equation from the first to isolate the left-going part.</span></p>
+              <p class="math">R + L = F<br>R − L = n₀uᵢ(x,0) / cₛ<br>2L = F − n₀uᵢ(x,0) / cₛ</p>
+              <p><span class="zh" lang="zh-CN">两式相加同理得到 2R。滑块设定 uᵢ(x,0) = α cₛ F(x) / n₀，代入两个结果，分别除以 2。</span><span class="en" lang="en">Adding the equations gives 2R. Substitute the slider setting uᵢ(x,0) = α cₛ F(x) / n₀ in both results and divide each by 2.</span></p>
+              <p class="math">R(x) = (1 + α) F(x) / 2<br>L(x) = (1 − α) F(x) / 2</p>
+              <p><span class="zh" lang="zh-CN">α = 0 时，每支各占一半。α = +1 时，每个 x 处都有 L(x) = 0，整个密度包只能向右走。α = −1 时则处处 R(x) = 0，整个包向左走。</span><span class="en" lang="en">At α = 0 each branch carries half the hump. At α = +1, L(x) vanishes at every x, so the entire hump travels right. At α = −1 it is R(x) that vanishes everywhere, and the hump travels left.</span></p>
+            </div>
+            <div class="build-block" hidden>
+              <p><strong><span class="zh" lang="zh-CN">绿线怎样画出来？</span><span class="en" lang="en">How is the green curve drawn?</span></strong></p>
+              <p><span class="zh" lang="zh-CN">取图中灰色的高斯包 F，按刚算出的比例分成两份。把 R 的中心向右移 cₛt，把 L 的中心向左移 cₛt，再在每个 x 处把两个高度相加。</span><span class="en" lang="en">Start with the dashed Gaussian F and split it using the fractions just derived. Move the center of R right by cₛt and the center of L left by cₛt. At every x, add the two heights.</span></p>
+              <p class="math">n₁(x,t) = ½(1 + α) F(x − cₛt)<br>+ ½(1 − α) F(x + cₛt)</p>
+              <p><span class="zh" lang="zh-CN">图取 t = 10 微秒，cₛt ≈ 3.11 cm。把 α 调到 +1，绿线就是灰线整体右移，峰值仍为 4%，峰位从 6 cm 到约 9.11 cm。再试 α = 0.5，两个分量各分到初始振幅的多少？</span><span class="en" lang="en">At t = 10 µs the displacement cₛt is about 3.11 cm. Set α to +1. The green curve is the dashed curve shifted right, with its 4% peak now at about 9.11 cm instead of 6 cm. Try α = 0.5. How much of the initial amplitude goes into each branch?</span></p>
+              <p><span class="zh" lang="zh-CN">回看第 3 页，即使整团只向右走，前坡的电场仍会使当地正离子向右加速，后坡的电场使它们减速。</span><span class="en" lang="en">Recall slide 3. Even for a purely right-going hump, the field on the leading slope accelerates local positive ions to the right and the field on the trailing slope slows them down.</span></p>
+            </div>
           </div>
         </div>
       </section>
@@ -399,4 +409,5 @@
 2026-12-04 12:37 +08:00 | Yinjian Zhao | edit (Codex-assisted)
 2026-12-04 12:55 +08:00 | Yinjian Zhao | edit (Codex-assisted)
 2026-12-04 13:04 +08:00 | Yinjian Zhao | edit (Codex-assisted)
+2026-12-04 13:33 +08:00 | Yinjian Zhao | edit (Codex-assisted)
 -->
