@@ -162,8 +162,84 @@
         </div>
       </section>
       <section class="lab-slide" hidden>
+        <h1 tabindex="-1"><span class="zh" lang="zh-CN">同一个密度包，可以只向右走吗？</span><span class="en" lang="en">Can the same density pulse travel only to the right?</span></h1>
+        <p class="narration"><span class="zh" lang="zh-CN">仍取静止的背景。起初在 6 cm 处做出相同的密度隆起，只改变隆起处离子的初始速度。先猜哪一种设置会让左边的峰消失。</span><span class="en" lang="en">Keep the background at rest and prepare the same density hump at 6 cm. Change only the initial ion velocity within the hump. Which setting makes the left peak disappear?</span></p>
+        <div class="slide-layout" data-visual="direction">
+          <figure class="scene" data-kind="direction">
+            <canvas role="img"></canvas>
+            <p class="canvas-fallback" hidden><span class="zh" lang="zh-CN">可用下方公式比较传播方向。</span><span class="en" lang="en">Use the equations below to compare directions.</span></p>
+            <figcaption><span class="zh" lang="zh-CN">灰色虚线是初始密度，绿线是 10 微秒后的密度。横轴是位置，纵轴是相对密度扰动。</span><span class="en" lang="en">The dashed line is the initial density profile. Green shows the profile 10 µs later. The axes show position and relative density perturbation.</span></figcaption>
+          </figure>
+          <div class="slide-content">
+            <div class="build-block">
+              <p><span class="zh" lang="zh-CN">用 α 调节初始速度。α = 0 时离子处处静止，两个波峰等高。把滑块从 0 推到 +1，看看初始隆起有多少传到了右边。</span><span class="en" lang="en">The slider sets the initial velocity. At α = 0 the ions start at rest and the two peaks have equal height. Move from 0 to +1 and see how much of the initial hump reaches the right.</span></p>
+              <p class="math">uᵢ(x,0) = α cₛ n₁(x,0) / n₀</p>
+            </div>
+            <div class="lab-settings"><label class="lab-control"><span class="zh" lang="zh-CN">初始速度系数 α</span><span class="en" lang="en">Initial velocity factor α</span><output data-value="bias"></output><input type="range" data-param="bias" min="-1" max="1" step="0.1" value="0"></label><p class="reading"></p></div>
+            <div class="build-block" hidden>
+              <p><span class="zh" lang="zh-CN">为什么 +1 恰好只剩右行波？右行波形 F(x − cₛt) 满足下面第一式。代入第 6 页的连续性方程，并取远处 uᵢ = n₁ = 0，就得到产生右行波所需的速度。</span><span class="en" lang="en">Why does +1 give a purely right-going pulse? A profile F(x − cₛt) obeys the first equation below. Use continuity from slide 6 and integrate from the undisturbed plasma, where both perturbations vanish.</span></p>
+              <p class="math">∂ₜn₁ = −cₛ ∂ₓn₁<br>∂ₓuᵢ = (cₛ / n₀) ∂ₓn₁<br>uᵢ = cₛ n₁ / n₀</p>
+            </div>
+            <div class="build-block" hidden>
+              <p><span class="zh" lang="zh-CN">把 α 调到 −1，隆起就只向左走。对于 +1 的右行波，波峰到达前，前坡的电场使当地正离子向右加速；波峰经过后，后坡的电场使它们减速。两侧受力相反，一个波峰仍可始终向右。</span><span class="en" lang="en">At α = −1 the hump travels entirely to the left. Now consider the right-going crest at +1. At a fixed point its leading slope accelerates positive ions to the right. After the crest passes, its trailing slope slows them down. The two field directions are consistent with one traveling crest.</span></p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="lab-slide" hidden>
+        <h1 tabindex="-1"><span class="zh" lang="zh-CN">三维中，波会传向四面八方吗？</span><span class="en" lang="en">Which directions does a wave take in three dimensions?</span></h1>
+        <p class="narration"><span class="zh" lang="zh-CN">把前面的均匀、无磁等离子体扩展到三维，仍取背景静止，忽略边界反射。各方向的声速相同。同一波峰上的点连成的面称为波前，图中画的是它的截面。</span><span class="en" lang="en">Extend the uniform, unmagnetized plasma to three dimensions. Keep the background at rest and ignore reflections. The sound speed is the same in every direction. Points on the same crest form a surface called a wavefront. The drawings show slices through that surface.</span></p>
+        <div class="slide-layout" data-visual="fronts">
+          <figure style="margin:0;align-self:start">
+            <svg aria-hidden="true" viewBox="0 0 440 230" width="100%" style="display:block;background:#141f25;border-radius:8px">
+              <defs><marker id="front-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#eef4f0"/></marker></defs>
+              <g fill="none" stroke-width="3"><circle cx="100" cy="116" r="39" stroke="#f4c583" stroke-dasharray="7 5"/><circle cx="100" cy="116" r="74" stroke="#b5efcf"/>
+                <path d="M302 40V192" stroke="#f4c583" stroke-dasharray="7 5"/><path d="M354 40V192" stroke="#b5efcf"/></g>
+              <circle cx="100" cy="116" r="4" fill="#eef4f0"/>
+              <g fill="none" stroke="#eef4f0" stroke-width="2.5" marker-end="url(#front-arrow)">
+                <path d="M140 116h46"/><path d="M72 88L40 56"/><path d="M73 144l-32 32"/>
+                <path d="M308 77h62"/><path d="M308 116h62"/><path d="M308 155h62"/></g>
+              <g text-anchor="middle" font-family="Segoe UI,sans-serif" font-size="20" fill="#eef4f0"><text x="100" y="220">A</text><text x="326" y="220">B</text></g>
+            </svg>
+            <figcaption><span class="zh" lang="zh-CN">同一波峰的两个时刻。金色虚线较早，绿色实线较晚。箭头指向波前的传播方向。</span><span class="en" lang="en">Two snapshots of the same crest. The dashed gold front is earlier, and the solid green front is later. Arrows show how the front advances.</span></figcaption>
+          </figure>
+          <div class="slide-content">
+            <div class="build-block">
+              <p><span class="zh" lang="zh-CN">图 A 中，一个很小的源向各方向同样地发出一次压缩。到时间 t，波峰离源的距离约为 cₛt，所以在三维中是球面。图中的圆是穿过球心的截面，球面上各点都沿半径向外传播。</span><span class="en" lang="en">A. A small source emits a pulse equally in every direction. After time t the crest is about cₛt from the source. It forms a sphere in three dimensions. The circle is a slice through its center. Each part of the front advances radially outward.</span></p>
+            </div>
+            <div class="build-block" hidden>
+              <p><span class="zh" lang="zh-CN">图 B 中，换成一块宽平板，从一侧向等离子体发出压缩。远离板的边缘，波前近似为一组平行平面，主要沿板的法线向前走。一维模型就可以描述这个方向上的传播。</span><span class="en" lang="en">B. A broad plate launches a pulse from one face into the plasma. Away from its edges, successive wavefronts are nearly parallel planes. The pulse travels mainly along the normal to the plate, so a one-dimensional model describes this part of the wave.</span></p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="lab-slide" hidden>
+        <h1 tabindex="-1"><span class="zh" lang="zh-CN">背景有漂移，实验室看到的波速是多少？</span><span class="en" lang="en">How fast do the crests move in a flowing plasma?</span></h1>
+        <p class="narration"><span class="zh" lang="zh-CN">回到一维静止释放的双脉冲，这次让电子和离子的背景一起以 U₀ 向右流动。U₀ 是整个背景相对实验室的速度，uᵢ 是波经过时叠加在当地离子上的小速度扰动。</span><span class="en" lang="en">Return to the two pulses released from rest in the plasma frame. Let the electron and ion backgrounds now flow together to the right at U₀ in the laboratory. The wave adds a small local velocity perturbation uᵢ to that background.</span></p>
+        <div class="slide-layout" data-visual="flow">
+          <figure class="scene" data-kind="flow">
+            <canvas role="img"></canvas>
+            <p class="canvas-fallback" hidden><span class="zh" lang="zh-CN">可用下方公式比较传播方向。</span><span class="en" lang="en">Use the equations below to compare directions.</span></p>
+            <figcaption><span class="zh" lang="zh-CN">从释放点起算，画出两个脉冲中心在实验室中的位移。绿实线对应相对等离子体右行的一支，金虚线对应左行的一支。斜率给出带符号的速度。</span><span class="en" lang="en">Displacements of both pulse centers from the release point in the laboratory. Solid green is the branch moving right relative to the plasma. Dashed gold is the branch moving left relative to it. Each slope gives the signed velocity.</span></figcaption>
+          </figure>
+          <div class="slide-content">
+            <div class="build-block">
+              <p><span class="zh" lang="zh-CN">经过时间 t，整个背景向右移了 U₀t。两个脉冲中心相对背景分别移了 +cₛt 和 −cₛt。把这两段位移相加，就得到实验室记录的轨迹和速度。</span><span class="en" lang="en">In time t the background moves U₀t to the right. Relative to that background, the two pulse centers move +cₛt and −cₛt. Adding the displacements gives their laboratory trajectories and velocities.</span></p>
+              <p class="math">Δx₊ = (U₀ + cₛ)t<br>Δx₋ = (U₀ − cₛ)t</p>
+            </div>
+            <div class="lab-settings"><label class="lab-control"><span class="zh" lang="zh-CN">背景流速 U₀ / cₛ</span><span class="en" lang="en">Background flow U₀ / cₛ</span><output data-value="flow"></output><input type="range" data-param="flow" min="0" max="1.5" step="0.1" value="0"></label><p class="reading"></p></div>
+            <div class="build-block" hidden>
+              <p><span class="zh" lang="zh-CN">把 U₀/cₛ 从 0 调到 1，可以看到金线逐渐变平。当 U₀ = cₛ 时，向上游传播的脉冲恰好停在实验室的释放点。继续调到 1.5，两支在实验室都向右，速度分别为 0.5cₛ 和 2.5cₛ。</span><span class="en" lang="en">Raise U₀/cₛ from 0 to 1 and watch the gold line flatten. At U₀ = cₛ the upstream pulse stays at the release point in the lab. At 1.5 both pulses move right in the lab, at 0.5cₛ and 2.5cₛ.</span></p>
+            </div>
+            <div class="build-block" hidden>
+              <p><span class="zh" lang="zh-CN">如果“离子漂移”指离子相对电子流动，电子和离子就没有共同的静止系。那时要分别考虑两种粒子对波的响应，不能只给波速加上同一个 U₀。</span><span class="en" lang="en">If the ions drift relative to the electrons, the two species have no common rest frame. Their responses to the wave must then be treated separately. A single frame shift cannot describe this relative drift.</span></p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="lab-slide" hidden>
         <h1 tabindex="-1"><span class="zh" lang="zh-CN">多长才算长波？</span><span class="en" lang="en">What sets the long-wave scale?</span></h1>
-        <p class="narration"><span class="zh" lang="zh-CN">现在保留电子和离子密度的微小差别，检验准中性近似。引入静电势扰动 φ₁ [V]，使 E₁ = −∂ₓφ₁。</span><span class="en" lang="en">Keep the small electron–ion density difference to check quasineutrality. Introduce the electrostatic potential perturbation φ₁ [V] so that E₁ = −∂ₓφ₁.</span></p>
+        <p class="narration"><span class="zh" lang="zh-CN">回到无背景流的一维等离子体，保留电子和离子密度的微小差别，检验准中性近似。引入静电势扰动 φ₁ [V]，使 E₁ = −∂ₓφ₁。</span><span class="en" lang="en">Return to the one-dimensional plasma at rest and keep the small electron–ion density difference to check quasineutrality. Introduce the electrostatic potential perturbation φ₁ [V] so that E₁ = −∂ₓφ₁.</span></p>
         <div class="slide-layout" data-visual="none">
           <div class="slide-content">
             <div class="build-block">
@@ -261,4 +337,5 @@
 <!-- Plasma-wave contribution history.
 2026-12-04 10:13 +08:00 | Yinjian Zhao | edit (Codex-assisted)
 2026-12-04 12:25 +08:00 | Yinjian Zhao | edit (Codex-assisted)
+2026-12-04 12:37 +08:00 | Yinjian Zhao | edit (Codex-assisted)
 -->

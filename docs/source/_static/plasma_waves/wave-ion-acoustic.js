@@ -6,20 +6,25 @@
   const amplitude = 0.04, width = 0.007, center = 0.06, probe = center + 0.03;
   const soundSpeed = (energyEV, massU) => Math.sqrt(e * energyEV / (atomicMass * massU));
   const gaussian = x => amplitude * Math.exp(-0.5 * ((x - center) / width) ** 2);
-  function pulse(x, time, energyEV, massU) {
+  function pulse(x, time, energyEV, massU, bias = 0) {
     const c = soundSpeed(energyEV, massU), shift = c * time;
     const left = x + shift, right = x - shift;
-    const a = gaussian(left), b = gaussian(right);
+    // Initial u_i = bias * c * delta_n / n0 sets the two traveling amplitudes.
+    const leftDensity = (1 - bias) * gaussian(left) / 2;
+    const rightDensity = (1 + bias) * gaussian(right) / 2;
     return {
-      density: (a + b) / 2, velocity: c * (b - a) / 2,
-      field: energyEV * ((left - center)*a + (right - center)*b) / (2 * width**2)
+      density: leftDensity + rightDensity, velocity: c * (rightDensity - leftDensity),
+      field: energyEV * ((left - center)*leftDensity + (right - center)*rightDensity) / width**2
     };
   }
+  function labSpeeds(sound, background) {
+    return {upstream: background - sound, downstream: background + sound};
+  }
   const phaseRatio = q => 1 / Math.hypot(1, q);
-  globalThis.IonAcoustic = {soundSpeed, pulse, phaseRatio, argon, xenon, probe, center};
+  globalThis.IonAcoustic = {soundSpeed, pulse, labSpeeds, phaseRatio, argon, xenon, probe, center};
 
   const mint = '#b5efcf', gold = '#f4c583', white = '#eef4f0', grid = '#42565a';
-  const defaults = {energy:4, mass:xenon, q:0.5};
+  const defaults = {energy:4, mass:xenon, q:0.5, bias:0, flow:0};
   function valueText(key, value) {
     if (key==='time') return (3*value).toFixed(1)+' µs';
     if (key==='energy') return value+' eV';
@@ -32,6 +37,17 @@
       return 'cₛ = '+(c/1000).toFixed(2)+' km/s   ·   Δt = '+((probe-center)/c*1e6).toFixed(2)+' µs';
     }
     if (kind==='shielding') return 'vφ / cₛ = '+phaseRatio(s.q).toFixed(3);
+    if (kind==='direction') {
+      const right = Math.round(50 * (1 + s.bias));
+      return en ? 'Initial hump: '+(100-right)+'% left, '+right+'% right'
+        : '初始隆起的分配　左行 '+(100-right)+'%，右行 '+right+'%';
+    }
+    if (kind==='flow') {
+      const c = soundSpeed(4,argon);
+      const speeds = labSpeeds(c,s.flow*c);
+      const unit = en ? ' mm/µs' : ' mm/微秒';
+      return 'v₋ = '+(speeds.upstream/1000).toFixed(2)+unit+'　·　v₊ = '+(speeds.downstream/1000).toFixed(2)+unit;
+    }
     const time = s.time*3e-6;
     return (en?'Right-going pulse center: displacement  ':'右行脉冲中心移过  ')+(100*soundSpeed(4,argon)*time).toFixed(2)+' cm';
   }
@@ -82,6 +98,19 @@
       p.curve(t=>100*pulse(probe,t*1e-6,s.energy,s.mass).density,mint);
       p.curve(t=>100*pulse(probe,t*1e-6,s.energy,argon).density,gold,[7,5]);
       label('t (µs)',w-12,h-9,white,'right');
+    } else if (kind==='direction') {
+      const p = panel(49,h-62,12,0,4.4,'δn / n₀ (%)',[0,3,6,9,12],[0,2,4]);
+      p.curve(cm=>100*gaussian(cm/100),'#aab5b8',[7,5]);
+      p.curve(cm=>100*pulse(cm/100,10e-6,4,argon,s.bias).density,mint);
+      label('x (cm)',w-12,h-9,white,'right');
+    } else if (kind==='flow') {
+      const c = soundSpeed(4,argon);
+      const speeds = labSpeeds(c,s.flow*c);
+      const p = panel(49,h-62,10,-36,84,'Δx (mm)',[0,2,4,6,8,10],[-30,0,30,60]);
+      // Velocity (m/s) times time (µs), expressed as displacement in mm.
+      p.curve(us=>speeds.downstream*us/1000,mint);
+      p.curve(us=>speeds.upstream*us/1000,gold,[7,5]);
+      label('t (µs)',w-12,h-9,white,'right');
     } else if (kind==='shielding') {
       const p=panel(49,h-62,2,0,2.1,'ωλ_D / cₛ',[0,0.5,1,1.5,2],[0,1,2]);
       p.curve(q=>q,gold,[7,5]);p.curve(q=>q*phaseRatio(q),mint);
@@ -104,4 +133,5 @@
 
 /* Plasma-wave contribution history.
  * 2026-12-04 10:13 +08:00 | Yinjian Zhao | edit (Codex-assisted)
+ * 2026-12-04 12:37 +08:00 | Yinjian Zhao | edit (Codex-assisted)
  */

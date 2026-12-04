@@ -1,6 +1,6 @@
 const assert = require('node:assert/strict');
 require('../source/_static/plasma_waves/wave-ion-acoustic.js');
-const {soundSpeed, pulse, phaseRatio, argon, xenon, probe, center} = IonAcoustic;
+const {soundSpeed, pulse, labSpeeds, phaseRatio, argon, xenon, probe, center} = IonAcoustic;
 const c = soundSpeed(4, argon);
 function near(actual, expected, tolerance) {
   assert.ok(Math.abs(actual-expected)<=tolerance, actual+' vs '+expected);
@@ -30,8 +30,25 @@ for(const mass of [argon,xenon]) {
   const recorded=Array.from({length:5001},(_,i)=>pulse(probe,i*1e-8,4,mass).density);
   near(recorded.indexOf(Math.max(...recorded))*1e-8,transit,1e-8);
 }
-console.log('Ion-acoustic continuity, momentum, field signs, sound speed, finite-k limit and probe arrivals passed.');
+for (const bias of [-1,-0.4,0,0.4,1]) {
+  for (const x of [center-0.003,center,center+0.005]) {
+    const initial = pulse(x,0,4,argon,bias);
+    near(initial.density,pulse(x,0,4,argon).density,1e-12);
+    near(initial.velocity,bias*c*initial.density,1e-10);
+    const t = 10e-6;
+    const left = pulse(x+c*t,0,4,argon).density*(1-bias)/2;
+    const right = pulse(x-c*t,0,4,argon).density*(1+bias)/2;
+    near(pulse(x,t,4,argon,bias).density,left+right,1e-12);
+  }
+}
+for (const ratio of [0,0.5,1,1.5]) {
+  const {upstream,downstream} = labSpeeds(c,ratio*c);
+  near(upstream,(ratio-1)*c,1e-10);
+  near(downstream,(ratio+1)*c,1e-10);
+}
+console.log('Ion-acoustic continuity, momentum, field signs, sound speed, finite-k limit and probe arrivals, directional pulses and common-flow velocities passed.');
 
 /* Plasma-wave contribution history.
  * 2026-12-04 10:14 +08:00 | Yinjian Zhao | edit (Codex-assisted)
+ * 2026-12-04 12:37 +08:00 | Yinjian Zhao | edit (Codex-assisted)
  */
