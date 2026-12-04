@@ -99,16 +99,33 @@ html[lang="en"] .lesson figcaption::after { content: ")"; }
 .lesson .course-references a { color: var(--mint); text-underline-offset: .15em; }
 .lesson .formula-ref { white-space: nowrap; }
 .lesson .formula-number:focus { outline: 2px solid var(--gold); outline-offset: 2px; }
-.lesson .course-references { margin-block: 1em; line-height: 1.5; }
+.lesson .course-references {
+  margin-block: 1em;
+  font-size: var(--annotation-size);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
 .lesson .course-references summary { cursor: pointer; }
 .lesson .course-references ul { list-style: none; padding-inline-start: 0; }
 .lesson .course-references li + li { margin-top: .5em; }
 html[lang="zh-CN"] .course-references .en,
 html[lang="en"] .course-references .zh { display: none; }
 
+/* Give the slab's electric-field label clearance below the particle legend. */
+.staged-lesson[data-page="1"] .species { top: 0; }
+
+/* A multi-row sticky footer can cover the graph axes on compact screens. */
+@media (max-width: 700px), (max-height: 780px) {
+  .lesson:has(.course-references) > .controls { position: static; }
+}
+
+/* Keep the entire open bibliography in the page's normal reading flow. */
+.lesson:has(.course-references[open]:not([hidden], [hidden] *)) > .controls { position: static; }
+
 /* Plasma-wave contribution history (Git author dates; edit time includes timezone).
  * 2026-11-18 15:11 +08:00 | Yinjian Zhao | git 8e431a343dc7
  * 2026-11-19 16:28 +08:00 | Yinjian Zhao | edit (Codex-assisted)
  * 2026-11-20 21:40 +08:00 | Zhongping Zhao | edit (Codex-assisted)
  * 2026-12-04 14:21 +08:00 | Yinjian Zhao | edit (Codex-assisted)
+ * 2026-12-04 14:43 +08:00 | Yinjian Zhao | edit (Codex-assisted)
  */
