@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 374" role="img" aria-labelledby="title desc">
+  <title id="title">PIC box and one-dimensional model on a common normal axis</title>
+  <desc id="desc">Light travels towards the floating mask at z = 0. Electrons are emitted towards positive z. The PIC box ends at a grounded wall at 20 mm. The one-dimensional model allows particles to cross 20 mm, and its optical source extends to 40 mm. A potential reference at 9.842 mm is marked on the common scale. The transverse box dimensions are schematic.</desc>
+  <defs>
+    <pattern id="metal" width="8" height="8" patternUnits="userSpaceOnUse">
+      <rect width="8" height="8" fill="#dce5e9"/>
+      <path d="M-2 2L2-2M0 8L8 0M6 10L10 6" fill="none" stroke="#758995" stroke-width="1.6"/>
+    </pattern>
+    <marker id="light-head" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="4" markerHeight="4" orient="auto">
+      <path d="M0 0L8 4 0 8z" fill="#a64a18"/>
+    </marker>
+    <marker id="particle-head" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="4" markerHeight="4" orient="auto">
+      <path d="M0 0L8 4 0 8z" fill="#12665e"/>
+    </marker>
+    <marker id="axis-head" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0 0L8 4 0 8z" fill="#334c5b"/>
+    </marker>
+    <style>
+      text { font: 20px Arial, sans-serif; fill: #1b3341; }
+      .heading { font-weight: 700; font-size: 24px; }
+      .axis-label { font-size: 18px; }
+      .light { fill: #a64a18; }
+      .charge { fill: #12665e; }
+      .wire { fill: none; stroke: #758995; stroke-width: 1.5; stroke-linejoin: round; }
+      .metal { fill: url(#metal); stroke: #4b616e; stroke-width: 1.5; }
+      @media (max-width: 400px) {
+        text, .heading { font-size: 27px; }
+        .axis-label { font-size: 24px; }
+      }
+      @media (max-width: 300px) {
+        text, .heading { font-size: 30px; }
+        .light { font-size: 27px; }
+      }
+    </style>
+  </defs>
+  <rect width="600" height="374" fill="white"/>
+
+  <!-- The two front faces lie at x=56 (0 mm) and x=300 (20 mm).
+       The oblique projection shows transverse extent only. -->
+  <text x="23" y="30" class="heading">3D PIC</text>
+  <path d="M56 83L76 66H320L300 83Z" fill="#f1f5f7" stroke="#8397a1" stroke-width="1.5"/>
+  <path d="M56 83H300V155H56Z" fill="#e7f1f2" stroke="#82959e" stroke-width="1.5"/>
+  <path d="M300 83L320 66V138L300 155Z" fill="#d6e3e8" stroke="#8397a1" stroke-width="1.5"/>
+  <path d="M49 83L69 66H76L56 83Z" class="metal"/>
+  <path d="M46 83H56V155H46Z" class="metal"/>
+  <path d="M300 83L320 66H326L307 83Z" class="metal"/>
+  <path d="M300 83H307V155H300Z" class="metal"/>
+  <text x="108" y="55">Floating mask</text>
+  <path d="M102 50H79L62 67" class="wire"/>
+  <path d="M312 106H338" class="wire"/>
+  <text x="344" y="103">Grounded wall</text>
+  <text x="344" y="129" class="axis-label">z = 20 mm</text>
+  <text x="76" y="109" class="light">EUV</text>
+  <path d="M261 103H137" fill="none" stroke="#a64a18" stroke-width="3.5" marker-end="url(#light-head)"/>
+  <path d="M68 135H147" fill="none" stroke="#12665e" stroke-width="3.5" marker-end="url(#particle-head)"/>
+  <text x="159" y="141" class="charge">Emitted e⁻</text>
+
+  <!-- x=544 corresponds to 40 mm on the same scale. -->
+  <text x="23" y="188" class="heading">1D theory</text>
+  <text x="300" y="217" text-anchor="middle">Gas photoionization source</text>
+  <path d="M56 233V225H544V233" class="wire"/>
+  <rect x="56" y="239" width="244" height="39" fill="#e7f1f2"/>
+  <rect x="300" y="239" width="244" height="39" fill="#f0f6f5"/>
+  <rect x="46" y="239" width="10" height="39" class="metal"/>
+  <path d="M300 234V284" fill="none" stroke="#4b616e" stroke-width="2" stroke-dasharray="4 4"/>
+  <text x="73" y="265">H₂ gas</text>
+  <path d="M243 258H349" fill="none" stroke="#12665e" stroke-width="3.5" marker-end="url(#particle-head)"/>
+  <text x="361" y="265" class="charge">Particles cross</text>
+
+  <!-- 56 + 12.2*9.842 = 176.0724. -->
+  <path d="M176.07 278V308" fill="none" stroke="#647d8c" stroke-width="1.5" stroke-dasharray="3 3"/>
+  <circle cx="176.07" cy="278" r="3.7" fill="#415f76"/>
+  <text x="184" y="299" class="axis-label">reference</text>
+  <path d="M56 310H572" fill="none" stroke="#334c5b" stroke-width="2" marker-end="url(#axis-head)"/>
+  <path d="M56 309v7m120.07-7v7M300 309v7m244-7v7" fill="none" stroke="#334c5b" stroke-width="2"/>
+  <g text-anchor="middle">
+    <text x="56" y="337">0</text><text x="176.07" y="337">9.842</text>
+    <text x="300" y="337">20</text><text x="544" y="337">40</text>
+    <text x="300" y="365" class="axis-label">Distance from the mask, z (mm)</text>
+  </g>
+  <!-- Contributor: Yinjian Zhao (Codex-assisted) 2026-12-02 08:29 +0800 -->
+  <!-- Contributor: Yinjian Zhao (Codex-assisted) 2026-12-02 09:07 +0800 -->
+</svg>
+<!-- Contributor: Yinjian Zhao (Codex-assisted) 2026-12-03 16:10 +0800 -->
