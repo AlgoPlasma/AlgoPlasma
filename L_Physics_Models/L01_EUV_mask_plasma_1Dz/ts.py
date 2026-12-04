@@ -11,7 +11,7 @@ from .ts_core.light_density import light_density
 from .ts_core.rays import Acceleration, CENTERS, FACES, light_ions, light_wall_flux
 from .ts_core.reference_ions import reference_ions
 from .ts_core.spectral_field import Z
-from .ts_core.switch import Switch
+from .ts_core.switch import CLOCK_RESOLUTION_S, Switch
 
 
 def sample_cells(z, y):
@@ -32,13 +32,33 @@ def ion_outputs(fields, row, z, n, j):
     fields["ni"][row] = sum(fields[k][row] for k in ("nHp", "nH2", "nH3"))
 
 
+def clock_bracket(times, time):
+    """Linear sample on a fixed clock; a node owns the interval ending there."""
+    right = int(np.searchsorted(times, time))
+    if right < len(times) and abs(times[right] - time) <= CLOCK_RESOLUTION_S:
+        return right, right, 0.0
+    if right and abs(times[right - 1] - time) <= CLOCK_RESOLUTION_S:
+        return right - 1, right - 1, 0.0
+    if right == 0 or right == len(times):
+        raise ValueError("Sample outside the internal TS time grid.")
+    left = right - 1
+    return left, right, (time - times[left]) / (times[right] - times[left])
+
+
+def at_time(rows, bracket):
+    left, right, w = bracket
+    if left == right:
+        return rows[right]
+    return (1 - w) * rows[left] + w * rows[right]
+
+
 def solve_ts(params, z_m, t_s):
     """Compute trajectory-corrected moments on requested time and height axes.
 
     Fields use the same SI units, positive-z convention and relative potential as
-    solve_ab(). The feedback trajectory is integrated from switch-off even for a
-    request containing only one late observation. Illuminated-only queries tabulate
-    the driving field through their last sample. Delays within 1 fs of ion response
+    solve_ab(). Feedback queries resolve the coupled waveform on the fixed first-period
+    clock before sampling it. Illuminated-only queries evaluate the neighboring
+    field nodes needed by the ion trajectories. Delays within 1 fs of ion response
     map to its frozen-ion endpoint on the diagnostic clock. Diagnostic data are never inputs.
     The waveform and discrete Poisson / surface-charge residuals are returned under
     diagnostics. A failure to obtain a physical root or to converge raises ArithmeticError.
@@ -100,46 +120,57 @@ def solve_ts(params, z_m, t_s):
     if diag["iterations"]:
         result.diagnostics["feedback_status"] = "converged"
     early = delay <= switch.ion_time
-    if early.any():
+    # Use the inherited frozen electron state at the left edge of the first
+    # feedback step if the caller samples strictly inside that step.
+    late = delay[~early]
+    first_step = len(late) > 0 and np.any(late < ft[1])
+    frozen_times = delay[early]
+    if first_step and (not len(frozen_times) or frozen_times[-1] != switch.ion_time):
+        frozen_times = np.r_[frozen_times, switch.ion_time]
+    if len(frozen_times):
         from .ts_core.early_electrons import evaluate
 
-        rows = np.abs(times[None, :] - delay[early, None]).argmin(axis=1)
+        brackets = [clock_bracket(times, tau) for tau in frozen_times]
+        charge = np.stack([at_time(D["n_charge_pre_molecular"], b) for b in brackets])
+        density = np.stack([at_time(D["n"], b).sum(0) for b in brackets])
         en, eg, et = evaluate(
-            light,
-            switch,
-            spectrum,
-            delay[early],
-            D["n_charge_pre_molecular"][rows],
-            D["n"][rows].sum(1),
-            T_switch[0],
-            n_switch,
+            light, switch, spectrum, frozen_times, charge, density, T_switch[0], n_switch
         )
         for i, n, j, T in zip(dark[early], en, eg, et):
             f["ne"][i] = sample_cells(z, n)
             f["Ge"][i] = sample_cells(z, j)
             np.divide(f["Ge"][i], f["ne"][i], out=f["ue"][i], where=f["ne"][i] > 0)
             f["Te"][i] = sample_cells(z, T)
+        if first_step:
+            fb["ne"][0], fb["Te"][0] = en[-1], et[-1]
     for i, tau, frozen in zip(dark, delay, early):
-        k = np.abs(times - tau).argmin()
-        ion_outputs(f, i, z, ions["n_cic"][k], ions["j_cic"][k])
+        at = clock_bracket(times, tau)
+        ion_outputs(f, i, z, at_time(ions["n_cic"], at), at_time(ions["j_cic"], at))
         if "THp" in D:
-            f["THp"][i] = sample_cells(z, D["THp"][k])
+            f["THp"][i] = sample_cells(z, at_time(D["THp"], at))
         if frozen:
             pot = switch.voltage(Z, tau)
             f["phi"][i] = np.interp(z, Z, pot) - np.interp(Z_REF_M, Z, pot)
             ef = -np.gradient(pot, Z, edge_order=1)
             f["Ez"][i] = np.interp(z, Z, ef)
             continue
-        j = np.abs(ft - tau).argmin()
-        f["ne"][i] = sample_cells(z, fb["ne"][j])
-        f["Ge"][i] = sample_cells(z, fb["Ge"][j])
+        at = clock_bracket(ft, tau)
+        left, right, _ = at
+        flux = fb["Ge"][right]
+        if left != right:
+            # Keep the backward field difference on its own interval. Only the
+            # center ion flux varies linearly between its two nodal values.
+            flux = flux + (at_time(fb["ji"], at) - fb["ji"][right])
+        f["ne"][i] = sample_cells(z, at_time(fb["ne"], at))
+        f["Ge"][i] = sample_cells(z, flux)
         np.divide(f["Ge"][i], f["ne"][i], out=f["ue"][i], where=f["ne"][i] > 0)
-        f["Te"][i] = sample_cells(z, fb["Te"][j])
-        potential = fb["phi"][j]
+        f["Te"][i] = sample_cells(z, at_time(fb["Te"], at))
+        potential = at_time(fb["phi"], at)
         f["phi"][i] = np.interp(z, Z, potential) - np.interp(Z_REF_M, Z, potential)
-        f["Ez"][i] = np.interp(z, FACES, fb["E"][j])
+        f["Ez"][i] = np.interp(z, FACES, at_time(fb["E"], at))
     return result
 
 
 # Contributor: Yinjian Zhao (Codex-assisted), 2026-12-01 00:54 UTC
 # Contributor: Yinjian Zhao (Codex-assisted) 2026-12-03 16:10 +0800
+# Contributor: Yinjian Zhao (Codex-assisted) 2026-12-04 09:04 +0800

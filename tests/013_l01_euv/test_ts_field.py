@@ -3,16 +3,17 @@
 from pathlib import Path
 import sys
 import unittest
+from unittest.mock import patch
 
 import numpy as np
 from scipy.constants import elementary_charge as E, epsilon_0 as EPS
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
-from L_Physics_Models.L01_EUV_mask_plasma_1Dz import solve_ts
+from L_Physics_Models.L01_EUV_mask_plasma_1Dz import solve_ts, ts as ts_solver
 from L_Physics_Models.L01_EUV_mask_plasma_1Dz.ab_light import Illumination
 from L_Physics_Models.L01_EUV_mask_plasma_1Dz.common import ModelParams
-from L_Physics_Models.L01_EUV_mask_plasma_1Dz.ts_core.rays import Acceleration, CENTERS, DZ
+from L_Physics_Models.L01_EUV_mask_plasma_1Dz.ts_core.rays import Acceleration, CENTERS, DZ, FACES
 from L_Physics_Models.L01_EUV_mask_plasma_1Dz.ts_core.spectral_field import Spectrum, poisson
 from L_Physics_Models.L01_EUV_mask_plasma_1Dz.ts_core.switch import Switch
 
@@ -53,6 +54,64 @@ class NegativeSheathTests(unittest.TestCase):
                 values = mixed.fields[key][:, 0]
                 self.assertTrue(np.isfinite(values).all())
                 np.testing.assert_allclose(values[:-1], single.fields[key][0, 0], rtol=1e-8)
+
+    def test_afterglow_flux_is_independent_of_requested_times(self):
+        # At this height the old solver changed Ge(200 ns) by 19% when
+        # a 199 ns output split the integration interval for the wall hits.
+        z = [2.10126e-3]
+        ns = 1e-9
+        single = solve_ts(None, z, np.array([200.0]) * ns)
+        pair = solve_ts(None, z, np.array([199.0, 200.0]) * ns)
+        end = 200.0 * ns
+        extended_times = np.r_[np.array([199.0, 199.25, 199.5]) * ns,
+                               np.nextafter(end, -np.inf), end, np.nextafter(end, np.inf),
+                               220.0 * ns]
+        # Retain the converged ion currents and face fields for an independent
+        # charge-continuity check at a time between two field updates.
+        history = []
+        original_afterglow = ts_solver.afterglow
+
+        def record(*args):
+            state = original_afterglow(*args)
+            history.append(state)
+            return state
+
+        with patch.object(ts_solver, "afterglow", side_effect=record):
+            extended = solve_ts(None, z, extended_times)
+
+        for result in (single, pair, extended):
+            self.assertEqual(result.diagnostics["feedback_status"], "converged")
+        np.testing.assert_array_equal(
+            single.diagnostics["wall_time_s"], pair.diagnostics["wall_time_s"]
+        )
+        for name, values in single.fields.items():
+            with self.subTest(field=name):
+                np.testing.assert_allclose(pair.fields[name][1], values[0], rtol=1e-10, atol=0)
+                # One-ULP roundoff at a field node must preserve its interval assignment.
+                for row in (3, 4, 5):
+                    np.testing.assert_allclose(extended.fields[name][row], values[0], rtol=1e-10, atol=0)
+                np.testing.assert_allclose(extended.fields[name][0], pair.fields[name][0], rtol=1e-10, atol=0)
+
+        # These three off-grid times lie in one feedback interval. Verify
+        # that interpolated state and flux actually resolve distinct times.
+        for name in ("ne", "phi", "Ge"):
+            with self.subTest(interpolated_field=name):
+                left, middle, right = extended.fields[name][:3, 0]
+                self.assertTrue(min(left, right) < middle < max(left, right))
+                np.testing.assert_allclose(middle, (left + right) / 2, rtol=1e-10)
+        np.testing.assert_allclose(extended.fields["ne"] * extended.fields["ue"],
+                                   extended.fields["Ge"], rtol=1e-12)
+
+        t_ions, ions, t_field, feedback, _, _ = history[0]
+        tau = extended_times[1] - ModelParams().pulse_width_s
+        right = np.searchsorted(t_field, tau)
+        step = t_field[right] - t_field[right - 1]
+        dE_dt = (feedback["E"][right] - feedback["E"][right - 1]) / step
+        displacement = np.interp(z[0], CENTERS, np.interp(CENTERS, FACES, dE_dt)) * EPS / E
+        summed_ion_flux = ions["j_cell"].sum(axis=1)
+        ion_flux_at_z = [np.interp(z[0], CENTERS, row) for row in summed_ion_flux]
+        expected = np.interp(tau, t_ions, ion_flux_at_z) + displacement
+        np.testing.assert_allclose(extended.fields["Ge"][1, 0], expected, rtol=1e-12)
 
     def test_long_pulse_early_sample(self):
         # Later in this 5 us pulse the emitting branch ends. Early queries are valid.
@@ -112,3 +171,4 @@ if __name__ == "__main__":
 # Contributor: Yinjian Zhao (赵隐剑), Codex-assisted, 2026-12-03 16:15 +0800
 # Contributor: Yinjian Zhao (Codex-assisted) 2026-12-03 19:35 +0800
 # Contributor: Yinjian Zhao (Codex-assisted) 2026-12-03 19:41 +0800
+# Contributor: Yinjian Zhao (Codex-assisted) 2026-12-04 09:08 +0800

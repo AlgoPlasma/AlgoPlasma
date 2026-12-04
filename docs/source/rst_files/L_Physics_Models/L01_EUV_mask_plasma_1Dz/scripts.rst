@@ -55,6 +55,8 @@ Python model guide
 
    开光阶段的离子加速场使用固定时间网格。一个脉冲至少分成 400 个等长区间，每步至多 0.25 ns；积分沿离子轨迹按需计算相邻节点的场。以 5 μs 脉冲为例，单独请求 1 ns，或同时请求 1 和 10 ns，在 1 ns 都得到相同的离子速度。若请求余辉，TS 先计算关光末态。余辉诊断中的 ``ion_response_delay_s`` 从关光时刻起算。要取离子开始响应时的剖面，可向 ``solve_ts`` 传入绝对时刻 ``p.pulse_width_s + ts.diagnostics["ion_response_delay_s"]``，其中 ``ts`` 为含余辉采样的结果。与该时刻相差不超过 1 fs 的采样按同一冻结离子末态处理。
 
+   只要一个采样时刻进入耦合余辉，TS 就在固定的离子和电场时间网格上迭代到 20 µs 周期末。单取一个反馈期时刻也需要整周期波形收敛。请求时刻只决定输出位置。例如在 200 ns 取值时，加取 199 ns，入壁离子计数的时间窗和电子通量使用的电场差分区间都保持一致。两个电场节点之间，电子通量取线性插值的离子通量，加上按该固定步长计算的位移电流项。在节点上取值时，电场差分取截至该节点的时间步。单向入壁通量的统计区间可从 ``wall_time_s`` 读取。
+
    TS 在反馈期用 ``diagnostics["feedback_status"]`` 标为 ``converged``，同时返回 ``iterations`` 和 ``max_wall_current_relative``。只请求开光数据时，状态为 ``outside_feedback_interval``。无物理解或迭代未收敛时抛出 ``ArithmeticError``。
 
    如要单独重算 100 ns 的离子密度峰并逐步比较零场、分段冻结场与时变场，见 :doc:`前向计算与独立评分 <diagnostics>`。
@@ -107,6 +109,8 @@ Python model guide
 
    During illumination the ion acceleration field uses a fixed time grid with at least 400 equal intervals per pulse and a step of at most 0.25 ns. The trajectory integrator evaluates neighboring grid nodes as needed. For a 5 μs pulse, sampling at 1 ns gives the same ion velocity whether that time is requested alone or together with 10 ns. An afterglow query first computes the state at switch-off. The afterglow diagnostic ``ion_response_delay_s`` measures time from switch-off. To sample the onset of ion response, pass the absolute time ``p.pulse_width_s + ts.diagnostics["ion_response_delay_s"]`` to ``solve_ts``, using a result ``ts`` that includes an afterglow sample. Samples within 1 fs of that time use the same frozen-ion endpoint.
 
+   Once a requested time enters the coupled afterglow, TS iterates the waveform on the model’s fixed ion and field time grids through the end of the 20 µs period. A single feedback sample therefore requires the same full-period convergence as a time series. The requested times select outputs. At 200 ns, for example, adding a 199 ns sample preserves the ion-arrival counting interval and the electric-field difference used in the electron flux. Between two field nodes, the electron flux uses the linearly sampled ion flux plus the displacement-current contribution from that fixed field step. A value reported at a node uses the field difference over the step ending there. The reported one-way wall flux refers to the internal ion time grid in ``wall_time_s``.
+
    During field feedback the TS diagnostics report ``feedback_status="converged"``, ``iterations``, and ``max_wall_current_relative``. Illuminated-only calls return ``outside_feedback_interval``. A missing physical root or failed iteration raises ``ArithmeticError``.
 
    For the independent 100 ns endpoint calculation and the controlled force histories, see :doc:`Forward calculation and independent scoring <diagnostics>`.
@@ -123,3 +127,4 @@ Python model guide
 .. Contributor: Yinjian Zhao (赵隐剑), Codex-assisted 2026-12-03 16:17 +0800
 .. Contributor: Yinjian Zhao (Codex-assisted) 2026-12-03 16:17 +0800
 .. Contributor: Yinjian Zhao (Codex-assisted) 2026-12-03 19:35 +0800
+.. Contributor: Yinjian Zhao (Codex-assisted) 2026-12-04 09:02 +0800

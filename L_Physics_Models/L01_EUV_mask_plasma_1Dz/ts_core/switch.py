@@ -13,6 +13,19 @@ from ..ab_light import _sheath_function
 CLOCK_RESOLUTION_S = 1e-15
 
 
+def published_delays(width):
+    """Nominal pulse-onset and switch-off observation landmarks, in seconds."""
+    onset_ns = [
+        0.1, 0.2, 1, 3.5, 5, 10, 25, 50, 75, 100, 150, 200, 220, 250,
+        300, 350, 400, 450, 500, 520, 550, 600, 700, 800, 900, 1000,
+        1200, 1500, 1800, 2000, 3000, 4000, 5000, 6000, 8000, 10000,
+        12000, 15000, 18000, 20000,
+    ]
+    switch_ns = width * 1e9 + np.array([0.0, 0.5, 5.0, 20.0])
+    onset = np.unique(np.round(np.r_[onset_ns, switch_ns], 7)) * 1e-9
+    return onset[onset > np.nextafter(width, np.inf)] - width
+
+
 def matrix_sag(barrier, psi):
     """First integral of 1 - n_e/n_b for frozen ions (paper's matrix sheath)."""
     root = np.sqrt(barrier)
@@ -130,3 +143,4 @@ class Switch:
 # Contributor: Yinjian Zhao (Codex-assisted), 2026-12-01 00:40 UTC
 # Contributor: Yinjian Zhao (Codex-assisted) 2026-12-03 16:10 +0800
 # Contributor: Yinjian Zhao (Codex-assisted) 2026-12-03 19:34 +0800
+# Contributor: Yinjian Zhao (Codex-assisted) 2026-12-04 09:05 +0800

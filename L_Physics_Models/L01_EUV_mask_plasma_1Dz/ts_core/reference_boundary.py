@@ -5,6 +5,7 @@ from scipy.special import erf, erfc, expi, roots_legendre
 from scipy.interpolate import RegularGridInterpolator
 from ..ab_light import E, ME, MP, TG, STRIP, BEAM_RADIUS
 from ..ab_dark import M2, M3, quad
+from ..common import PERIOD_S
 
 
 class HeatHistory:
@@ -49,7 +50,9 @@ class MolecularWall:
         self.w *= 4.75 / np.sqrt(np.pi) * np.exp(-v * v) * np.sinc(self.k * STRIP / (2 * np.pi))
         self.w /= self.w.sum()
         mesh = dark.mesh
-        sigma = np.r_[0, np.geomspace(1e-10, max(1.01 * 2 * np.sqrt(self.h[-1]), 1e-9), 1000)]
+        # Use the same diffusion-width table for a frozen-prefix or full-period solve.
+        h_end = heat(PERIOD_S - self.light.width)
+        sigma = np.r_[0, np.geomspace(1e-10, max(1.01 * 2 * np.sqrt(h_end), 1e-9), 1000)]
         x = mesh[None, :] / sigma[1:, None]
         mass = -np.diff(erfc(x), axis=1)
         mom = -np.diff(np.exp(-x * x), axis=1) * sigma[1:, None] / np.sqrt(np.pi)
@@ -195,3 +198,4 @@ class MolecularWall:
 
 # Contributor: Yinjian Zhao (Codex-assisted) 2026-12-01 08:49 +0800
 # Contributor: Yinjian Zhao (Codex-assisted) 2026-12-03 16:10 +0800
+# Contributor: Yinjian Zhao (Codex-assisted) 2026-12-04 09:05 +0800

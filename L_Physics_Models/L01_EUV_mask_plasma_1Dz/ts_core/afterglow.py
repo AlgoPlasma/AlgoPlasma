@@ -3,12 +3,11 @@
 import numpy as np
 from scipy.interpolate import interp1d
 
-from ..ab_dark import Clock
-from ..ab_light import TG
+from ..common import PERIOD_S
 from .dark_ions import SUB, SUBFACES, WIDTH, IonResponse
 from .rays import CENTERS, DZ, light_ions
 from .spectral_field import Z, feedback_fields
-from .switch import CLOCK_RESOLUTION_S
+from .switch import CLOCK_RESOLUTION_S, published_delays
 
 
 class ZeroAcceleration:
@@ -18,8 +17,10 @@ class ZeroAcceleration:
         return xf, v, live & (xf >= 0)
 
 
-def diagnostic_clock(targets, stop, switch):
+def diagnostic_clock(switch):
+    """Canonical ion diagnostic nodes, independent of requested output times."""
     ns = 1e-9
+    stop = PERIOD_S - switch.light.width
     archive = (
         np.r_[
             np.arange(0.5, 20, 0.5),
@@ -61,11 +62,23 @@ def diagnostic_clock(targets, stop, switch):
         ]
         * ns
     )
-    base = np.r_[0, archive, targets, switch.reversal, switch.ion_time, stop]
-    # Preserve the physical phase boundary when a requested or archive node coincides with it.
-    times = np.sort(switch.snap_ion_time(base[(base >= 0) & (base <= stop)]))
-    keep = np.r_[True, np.diff(times) > CLOCK_RESOLUTION_S]
-    return times[keep]
+    # The published discretization contains both elapsed-time landmarks and
+    # pulse-onset landmarks. They coincide in part for the 100 ns pulse.
+    base = np.r_[0, archive, published_delays(switch.light.width), switch.reversal, switch.ion_time, stop]
+    # Preserve switch-off and the terminal node explicitly; appending the
+    # terminal node after de-duplication can create a spurious sub-fs step.
+    stop = float(switch.snap_ion_time(stop))
+    nodes = switch.snap_ion_time(base)
+    return bounded_clock(nodes, 0.0, stop)
+
+
+def bounded_clock(nodes, start, stop):
+    """Merge unresolved interior nodes while retaining both physical endpoints."""
+    interior = np.sort(nodes[(nodes > start + CLOCK_RESOLUTION_S) &
+                             (nodes < stop - CLOCK_RESOLUTION_S)])
+    if len(interior):
+        interior = interior[np.r_[True, np.diff(interior) > CLOCK_RESOLUTION_S]]
+    return np.r_[start, interior, stop]
 
 
 def field_clock(ions, stop, switch):
@@ -84,11 +97,7 @@ def field_clock(ions, stop, switch):
             ),
         ),
     ]
-    nodes = nodes[(nodes >= start) & (nodes <= stop)]
-    times = np.unique(np.r_[start, nodes, stop])
-    times = times[np.r_[True, np.diff(times) > CLOCK_RESOLUTION_S]]
-    times[-1] = stop
-    return times
+    return bounded_clock(nodes, start, stop)
 
 
 def resample(times, y, out):
@@ -99,7 +108,12 @@ def resample(times, y, out):
 
 def afterglow(light, switch, field, spectrum, targets, references):
     """Advance ions from switch-off. Exchange ion inventories and fields to tolerance."""
-    t = diagnostic_clock(targets, targets.max(), switch)
+    t = diagnostic_clock(switch)
+    if targets.max() <= switch.ion_time:
+        # Fixed frozen-ion prefix including the right interpolation node.
+        t = t[:np.searchsorted(t, targets.max()) + 1]
+    # Anderson coefficients and stopping residuals depend on the whole waveform.
+    # A feedback query therefore resolves the same period, even for one sample.
     D = references(light, switch, CENTERS, t)
     init = light_ions(light, light.width, field, SUB, SUBFACES)
     zero = light_ions(light, light.width, ZeroAcceleration(), SUB, SUBFACES)
@@ -173,8 +187,10 @@ def afterglow(light, switch, field, spectrum, targets, references):
         max_poisson_relative=float(np.nanmax(abs(feedback["residual"][:, 0]))),
         max_wall_current_relative=float(np.nanmax(abs(feedback["residual"][:, 1]))),
     )
+    feedback["ji"] = resample(t, ions["j_cell"], ft).sum(axis=1)
     return t, ions, ft, feedback, report, D
 
 
 # Contributor: Yinjian Zhao (Codex-assisted), 2026-12-01 00:51 UTC
 # Contributor: Yinjian Zhao (Codex-assisted) 2026-12-03 16:10 +0800
+# Contributor: Yinjian Zhao (Codex-assisted) 2026-12-04 09:04 +0800

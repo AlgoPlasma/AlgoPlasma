@@ -112,13 +112,14 @@ class Spectrum:
         speed = np.sqrt(E * (T + TG) / self.mass)
         return rate, speed
 
-    def prefeedback(self, switch, observers=None):
+    def prefeedback(self, switch, observers=None, sample_nodes=()):
         """Advance the reservoir and depletion through the frozen-ion interval."""
         wanted = {} if observers is None else observers
+        queries = np.array(sorted(wanted), dtype=float)
         times = np.unique(
             np.r_[
                 0,
-                list(wanted),
+                sample_nodes,
                 np.geomspace(switch.ion_time * 1e-5, switch.ion_time, 120),
                 switch.reversal,
             ]
@@ -137,6 +138,10 @@ class Spectrum:
             return b
 
         for now in times[1:]:
+            samples = queries[(queries > prev) & (queries <= now)]
+            if len(samples):
+                initial_T = T
+                initial_ell = self.ell.copy()
             dt = now - prev
             mid = 0.5 * (now + prev)
             # Midpoint update of the spectrum, then of the thermal reservoir.
@@ -168,10 +173,21 @@ class Spectrum:
             if mid > switch.reversal:
                 self.ell += 0.5 * dt * self.attenuation(b, A)
             self.expanded += dt * cs
+            if len(samples):
+                # Read the reservoir between solved states. The barrier and its
+                # energy scale use the interpolated spectrum at the actual delay.
+                end_ell = self.ell
+                for t in samples:
+                    if t == now:
+                        local_T, self.ell = T, end_ell
+                    else:
+                        f = (t - prev) / dt
+                        local_T = initial_T + f * (T - initial_T)
+                        self.ell = initial_ell + f * (end_ell - initial_ell)
+                    b = charge_barrier(t, local_T)
+                    wanted[t] = (b, self.edge(b, local_T)[0], local_T, self.ell.copy())
+                self.ell = end_ell
             prev = now
-            if now in wanted:
-                b = charge_barrier(now, T)
-                wanted[now] = (b, self.edge(b, T)[0], T, self.ell.copy())
         self.temp = T
         b = self.floating(T)
         return b, self.edge(b, T)[0]
@@ -243,6 +259,8 @@ def feedback_fields(light, switch, initial_spectrum, times, initial_voltage, ion
         k: np.full((nt, m), np.nan)
         for k, m in [("phi", nz + 2), ("E", nz + 1), ("ne", nz), ("Te", nz), ("Ge", nz)]
     }
+    arrays["phi"][0] = ph
+    arrays["E"][0] = field
     arrays["residual"] = np.full((nt, 2), np.nan)
     scale = np.full(nt, np.nan)
     for i, t in enumerate(times):
@@ -313,3 +331,5 @@ def feedback_fields(light, switch, initial_spectrum, times, initial_voltage, ion
 
 # Contributor: Yinjian Zhao (Codex-assisted), 2026-12-01 00:44 UTC
 # Contributor: Yinjian Zhao (Codex-assisted) 2026-12-03 16:10 +0800
+# Contributor: Yinjian Zhao (Codex-assisted) 2026-12-04 09:04 +0800
+# Contributor: Yinjian Zhao (Codex-assisted) 2026-12-04 09:08 +0800

@@ -17,6 +17,7 @@ from .energy import early_temperature as birth_temperature, temperature, uncolli
 from .gas_moments import material
 from .rays import DZ
 from .spectral_field import Spectrum
+from .switch import published_delays
 from .wall_energy import WallOrbits
 
 
@@ -44,7 +45,7 @@ def _cooling_clock(light):
     return cool
 
 
-def _hot_remnant(light, z, delays):
+def _hot_remnant(light, z, delays, sample_nodes, ion_time):
     """Five uncollided gas moments, with emission ages clipped by both light edges."""
     src = material()
     half = np.arange(0, 4096, 2)
@@ -54,10 +55,19 @@ def _hot_remnant(light, z, delays):
     v = src["v"][ids]
     nu = src["beta"][ids] * light.params.pressure_pa / 5
     end = delays + light.width
-    ages = np.unique(
-        np.r_[0.0, np.geomspace(min(1e-14, light.width / 1000), max(end), 901), delays, end]
-    )
-    a0, a1 = np.searchsorted(ages, delays), np.searchsorted(ages, end)
+    # Preserve the pulse's published age quadrature and extend its logarithmic
+    # spacing through ion response. Optical window edges are readouts of the
+    # integrated moments and never subdivide an interval for another readout.
+    limit = light.width + ion_time
+    last = light.width + sample_nodes[-1] if len(sample_nodes) else limit
+    base = np.geomspace(min(1e-14, light.width / 1000), last, 901)
+    ratio = base[-1] / base[-2]
+    extra = np.arange(1, int(np.ceil(np.log(limit / last) / np.log(ratio))) + 1)
+    ages = np.unique(np.r_[0.0, base, np.minimum(last * ratio**extra, limit),
+                           sample_nodes, light.width + sample_nodes, limit])
+    endpoints = np.r_[delays, end]
+    hi = np.searchsorted(ages, endpoints).clip(1, len(ages) - 1)
+    fraction_at_edge = (endpoints - ages[hi - 1]) / (ages[hi] - ages[hi - 1])
     out = np.zeros((len(delays), len(z), 5))
     for k in range(0, len(v), 256):
         sl = slice(k, k + 256)
@@ -84,8 +94,10 @@ def _hot_remnant(light, z, delays):
         moments = w[sl, None] * np.column_stack(
             [np.ones(len(vel)), vel, (ME / E) * np.sum(vel * vel, axis=1)]
         )
-        for j, (i0, i1) in enumerate(zip(a0, a1)):
-            out[j] += (np.minimum(acc[i1], cut) - np.minimum(acc[i0], cut)) @ moments
+        edge_values = acc[hi] + (fraction_at_edge[:, None] - 1) * (acc[hi] - acc[hi - 1])
+        lower, upper = np.split(edge_values, 2)
+        for j, (lo, up) in enumerate(zip(lower, upper)):
+            out[j] += (np.minimum(up, cut) - np.minimum(lo, cut)) @ moments
     return (
         out
         * light.fw
@@ -171,12 +183,14 @@ def early_temperature(
     cool = _cooling_clock(light)
     spec = Spectrum(light, spectrum_init)
     states = {float(t): None for t in tau if t > 0}
+    nominal = switch.snap_ion_time(published_delays(light.width))
+    sample_nodes = nominal[(nominal > 0) & (nominal <= switch.ion_time)]
     if states:
-        spec.prefeedback(switch, states)
+        spec.prefeedback(switch, states, sample_nodes)
     average = lambda v: np.average(v, weights=np.asarray(n_switch) * DZ)
     Tbar = average(T0)
     legacy = _switch_reference(light, z, n_switch)
-    hot = _hot_remnant(light, z, tau)
+    hot = _hot_remnant(light, z, tau, sample_nodes, switch.ion_time)
     out = np.empty_like(hot[:, :, 0])
     for i, t in enumerate(tau):
         if t == 0:
@@ -204,3 +218,4 @@ def early_temperature(
 # Contributor: Yinjian Zhao (Codex-assisted) 2026-12-01 09:02 +08:00
 # Contributor: Yinjian Zhao (Codex-assisted) 2026-12-03 16:10 +0800
 # Contributor: Yinjian Zhao (赵隐剑), Codex-assisted, 2026-12-03 16:18 +0800
+# Contributor: Yinjian Zhao (Codex-assisted) 2026-12-04 09:08 +0800
