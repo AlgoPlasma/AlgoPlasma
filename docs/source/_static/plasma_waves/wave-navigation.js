@@ -42,6 +42,21 @@
       }
     }
   }
+  document.addEventListener('click', event => {
+    const link = event.target.closest('a.formula-ref[href^="#slide-"]');
+    if (!link || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    const number = link.textContent.slice(1, -1);
+    function focusEquation() {
+      const tag = Array.from(document.querySelectorAll('.formula-number'))
+        .find(node => node.dataset.eq === number && node.getClientRects().length);
+      if (!tag) return;
+      tag.tabIndex = -1;
+      tag.focus({ preventScroll: true });
+      tag.scrollIntoView({ block: 'center' });
+    }
+    if (location.hash === link.hash) focusEquation();
+    else window.addEventListener('hashchange', () => requestAnimationFrame(focusEquation), { once: true });
+  });
   window.PlasmaNavigation = { setLanguage };
 })();
 
@@ -56,4 +71,5 @@
  * 2026-11-19 16:01 +08:00 | Yinjian Zhao | git 2113cbc05ed4
  * 2026-11-19 16:28 +08:00 | Yinjian Zhao | edit (Codex-assisted)
  * 2026-12-04 10:13 +08:00 | Yinjian Zhao | edit (Codex-assisted)
+ * 2026-12-04 14:21 +08:00 | Yinjian Zhao | edit (Codex-assisted)
  */

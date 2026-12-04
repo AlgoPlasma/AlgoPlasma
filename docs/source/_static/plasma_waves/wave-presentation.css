@@ -86,8 +86,29 @@ html[lang="en"] .lesson figcaption::after { content: ")"; }
 }
 @media print { .lesson { min-height: 0; } }
 
+.lesson .formula-number {
+  display: inline-block;
+  margin-inline-start: .45em;
+  color: var(--mint);
+  font-size: max(20px, .75em);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.lesson main a.formula-ref,
+.lesson main a[title][rel~="noopener"],
+.lesson .course-references a { color: var(--mint); text-underline-offset: .15em; }
+.lesson .formula-ref { white-space: nowrap; }
+.lesson .formula-number:focus { outline: 2px solid var(--gold); outline-offset: 2px; }
+.lesson .course-references { margin-block: 1em; line-height: 1.5; }
+.lesson .course-references summary { cursor: pointer; }
+.lesson .course-references ul { list-style: none; padding-inline-start: 0; }
+.lesson .course-references li + li { margin-top: .5em; }
+html[lang="zh-CN"] .course-references .en,
+html[lang="en"] .course-references .zh { display: none; }
+
 /* Plasma-wave contribution history (Git author dates; edit time includes timezone).
  * 2026-11-18 15:11 +08:00 | Yinjian Zhao | git 8e431a343dc7
  * 2026-11-19 16:28 +08:00 | Yinjian Zhao | edit (Codex-assisted)
  * 2026-11-20 21:40 +08:00 | Zhongping Zhao | edit (Codex-assisted)
+ * 2026-12-04 14:21 +08:00 | Yinjian Zhao | edit (Codex-assisted)
  */

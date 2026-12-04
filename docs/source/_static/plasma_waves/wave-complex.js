@@ -24,15 +24,15 @@
     return `<div class="derivation-chain">
       <h2>${text.chainRule}</h2>
       <p class="derivation-explanation">${copy.fixed}</p>
-      <p class="derivation-math">∂${subscript}[i(kx−ωt)] = <span class="${color}">${factor}</span></p>
+      <p class="derivation-math">∂${subscript}[i(kx−ωt)] = <span class="${color}">${factor}</span> <span class="formula-number" data-eq="4.${spatial ? 9 : 6}">(4.${spatial ? 9 : 6})</span></p>
       <p class="derivation-explanation">${text.exponentialRule.replaceAll('{v}', subscript)}</p>
-      <p class="derivation-math">∂${subscript}ñ = <span class="math-group">n̂ e<sup>i(kx−ωt)</sup></span> <span class="math-group ${color}">· (${factor})</span><br><span class="derivation-result ${color}">= ${factor}ñ</span></p>
+      <p class="derivation-math">∂${subscript}ñ = <span class="math-group">n̂ e<sup>i(kx−ωt)</sup></span> <span class="math-group ${color}">· (${factor})</span><br><span class="derivation-result ${color}">= ${factor}ñ</span> <span class="formula-number" data-eq="4.${spatial ? 10 : 7}">(4.${spatial ? 10 : 7})</span></p>
     </div>
     <div class="derivation-check" data-reveal-part="1" hidden>
       <h2>${text.realCheck}</h2>
-      <p class="derivation-math"><span class="math-group">ñ = A e<sup>iθ</sup></span> <span class="math-group">= A cosθ + iA sinθ</span></p>
+      <p class="derivation-math"><span class="math-group">ñ = A e<sup>iθ</sup></span> <span class="math-group">= A cosθ + iA sinθ</span> <span class="formula-number" data-eq="4.1">(4.1)</span></p>
       <p class="derivation-explanation">δn = A cosθ<br>θ = kx−ωt+φ₀</p>
-      <p class="derivation-math">∂${subscript}δn = <span class="math-group">Re{${factor}ñ}</span><br><span class="derivation-result ${color}">= ${realFactor} sinθ</span></p>
+      <p class="derivation-math">∂${subscript}δn = <span class="math-group">Re{${factor}ñ}</span><br><span class="derivation-result ${color}">= ${realFactor} sinθ</span> <span class="formula-number" data-eq="4.${spatial ? 11 : 8}">(4.${spatial ? 11 : 8})</span></p>
       <p class="derivation-explanation">${copy.sign}</p>
       <p class="derivation-unit">${text.derivativeUnit} <strong>${units}</strong></p>
     </div>
@@ -44,16 +44,16 @@
       pause: '暂停动画', play: '播放动画', back: '上一步', returnLabel: '返回等离子体波课堂', progress: '讲解步骤',
       fullscreenFailed: '当前预览不允许全屏，请在独立浏览器中打开。',
       model: '给定密度波示意：离子固定，无热运动，动画减速。图按 λ、T、n₀ 缩放，未设绝对 SI 数值。',
-      steps: ['探针测到实数的密度起伏。复数能帮我们做什么？', '固定位置：箭头顺时针旋转，实轴投影给出密度扰动。', '复振幅 n̂ 记录幅值和初相位；乘指数后，再取实部。', '转动第二个复振幅：合成箭头决定合成波的幅值与初相位。', '时间导数 ∂ₜ、空间导数 ∂ₓ：对这列波，分别乘 −iω 和 ik。', '固定位置 x，对时间 t 求偏导：负号来自相位中的 −ωt。', '固定时刻 t，对位置 x 求偏导：相位中的 kx 给出正号。'],
+      steps: ['探针测到实数的密度起伏。复数能帮我们做什么？', '固定位置：箭头顺时针旋转，实轴投影给出密度扰动。<a href="https://ocw.mit.edu/courses/2-71-optics-spring-2009/8570547486f689a28af12509e2cb6875_MIT2_71S09_lec12.pdf#page=4" target="_blank" rel="noopener" title="Complex (phasor) representation of waves">[1]</a>', '复振幅 n̂ 记录幅值和初相位。由式 <a class="formula-ref" href="#slide-1-step-2">(4.1)</a> 可见，取实部就得到探针记录的余弦。', '转动第二个复振幅：合成箭头决定合成波的幅值与初相位。', '时间导数 ∂ₜ、空间导数 ∂ₓ：对这列波，分别乘 −iω 和 ik。', '固定位置 x，对时间 t 求偏导：对式 <a class="formula-ref" href="#slide-4-step-1">(4.5)</a> 求导，负号来自相位中的 −ωt。', '固定时刻 t，对位置 x 求偏导：相位中的 kx 给出正号。'],
       actions: ['让起伏变成旋转', '写出整列波', '用复振幅做叠加', '为什么方便计算？', '推导时间偏导', '再推导空间偏导', '重新看一遍'],
       equations: [
         '',
-        'ñ = A e<sup>iθ</sup> = A cosθ + iA sinθ <small>i² = −1；探针处 θ = −ωt [rad]；A [m⁻³]</small>',
-        'δn = Re{ñ}， ñ = n̂ e<sup>i(kx−ωt)</sup> <small>n̂ = A e<sup>iφ₀</sup> [m⁻³]；φ₀ [rad]</small>',
-        'n̂ = n̂₁ + n̂₂ <small>同 k、同 ω；各复振幅 [m⁻³]；Δφ [rad]</small>',
-        '∂ₜñ = −iωñ　 ∂ₓñ = ikñ <small>∂ₜñ [m⁻³/s]；∂ₓñ [m⁻⁴]</small>',
-        'ñ(x,t) = n̂ e<sup>i(kx−ωt)</sup> <small>n̂ = A e<sup>iφ₀</sup>、k、ω 均为常量；n̂ [m⁻³]，k [rad/m]，ω [rad/s]</small>',
-        'ñ(x,t) = n̂ e<sup>i(kx−ωt)</sup> <small>n̂ = A e<sup>iφ₀</sup>、k、ω 均为常量；n̂ [m⁻³]，k [rad/m]，ω [rad/s]</small>'
+        'ñ = A e<sup>iθ</sup> = A cosθ + iA sinθ <span class="formula-number" data-eq="4.1">(4.1)</span> <small>i² = −1；探针处 θ = −ωt [rad]；A [m⁻³]</small>',
+        'δn = Re{ñ}， ñ = n̂ e<sup>i(kx−ωt)</sup> <span class="formula-number" data-eq="4.2">(4.2)</span> <small>n̂ = A e<sup>iφ₀</sup> [m⁻³]；φ₀ [rad]</small>',
+        'n̂ = n̂₁ + n̂₂ <span class="formula-number" data-eq="4.3">(4.3)</span> <small>同 k、同 ω；各复振幅 [m⁻³]；Δφ [rad]</small>',
+        '∂ₜñ = −iωñ　 ∂ₓñ = ikñ <span class="formula-number" data-eq="4.4">(4.4)</span> <small>∂ₜñ [m⁻³/s]；∂ₓñ [m⁻⁴]</small>',
+        'ñ(x,t) = n̂ e<sup>i(kx−ωt)</sup> <span class="formula-number" data-eq="4.5">(4.5)</span> <small>n̂ = A e<sup>iφ₀</sup>、k、ω 均为常量；n̂ [m⁻³]，k [rad/m]，ω [rad/s]</small>',
+        'ñ(x,t) = n̂ e<sup>i(kx−ωt)</sup> <span class="formula-number" data-eq="4.5">(4.5)</span> <small>n̂ = A e<sup>iφ₀</sup>、k、ω 均为常量；n̂ [m⁻³]，k [rad/m]，ω [rad/s]</small>'
       ],
       descriptions: [
         '绿色点表示电子；金色线是固定在 x=0 的密度探针。密度起伏是实数，下面将用复数表示同一个密度波。',
@@ -90,16 +90,16 @@
       pause: 'Pause', play: 'Play', back: 'Previous step', returnLabel: 'Return to the plasma waves course', progress: 'Explanation step',
       fullscreenFailed: 'Fullscreen is unavailable here. Open a separate browser tab.',
       model: 'Prescribed density wave; fixed ions, no thermal motion, slowed playback. Reference scales λ, T, n₀; no absolute SI values.',
-      steps: ['The probe measures a real density signal. What can complex numbers add?', 'At a fixed point, clockwise rotation projects onto the real density signal.', 'The complex amplitude n̂ stores amplitude and initial phase. Take the real part.', 'Rotate the second amplitude: the sum sets the resulting amplitude and phase.', 'Time derivative ∂ₜ: multiply by −iω. Space derivative ∂ₓ: multiply by ik.', 'Hold x fixed and differentiate in t. The minus sign comes from −ωt.', 'Hold t fixed and differentiate in x. The kx term gives a positive sign.'],
+      steps: ['The probe measures a real density signal. What can complex numbers add?', 'At a fixed point, clockwise rotation projects onto the real density signal. <a href="https://ocw.mit.edu/courses/2-71-optics-spring-2009/8570547486f689a28af12509e2cb6875_MIT2_71S09_lec12.pdf#page=4" target="_blank" rel="noopener" title="Complex (phasor) representation of waves">[1]</a>', 'The complex amplitude n̂ stores amplitude and initial phase. Equation <a class="formula-ref" href="#slide-1-step-2">(4.1)</a> shows why taking the real part recovers the measured cosine.', 'Rotate the second amplitude: the sum sets the resulting amplitude and phase.', 'Time derivative ∂ₜ: multiply by −iω. Space derivative ∂ₓ: multiply by ik.', 'Hold x fixed and differentiate in t. In Eq. <a class="formula-ref" href="#slide-4-step-1">(4.5)</a>, −ωt supplies the minus sign.', 'Hold t fixed and differentiate in x. The kx term gives a positive sign.'],
       actions: ['Turn oscillation into rotation', 'Write the whole wave', 'Add complex amplitudes', 'Why is calculation easier?', 'Derive the time derivative', 'Derive the space derivative', 'Watch again'],
       equations: [
         '',
-        'ñ = A e<sup>iθ</sup> = A cosθ + iA sinθ <small>i² = −1; at the probe θ = −ωt [rad]; A [m⁻³]</small>',
-        'δn = Re{ñ},　 ñ = n̂ e<sup>i(kx−ωt)</sup> <small>n̂ = A e<sup>iφ₀</sup> [m⁻³]; φ₀ [rad]</small>',
-        'n̂ = n̂₁ + n̂₂ <small>Same k and ω; amplitudes [m⁻³]; Δφ [rad]</small>',
-        '∂ₜñ = −iωñ　 ∂ₓñ = ikñ <small>∂ₜñ [m⁻³/s]; ∂ₓñ [m⁻⁴]</small>',
-        'ñ(x,t) = n̂ e<sup>i(kx−ωt)</sup> <small>Constant n̂ = A e<sup>iφ₀</sup>, k and ω; n̂ [m⁻³], k [rad/m], ω [rad/s]</small>',
-        'ñ(x,t) = n̂ e<sup>i(kx−ωt)</sup> <small>Constant n̂ = A e<sup>iφ₀</sup>, k and ω; n̂ [m⁻³], k [rad/m], ω [rad/s]</small>'
+        'ñ = A e<sup>iθ</sup> = A cosθ + iA sinθ <span class="formula-number" data-eq="4.1">(4.1)</span> <small>i² = −1; at the probe θ = −ωt [rad]; A [m⁻³]</small>',
+        'δn = Re{ñ},　 ñ = n̂ e<sup>i(kx−ωt)</sup> <span class="formula-number" data-eq="4.2">(4.2)</span> <small>n̂ = A e<sup>iφ₀</sup> [m⁻³]; φ₀ [rad]</small>',
+        'n̂ = n̂₁ + n̂₂ <span class="formula-number" data-eq="4.3">(4.3)</span> <small>Same k and ω; amplitudes [m⁻³]; Δφ [rad]</small>',
+        '∂ₜñ = −iωñ　 ∂ₓñ = ikñ <span class="formula-number" data-eq="4.4">(4.4)</span> <small>∂ₜñ [m⁻³/s]; ∂ₓñ [m⁻⁴]</small>',
+        'ñ(x,t) = n̂ e<sup>i(kx−ωt)</sup> <span class="formula-number" data-eq="4.5">(4.5)</span> <small>Constant n̂ = A e<sup>iφ₀</sup>, k and ω; n̂ [m⁻³], k [rad/m], ω [rad/s]</small>',
+        'ñ(x,t) = n̂ e<sup>i(kx−ωt)</sup> <span class="formula-number" data-eq="4.5">(4.5)</span> <small>Constant n̂ = A e<sup>iφ₀</sup>, k and ω; n̂ [m⁻³], k [rad/m], ω [rad/s]</small>'
       ],
       descriptions: [
         'Green dots represent electrons; the gold line is a fixed density probe at x=0. Density varies as a real quantity. We will represent this same wave with complex numbers.',
@@ -269,4 +269,5 @@
  * 2026-11-19 15:22 +08:00 | Yinjian Zhao | git b32e8af2bb2b
  * 2026-11-19 16:01 +08:00 | Yinjian Zhao | git 2113cbc05ed4
  * 2026-11-19 16:28 +08:00 | Yinjian Zhao | edit (Codex-assisted)
+ * 2026-12-04 14:21 +08:00 | Yinjian Zhao | edit (Codex-assisted)
  */
