@@ -64,6 +64,14 @@ Plasma Waves
 
         从已知电场记录计算二维谱，读出亮点与亮带，再叠加理论色散曲线。
 
+   .. rubric:: 第二部分 · 从离子声波到电子回旋漂移不稳定性
+
+   .. container:: wave-directory
+
+      * `11 · 离子声波怎样传播？ → <../../_static/plasma_waves/11_ion_acoustic.html?lang=zh>`_
+
+        释放一团压密的等离子体，从电子压强和离子惯性推出声速，用氩、氙的探针记录检验预测。
+
 .. container:: ap-lang ap-lang-en
 
    .. container:: wave-overview
@@ -118,6 +126,14 @@ Plasma Waves
 
         Transform a known field record, read its spectral peaks and band, and overlay the theoretical dispersion curve.
 
+   .. rubric:: Part 2 · From ion-acoustic waves to electron cyclotron drift instability
+
+   .. container:: wave-directory
+
+      * `11 · How do ion-acoustic waves propagate? → <../../_static/plasma_waves/11_ion_acoustic.html?lang=en>`_
+
+        Release a compression, derive the sound speed from electron pressure and ion inertia, and test it using argon and xenon probe traces.
+
 .. Plasma-wave contribution history (Git author dates; edit time includes timezone).
    2026-11-17 19:33 +08:00 | Yinjian Zhao | git fb1cc989ad32
    2026-11-17 19:41 +08:00 | Yinjian Zhao | git 7667d669c7ec
@@ -138,3 +154,4 @@ Plasma Waves
    2026-11-19 16:12 +08:00 | Yinjian Zhao | git cf0e315a57e8
    2026-11-19 16:16 +08:00 | Yinjian Zhao | git a23fd84e77e6
    2026-11-19 16:28 +08:00 | Yinjian Zhao | edit (Codex-assisted)
+   2026-12-04 10:13 +08:00 | Yinjian Zhao | edit (Codex-assisted)

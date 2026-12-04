@@ -39,8 +39,11 @@ html[lang="zh-CN"] .en, html[lang="en"] .zh { display:none; }
 .lab-lesson .lab-settings .motion { margin:0; }
 .lab-lesson .lab-settings .lab-control input[type=range] { margin:0; }
 
+.lab-lesson .lab-control select { font: inherit; color: inherit; background: #172a30; padding: .15em .4em; border: 1px solid #708981; border-radius: 4px; }
+
 /* Plasma-wave contribution history (Git author dates; edit time includes timezone).
  * 2026-11-19 15:26 +08:00 | Yinjian Zhao | git b9e33596c00f
  * 2026-11-19 16:01 +08:00 | Yinjian Zhao | git 2113cbc05ed4
  * 2026-11-19 16:28 +08:00 | Yinjian Zhao | edit (Codex-assisted)
+ * 2026-12-04 10:18 +08:00 | Yinjian Zhao | edit (Codex-assisted)
  */

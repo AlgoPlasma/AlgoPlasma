@@ -1,0 +1,107 @@
+/* Small-amplitude, long-wavelength initial-value problem in SI units. */
+(() => {
+  'use strict';
+  const e = 1.602176634e-19, atomicMass = 1.66053906660e-27;
+  const argon = 39.948, xenon = 131.293;
+  const amplitude = 0.04, width = 0.007, center = 0.06, probe = center + 0.03;
+  const soundSpeed = (energyEV, massU) => Math.sqrt(e * energyEV / (atomicMass * massU));
+  const gaussian = x => amplitude * Math.exp(-0.5 * ((x - center) / width) ** 2);
+  function pulse(x, time, energyEV, massU) {
+    const c = soundSpeed(energyEV, massU), shift = c * time;
+    const left = x + shift, right = x - shift;
+    const a = gaussian(left), b = gaussian(right);
+    return {
+      density: (a + b) / 2, velocity: c * (b - a) / 2,
+      field: energyEV * ((left - center)*a + (right - center)*b) / (2 * width**2)
+    };
+  }
+  const phaseRatio = q => 1 / Math.hypot(1, q);
+  globalThis.IonAcoustic = {soundSpeed, pulse, phaseRatio, argon, xenon, probe, center};
+
+  const mint = '#b5efcf', gold = '#f4c583', white = '#eef4f0', grid = '#42565a';
+  const defaults = {energy:4, mass:xenon, q:0.5};
+  function valueText(key, value) {
+    if (key==='time') return (3*value).toFixed(1)+' µs';
+    if (key==='energy') return value+' eV';
+    if (key==='mass') return value===argon?'Ar⁺':'Xe⁺';
+    return value.toFixed(2);
+  }
+  function reading(kind,s,en) {
+    if (kind==='probe') {
+      const c = soundSpeed(s.energy,s.mass);
+      return 'cₛ = '+(c/1000).toFixed(2)+' km/s   ·   Δt = '+((probe-center)/c*1e6).toFixed(2)+' µs';
+    }
+    if (kind==='shielding') return 'vφ / cₛ = '+phaseRatio(s.q).toFixed(3);
+    const time = s.time*3e-6;
+    return (en?'Right-going pulse center: displacement  ':'右行脉冲中心移过  ')+(100*soundSpeed(4,argon)*time).toFixed(2)+' cm';
+  }
+  function draw(canvas, kind, s) {
+    const ctx=canvas.getContext('2d'), w=canvas.clientWidth, h=canvas.clientHeight;
+    if (!ctx || !w || !h) return;
+    const dpr=Math.min(devicePixelRatio || 1,2);
+    if (canvas.width!==Math.round(w*dpr) || canvas.height!==Math.round(h*dpr)) {
+      canvas.width=Math.round(w*dpr); canvas.height=Math.round(h*dpr);
+    }
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    ctx.fillStyle='#141f25';ctx.fillRect(0,0,w,h);
+    const font=w<400?16:20;
+    ctx.font='600 '+font+'px "Segoe UI",sans-serif';
+    function label(text,x,y,color=white,align='left') {
+      ctx.fillStyle=color;ctx.textAlign=align;ctx.fillText(text,x,y);
+    }
+    function line(x1,y1,x2,y2,color,weight=1) {
+      ctx.strokeStyle=color;ctx.lineWidth=weight;ctx.beginPath();
+      ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();
+    }
+    function panel(top,bottom,xMax,yMin,yMax,labelY,xTicks,yTicks) {
+      const left=w<400?48:64, right=w-22;
+      const X=v=>left+v/xMax*(right-left);
+      const Y=v=>bottom-(v-yMin)/(yMax-yMin)*(bottom-top);
+      label(labelY,9,top-8);
+      for (const tick of yTicks) {
+        line(left,Y(tick),right,Y(tick),tick===0?'#91a4a4':grid);
+        label(String(tick),left-6,Y(tick)+font/3,white,'right');
+      }
+      for (const tick of xTicks) {
+        line(X(tick),top,X(tick),bottom,grid);
+        label(String(tick),X(tick),bottom+font+3,white,'center');
+      }
+      function curve(fn,color,dashes=[]) {
+        ctx.save();ctx.beginPath();ctx.rect(left,top,right-left,bottom-top);ctx.clip();
+        ctx.beginPath();ctx.strokeStyle=color;ctx.lineWidth=3;ctx.setLineDash(dashes);
+        for (let px=left;px<=right;px++) {
+          const xv=(px-left)/(right-left)*xMax, yy=Y(fn(xv));
+          if (px===left)ctx.moveTo(px,yy);else ctx.lineTo(px,yy);
+        }
+        ctx.stroke();ctx.restore();
+      }
+      return {X,Y,curve};
+    }
+    if (kind==='probe') {
+      const p=panel(49,h-62,50,0,2.5,'δnᵢ / n₀ (%)',[0,10,20,30,40,50],[0,1,2]);
+      p.curve(t=>100*pulse(probe,t*1e-6,s.energy,s.mass).density,mint);
+      p.curve(t=>100*pulse(probe,t*1e-6,s.energy,argon).density,gold,[7,5]);
+      label('t (µs)',w-12,h-9,white,'right');
+    } else if (kind==='shielding') {
+      const p=panel(49,h-62,2,0,2.1,'ωλ_D / cₛ',[0,0.5,1,1.5,2],[0,1,2]);
+      p.curve(q=>q,gold,[7,5]);p.curve(q=>q*phaseRatio(q),mint);
+      const px=p.X(s.q),py=p.Y(s.q*phaseRatio(s.q));
+      ctx.fillStyle=white;ctx.beginPath();ctx.arc(px,py,5,0,2*Math.PI);ctx.fill();
+      label('kλ_D',w-15,h-9,white,'right');
+    } else {
+      const seconds=s.time*3e-6, sample=cm=>pulse(cm/100,seconds,4,argon);
+      const p=panel(38,h*0.42,12,-0.25,4.4,'δn / n₀ (%)',[],[0,2,4]);
+      p.curve(x=>100*sample(x).density,mint);
+      const force=kind==='force';
+      const range=force?16:70;
+      const bottom=panel(h*0.57,h-58,12,-range,range,force?'E₁ (V/m)':'uᵢ (m/s)',[0,3,6,9,12],force?[-12,0,12]:[-60,0,60]);
+      bottom.curve(x=>force?sample(x).field:sample(x).velocity,gold);
+      label('x (cm)',w-12,h-8,white,'right');
+    }
+  }
+  globalThis.WaveLessonFigure={defaults,valueText,reading,draw};
+})();
+
+/* Plasma-wave contribution history.
+ * 2026-12-04 10:13 +08:00 | Yinjian Zhao | edit (Codex-assisted)
+ */

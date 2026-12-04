@@ -11,7 +11,8 @@
     ['07_deriving_dispersion.html', '第一条色散关系怎样推出来？', 'Deriving the first dispersion relation'],
     ['08_warm_langmuir.html', '温度怎样改变波？', 'How does temperature change the wave?'],
     ['09_complex_frequency.html', '波为什么增长或衰减？', 'Why do waves grow or damp?'],
-    ['10_reading_spectra.html', '如何看模拟中的 ω–k 谱图？', 'How do we read an ω–k spectrum?']
+    ['10_reading_spectra.html', '如何看模拟中的 ω–k 谱图？', 'How do we read an ω–k spectrum?'],
+    ['11_ion_acoustic.html', '离子声波怎样传播？', 'How do ion-acoustic waves propagate?']
   ];
   const $ = id => document.getElementById(id);
   const current = Number($('lesson').dataset.page) - 1;
@@ -54,4 +55,5 @@
  * 2026-11-19 15:26 +08:00 | Yinjian Zhao | git b9e33596c00f
  * 2026-11-19 16:01 +08:00 | Yinjian Zhao | git 2113cbc05ed4
  * 2026-11-19 16:28 +08:00 | Yinjian Zhao | edit (Codex-assisted)
+ * 2026-12-04 10:13 +08:00 | Yinjian Zhao | edit (Codex-assisted)
  */

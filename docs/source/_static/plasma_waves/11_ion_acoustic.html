@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="dark">
+  <title>离子声波怎样传播？ | AlgoPlasma</title>
+  <link rel="stylesheet" href="wave-intro.css">
+  <link rel="stylesheet" href="wave-course.css">
+  <link rel="stylesheet" href="wave-presentation.css">
+  <link rel="stylesheet" href="wave-packet.css">
+  <link rel="stylesheet" href="wave-derivation.css">
+  <link rel="stylesheet" href="wave-lab.css">
+  <script defer src="wave-navigation.js"></script>
+  <script defer src="wave-ion-acoustic.js"></script>
+  <script defer src="wave-lab-deck.js"></script>
+  <noscript><style>.lesson .lab-slide[hidden], .lesson .build-block[hidden],html[lang] .en { display:block !important; } .lab-slide{margin-bottom:3em} .lesson .scene,.lesson .controls,.lesson .lab-settings,.language-switch {display:none!important} .lab-lesson .slide-layout{display:block}</style></noscript>
+</head>
+<body>
+  <div id="lesson" class="lesson course-lesson packet-lesson derivation-lesson lab-lesson" data-page="11">
+    <header class="masthead">
+      <a class="brand" href="../../learning/plasma_waves/index.html" id="return-link">Algo<span>Plasma</span></a>
+      <nav class="page-navigation" id="page-navigation" aria-label="课程导航">
+        <a id="previous-lesson" rel="prev" href="10_reading_spectra.html?lang=zh"><span class="zh" lang="zh-CN">上一课</span><span class="en" lang="en">Previous lesson</span></a>
+        <a id="lesson-index" href="../../learning/plasma_waves/index.html?lang=zh">课程目录</a>
+        <a id="next-lesson" rel="next" aria-disabled="true" tabindex="-1"><span class="zh" lang="zh-CN">下一课</span><span class="en" lang="en">Next lesson</span></a>
+      </nav>
+      <div class="header-actions"><div class="language-switch" id="language-switch" role="group" aria-label="选择语言"><button type="button" data-language="zh" lang="zh-CN" aria-pressed="true">中文</button><button type="button" data-language="en" lang="en" aria-pressed="false">EN</button></div></div>
+    </header>
+    <main>
+      <p class="slide-label" id="slide-label"><span class="zh" lang="zh-CN">第二部分 · 第 1 讲 · 离子声波</span><span class="en" lang="en">Part 2 · Lesson 1 · Ion-acoustic waves</span></p>
+      <section class="lab-slide">
+        <h1 tabindex="-1"><span class="zh" lang="zh-CN">松开一团压密的等离子体</span><span class="en" lang="en">Release a small plasma compression</span></h1>
+        <p class="narration"><span class="zh" lang="zh-CN">在 6 cm 处把电子和离子一起稍稍压密，起初离子的平均速度处处为零。松开后，密集区会留在原处吗？</span><span class="en" lang="en">Compress electrons and ions together near 6 cm. The ions initially have zero mean velocity everywhere. Where will the density maximum go after release?</span></p>
+        <div class="slide-layout" data-visual="release">
+          <figure class="scene" data-kind="release">
+            <canvas role="img"></canvas>
+            <p class="canvas-fallback" hidden><span class="zh" lang="zh-CN">图像不可用；公式和文字给出了本例的结果。</span><span class="en" lang="en">Figure unavailable. The equations and text describe the example.</span></p>
+            <figcaption><span class="zh" lang="zh-CN">上：电子和离子的相对密度扰动，在长波近似中重合。下：离子平均速度。例中为 Ar⁺，背景密度 10¹⁶ m⁻³，电子热能 4 eV（1 eV ≈ 1.602 × 10⁻¹⁹ J）。</span><span class="en" lang="en">Top: relative density perturbations of electrons and ions, coincident in the long-wave model. Bottom: mean ion velocity. Ar⁺, background density 10¹⁶ m⁻³ and electron thermal energy 4 eV (1 eV ≈ 1.602 × 10⁻¹⁹ J).</span></figcaption>
+          </figure>
+          <div class="slide-content">
+            <div class="build-block">
+              <p><span class="zh" lang="zh-CN">先看绿色的密度曲线，再播放动画。初始的一个隆起分成两个，向相反方向传播。下方金线给出当地离子的平均速度，正值向右。</span><span class="en" lang="en">Play the animation and follow the green density profile. One initial hump splits into two traveling in opposite directions. The gold trace shows local mean ion velocity, positive to the right.</span></p>
+            </div>
+            <div class="lab-settings"><button class="motion" type="button" aria-pressed="false"><span class="zh" lang="zh-CN">播放</span><span class="en" lang="en">Play</span></button><label class="lab-control"><span class="zh" lang="zh-CN">观察时间</span><span class="en" lang="en">Observation time</span><output data-value="time"></output><input type="range" data-param="time" min="0" max="4" step="0.01" value="0"></label><p class="reading"></p></div>
+            <div class="build-block" hidden>
+              <p><span class="zh" lang="zh-CN">波峰可以跑得比离子快得多。本例中，右行波峰每微秒走约 3.1 mm，附近离子的最大平均速度只有约 62 m/s。是什么把一次局部压缩传递了出去？</span><span class="en" lang="en">The crest can travel much faster than the ions. Here the right-going crest travels about 3.1 mm per microsecond once the pulses separate, while the peak mean ion speed is only about 62 m/s. What passes the compression along?</span></p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="lab-slide" hidden>
+        <h1 tabindex="-1"><span class="zh" lang="zh-CN">换一个观察时间，谁提供惯性？</span><span class="en" lang="en">On a slower time scale, whose inertia matters?</span></h1>
+        <p class="narration"><span class="zh" lang="zh-CN">第一部分的 Langmuir 波中，电子快速振荡，离子来不及跟随。现在看慢得足以让离子加速的纵向静电扰动。</span><span class="en" lang="en">In the Langmuir wave, electrons oscillated too rapidly for ions to follow. Now consider a longitudinal electrostatic disturbance slow enough to accelerate ions.</span></p>
+        <div class="slide-layout" data-visual="none">
+          <div class="slide-content">
+            <div class="build-block">
+              <p><span class="zh" lang="zh-CN">取一维、无磁、无背景漂移的均匀等离子体。离子带单个正电荷 +e，电子带 −e。两者的平衡数密度都是 n₀ [m⁻³]。</span><span class="en" lang="en">Use a uniform one-dimensional plasma with no magnetic field or background flow. Ions carry charge +e and electrons −e. Both have equilibrium number density n₀ [m⁻³].</span></p>
+            </div>
+            <div class="build-block" hidden>
+              <p><span class="zh" lang="zh-CN">电子热运动快，在一个波周期内能沿波长方向调整密度，取电子温度 Tₑ [K] 均匀恒定。离子温度远低于电子温度，忽略离子压强，保留离子质量 mᵢ [kg]。</span><span class="en" lang="en">Electrons can redistribute along a wavelength within a wave period. Take their temperature Tₑ [K] to be uniform and constant. The much colder ions have negligible pressure here, but their mass mᵢ [kg] matters.</span></p>
+            </div>
+            <div class="build-block" hidden>
+              <p><span class="zh" lang="zh-CN">用 n<sub>e1</sub>、n<sub>i1</sub> 表示小密度扰动 [m⁻³]，uᵢ 是离子的平均速度扰动 [m/s]。下标 1 表示只保留扰动的一次项。</span><span class="en" lang="en">Let n<sub>e1</sub> and n<sub>i1</sub> denote small density perturbations [m⁻³], and uᵢ the perturbed mean ion velocity [m/s]. A subscript 1 labels first-order quantities.</span></p>
+              <p class="math">nₑ = n₀ + n<sub>e1</sub>,　nᵢ = n₀ + n<sub>i1</sub></p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="lab-slide" hidden>
+        <h1 tabindex="-1"><span class="zh" lang="zh-CN">是谁把离子推离密集区？</span><span class="en" lang="en">What pushes ions away from a compression?</span></h1>
+        <p class="narration"><span class="zh" lang="zh-CN">刚松开时，电子密集处的压强较高。沿两侧斜坡分别看一次，就能确定电场方向。</span><span class="en" lang="en">At release, the electron pressure is highest in the dense region. Examine the two slopes separately to find the direction of the electric field.</span></p>
+        <div class="slide-layout" data-visual="force">
+          <figure class="scene" data-kind="force">
+            <canvas role="img"></canvas>
+            <p class="canvas-fallback" hidden><span class="zh" lang="zh-CN">图像不可用；公式和文字给出了本例的结果。</span><span class="en" lang="en">Figure unavailable. The equations and text describe the example.</span></p>
+            <figcaption><span class="zh" lang="zh-CN">上图保留相同的密度刻度。下图画出对应的电场 E₁；正值向右，负值向左。</span><span class="en" lang="en">Top: the same density scale. Bottom: the corresponding field E₁, positive to the right and negative to the left.</span></figcaption>
+          </figure>
+          <div class="slide-content">
+            <div class="build-block">
+              <p><span class="zh" lang="zh-CN">看右侧：电子受压强梯度推动而向右扩散，中心留下微小的正电荷过剩。由此产生的向右电场将电子向左拉，同时把正离子向右推。</span><span class="en" lang="en">On the right slope, the pressure gradient drives electrons outward. A slight excess of positive charge is left near the center. The outward field pulls electrons back and pushes positive ions to the right.</span></p>
+            </div>
+            <div class="lab-settings"><button class="motion" type="button" aria-pressed="false"><span class="zh" lang="zh-CN">播放</span><span class="en" lang="en">Play</span></button><label class="lab-control"><span class="zh" lang="zh-CN">观察时间</span><span class="en" lang="en">Observation time</span><output data-value="time"></output><input type="range" data-param="time" min="0" max="4" step="0.01" value="0"></label><p class="reading"></p></div>
+            <div class="build-block" hidden>
+              <p><span class="zh" lang="zh-CN">左侧的方向相反。正离子在两侧都向外加速。图中的金线画的是电场；其符号给出正离子在该点的加速度方向。</span><span class="en" lang="en">The directions reverse on the left. Positive ions accelerate outward on both slopes. The gold trace gives the field. Its sign tells you the direction of ion acceleration at that point.</span></p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="lab-slide" hidden>
+        <h1 tabindex="-1"><span class="zh" lang="zh-CN">先求电子建立的电场</span><span class="en" lang="en">Find the electric field established by electrons</span></h1>
+        <p class="narration"><span class="zh" lang="zh-CN">沿 x 方向看单位体积电子所受的力。压强 pₑ 的单位是 Pa，电场 E₁ 的单位是 V/m。</span><span class="en" lang="en">Consider forces per unit volume on the electrons along x. Electron pressure pₑ is measured in Pa and field E₁ in V/m.</span></p>
+        <div class="slide-layout" data-visual="none">
+          <div class="slide-content">
+            <div class="build-block">
+              <p><span class="zh" lang="zh-CN">等温电子满足理想气体压强关系。平衡密度均匀，因此只有扰动压强产生空间梯度。k<sub>B</sub> 是玻尔兹曼常数 [J/K]。</span><span class="en" lang="en">Isothermal electrons obey the ideal-gas pressure law. The uniform equilibrium pressure has no gradient, so only the perturbation contributes. k<sub>B</sub> is Boltzmann’s constant [J/K].</span></p>
+              <p class="math">pₑ = nₑ k<sub>B</sub>Tₑ　⇒　p<sub>e1</sub> = k<sub>B</sub>Tₑ n<sub>e1</sub></p>
+            </div>
+            <div class="build-block" hidden>
+              <p><span class="zh" lang="zh-CN">电子能很快调整，在这个慢波中忽略其惯性。电场力密度与压强力密度相加为零；把 nₑE₁ 中的 nₑ 换成 n₀ 就是一阶近似。</span><span class="en" lang="en">Electrons adjust rapidly, so neglect their inertia on this slow time scale. Electric and pressure forces per unit volume balance. Replacing nₑ by n₀ in nₑE₁ retains only first-order terms.</span></p>
+              <p class="math">0 = −en₀ E₁ − ∂ₓp<sub>e1</sub></p>
+            </div>
+            <div class="build-block" hidden>
+              <p><span class="zh" lang="zh-CN">代入 p<sub>e1</sub>，移项，除以 en₀。右侧斜坡的密度梯度为负，公式给出正电场，与刚才的方向一致。</span><span class="en" lang="en">Insert p<sub>e1</sub>, rearrange and divide by en₀. A negative density gradient on the right slope gives a positive electric field, as in the animation.</span></p>
+              <p class="math">E₁ = −<span class="eq-frac"><span>k<sub>B</sub>Tₑ</span><span class="sr-only"> / </span><span class="eq-den">en₀</span></span> ∂ₓn<sub>e1</sub></p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="lab-slide" hidden>
+        <h1 tabindex="-1"><span class="zh" lang="zh-CN">离子的速度怎样改变？</span><span class="en" lang="en">How does the ion velocity change?</span></h1>
+        <p class="narration"><span class="zh" lang="zh-CN">在长波下，电子和离子的密度扰动几乎相等。这叫准中性。微小的电荷差仍能维持刚算出的电场。</span><span class="en" lang="en">At long wavelengths the electron and ion density perturbations are nearly equal. This is quasineutrality. Their small difference can still sustain the electric field just derived.</span></p>
+        <div class="slide-layout" data-visual="none">
+          <div class="slide-content">
+            <div class="build-block">
+              <p><span class="zh" lang="zh-CN">把共同的一阶密度扰动记为 n₁。一个离子受力 +eE₁，由牛顿第二定律写出它的平均加速度。</span><span class="en" lang="en">Write n₁ for the common leading-order density perturbation. A singly charged ion feels +eE₁. Newton’s second law gives its mean acceleration.</span></p>
+              <p class="math">n<sub>e1</sub> ≈ n<sub>i1</sub> ≈ n₁<br>mᵢ ∂ₜuᵢ = eE₁</p>
+            </div>
+            <div class="build-block" hidden>
+              <p><span class="zh" lang="zh-CN">代入上一页的电场，电荷 e 约掉。电子压强通过电场作用在离子上；同一斜坡上，离子越重，加速度越小。</span><span class="en" lang="en">Substitute the electron field and cancel e. The field transmits the electron pressure force to the ions. For a fixed density slope, heavier ions accelerate less.</span></p>
+              <p class="math">∂ₜuᵢ = −<span class="eq-frac"><span>k<sub>B</sub>Tₑ</span><span class="sr-only"> / </span><span class="eq-den">mᵢn₀</span></span> ∂ₓn₁</p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="lab-slide" hidden>
+        <h1 tabindex="-1"><span class="zh" lang="zh-CN">速度差怎样变回密度变化？</span><span class="en" lang="en">How do velocity differences change density?</span></h1>
+        <p class="narration"><span class="zh" lang="zh-CN">取一小段等离子体。若右边流出的离子比左边流入的多，这一段的密度就下降。</span><span class="en" lang="en">Take a short interval of plasma. If more ions leave on its right than enter on its left, the density inside decreases.</span></p>
+        <div class="slide-layout" data-visual="none">
+          <div class="slide-content">
+            <div class="build-block">
+              <p><span class="zh" lang="zh-CN">一维离子数守恒给出连续性方程。代入 nᵢ = n₀ + n<sub>i1</sub>，略去两个小扰动的乘积 n<sub>i1</sub>uᵢ，并使用准中性近似。</span><span class="en" lang="en">Start from one-dimensional ion continuity. Insert nᵢ = n₀ + n<sub>i1</sub>, drop the product of small perturbations n<sub>i1</sub>uᵢ, and use quasineutrality.</span></p>
+              <p class="math">∂ₜnᵢ + ∂ₓ(nᵢuᵢ) = 0<br>∂ₜn₁ = −n₀ ∂ₓuᵢ</p>
+            </div>
+            <div class="build-block" hidden>
+              <p><span class="zh" lang="zh-CN">对线性连续性方程再求一次时间导数，交换空间和时间求导的顺序。右边恰好出现上一页已经求出的加速度。</span><span class="en" lang="en">Differentiate the linear continuity equation once more in time and exchange the spatial and temporal derivatives. The right side now contains the acceleration from the preceding slide.</span></p>
+              <p class="math">∂ₜ²n₁ = −n₀ ∂ₓ(∂ₜuᵢ)</p>
+            </div>
+            <div class="build-block" hidden>
+              <p><span class="zh" lang="zh-CN">代入加速度。两个负号相消，均匀背景密度 n₀ 约掉，得到密度的波动方程。</span><span class="en" lang="en">Substitute the acceleration. The two minus signs cancel, as does the uniform background density n₀, leaving a wave equation for the density.</span></p>
+              <p class="math">∂ₜ²n₁ = −n₀ ∂ₓ(−<span class="eq-frac"><span>k<sub>B</sub>Tₑ</span><span class="sr-only"> / </span><span class="eq-den">mᵢn₀</span></span> ∂ₓn₁)<br>∂ₜ²n₁ = <span class="eq-frac"><span>k<sub>B</sub>Tₑ</span><span class="sr-only"> / </span><span class="eq-den">mᵢ</span></span> ∂ₓ²n₁</p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="lab-slide" hidden>
+        <h1 tabindex="-1"><span class="zh" lang="zh-CN">怎样从波动方程读出声速？</span><span class="en" lang="en">Read the sound speed from the wave equation</span></h1>
+        <p class="narration"><span class="zh" lang="zh-CN">沿用第一部分的平面波。波数 k 用 rad/m，角频率 ω 用 rad/s，密度振幅 N 用 m⁻³。</span><span class="en" lang="en">Use the plane wave from Part 1. The wavenumber k is in rad/m, angular frequency ω in rad/s and density amplitude N in m⁻³.</span></p>
+        <div class="slide-layout" data-visual="none">
+          <div class="slide-content">
+            <div class="build-block">
+              <p><span class="zh" lang="zh-CN">设密度随相位 kx − ωt 变化。对 t 求两次导数带来 −ω²，对 x 求两次带来 −k²。</span><span class="en" lang="en">Let the density depend on the phase kx − ωt. Two time derivatives give −ω² and two spatial derivatives give −k².</span></p>
+              <p class="math">n₁ = N cos(kx − ωt)<br>−ω² N = −<span class="eq-frac"><span>k<sub>B</sub>Tₑ</span><span class="sr-only"> / </span><span class="eq-den">mᵢ</span></span> k² N</p>
+            </div>
+            <div class="build-block" hidden>
+              <p><span class="zh" lang="zh-CN">取非零振幅，约掉 N。把系数的正平方根记作离子声速 cₛ。热能除以质量的单位是 m²/s²，因此 cₛ 用 m/s。</span><span class="en" lang="en">Cancel the nonzero amplitude N. Define the positive square root of the coefficient as the ion sound speed cₛ. Energy divided by mass has units m²/s², so cₛ is in m/s.</span></p>
+              <p class="math">ω² = cₛ² k²,　cₛ = √(k<sub>B</sub>Tₑ / mᵢ)</p>
+            </div>
+            <div class="build-block" hidden>
+              <p><span class="zh" lang="zh-CN">相速度可取 +cₛ 或 −cₛ。初始速度为零的局部压缩，可写成等幅的左行和右行脉冲；两者的初始速度贡献恰好抵消。开场动画展示的就是这个解。</span><span class="en" lang="en">The phase speed can be +cₛ or −cₛ. A localized compression released from rest is an equal sum of left- and right-going pulses. Their initial velocity contributions cancel, as in the opening animation.</span></p>
+              <p class="math">n₁(x,0) = F(x)<br>n₁(x,t) = ½ F(x − cₛt) + ½ F(x + cₛt)</p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="lab-slide" hidden>
+        <h1 tabindex="-1"><span class="zh" lang="zh-CN">多长才算长波？</span><span class="en" lang="en">What sets the long-wave scale?</span></h1>
+        <p class="narration"><span class="zh" lang="zh-CN">现在保留电子和离子密度的微小差别，检验准中性近似。引入静电势扰动 φ₁ [V]，使 E₁ = −∂ₓφ₁。</span><span class="en" lang="en">Keep the small electron–ion density difference to check quasineutrality. Introduce the electrostatic potential perturbation φ₁ [V] so that E₁ = −∂ₓφ₁.</span></p>
+        <div class="slide-layout" data-visual="none">
+          <div class="slide-content">
+            <div class="build-block">
+              <p><span class="zh" lang="zh-CN">把电场写成电势梯度，与第 4 页的电子力平衡比较。对 x 积分，并选未扰动区域为电势零点。</span><span class="en" lang="en">Equate the potential gradient to the electron force-balance result on slide 4. Integrate over x and choose zero potential in the unperturbed plasma.</span></p>
+              <p class="math">∂ₓφ₁ = <span class="eq-frac"><span>k<sub>B</sub>Tₑ</span><span class="sr-only"> / </span><span class="eq-den">en₀</span></span> ∂ₓn<sub>e1</sub><br>n<sub>e1</sub> = <span class="eq-frac"><span>en₀</span><span class="sr-only"> / </span><span class="eq-den">k<sub>B</sub>Tₑ</span></span> φ₁</p>
+            </div>
+            <div class="build-block" hidden>
+              <p><span class="zh" lang="zh-CN">泊松方程将净电荷密度 e(n<sub>i1</sub> − n<sub>e1</sub>) 与电势相连，ε<sub>0</sub> 为真空介电常数 [F/m]。对一个波数 k，∂ₓ² 变为 −k²。以下等式表示同一模态的振幅关系。</span><span class="en" lang="en">Poisson’s equation relates the net charge density e(n<sub>i1</sub> − n<sub>e1</sub>) to the potential, with vacuum permittivity ε<sub>0</sub> [F/m]. For a single k, ∂ₓ² becomes −k². The following equations relate amplitudes of that mode.</span></p>
+              <p class="math">−ε<sub>0</sub> ∂ₓ²φ₁ = e(n<sub>i1</sub> − n<sub>e1</sub>)<br>n<sub>i1</sub> − n<sub>e1</sub> = <span class="eq-frac"><span>ε<sub>0</sub>k²</span><span class="sr-only"> / </span><span class="eq-den">e</span></span> φ₁</p>
+            </div>
+            <div class="build-block" hidden>
+              <p><span class="zh" lang="zh-CN">用电子响应消去 φ₁。出现的长度 λ<sub>D</sub> 称为电子德拜长度 [m]。当 kλ<sub>D</sub> ≪ 1 时，维持有限电场只需要很小的相对密度差。</span><span class="en" lang="en">Eliminate φ₁ using the electron response. The length λ<sub>D</sub> is the electron Debye length [m]. If kλ<sub>D</sub> ≪ 1, a small relative imbalance suffices to sustain the field.</span></p>
+              <p class="math">λ<sub>D</sub>² = <span class="eq-frac"><span>ε<sub>0</sub>k<sub>B</sub>Tₑ</span><span class="sr-only"> / </span><span class="eq-den">n₀e²</span></span><br>n<sub>i1</sub> − n<sub>e1</sub> = (kλ<sub>D</sub>)² n<sub>e1</sub></p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="lab-slide" hidden>
+        <h1 tabindex="-1"><span class="zh" lang="zh-CN">偏离长波时，频率怎样改变？</span><span class="en" lang="en">How does finite wavelength change the frequency?</span></h1>
+        <p class="narration"><span class="zh" lang="zh-CN">保留刚求出的密度差，沿用相同的冷离子、等温电子模型。固定等离子体参数，沿曲线改变波数。</span><span class="en" lang="en">Keep the density difference just found in the same cold-ion, isothermal-electron model. Inspect different wavenumbers at fixed plasma parameters.</span></p>
+        <div class="slide-layout" data-visual="shielding">
+          <figure class="scene" data-kind="shielding">
+            <canvas role="img"></canvas>
+            <p class="canvas-fallback" hidden><span class="zh" lang="zh-CN">图像不可用；公式和文字给出了本例的结果。</span><span class="en" lang="en">Figure unavailable. The equations and text describe the example.</span></p>
+            <figcaption><span class="zh" lang="zh-CN">横轴为 kλ<sub>D</sub>，纵轴为 ωλ<sub>D</sub>/cₛ，二者均无量纲。白点标记保留电荷差的正频率解。</span><span class="en" lang="en">Both axes are dimensionless: kλ<sub>D</sub> horizontally and ωλ<sub>D</sub>/cₛ vertically. The white marker follows the positive-frequency solution with charge imbalance.</span></figcaption>
+          </figure>
+          <div class="slide-content">
+            <div class="build-block">
+              <p><span class="zh" lang="zh-CN">连续性方程左边使用离子密度，电场仍由电子密度梯度给出。按第 6 页的消元步骤，再代入平面波。</span><span class="en" lang="en">Continuity uses ion density while the pressure field uses electron density. Repeat the elimination on slide 6 and insert a plane wave.</span></p>
+              <p class="math">∂ₜ²n<sub>i1</sub> = cₛ² ∂ₓ²n<sub>e1</sub><br>ω² n<sub>i1</sub> = k² cₛ² n<sub>e1</sub></p>
+            </div>
+            <div class="lab-settings"><label class="lab-control"><span class="zh" lang="zh-CN">波数 kλ<sub>D</sub></span><span class="en" lang="en">Normalized wavenumber kλ<sub>D</sub></span><output data-value="q"></output><input type="range" data-param="q" min="0.05" max="2" step="0.05" value="0.5"></label><p class="reading"></p></div>
+            <div class="build-block" hidden>
+              <p><span class="zh" lang="zh-CN">上页给出 n<sub>i1</sub> = [1+(kλ<sub>D</sub>)²]n<sub>e1</sub>。代入并消去非零的电子密度振幅，分母中的修正项就出现了。</span><span class="en" lang="en">Insert n<sub>i1</sub> = [1+(kλ<sub>D</sub>)²]n<sub>e1</sub> from the preceding slide and cancel the nonzero electron density amplitude. This produces the correction in the denominator.</span></p>
+              <p class="math">ω² = <span class="eq-frac"><span>k²cₛ²</span><span class="sr-only"> / </span><span class="eq-den">1 + (kλ<sub>D</sub>)²</span></span></p>
+            </div>
+            <div class="build-block" hidden>
+              <p><span class="zh" lang="zh-CN">金色虚线是长波近似，绿色曲线保留电荷差。取 kλ<sub>D</sub> = 1，两种频率之比为 1/√2。开场脉冲的宽度为 7 mm，而例中 λ<sub>D</sub> 约为 0.15 mm，主要波数处于长波范围。</span><span class="en" lang="en">Gold dashes are the long-wave prediction and green retains charge imbalance. At kλ<sub>D</sub> = 1 the frequency ratio is 1/√2. The opening pulse is 7 mm wide compared with a Debye length of about 0.15 mm, so its dominant components are long waves.</span></p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="lab-slide" hidden>
+        <h1 tabindex="-1"><span class="zh" lang="zh-CN">用探针检验声速</span><span class="en" lang="en">Test the sound speed with a probe</span></h1>
+        <p class="narration"><span class="zh" lang="zh-CN">把探针放在初始压缩中心右侧 3 cm。保持电子温度相同，在氩与氙之间切换。先预测哪种离子的波峰较晚到达。</span><span class="en" lang="en">Put a probe 3 cm to the right of the initial compression. Switch between argon and xenon at the same electron temperature. Predict which pulse arrives later.</span></p>
+        <div class="slide-layout" data-visual="probe">
+          <figure class="scene" data-kind="probe">
+            <canvas role="img"></canvas>
+            <p class="canvas-fallback" hidden><span class="zh" lang="zh-CN">图像不可用；公式和文字给出了本例的结果。</span><span class="en" lang="en">Figure unavailable. The equations and text describe the example.</span></p>
+            <figcaption><span class="zh" lang="zh-CN">固定位置的密度记录。氩约为 40 u，氙约为 131 u，1 u ≈ 1.661 × 10⁻²⁷ kg。两条线的初始压缩相同。</span><span class="en" lang="en">Density at a fixed probe. Argon has mass about 40 u and xenon about 131 u, with 1 u ≈ 1.661 × 10⁻²⁷ kg. Both runs start from the same compression.</span></figcaption>
+          </figure>
+          <div class="slide-content">
+            <div class="build-block">
+              <p><span class="zh" lang="zh-CN">虚线是同一温度的 Ar⁺ 参考记录，实线是所选离子。读数 Δt = 3 cm / cₛ 表示右行脉冲中心的飞行时间。</span><span class="en" lang="en">Dashes give the Ar⁺ reference at the same temperature. The solid trace is the selected species. The readout Δt = 3 cm / cₛ is the transit time of the right-going pulse center.</span></p>
+            </div>
+            <div class="lab-settings"><label class="lab-control"><span class="zh" lang="zh-CN">离子种类</span><span class="en" lang="en">Ion species</span><select data-param="mass"><option value="39.948">Ar⁺</option><option selected value="131.293">Xe⁺</option></select></label><label class="lab-control"><span class="zh" lang="zh-CN">电子热能 k<sub>B</sub>Tₑ</span><span class="en" lang="en">Electron thermal energy k<sub>B</sub>Tₑ</span><output data-value="energy"></output><input type="range" data-param="energy" min="1" max="8" step="0.25" value="4"></label><p class="reading"></p></div>
+            <div class="build-block" hidden>
+              <p><span class="zh" lang="zh-CN">取 k<sub>B</sub>Tₑ = 4 eV，氩约需 9.65 µs，氙约需 17.5 µs。质量更大的离子加速更慢，声速随质量平方根的倒数变化。</span><span class="en" lang="en">At k<sub>B</sub>Tₑ = 4 eV the transit time is about 9.65 µs in argon and 17.5 µs in xenon. Greater ion inertia reduces the sound speed in proportion to the inverse square root of the mass.</span></p>
+              <p class="math">cₛ(Ar⁺) = √<span class="eq-frac"><span>6.41 × 10⁻¹⁹ J</span><span class="sr-only"> / </span><span class="eq-den">6.63 × 10⁻²⁶ kg</span></span><br>≈ 3.11 × 10³ m/s<br>Δt ≈ (0.030 m) / (3.11 × 10³ m/s)</p>
+            </div>
+            <div class="build-block" hidden>
+              <p><span class="zh" lang="zh-CN">选定一种离子，把电子热能从 1 eV 调到 4 eV，再核对峰位。热能变为四倍，声速加倍，飞行时间减半。</span><span class="en" lang="en">Choose one species and raise electron thermal energy from 1 to 4 eV. Check the peak position. Four times the energy doubles the sound speed and halves the transit time.</span></p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="lab-slide" hidden>
+        <h1 tabindex="-1"><span class="zh" lang="zh-CN">换一个初态，你能预言什么？</span><span class="en" lang="en">Predict the evolution of a new initial state</span></h1>
+        <p class="narration"><span class="zh" lang="zh-CN">同一等离子体中，把初始密度隆起的幅度减半，宽度保持不变。松开时离子仍处处静止。</span><span class="en" lang="en">In the same plasma, halve the initial density hump and keep its width fixed. The ions are again released from rest.</span></p>
+        <div class="slide-layout" data-visual="none">
+          <div class="slide-content">
+            <div class="build-block">
+              <p><span class="zh" lang="zh-CN">先分别判断：探针收到的峰高、波峰到达时间，以及初始电场的最大值，哪些会改变？</span><span class="en" lang="en">Predict the probe peak height, the crest arrival time and the maximum initial field. Which change?</span></p>
+            </div>
+            <div class="build-block" hidden>
+              <p><span class="zh" lang="zh-CN">在线性模型中，密度梯度与电场一起减半，产生的离子速度扰动也减半。波动方程的系数 cₛ² 由温度和离子质量决定，所以峰高减半，到达时间相同。</span><span class="en" lang="en">In the linear model, both density gradient and field halve, as does the ion velocity perturbation. Temperature and ion mass set the coefficient cₛ² in the wave equation. The peak halves and its arrival time stays the same.</span></p>
+            </div>
+            <div class="build-block" hidden>
+              <p><span class="zh" lang="zh-CN">回看第一部分：Langmuir 波由电子惯性和电荷分离的恢复力维持。长波离子声波中，电子压强提供恢复作用，电场传递作用，离子提供惯性。</span><span class="en" lang="en">Recall Part 1. Electron inertia and the restoring field of charge separation sustain Langmuir oscillations. In a long ion-acoustic wave, electron pressure supplies the restoring force, the electric field transmits it, and ions supply inertia.</span></p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="controls">
+      <div class="progress-group"><span class="stage-count" id="stage-count"></span><div class="build-progress"><span id="build-count"></span><div class="progress" id="progress" aria-hidden="true"></div></div><button type="button" id="restart-lesson" class="restart-lesson"><span class="zh" lang="zh-CN">本课起始</span><span class="en" lang="en">Restart lesson</span></button></div>
+      <p class="keyboard-note" id="keyboard-note"><span class="zh" lang="zh-CN">F 全屏</span><span class="en" lang="en">F fullscreen</span></p>
+      <div class="actions"><button type="button" id="back" class="back"><span class="zh" lang="zh-CN">上一步</span><span class="en" lang="en">Back</span></button><button type="button" id="restart-slide" class="restart-slide"><span class="zh" lang="zh-CN">本页起始</span><span class="en" lang="en">Restart slide</span></button><button class="advance" id="advance" type="button"><span id="advance-kind"></span><span id="advance-text"></span></button></div>
+    </footer>
+  </div>
+  <p id="status" role="status" class="sr-only" aria-live="polite"></p>
+</body>
+</html>
+
+<!-- Plasma-wave contribution history.
+2026-12-04 10:13 +08:00 | Yinjian Zhao | edit (Codex-assisted)
+-->
