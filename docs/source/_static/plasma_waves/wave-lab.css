@@ -41,9 +41,35 @@ html[lang="zh-CN"] .en, html[lang="en"] .zh { display:none; }
 
 .lab-lesson .lab-control select { font: inherit; color: inherit; background: #172a30; padding: .15em .4em; border: 1px solid #708981; border-radius: 4px; }
 
+.lab-lesson .math:has(.eq-row) { container-type: inline-size; }
+.lab-lesson .eq-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0 .5em;
+  scroll-margin-block: 5rem;
+}
+.lab-lesson .eq-body { min-width: 0; }
+.lab-lesson .eq-tag {
+  font-size: max(20px, .8em);
+  font-variant-numeric: tabular-nums;
+  color: var(--mint);
+  justify-self: end;
+  white-space: nowrap;
+}
+.lab-lesson .eq-row:target { outline: 2px solid var(--gold); outline-offset: 2px; }
+.lab-lesson .eq-ref, .lab-lesson .source-ref { white-space: nowrap; }
+.lab-lesson .lesson-references { margin-top: 1em; }
+.lab-lesson .lesson-references summary { cursor: pointer; }
+@container (max-width: 420px) {
+  .lab-lesson .eq-row { grid-template-columns: minmax(0, 1fr); }
+  .lab-lesson .eq-tag { line-height: 1.15; }
+}
+
 /* Plasma-wave contribution history (Git author dates; edit time includes timezone).
  * 2026-11-19 15:26 +08:00 | Yinjian Zhao | git b9e33596c00f
  * 2026-11-19 16:01 +08:00 | Yinjian Zhao | git 2113cbc05ed4
  * 2026-11-19 16:28 +08:00 | Yinjian Zhao | edit (Codex-assisted)
  * 2026-12-04 10:18 +08:00 | Yinjian Zhao | edit (Codex-assisted)
+ * 2026-12-04 13:53 +08:00 | Yinjian Zhao | edit (Codex-assisted)
  */

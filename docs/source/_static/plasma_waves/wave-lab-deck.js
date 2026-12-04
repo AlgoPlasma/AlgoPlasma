@@ -86,7 +86,7 @@
     }
     syncFigure();
   }
-  function showPosition(reason) {
+  function showPosition(reason,referenceHash) {
     const current=section(), blocks=parts[page];
     slides.forEach((node,i)=>{node.hidden=i!==page;});
     blocks.forEach((block,i)=>{block.hidden=i>step;});
@@ -104,7 +104,7 @@
     $('status').textContent=$('stage-count').textContent+' · '+$('build-count').textContent;
     const url=new URL(location.href);
     url.searchParams.set('lang',language);
-    url.hash='slide-'+(page+1)+'-step-'+(step+1);
+    url.hash=referenceHash || 'slide-'+(page+1)+'-step-'+(step+1);
     try {history.replaceState(null,'',url);} catch (_) {}
     if (reason==='reveal') {
       const block=blocks[step];
@@ -123,13 +123,24 @@
     } else if (reason==='back' || reason==='reset') window.scrollTo(0,0);
     syncFigure();
   }
-  function enter(p,s,reason) {
+  function enter(p,s,reason,referenceHash) {
     const changed=p!==page;
     page=p;step=s;
     if (changed || reason==='reset' || reason==='hash') resetState();
-    showPosition(changed?'page':reason);
+    showPosition(changed?'page':reason,referenceHash);
   }
   function readHash() {
+    const target=document.getElementById(location.hash.slice(1));
+    if (target?.classList.contains('eq-row')) {
+      const p=slides.indexOf(target.closest('.lab-slide'));
+      const s=parts[p]?.indexOf(target.closest('.build-block'));
+      if (p>=0 && s>=0) {
+        enter(p,s,'hash',location.hash);
+        target.focus({preventScroll:true});
+        target.scrollIntoView({block:'center'});
+        return;
+      }
+    }
     const m=/^#slide-(\d+)(?:-step-(\d+))?$/.exec(location.hash);
     const p=Math.max(0,Math.min(slides.length-1,Number(m?.[1]||1)-1));
     enter(p,Math.max(0,Math.min(parts[p].length-1,Number(m?.[2]||1)-1)),'hash');
@@ -154,7 +165,7 @@
   $('restart-slide').addEventListener('click',()=>enter(page,0,'reset'));
   $('restart-lesson').addEventListener('click',()=>enter(0,0,'reset'));
   for (const button of document.querySelectorAll('[data-language]')) button.addEventListener('click',()=>{
-    useLanguage(button.dataset.language,true);showPosition('language');
+    useLanguage(button.dataset.language,true);showPosition('language',location.hash);
   });
   for (const button of document.querySelectorAll('.motion')) button.addEventListener('click',togglePlay);
   document.addEventListener('input',event=>{
@@ -189,4 +200,5 @@
  * 2026-11-19 15:26 +08:00 | Yinjian Zhao | git b9e33596c00f
  * 2026-11-19 16:28 +08:00 | Yinjian Zhao | edit (Codex-assisted)
  * 2026-12-04 10:13 +08:00 | Yinjian Zhao | edit (Codex-assisted)
+ * 2026-12-04 13:53 +08:00 | Yinjian Zhao | edit (Codex-assisted)
  */
