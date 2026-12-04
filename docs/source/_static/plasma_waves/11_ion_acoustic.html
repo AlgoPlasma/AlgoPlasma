@@ -162,6 +162,28 @@
         </div>
       </section>
       <section class="lab-slide" hidden>
+        <h1 tabindex="-1"><span class="zh" lang="zh-CN">同一个波数，为什么有两个频率？</span><span class="en" lang="en">Why are there two frequencies at the same wavenumber?</span></h1>
+        <p class="narration"><span class="zh" lang="zh-CN">把上一页的长波色散关系画在 ω–k 平面上。仍取静止的 Ar⁺ 等离子体，电子热能为 4 eV，声速 cₛ ≈ 3.11 mm/微秒。</span><span class="en" lang="en">Plot the long-wave dispersion relation from the preceding slide in the ω–k plane. The Ar⁺ plasma is at rest. An electron thermal energy of 4 eV gives cₛ ≈ 3.11 mm/µs.</span></p>
+        <div class="slide-layout" data-visual="acoustic-branches">
+          <figure class="scene" data-kind="acoustic-branches">
+            <canvas role="img"></canvas>
+            <p class="canvas-fallback" hidden><span class="zh" lang="zh-CN">两支都是过原点的直线，斜率分别为 +cₛ 和 −cₛ。</span><span class="en" lang="en">Both branches are straight lines through the origin with slopes +cₛ and −cₛ.</span></p>
+            <figcaption><span class="zh" lang="zh-CN">绿实线为 ω = +cₛk，金虚线为 ω = −cₛk。两个圆点标出所选波数对应的角频率。</span><span class="en" lang="en">Solid green shows ω = +cₛk and dashed gold shows ω = −cₛk. The dots mark the two angular frequencies at the selected wavenumber.</span></figcaption>
+          </figure>
+          <div class="slide-content">
+            <div class="build-block">
+              <p><span class="zh" lang="zh-CN">横轴取正波数 k，纵轴保留角频率 ω 的正负号。对色散关系开平方，每个 k 都给出两个解。把滑块从 100 调到 200 rad/m，看看两个点到横轴的距离怎样变化。</span><span class="en" lang="en">Use positive wavenumbers k and keep the sign of the angular frequency ω. Taking the square root gives two solutions for each k. Move the slider from 100 to 200 rad/m and watch each dot’s distance from the horizontal axis.</span></p>
+              <p class="math">ω² = cₛ² k²<br>ω₊ = +cₛk,　ω₋ = −cₛk</p>
+            </div>
+            <div class="lab-settings"><label class="lab-control"><span class="zh" lang="zh-CN">波数 k</span><span class="en" lang="en">Wavenumber k</span><output data-value="k"></output><input type="range" data-param="k" min="10" max="200" step="10" value="100"></label><p class="reading"></p></div>
+            <div class="build-block" hidden>
+              <p><span class="zh" lang="zh-CN">沿着一个波峰走，相位 kx − ωt 保持不变，因此波峰的速度是 ω/k。绿线上 ω/k = +cₛ，波峰向右。金线上 ω/k = −cₛ，波峰向左。两条直线都经过原点，所以沿每一支改变 k，传播速度都保持不变。</span><span class="en" lang="en">Follow a crest of constant phase kx − ωt. Its velocity is ω/k. On the green line this is +cₛ, so the crest moves right. On the gold line it is −cₛ, so the crest moves left. Both lines pass straight through the origin, so varying k along either branch leaves its velocity unchanged.</span></p>
+              <p class="math">k Δx − ω Δt = 0<br>Δx / Δt = ω / k</p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="lab-slide" hidden>
         <h1 tabindex="-1"><span class="zh" lang="zh-CN">密度几乎相等，电场从哪里来？</span><span class="en" lang="en">If the densities nearly match, what produces the field?</span></h1>
         <p class="narration"><span class="zh" lang="zh-CN">第 5 页用离子密度梯度近似电子密度梯度。如果在泊松方程中也把两个密度扰动写成完全相等，还能得到推动离子的电场吗？</span><span class="en" lang="en">On slide 5 we used the ion density gradient in place of the electron density gradient. What would happen to the field that pushes the ions if we also set the two density perturbations exactly equal in Poisson’s equation?</span></p>
         <div class="slide-layout" data-visual="none">
@@ -196,13 +218,30 @@
               <p class="math">uᵢ(x,0) = α cₛ n₁(x,0) / n₀</p>
             </div>
             <div class="lab-settings"><label class="lab-control"><span class="zh" lang="zh-CN">初始速度系数 α</span><span class="en" lang="en">Initial velocity factor α</span><output data-value="bias"></output><input type="range" data-param="bias" min="-1" max="1" step="0.1" value="0"></label><p class="reading"></p></div>
-            <div class="build-block" hidden>
-              <p><span class="zh" lang="zh-CN">为什么 +1 恰好只剩右行波？右行波形 F(x − cₛt) 满足下面第一式。代入第 6 页的连续性方程，并取远处 uᵢ = n₁ = 0，就得到产生右行波所需的速度。</span><span class="en" lang="en">Why does +1 give a purely right-going pulse? A profile F(x − cₛt) obeys the first equation below. Use continuity from slide 6 and integrate from the undisturbed plasma, where both perturbations vanish.</span></p>
-              <p class="math">∂ₜn₁ = −cₛ ∂ₓn₁<br>∂ₓuᵢ = (cₛ / n₀) ∂ₓn₁<br>uᵢ = cₛ n₁ / n₀</p>
+          </div>
+        </div>
+        <div class="slide-content">
+          <div class="build-block" hidden>
+            <div class="slide-layout">
+              <div>
+                <p><span class="zh" lang="zh-CN">先跟着向右平移的密度包走。令 ξ = x − cₛt，密度写成 n₁(x,t) = F(ξ)。同一个 ξ 对应波形上的同一点。F′(ξ) 表示波形在那里的斜率。</span><span class="en" lang="en">Follow a density pulse that translates to the right. Set ξ = x − cₛt and write n₁(x,t) = F(ξ). A fixed ξ labels the same point on the pulse. F′(ξ) is the local slope of its profile.</span></p>
+                <p><span class="zh" lang="zh-CN">固定 x 时，ξ 对时间的变化率是 −cₛ。固定 t 时，ξ 对位置的变化率是 1。对 F 分别使用链式法则，就得到</span><span class="en" lang="en">At fixed x, the time derivative of ξ is −cₛ. At fixed t, its spatial derivative is 1. Apply the chain rule to F in each case.</span></p>
+                <p class="math">∂ₜn₁ = F′(ξ) ∂ₜξ = −cₛ F′(ξ)<br>∂ₓn₁ = F′(ξ) ∂ₓξ = F′(ξ)<br>∂ₜn₁ = −cₛ ∂ₓn₁</p>
+              </div>
+              <div>
+                <p><span class="zh" lang="zh-CN">再看离子怎样流动。把刚求出的 ∂ₜn₁ 代入第 6 页的连续性方程，移项后除以 n₀。</span><span class="en" lang="en">Now find the ion flow. Insert the time derivative into continuity from slide 6. Rearrange and divide by n₀.</span></p>
+                <p class="math">∂ₜn₁ + n₀ ∂ₓuᵢ = 0<br>−cₛ ∂ₓn₁ + n₀ ∂ₓuᵢ = 0<br>∂ₓuᵢ = (cₛ / n₀) ∂ₓn₁</p>
+                <p><span class="zh" lang="zh-CN">固定 t，对 x 积分，积分常数 C(t) 只与时间有关。远离密度包处 uᵢ 和 n₁ 都为零，代入便有 C(t) = 0。</span><span class="en" lang="en">Integrate over x at fixed t. The integration constant C(t) may depend on time. Far from the pulse both uᵢ and n₁ vanish, so C(t) = 0.</span></p>
+                <p class="math">uᵢ = cₛ n₁ / n₀ + C(t)<br>uᵢ(x,0) = cₛ n₁(x,0) / n₀</p>
+              </div>
             </div>
-            <div class="build-block" hidden>
+            <p><span class="zh" lang="zh-CN">与滑块设定的初始速度逐点比较，α = +1 恰好给出纯右行解所需的密度和速度。</span><span class="en" lang="en">Compare this initial velocity with the slider setting point by point. At α = +1 both the initial density and the initial velocity match the purely right-going solution.</span></p>
+          </div>
+          <div class="build-block" hidden>
+            <p><span class="zh" lang="zh-CN">还可以算出左行部分有多少。左行波形依赖 x + cₛt，同样的推导给出相反的速度符号。把初始密度的右行、左行部分分别记作 R、L，两支的密度相加，速度贡献相减。</span><span class="en" lang="en">We can also calculate how much travels left. A left-going profile depends on x + cₛt, which reverses the velocity sign in the same derivation. Call the right- and left-going parts of the initial density R and L. Their densities add, while their velocities have opposite signs.</span></p>
+            <p class="math">n₁ = R + L<br>n₀uᵢ / cₛ = R − L = α n₁<br>L = (1 − α)n₁ / 2</p>
+            <p><span class="zh" lang="zh-CN">取 α = +1，初始密度包中每一点都有 L = 0，因而整团密度都向右传播。</span><span class="en" lang="en">At α = +1, L vanishes at every point in the initial pulse. The entire density profile therefore travels to the right.</span></p>
               <p><span class="zh" lang="zh-CN">把 α 调到 −1，隆起就只向左走。对于 +1 的右行波，波峰到达前，前坡的电场使当地正离子向右加速；波峰经过后，后坡的电场使它们减速。两侧受力相反，一个波峰仍可始终向右。</span><span class="en" lang="en">At α = −1 the hump travels entirely to the left. Now consider the right-going crest at +1. At a fixed point its leading slope accelerates positive ions to the right. After the crest passes, its trailing slope slows them down. The two field directions are consistent with one traveling crest.</span></p>
-            </div>
           </div>
         </div>
       </section>
@@ -271,7 +310,7 @@
               <p class="math">−ε<sub>0</sub> ∂ₓ²φ₁ = e(n<sub>i1</sub> − n<sub>e1</sub>)<br>n<sub>i1</sub> − n<sub>e1</sub> = <span class="eq-frac"><span>ε<sub>0</sub>k²</span><span class="sr-only"> / </span><span class="eq-den">e</span></span> φ₁</p>
             </div>
             <div class="build-block" hidden>
-              <p><span class="zh" lang="zh-CN">用电子响应消去 φ₁，就得到第 8 页求出的密度差。当 kλ<sub>D</sub> ≪ 1 时，维持有限电场只需要很小的相对密度差。</span><span class="en" lang="en">Eliminate φ₁ using the electron response to recover the density difference from slide 8. If kλ<sub>D</sub> ≪ 1, a small relative imbalance suffices to sustain the field.</span></p>
+              <p><span class="zh" lang="zh-CN">用电子响应消去 φ₁，就得到第 9 页求出的密度差。当 kλ<sub>D</sub> ≪ 1 时，维持有限电场只需要很小的相对密度差。</span><span class="en" lang="en">Eliminate φ₁ using the electron response to recover the density difference from slide 9. If kλ<sub>D</sub> ≪ 1, a small relative imbalance suffices to sustain the field.</span></p>
               <p class="math">λ<sub>D</sub>² = <span class="eq-frac"><span>ε<sub>0</sub>k<sub>B</sub>Tₑ</span><span class="sr-only"> / </span><span class="eq-den">n₀e²</span></span><br>n<sub>i1</sub> − n<sub>e1</sub> = (kλ<sub>D</sub>)² n<sub>e1</sub></p>
             </div>
           </div>
@@ -359,4 +398,5 @@
 2026-12-04 12:25 +08:00 | Yinjian Zhao | edit (Codex-assisted)
 2026-12-04 12:37 +08:00 | Yinjian Zhao | edit (Codex-assisted)
 2026-12-04 12:55 +08:00 | Yinjian Zhao | edit (Codex-assisted)
+2026-12-04 13:04 +08:00 | Yinjian Zhao | edit (Codex-assisted)
 -->

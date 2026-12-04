@@ -23,9 +23,12 @@
   const phaseRatio = q => 1 / Math.hypot(1, q);
   globalThis.IonAcoustic = {soundSpeed, pulse, labSpeeds, phaseRatio, argon, xenon, probe, center};
 
+  // Angular frequency in rad/s for the right-going, long-wave argon branch.
+  const acousticOmega = k => soundSpeed(4,argon) * k;
   const mint = '#b5efcf', gold = '#f4c583', white = '#eef4f0', grid = '#42565a';
-  const defaults = {energy:4, mass:xenon, q:0.5, bias:0, flow:0};
+  const defaults = {energy:4, mass:xenon, q:0.5, k:100, bias:0, flow:0};
   function valueText(key, value) {
+    if (key==='k') return value+' rad/m';
     if (key==='time') return (3*value).toFixed(1)+' µs';
     if (key==='energy') return value+' eV';
     if (key==='mass') return value===argon?'Ar⁺':'Xe⁺';
@@ -37,6 +40,10 @@
       return 'cₛ = '+(c/1000).toFixed(2)+' km/s   ·   Δt = '+((probe-center)/c*1e6).toFixed(2)+' µs';
     }
     if (kind==='shielding') return 'vφ / cₛ = '+phaseRatio(s.q).toFixed(3);
+    if (kind==='acoustic-branches') {
+      const magnitude = (acousticOmega(s.k) / 1e5).toFixed(2);
+      return 'ω₊ = +'+magnitude+' × 10⁵ rad/s　·　ω₋ = −'+magnitude+' × 10⁵ rad/s';
+    }
     if (kind==='direction') {
       const right = Math.round(50 * (1 + s.bias));
       return en ? 'Initial hump: '+(100-right)+'% left, '+right+'% right'
@@ -98,6 +105,20 @@
       p.curve(t=>100*pulse(probe,t*1e-6,s.energy,s.mass).density,mint);
       p.curve(t=>100*pulse(probe,t*1e-6,s.energy,argon).density,gold,[7,5]);
       label('t (µs)',w-12,h-9,white,'right');
+    } else if (kind==='acoustic-branches') {
+      const p = panel(49,h-62,200,-7,7,'ω (10⁵ rad/s)',[0,50,100,150,200],[-6,-3,0,3,6]);
+      const ordinate = k => acousticOmega(k) / 1e5;
+      p.curve(ordinate,mint);
+      p.curve(k=>-ordinate(k),gold,[7,5]);
+      const px = p.X(s.k), omega = ordinate(s.k);
+      line(px,p.Y(-omega),px,p.Y(omega),white);
+      for (const frequency of [omega,-omega]) {
+        ctx.beginPath();
+        ctx.arc(px,p.Y(frequency),5,0,2*Math.PI);
+        ctx.fillStyle = white;
+        ctx.fill();
+      }
+      label('k (rad/m)',w-12,h-9,white,'right');
     } else if (kind==='direction') {
       const p = panel(49,h-62,12,0,4.4,'δn / n₀ (%)',[0,3,6,9,12],[0,2,4]);
       p.curve(cm=>100*gaussian(cm/100),'#aab5b8',[7,5]);
@@ -134,4 +155,5 @@
 /* Plasma-wave contribution history.
  * 2026-12-04 10:13 +08:00 | Yinjian Zhao | edit (Codex-assisted)
  * 2026-12-04 12:37 +08:00 | Yinjian Zhao | edit (Codex-assisted)
+ * 2026-12-04 13:04 +08:00 | Yinjian Zhao | edit (Codex-assisted)
  */
