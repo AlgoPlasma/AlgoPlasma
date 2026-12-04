@@ -46,6 +46,13 @@ AlgoPlasma
     ./maintenance_checklist
 
 .. toctree::
+    :caption: Papers & Supplementary Materials
+    :maxdepth: 1
+    :hidden:
+
+    ./papers/index
+
+.. toctree::
     :caption: Community
     :maxdepth: 1
     :hidden:
@@ -78,6 +85,7 @@ AlgoPlasma
          <div class="ap-home-actions">
            <a class="ap-home-action ap-home-action-primary" href="developer_onboarding.html">快速入门</a>
            <a class="ap-home-action" href="learning/plasma_waves/index.html">等离子体波课堂</a>
+           <a class="ap-home-action" href="papers/index.html">论文与补充材料</a>
            <a class="ap-home-action" href="examples/index.html">查看示例</a>
            <a class="ap-home-action" href="tests/index.html">查看测试</a>
            <a class="ap-home-action" href="glossary.html">术语表</a>
@@ -108,6 +116,7 @@ AlgoPlasma
          <a class="ap-module-card" style="--accent:#b7791f" href="rst_files/I_Initializer.html"><strong>I_Initializer</strong><span>初始化</span></a>
          <a class="ap-module-card" style="--accent:#4a78a6" href="rst_files/J_Fluid.html"><strong>J_Fluid</strong><span>流体算法</span></a>
          <a class="ap-module-card" style="--accent:#6b46a6" href="rst_files/K_Diagnostics.html"><strong>K_Diagnostics</strong><span>等离子体诊断算法</span></a>
+         <a class="ap-module-card" style="--accent:#256e70" href="rst_files/L_Physics_Models.html"><strong>L_Physics_Models</strong><span>物理模型</span></a>
        </div>
      </section>
 
@@ -159,6 +168,7 @@ AlgoPlasma
          <div class="ap-home-actions">
            <a class="ap-home-action ap-home-action-primary" href="developer_onboarding.html">Quick Start</a>
            <a class="ap-home-action" href="learning/plasma_waves/index.html">Plasma Waves</a>
+           <a class="ap-home-action" href="papers/index.html">Papers &amp; Supplementary Materials</a>
            <a class="ap-home-action" href="examples/index.html">View Examples</a>
            <a class="ap-home-action" href="tests/index.html">View Tests</a>
            <a class="ap-home-action" href="glossary.html">Glossary</a>
@@ -189,6 +199,7 @@ AlgoPlasma
          <a class="ap-module-card" style="--accent:#b7791f" href="rst_files/I_Initializer.html"><strong>I_Initializer</strong><span>Initialization</span></a>
          <a class="ap-module-card" style="--accent:#4a78a6" href="rst_files/J_Fluid.html"><strong>J_Fluid</strong><span>Fluid algorithms</span></a>
          <a class="ap-module-card" style="--accent:#6b46a6" href="rst_files/K_Diagnostics.html"><strong>K_Diagnostics</strong><span>Plasma diagnostics algorithms</span></a>
+         <a class="ap-module-card" style="--accent:#256e70" href="rst_files/L_Physics_Models.html"><strong>L_Physics_Models</strong><span>Physics models</span></a>
        </div>
      </section>
 
@@ -233,3 +244,6 @@ AlgoPlasma
 .. Contribution history (edit times include timezone).
    2026-11-25 10:15 +08:00 | Yinjian Zhao | edit (Codex-assisted)
    2026-11-25 10:19 +08:00 | Yinjian Zhao | edit (Codex-assisted)
+
+.. Contributor: Yinjian Zhao (Codex-assisted) 2026-12-01 08:43 +0800
+.. Contributor: Yinjian Zhao (Codex-assisted) 2026-12-03 16:10 +0800

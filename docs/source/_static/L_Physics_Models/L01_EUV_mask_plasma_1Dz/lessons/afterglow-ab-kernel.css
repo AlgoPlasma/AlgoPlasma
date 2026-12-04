@@ -1,0 +1,36 @@
+.l01-ab8-kernel {
+  box-sizing: border-box;
+  width: 29.5em;
+  max-width: 100%;
+  margin: 1rem auto;
+  padding: .85rem;
+  border: 1px solid #c8d2d6;
+  border-radius: .4rem;
+  background: #fbfcfc;
+  color: #21363c;
+  font-variant-numeric: tabular-nums;
+}
+.l01-ab8-kernel [lang=en] { display: none; }
+html[data-ap-lang=en] .l01-ab8-kernel [lang=zh-CN] { display: none; }
+html[data-ap-lang=en] .l01-ab8-kernel [lang=en] { display: inline; }
+.l01-ab8-kernel label { display: block; font: inherit; }
+.l01-ab8-kernel input { display: block; width: 100%; margin: .4rem 0 .65rem; accent-color: #006777; }
+.l01-ab8-kernel svg { display: block; width: 100%; height: auto; margin: .4rem 0; }
+.l01-ab8-kernel svg text { font: 15px sans-serif; fill: #21363c; }
+.ab8-grid { stroke: #d6dddd; }
+.ab8-axis { stroke: #859499; }
+.ab8-free { stroke: #48595e; stroke-width: 1.8; stroke-dasharray: 6 3; }
+.ab8-image { stroke: #a24933; stroke-width: 2; stroke-dasharray: 1.5 3; }
+.ab8-gas { stroke: #006777; stroke-width: 2.6; }
+.ab8-keys { display: flex; justify-content: center; gap: 1em; flex-wrap: wrap; }
+.ab8-keys span::before { content: ""; display: inline-block; width: .9rem; margin: 0 .2rem .25rem 0; }
+.ab8-keys span:nth-child(1)::before { border-top: 2px dashed #48595e; }
+.ab8-keys span:nth-child(2)::before { border-top: 2px dotted #a24933; }
+.ab8-keys span:nth-child(3)::before { border-top: 3px solid #006777; }
+.ab8-share { text-align: center; }
+@media(max-width: 480px) {
+  .l01-ab8-kernel { padding: .5rem; }
+  .l01-ab8-kernel svg text { font-size: 18px; }
+}
+/* Contributor: Yinjian Zhao (Codex-assisted) 2026-12-03 08:56 +0800 */
+/* Contributor: Yinjian Zhao (Codex-assisted) 2026-12-03 16:10 +0800 */

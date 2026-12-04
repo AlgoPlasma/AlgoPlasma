@@ -70,6 +70,62 @@
     color: #245776;
 }
 
+/* A numbered bibliography with a citation and supplement links beneath each title. */
+.rst-content ol.ap-paper-list {
+    margin: 0 0 1.5rem;
+    padding: 0;
+    border-top: 1px solid #c9d6dd;
+}
+.rst-content section ol.ap-paper-list > li {
+    position: relative;
+    margin: 0;
+    padding: 1.1rem 0 1.15rem 2.9rem;
+    list-style-type: none;
+    border-bottom: 1px solid #c9d6dd;
+}
+.rst-content ol.ap-paper-list > li::marker {
+    content: "";
+}
+.rst-content ol.ap-paper-list > li::before {
+    position: absolute;
+    top: 1.24rem;
+    left: .1rem;
+    content: "[" counter(list-item) "]";
+    color: #526773;
+    font-size: .94rem;
+    font-variant-numeric: tabular-nums;
+}
+.rst-content ol.ap-paper-list > li > p:first-child {
+    margin: 0 0 .35rem;
+    font-family: "Roboto Slab", Georgia, serif;
+    font-size: 1.15rem;
+    font-weight: 600;
+    line-height: 1.4;
+}
+.rst-content .ap-paper-list li > p:first-child > a {
+    color: #244a60;
+}
+.rst-content .ap-paper-list .ap-paper-citation {
+    margin: 0 0 .55rem;
+    color: #4a5d68;
+    line-height: 1.5;
+}
+.rst-content .ap-paper-list .ap-paper-resources {
+    margin: 0;
+    font-size: .93rem;
+    line-height: 1.8;
+}
+.rst-content .ap-paper-resources a {
+    display: inline-block;
+}
+.rst-content .ap-paper-list a:hover,
+.rst-content .ap-paper-list a:focus-visible {
+    text-decoration: underline;
+}
+@media (max-width: 600px) {
+    .rst-content section ol.ap-paper-list > li { padding-left: 2.1rem; }
+}
+
 .ap-language-switch {
     display: inline-flex;
     gap: 0;
@@ -127,6 +183,13 @@ html[data-ap-lang="en"] .ap-lang-zh {
 
 html[data-ap-lang="en"] .ap-lang-en {
     display: block;
+}
+
+/* Keep localized L01 link and heading text inline in the selected language. */
+.l01-label.ap-lang-zh,
+html[data-ap-lang="zh"] .l01-label.ap-lang-zh,
+html[data-ap-lang="en"] .l01-label.ap-lang-en {
+    display: inline;
 }
 
 .ap-home-preload {
@@ -1132,3 +1195,7 @@ html[data-ap-lang="en"] .ap-lang-en {
     border-radius: 8px;
     box-shadow: 0 1px 2px rgba(16, 34, 53, 0.05);
 }
+
+/* Contributor: Yinjian Zhao (Codex-assisted) 2026-12-01 10:03 +0800 */
+/* Contributor: Yinjian Zhao (Codex-assisted) 2026-12-03 15:09 +0800 */
+/* Contributor: Yinjian Zhao (Codex-assisted) 2026-12-03 16:10 +0800 */
