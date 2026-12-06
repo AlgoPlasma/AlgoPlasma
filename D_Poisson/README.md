@@ -13,6 +13,7 @@
 - `D05_phi1d_to_phi3d`: Unpacks the HYPRE 1D solution vector into a 3D ghost-cell array with MPI halo exchange.
 - `D06_phi_to_E`: Computes electric field components from the potential via second-order central differences.
 - `D07_phi_to_E_nonuniform`: Nonuniform cylindrical potential-to-field reconstruction (D04).
+- [D08_ep_3Draz_uniform](D08_ep_3Draz_uniform/README.md) assembles the electrostatic effective-potential equation on the D03 uniform cylindrical grid.
 
 ## Typical Call Order
 
@@ -31,3 +32,5 @@ D01–D05 require MPI, HYPRE, a Fortran compiler, and a C compiler. D06 and D07 
 ## Documentation
 
 Full formulas, boundary-condition notes, and reference test results live in the Sphinx `D_Poisson` page and the `tests/001_poisson` test page.
+
+Contributor: OpenAI Codex, 2026-12-06 23:10 +08:00

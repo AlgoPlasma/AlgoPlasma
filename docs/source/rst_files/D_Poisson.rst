@@ -11,6 +11,7 @@ D_Poisson
     D_Poisson/D05_phi1d_to_phi3d
     D_Poisson/D06_phi_to_E
     D_Poisson/D07_phi_to_E_nonuniform
+    D_Poisson/D08_ep_3Draz_uniform
 
 .. raw:: html
 
@@ -61,6 +62,10 @@ D_Poisson
         - Cartesian ``(x,y,z)``
         - 用二阶中心差分由势函数 :math:`\phi` 计算电场三分量（:math:`\mathbf{E}=-\nabla\phi`，dx=dy=dz=1）。
         - 同上，配合 D05 使用
+      * - :doc:`D08_ep_3Draz_uniform <D_Poisson/D08_ep_3Draz_uniform>`
+        - 均匀柱坐标 ``(r,alpha,z)``
+        - 由粒子数密度计算响应系数，装配并求解静电有效势。
+        - :doc:`/tests/001_poisson/D08_ep_3Draz_uniform`
 
    .. rubric:: Poisson 方程与离散形式
 
@@ -268,6 +273,10 @@ D_Poisson
         - Cartesian ``(x,y,z)``
         - Compute the three electric-field components from :math:`\phi` using second-order central differences (:math:`\mathbf{E}=-\nabla\phi`, dx=dy=dz=1).
         - Same; used together with D05
+      * - :doc:`D08_ep_3Draz_uniform <D_Poisson/D08_ep_3Draz_uniform>`
+        - Uniform cylindrical ``(r,alpha,z)``
+        - Compute the plasma response from species densities and solve for the electrostatic effective potential.
+        - :doc:`/tests/001_poisson/D08_ep_3Draz_uniform`
 
    .. rubric:: Poisson Equation and Discretization
 
@@ -472,3 +481,5 @@ D_Poisson
    algorithm structure; it intentionally does not duplicate the test results. If a
    solver or plotting script changes, rerun the relevant test page cases and
    refresh those images.
+
+.. Contributor: OpenAI Codex, 2026-12-06 23:20 +08:00

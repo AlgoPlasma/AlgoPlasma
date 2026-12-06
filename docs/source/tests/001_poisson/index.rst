@@ -9,6 +9,7 @@
    D02_hypre_3Dxyz_bc
    D03_hypre_3Draz_uniform
    D04_hypre_3Draz_nonuniform
+   D08_ep_3Draz_uniform
 
 .. raw:: html
 
@@ -48,11 +49,13 @@
       * - :doc:`D04_hypre_3Draz_nonuniform <D04_hypre_3Draz_nonuniform>`
         - ``test05``、``test06``、``test07``
         - 非均匀柱坐标 D04 的单 rank 边界条件回归、8-rank 解析/MPI 回归，以及 D03-D04 MMS 对比。
-
+      * - :doc:`D08_ep_3Draz_uniform`
+        - ``test08_ep_uniform``
+        - 有效势系数、圆筒电势、轴向电荷和冷电子振荡。
 
    .. rubric:: 使用约定
 
-   四个子页面统一采用同一结构：
+   各子页面统一采用同一结构：
 
    - `测试定位`：先说明测试的角色和目录边界。
    - `这个测试在做什么`：用普通读者能跟上的语言解释测试问题和判据。
@@ -101,11 +104,13 @@
       * - :doc:`D04_hypre_3Draz_nonuniform <D04_hypre_3Draz_nonuniform>`
         - ``test05``, ``test06``, and ``test07``
         - Single-rank BC regression, 8-rank analytic/MPI regression, and D03-D04 MMS comparison for nonuniform cylindrical D04.
-
+      * - :doc:`D08_ep_3Draz_uniform`
+        - ``test08_ep_uniform``
+        - Effective susceptibility, annular potential, axial charge and cold-electron oscillation.
 
    .. rubric:: Shared Structure
 
-   All four subpages follow the same structure:
+   The subpages follow the same structure:
 
    - `Test Role`: what this test is supposed to prove.
    - `What This Test Is Doing`: a reader-facing explanation of the problem being tested and the acceptance signal.
@@ -121,3 +126,5 @@
    scripts. If the local HYPRE installation path differs, update those
    variables before running ``make.sh``, ``run.sh``, or other build/run
    scripts.
+
+.. Contributor: OpenAI Codex, 2026-12-06 23:22 +08:00
