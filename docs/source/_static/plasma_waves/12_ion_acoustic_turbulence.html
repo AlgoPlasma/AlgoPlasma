@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="dark">
+  <title>从离子声波到离子声波湍流 | AlgoPlasma</title>
+  <link rel="stylesheet" href="wave-intro.css">
+  <link rel="stylesheet" href="wave-course.css">
+  <link rel="stylesheet" href="wave-presentation.css">
+  <link rel="stylesheet" href="wave-packet.css">
+  <link rel="stylesheet" href="wave-derivation.css">
+  <link rel="stylesheet" href="wave-lab.css">
+  <script defer src="wave-navigation.js"></script>
+  <script defer src="wave-ion-acoustic.js"></script>
+  <script defer src="wave-turbulence.js"></script>
+  <script defer src="wave-lab-deck.js"></script>
+  <style>
+    .paper-figure { margin: 0 0 1.1rem; }
+    .paper-figure figcaption { margin-top: .45em; font-size: var(--annotation-size); line-height: 1.4; }
+    .plot-window { position: relative; overflow: hidden; background: white; }
+    .plot-window img { display: block; height: auto; width: 100%; max-width: none; }
+    .electron-distribution img { width: 172.4%; }
+    .ion-distribution img { width: 240.96%; transform: translateX(-58.5%); }
+    .k-spectrum img { width: 198%; }
+    .spectrum-early img { width: 204.5%; }
+    .spectrum-late img { width: 196.85%; transform: translateX(-49.2%); }
+    .time-cursor { position: absolute; left: var(--instant); top: 3%; height: 83%; border-left: 3px dotted #006651; }
+    .time-cursor::before { content: ''; position: absolute; top: 0; left: -7px; border: 6px solid transparent; border-top-color: #006651; }
+    .snapshots { --instant: 15.5%; }
+    [data-build="2"] .snapshots { --instant: 19.9%; }
+    [data-build="3"] .snapshots { --instant: 35%; }
+    .spectrum-pair { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; }
+    .lab-lesson .slide-layout .visuals { min-width: 0; }
+    .lab-lesson .lab-slide .visuals .scene[data-kind="modes"] canvas { height: 400px; }
+    @media screen {
+      .lab-lesson[data-build="1"] .compare .visuals > .paper-figure { display:none; }
+      .lab-lesson[data-build] .slide-content .build-block:has(~ .build-block:not([hidden])) { display:none; }
+    }
+    .paper-figure figcaption::before, .paper-figure figcaption::after { content: none; }
+    @media (min-width: 1101px) {
+      .snapshots .slide-layout, .heating .slide-layout, .compare .slide-layout { display: block; }
+      .snapshots .visuals, .heating .visuals { display: grid; grid-template-columns: 1fr 1fr; align-items: start; gap: 26px; }
+      .snapshots .plot-window, .heating .plot-window { max-width: 510px; margin: 0 auto; }
+      .compare .spectrum-pair { max-width: 1000px; margin: 0 auto; gap: 28px; }
+      .compare .visuals > .paper-figure { max-width: 580px; margin: 0 auto 16px; }
+    }
+    @media screen {
+      [data-build="2"] .compare .spectrum-pair { display: none; }
+      [data-build="3"] .compare .visuals { display: none; }
+    }
+    @media (max-width: 700px) {
+      .spectrum-pair { grid-template-columns: 1fr; }
+    }
+  </style>
+  <noscript><style>.lesson .lab-slide[hidden], .lesson .build-block[hidden],html[lang] .en { display:block !important; } .lab-slide{margin-bottom:3em} .lesson .scene,.lesson .controls,.lesson .lab-settings,.language-switch {display:none!important} .lab-lesson .slide-layout{display:block}</style></noscript>
+</head>
+<body>
+  <div id="lesson" class="lesson course-lesson packet-lesson derivation-lesson lab-lesson" data-page="12">
+    <header class="masthead">
+      <a class="brand" href="../../learning/plasma_waves/index.html" id="return-link">Algo<span>Plasma</span></a>
+      <nav class="page-navigation" id="page-navigation" aria-label="课程导航">
+        <a id="previous-lesson" rel="prev" href="11_ion_acoustic.html?lang=zh"><span class="zh" lang="zh-CN">上一课</span><span class="en" lang="en">Previous lesson</span></a>
+        <a id="lesson-index" href="../../learning/plasma_waves/index.html?lang=zh">课程目录</a>
+        <a id="next-lesson" rel="next" aria-disabled="true" tabindex="-1"><span class="zh" lang="zh-CN">下一课</span><span class="en" lang="en">Next lesson</span></a>
+      </nav>
+      <div class="header-actions"><div class="language-switch" id="language-switch" role="group" aria-label="选择语言"><button type="button" data-language="zh" lang="zh-CN" aria-pressed="true">中文</button><button type="button" data-language="en" lang="en" aria-pressed="false">EN</button></div></div>
+    </header>
+    <main>
+      <p class="slide-label" id="slide-label"><span class="zh" lang="zh-CN">第二部分 · 第 2 讲 · 离子声波湍流</span><span class="en" lang="en">Part 2 · Lesson 2 · Ion-acoustic turbulence</span></p>
+      <section class="lab-slide ">
+        <h1 tabindex="-1"><span class="zh" lang="zh-CN">一团压缩分开以后</span><span class="en" lang="en">When one compression splits in two</span></h1>
+        <p class="narration"><span class="zh" lang="zh-CN">接着第 11 讲，把初始速度系数设为 α = +1.5。拖到 10 微秒，一团密度隆起变成了什么？</span><span class="en" lang="en">Continue the last experiment in lesson 11 with the initial velocity factor α = +1.5. Drag to 10 µs. What becomes of one initial density hump?</span></p>
+        <div class="slide-layout">
+          <div class="visuals">
+            <figure class="scene" data-kind="pulse-pair"><canvas role="img"></canvas><p class="canvas-fallback" hidden><span class="zh" lang="zh-CN">对应的数值和变化见旁边的正文。</span><span class="en" lang="en">The accompanying text describes the values and trends.</span></p><figcaption><span class="zh" lang="zh-CN">金色虚线是初始密度扰动，绿色是当前时刻。纵轴以背景密度 n₀ 的百分数表示。</span><span class="en" lang="en">Gold dashes show the initial density perturbation. Green shows the current profile. Both are percentages of the background density n₀.</span></figcaption></figure>
+
+          </div>
+          <div class="slide-content" data-sequence="true">
+            <div class="build-block">
+              <p><span class="zh" lang="zh-CN">先预测波谷向哪边走。等两支分开，分别读出它们的位置和高度。</span><span class="en" lang="en">Predict which way the trough travels. Once the two pulses separate, read their positions and heights.</span></p>
+            </div>
+            <div class="build-block" hidden>
+              <p><span class="zh" lang="zh-CN">由第 11 讲式 <a href="11_ion_acoustic.html?lang=zh#eq-11-density-plot">(11.39)</a>，右行分量为初始隆起的 1.25 倍，左行为 −0.25 倍。初始峰高为 4%，所以 10 微秒时在约 9.1 cm 处看到 +5%，在约 2.9 cm 处看到 −1%。</span><span class="en" lang="en">From lesson 11, Eq. <a href="11_ion_acoustic.html?lang=en#eq-11-density-plot">(11.39)</a>, the right-going profile is 1.25 times the initial hump and the left-going profile is −0.25 times it. With a 4% initial peak, at 10 µs we find +5% near 9.1 cm and −1% near 2.9 cm.</span></p><p class="math"><span class="eq-row"><span class="eq-body">n₁(x,t) = ½(1 + α) F(x − cₛt)<br>+ ½(1 − α) F(x + cₛt)</span><span class="eq-tag"><a class="zh" href="11_ion_acoustic.html?lang=zh#eq-11-density-plot">(11.39)</a><a class="en" href="11_ion_acoustic.html?lang=en#eq-11-density-plot">(11.39)</a></span></span></p>
+            </div>
+            <div class="build-block" hidden>
+              <p><span class="zh" lang="zh-CN">这两个波形一直以各自的幅值传播。下面把两支换成许多支，看看一个固定探针还能告诉我们多少。</span><span class="en" lang="en">Each profile keeps its amplitude as it travels. Replace the pair with many waves and see how much one fixed probe can tell us.</span></p>
+            </div>
+            <div class="lab-settings"><button class="motion" type="button" aria-pressed="false"><span class="zh" lang="zh-CN">播放</span><span class="en" lang="en">Play</span></button><label class="lab-control"><span class="zh" lang="zh-CN">观察时间</span><span class="en" lang="en">Observation time</span><output data-value="time"></output><input type="range" data-param="time" min="0" max="4" step="0.04" value="0"></label><p class="reading"></p></div>
+          </div>
+        </div>
+      </section>
+      <section class="lab-slide " hidden>
+        <h1 tabindex="-1"><span class="zh" lang="zh-CN">波形很乱，各支波也在改变吗？</span><span class="en" lang="en">Can fixed waves produce an irregular signal?</span></h1>
+        <p class="narration"><span class="zh" lang="zh-CN">从一支波加到八支。上图是空间快照，下图是 9 cm 处的探针记录。两幅图的白点是同一次测量。</span><span class="en" lang="en">Add waves one at a time up to eight. The upper plot is a spatial snapshot. The lower plot is the record at 9 cm. The two white dots mark the same measurement.</span></p>
+        <div class="slide-layout">
+          <div class="visuals">
+            <figure class="scene" data-kind="modes"><canvas role="img"></canvas><p class="canvas-fallback" hidden><span class="zh" lang="zh-CN">对应的数值和变化见旁边的正文。</span><span class="en" lang="en">The accompanying text describes the values and trends.</span></p><figcaption><span class="zh" lang="zh-CN">绿线是各支之和。勾选后，金色虚线显示第 N 支。移动时间滑块，在两幅图上追踪白点。</span><span class="en" lang="en">Green is the sum. Enable the gold dashed trace to see component N. Move the time slider and follow the white dots.</span></figcaption></figure>
+
+          </div>
+          <div class="slide-content" data-sequence="true">
+            <div class="build-block">
+              <p><span class="zh" lang="zh-CN">在 N = 8 时，只看探针曲线，先猜它的振幅起伏是不是某一支波正在增长。勾选最后一支，再移动时间。</span><span class="en" lang="en">At N = 8, look only at the probe trace. Do its changing peak heights mean that one wave is growing? Show the last component and move the time slider.</span></p>
+            </div>
+            <div class="build-block" hidden>
+              <p><span class="zh" lang="zh-CN">每支的相位随位置、时间而变。把第 j 支的相对密度写成余弦，再把 N 支相加。aⱼ 是相对背景密度的振幅，φⱼ 是固定初相位，kⱼ 是波数，ωⱼ 是带符号的角频率。</span><span class="en" lang="en">Write each relative density perturbation as a cosine, then sum all N components. Here aⱼ is the amplitude relative to background density, φⱼ a fixed initial phase, kⱼ the wavenumber and ωⱼ a signed angular frequency.</span></p><p class="math"><span class="eq-row" id="eq-12-sum" data-title-zh="独立声波的线性叠加" data-title-en="Linear sum of independent waves" tabindex="-1"><span class="eq-body">δn / n₀ = ∑<sub>j=1</sub><sup>N</sup> aⱼ cos(kⱼx − ωⱼt + φⱼ)</span><span class="eq-tag">(12.1)</span></span></p>
+            </div>
+            <div class="build-block" hidden>
+              <p><span class="zh" lang="zh-CN">式 <a class="eq-ref" href="#eq-12-sum">(12.1)</a> 中各支的波长依次为 12 cm、6 cm、4 cm……，左右行交替，振幅依次为 1% 除以 √j。相位有时对齐、有时错开，探针就会测到高低不同的峰。仅凭这条记录，还无法判断发生了湍流。</span><span class="en" lang="en">In Eq. <a class="eq-ref" href="#eq-12-sum">(12.1)</a> the wavelengths are 12 cm, 6 cm, 4 cm and so on. Directions alternate and each amplitude is 1% divided by √j. Phases line up and separate, so the probe sees peaks of different heights. This trace alone cannot establish turbulence.</span></p>
+            </div>
+            <div class="lab-settings"><label class="lab-control"><span class="zh" lang="zh-CN">波的支数 N</span><span class="en" lang="en">Number of components N</span><output data-value="count"></output><input type="range" data-param="count" min="1" max="8" step="1" value="1"></label><label class="lab-control"><input type="checkbox" data-param="component"><span class="zh" lang="zh-CN">标出最后加入的一支</span><span class="en" lang="en">Show the last component</span></label><label class="lab-control"><span class="zh" lang="zh-CN">观察时间</span><span class="en" lang="en">Observation time</span><output data-value="time"></output><input type="range" data-param="time" min="0" max="4" step="0.04" value="0"></label><p class="reading"></p></div>
+          </div>
+        </div>
+      </section>
+      <section class="lab-slide " hidden>
+        <h1 tabindex="-1"><span class="zh" lang="zh-CN">增长的能量从哪里来？</span><span class="en" lang="en">Where does the energy for growth come from?</span></h1>
+        <p class="narration"><span class="zh" lang="zh-CN">取离子平均静止的参考系，让电子整体向右漂移。一支向右走的离子声波，怎样与电子交换能量？</span><span class="en" lang="en">Work in the mean ion rest frame and let electrons drift to the right. How can they exchange energy with a right-going ion-acoustic wave?</span></p>
+        <div class="slide-layout">
+          <div class="visuals">
+            <figure class="scene" data-kind="drift"><canvas role="img"></canvas><p class="canvas-fallback" hidden><span class="zh" lang="zh-CN">对应的数值和变化见旁边的正文。</span><span class="en" lang="en">The accompanying text describes the values and trends.</span></p><figcaption><span class="zh" lang="zh-CN">横轴用电子热速度 vₜₑ 作单位。绿线是教学用的电子速度分布，金线标出选定的波速 0.2 vₜₑ。</span><span class="en" lang="en">Velocity is in units of the electron thermal speed vₜₑ. Green is a model electron velocity distribution. Gold marks the chosen phase speed, 0.2 vₜₑ.</span></figcaption></figure>
+
+          </div>
+          <div class="slide-content" data-sequence="true">
+            <div class="build-block">
+              <p><span class="zh" lang="zh-CN">纵轴越高，表示该速度附近的电子越多。速度接近波峰的电子，会较长时间处在同一段波电场中，这样的粒子称为共振粒子。</span><span class="en" lang="en">A higher curve means more electrons near that velocity. Electrons moving near the crest speed stay in the same part of the electric field longer. These are the resonant particles.</span></p>
+            </div>
+            <div class="build-block" hidden>
+              <p><span class="zh" lang="zh-CN">从零开始向右拖动电子分布。当金线处的曲线向右上升，比波稍快的电子多于稍慢的电子。对这支正相速度波，快电子失去的能量可超过慢电子得到的能量，电子便净驱动波。波同时也可向离子传递能量。 <a class="source-ref" href="https://doi.org/10.1017/S0022377824000060">[1]</a></span><span class="en" lang="en">Move the distribution right from zero drift. Where it rises at the gold line, there are more electrons just faster than the wave than just slower. For this positive phase speed, faster electrons can give up more energy than slower ones gain. The electrons then drive the wave. Ions can also take energy from it. <a class="source-ref" href="https://doi.org/10.1017/S0022377824000060">[1]</a></span></p>
+            </div>
+            <div class="build-block" hidden>
+              <p><span class="zh" lang="zh-CN">电子驱动超过离子等造成的阻尼时，扰动才会增长。论文的无磁算例从稳定分布出发，用弱外电场逐渐建立电子与离子的相对漂移。这里的滑块只演示电子分布的斜率。 <a class="source-ref" href="https://doi.org/10.1017/S0022377824000060">[1]</a></span><span class="en" lang="en">Growth requires the electron drive to overcome damping, including damping by the ions. In the unmagnetized simulation a weak external field gradually builds a relative drift from a stable state. The slider illustrates the electron slope alone. <a class="source-ref" href="https://doi.org/10.1017/S0022377824000060">[1]</a></span></p>
+            </div>
+            <div class="lab-settings"><label class="lab-control"><span class="zh" lang="zh-CN">电子漂移速度</span><span class="en" lang="en">Electron drift speed</span><output data-value="drift"></output><input type="range" data-param="drift" min="0" max="1" step="0.1" value="0"></label><p class="reading"></p></div>
+          </div>
+        </div>
+      </section>
+      <section class="lab-slide " hidden>
+        <h1 tabindex="-1"><span class="zh" lang="zh-CN">怎样从两个时刻量出增长率？</span><span class="en" lang="en">Measure a growth rate at two times</span></h1>
+        <p class="narration"><span class="zh" lang="zh-CN">固定一个波数 k，取该电场分量的幅值 Aₖ。先用已知增长率校准读图方法，再去看模拟记录。</span><span class="en" lang="en">Choose one wavenumber k and take the magnitude Aₖ of its electric-field component. Calibrate the measurement with a known growth rate before reading the simulation.</span></p>
+        <div class="slide-layout">
+          <div class="visuals">
+            <figure class="scene" data-kind="slope"><canvas role="img"></canvas><p class="canvas-fallback" hidden><span class="zh" lang="zh-CN">对应的数值和变化见旁边的正文。</span><span class="en" lang="en">The accompanying text describes the values and trends.</span></p><figcaption><span class="zh" lang="zh-CN">两点的时刻为 1 s 和 3 s。纵轴取自然对数；下方读数保留原来的电场单位。</span><span class="en" lang="en">The points are at 1 s and 3 s. The vertical axis is a natural logarithm. The readout gives the field amplitudes in their original units.</span></figcaption></figure>
+
+          </div>
+          <div class="slide-content" data-sequence="true">
+            <div class="build-block">
+              <p><span class="zh" lang="zh-CN">在所选时间段内假设增长率 γₖ 恒定。Aₖ(0) = 1 V/m，t 以秒计。将指数增长式除以初值，再取自然对数，指数就变成了直线的纵坐标。</span><span class="en" lang="en">Assume γₖ is constant over the chosen interval. Set Aₖ(0) = 1 V/m and measure t in seconds. Divide the exponential by its initial value, then take the natural logarithm to get a straight line.</span></p><p class="math"><span class="eq-row" id="eq-12-growth" data-title-zh="单个波数的幅值" data-title-en="Amplitude of one mode" tabindex="-1"><span class="eq-body">Aₖ(t) = Aₖ(0) exp(γₖt)</span><span class="eq-tag">(12.2)</span></span></p><p class="math"><span class="eq-row" id="eq-12-log" data-title-zh="幅值比的自然对数" data-title-en="Log amplitude ratio" tabindex="-1"><span class="eq-body">ln[Aₖ(t) / Aₖ(0)] = γₖt</span><span class="eq-tag">(12.3)</span></span></p>
+            </div>
+            <div class="build-block" hidden>
+              <p><span class="zh" lang="zh-CN">用式 <a class="eq-ref" href="#eq-12-log">(12.3)</a> 在 t₂ 和 t₁ 的值相减，公共的初值抵消。再除以时间差，得到直线的斜率。</span><span class="en" lang="en">Subtract Eq. <a class="eq-ref" href="#eq-12-log">(12.3)</a> at t₁ from its value at t₂. The common initial amplitude cancels. Divide by the elapsed time to get the slope.</span></p><p class="math"><span class="eq-row" id="eq-12-slope" data-title-zh="两点测幅值增长率" data-title-en="Two-point amplitude growth rate" tabindex="-1"><span class="eq-body">γₖ = ln[Aₖ(t₂) / Aₖ(t₁)] / (t₂ − t₁)</span><span class="eq-tag">(12.4)</span></span></p>
+            </div>
+            <div class="build-block" hidden>
+              <p><span class="zh" lang="zh-CN">默认读数为 1.492 和 3.320 V/m。相隔 2 s，式 <a class="eq-ref" href="#eq-12-slope">(12.4)</a> 给出约 0.40 s⁻¹。如果读的是平方幅值 Pₖ，代入 Pₖ ∝ Aₖ² 后，对数比会多出因子 2。</span><span class="en" lang="en">The default readings are 1.492 and 3.320 V/m, separated by 2 s. Eq. <a class="eq-ref" href="#eq-12-slope">(12.4)</a> gives about 0.40 s⁻¹. For squared amplitude Pₖ, substituting Pₖ ∝ Aₖ² doubles the logarithmic ratio.</span></p><p class="math"><span class="eq-row" id="eq-12-power" data-title-zh="从平方幅值读增长率" data-title-en="Growth rate from squared amplitude" tabindex="-1"><span class="eq-body">γₖ = ln[Pₖ(t₂) / Pₖ(t₁)] / [2(t₂ − t₁)]</span><span class="eq-tag">(12.5)</span></span></p>
+            </div>
+            <div class="lab-settings"><label class="lab-control"><span class="zh" lang="zh-CN">练习用增长率 γ</span><span class="en" lang="en">Practice growth rate γ</span><output data-value="rate"></output><input type="range" data-param="rate" min="-0.6" max="0.6" step="0.1" value="0.4"></label><p class="reading"></p></div>
+          </div>
+        </div>
+      </section>
+      <section class="lab-slide snapshots" hidden>
+        <h1 tabindex="-1"><span class="zh" lang="zh-CN">场能停止猛增时，哪些电子变了？</span><span class="en" lang="en">Which electrons change as the field energy levels off?</span></h1>
+        <p class="narration"><span class="zh" lang="zh-CN">把同一时刻的两张图配起来读。图 1 给出主算例的时间记录，图 2(a) 给出沿外电场方向的电子速度分布。每按一次“下一步”，图 1 的绿色竖线就移到下一次取样。</span><span class="en" lang="en">Read the two plots at the same instant. Figure 1 follows the Main run in time. Figure 2(a) samples electron velocities along the applied field. Advance a step to move the green marker in figure 1.</span></p>
+        <div class="slide-layout">
+          <div class="visuals">
+            <figure class="paper-figure"><div class="plot-window whole marked"><img src="liu2024-fig1.png" alt=""><span class="time-cursor" aria-hidden="true"></span></div><figcaption><span class="zh" lang="zh-CN">主算例，原图 1。红线为总静电涨落场能，读右侧对数轴；蓝线为电流，读左轴。时间以电子等离子体角频率的倒数为单位。</span><span class="en" lang="en">Main, Fig. 1. Red is total fluctuating electric-field energy on the right logarithmic axis. Blue is current on the left axis. Time is in inverse electron plasma angular frequencies.</span> <a class="source-ref" href="https://doi.org/10.1017/S0022377824000060">[1]</a></figcaption></figure><figure class="paper-figure"><div class="plot-window electron-distribution "><img src="liu2024-fig2.png" alt=""></div><figcaption><span class="zh" lang="zh-CN">主算例，原图 2(a)。实线是不同时间的电子分布，灰带标出饱和附近的共振速度区。横轴单位是初始电子热速度。</span><span class="en" lang="en">Main, Fig. 2(a). Solid curves are electron distributions at different times. Grey marks the approximate resonant velocities near saturation. Velocities are in initial electron thermal speeds.</span> <a class="source-ref" href="https://doi.org/10.1017/S0022377824000060">[1]</a></figcaption></figure>
+          </div>
+          <div class="slide-content" data-sequence="true">
+            <div class="build-block">
+              <p><span class="zh" lang="zh-CN"><strong>ωₚₑt = 500。</strong> 先看深蓝色电子曲线。此时红色场能已经明显上升。沿红线回读，ωₚₑt 从 350 到 450，场能约从 7 × 10⁻⁶ 升到 3 × 10⁻⁴（原图单位）。</span><span class="en" lang="en"><strong>ωₚₑt = 500.</strong> Look at the dark blue electron curve. The red field energy has already risen. Read back along the red trace from 350 to 450 in ωₚₑt. The energy rises from about 7 × 10⁻⁶ to 3 × 10⁻⁴ in the plotted units.</span></p><p><span class="zh" lang="zh-CN">仿照式 <a class="eq-ref" href="#eq-12-power">(12.5)</a>，用总场能之比取对数，再除以两倍时间差，可估计整体电场幅值的平均增长率约为 0.019 ωₚₑ。这里合计了所有波数。要量某一支的 γₖ，须先取出该 k 的记录。</span><span class="en" lang="en">Following Eq. <a class="eq-ref" href="#eq-12-power">(12.5)</a>, take the log of the total field-energy ratio and divide by twice the time interval. The overall field amplitude grows at an average rate of about 0.019 ωₚₑ. This combines all wavenumbers. To measure one γₖ, first select that k.</span></p>
+            </div>
+            <div class="build-block" hidden>
+              <p><span class="zh" lang="zh-CN"><strong>ωₚₑt = 750。</strong> 红线到了峰顶附近。比较深蓝与亮蓝实线，电子在共振速度附近重新分布，原来驱动波的速度分布已改变。作者用此时的分布重新估算，原先许多不稳定分量的净增长率已接近零。这称为饱和。 <a class="source-ref" href="https://doi.org/10.1017/S0022377824000060">[1]</a></span><span class="en" lang="en"><strong>ωₚₑt = 750.</strong> The red trace is near its peak. Compare the dark and bright blue solid curves. Electrons have been redistributed near resonant velocities, changing the distribution that drove the waves. Using this distribution, the authors find nearly zero net growth for many formerly unstable modes. This is saturation. <a class="source-ref" href="https://doi.org/10.1017/S0022377824000060">[1]</a></span></p>
+            </div>
+            <div class="build-block" hidden>
+              <p><span class="zh" lang="zh-CN"><strong>ωₚₑt = 1600。</strong> 绿色实线显示电子分布仍在变化，红线已回落。波的电场作用于粒子，新的分布又改变波的增长和阻尼。这种反馈使多个尺度上的离子声涨落共同演化，这就是本例所说的离子声波湍流。</span><span class="en" lang="en"><strong>ωₚₑt = 1600.</strong> The green solid curve shows further changes to the electrons, while the red trace has fallen. The wave field acts on particles, and their new distribution changes wave growth and damping. Ion-acoustic fluctuations on many scales evolve with this feedback. This is ion-acoustic turbulence in this example.</span></p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="lab-slide heating" hidden>
+        <h1 tabindex="-1"><span class="zh" lang="zh-CN">离子怎样使湍流减弱？</span><span class="en" lang="en">How do ions weaken the turbulence?</span></h1>
+        <p class="narration"><span class="zh" lang="zh-CN">饱和后，主算例的外电场还在。红色场能为什么会下降？先看离子的速度分布，再看温度记录。</span><span class="en" lang="en">The external field is still present after saturation in Main. Why can the field energy fall? Compare the ion velocity distribution with the temperature record.</span></p>
+        <div class="slide-layout">
+          <div class="visuals">
+            <figure class="paper-figure"><div class="plot-window ion-distribution "><img src="liu2024-fig2.png" alt=""></div><figcaption><span class="zh" lang="zh-CN">主算例，原图 2(b)。横轴用初始声速作单位，纵轴是对数刻度。从深蓝到绿、黄，离子占据的速度范围变宽。</span><span class="en" lang="en">Main, Fig. 2(b). The horizontal unit is the initial sound speed. The vertical scale is logarithmic. From dark blue to green and yellow, the ions span a wider range of velocities.</span> <a class="source-ref" href="https://doi.org/10.1017/S0022377824000060">[1]</a></figcaption></figure><figure class="paper-figure"><div class="plot-window whole "><img src="liu2024-fig3.png" alt=""></div><figcaption><span class="zh" lang="zh-CN">主算例，原图 3。红色虚线是离子温度相对自身初值，红色点线是电子温度相对自身初值，均读左轴。蓝线是两种温度之比，读右轴。</span><span class="en" lang="en">Main, Fig. 3. Red dashes and dots give ion and electron temperatures relative to their respective initial values on the left axis. Blue is the electron-to-ion temperature ratio on the right.</span> <a class="source-ref" href="https://doi.org/10.1017/S0022377824000060">[1]</a></figcaption></figure>
+          </div>
+          <div class="slide-content" data-sequence="true">
+            <div class="build-block">
+              <p><span class="zh" lang="zh-CN">平均速度平移代表整体漂移。要量热运动，先从每个粒子的速度减去同种粒子的平均速度，再看剩余速度的平方平均。沿 z 方向，这给出一个温度分量。</span><span class="en" lang="en">A shift of mean velocity describes drift. To measure thermal motion, subtract the species mean from each particle velocity, square and average. Along z this defines one directional temperature.</span></p><p class="math"><span class="eq-row" id="eq-12-variance" data-title-zh="沿 z 的温度分量" data-title-en="Temperature along z" tabindex="-1"><span class="eq-body">k<sub>B</sub>Tᵢ<sub>,z</sub> = mᵢ ⟨(v<sub>z</sub> − ⟨v<sub>z</sub>⟩)²⟩</span><span class="eq-tag">(12.6)</span></span></p>
+            </div>
+            <div class="build-block" hidden>
+              <p><span class="zh" lang="zh-CN">用式 <a class="eq-ref" href="#eq-12-variance">(12.6)</a> 理解图中的展宽。比较两条红线，约在 ωₚₑt = 650 以后，离子温度相对初值上升得更快。蓝线所示的 Tₑ/Tᵢ 随之下降。图中的温度用速度分布的二阶中心矩定义。 <a class="source-ref" href="https://doi.org/10.1017/S0022377824000060">[1]</a></span><span class="en" lang="en">Interpret the broadening with Eq. <a class="eq-ref" href="#eq-12-variance">(12.6)</a>. Compare the two red traces. After about ωₚₑt = 650 the ion temperature rises faster relative to its own initial value. The blue ratio Tₑ/Tᵢ falls. The plotted temperatures are defined from central second moments of the velocity distributions. <a class="source-ref" href="https://doi.org/10.1017/S0022377824000060">[1]</a></span></p>
+            </div>
+            <div class="build-block" hidden>
+              <p><span class="zh" lang="zh-CN">离子分布展宽后，更多离子能与声波共振。用该算例演化后的分布计算，许多波数上的离子朗道阻尼增强：共振离子从波中净吸收能量。电子驱动逐渐不足以补偿损失，离子声湍流便减弱。 <a class="source-ref" href="https://doi.org/10.1017/S0022377824000060">[1]</a></span><span class="en" lang="en">A wider ion distribution brings more ions into resonance with the sound waves. For the evolved distributions in this run, ion Landau damping strengthens over many wavenumbers: resonant ions take net energy from the waves. The electron drive can no longer offset the loss and the turbulence subsides. <a class="source-ref" href="https://doi.org/10.1017/S0022377824000060">[1]</a></span></p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="lab-slide " hidden>
+        <h1 tabindex="-1"><span class="zh" lang="zh-CN">在谱图上找到离子声波</span><span class="en" lang="en">Find the ion-acoustic waves in a spectrum</span></h1>
+        <p class="narration"><span class="zh" lang="zh-CN">取沿漂移方向的电场记录 E<sub>z</sub>(z,t)。同样的记录既包含波长，也包含周期。怎样把这两条信息分开？</span><span class="en" lang="en">Take the electric field along the drift direction, recorded over position z and time t. How do we separate its wavelengths and periods?</span></p>
+        <div class="slide-layout">
+          <div class="visuals">
+            <figure class="paper-figure"><div class="plot-window spectrum-early "><img src="liu2024-fig5.png" alt=""></div><figcaption><span class="zh" lang="zh-CN">M25E10 算例，原图 5(a)，早期增长阶段。亮色表示该波数和角频率处的电场谱强，红色虚线是论文的线性离子声色散关系。</span><span class="en" lang="en">M25E10, Fig. 5(a), during early growth. Brighter colors mean stronger electric spectral power at that wavenumber and frequency. Red dashes give the paper’s linear ion-acoustic dispersion relation.</span> <a class="source-ref" href="https://doi.org/10.1017/S0022377824000060">[1]</a></figcaption></figure>
+          </div>
+          <div class="slide-content" data-sequence="true">
+            <div class="build-block">
+              <p><span class="zh" lang="zh-CN">先沿 z 做傅里叶分解，得到每个 k 的复电场随时间的记录。再对选定时间窗做频率分解，取复系数的模平方，就得到每个 (k, ω) 对应的颜色。</span><span class="en" lang="en">First Fourier transform in z to obtain a complex field record for each k. Transform each record in time over the chosen window, then take the squared magnitude. This gives the color at each (k, ω).</span></p><p class="math"><span class="eq-row" id="eq-12-spectrum" data-title-zh="电场的时空功率谱" data-title-en="Space–time electric-field power" tabindex="-1"><span class="eq-body">P(k, ω) = |𝓕<sub>z,t</sub>[δE<sub>z</sub>](k, ω)|²</span><span class="eq-tag">(12.7)</span></span></p>
+            </div>
+            <div class="build-block" hidden>
+              <p><span class="zh" lang="zh-CN">横轴是 kλ<sub>De</sub>/(2π)，纵轴是 ω/ωₚₑ。λ<sub>De</sub> 是初始电子德拜长度，ωₚₑ 是电子等离子体角频率。红虚线上的点给出理论频率。图中较亮的谱带沿着它延伸，据此可辨认出离子声分量。 <a class="source-ref" href="https://doi.org/10.1017/S0022377824000060">[1]</a></span><span class="en" lang="en">The axes are kλ<sub>De</sub>/(2π) and ω/ωₚₑ. Here λ<sub>De</sub> is the initial electron Debye length and ωₚₑ the electron plasma angular frequency. At each k the red dashes give the predicted frequency. The bright ridge follows that curve, identifying an ion-acoustic component. <a class="source-ref" href="https://doi.org/10.1017/S0022377824000060">[1]</a></span></p>
+            </div>
+            <div class="build-block" hidden>
+              <p><span class="zh" lang="zh-CN">试读亮带的一点，横坐标约 −0.12，纵坐标约 0.12。用相速度大小 |ω/k|，把两轴的归一化代回去，便能用 λ<sub>De</sub>ωₚₑ 作速度单位。</span><span class="en" lang="en">Read a point near the ridge at approximately −0.12 horizontally and 0.12 vertically. To recover the phase speed magnitude |ω/k|, undo both axis normalizations. Its velocity unit is λ<sub>De</sub>ωₚₑ.</span></p><p class="math"><span class="eq-row" id="eq-12-speed" data-title-zh="由归一化坐标还原相速度" data-title-en="Phase speed from normalized axes" tabindex="-1"><span class="eq-body">|v<sub>φ</sub>| / (λ<sub>De</sub>ωₚₑ) ≈ 0.12 / (2π × 0.12) ≈ 0.16</span><span class="eq-tag">(12.8)</span></span></p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="lab-slide compare" hidden>
+        <h1 tabindex="-1"><span class="zh" lang="zh-CN">晚期的亮带变到哪里去了？</span><span class="en" lang="en">What changes in the later spectrum?</span></h1>
+        <p class="narration"><span class="zh" lang="zh-CN">早期和晚期的彩色谱沿用相同的坐标。先在横坐标 −0.15 处比较亮带与红线的距离，再用波数谱比较各尺度的强弱。</span><span class="en" lang="en">The color panels use the same axes. At −0.15 compare the bright region with the red curve in both windows. Then use the wavenumber spectrum to compare strengths.</span></p>
+        <div class="slide-layout">
+          <div class="visuals">
+            <div class="spectrum-pair"><figure class="paper-figure"><div class="plot-window spectrum-early "><img src="liu2024-fig5.png" alt=""></div><figcaption><span class="zh" lang="zh-CN">早期，M25E10，原图 5(a)。</span><span class="en" lang="en">Early, M25E10, Fig. 5(a).</span> <a class="source-ref" href="https://doi.org/10.1017/S0022377824000060">[1]</a></figcaption></figure><figure class="paper-figure"><div class="plot-window spectrum-late "><img src="liu2024-fig5.png" alt=""></div><figcaption><span class="zh" lang="zh-CN">饱和附近及之后，M25E10，原图 5(b)。</span><span class="en" lang="en">Around and after saturation, M25E10, Fig. 5(b).</span> <a class="source-ref" href="https://doi.org/10.1017/S0022377824000060">[1]</a></figcaption></figure></div><figure class="paper-figure"><div class="plot-window k-spectrum "><img src="liu2024-fig4.png" alt=""></div><figcaption><span class="zh" lang="zh-CN">主算例的波数谱，原图 4(a)。各条实线是不同时间的 N(k)，比较同一横坐标处的高度。</span><span class="en" lang="en">Wavenumber spectrum in Main, Fig. 4(a). Solid curves give N(k) at different times. Compare their heights at a fixed horizontal coordinate.</span> <a class="source-ref" href="https://doi.org/10.1017/S0022377824000060">[1]</a></figcaption></figure>
+          </div>
+          <div class="slide-content" data-sequence="true">
+            <div class="build-block">
+              <p><span class="zh" lang="zh-CN">后期许多波数的信号延伸到红线以上。固定 k 看，意味着出现了更高的频率。蓝虚线标出部分上移的波动。原图没有标定两幅彩色图的绝对功率色标，可以比较亮带的位置和形状。 <a class="source-ref" href="https://doi.org/10.1017/S0022377824000060">[1]</a></span><span class="en" lang="en">At later times the signal extends above the red curve at many wavenumbers. At fixed k that means there is power at higher frequencies. The blue dashes mark a set of upshifted waves. The published pair gives no absolute color calibration, so compare ridge positions and shapes. <a class="source-ref" href="https://doi.org/10.1017/S0022377824000060">[1]</a></span></p>
+            </div>
+            <div class="build-block" hidden>
+              <p><span class="zh" lang="zh-CN">要比较某段波长的强弱，用这张带纵轴刻度的波数谱。看 kλ<sub>De</sub>/(2π) ≈ 0.25：ωₚₑt 从 1000（蓝）到 2000（绿），谱强明显降低。这里横坐标用波数大小，纵轴每下降一个主刻度代表弱十倍。</span><span class="en" lang="en">For a strength comparison, use the wavenumber plot with its numbered vertical scale. Near kλ<sub>De</sub>/(2π) ≈ 0.25 the power falls between ωₚₑt = 1000 (blue) and 2000 (green). This plot uses wavenumber magnitude. One major vertical division is a factor of ten.</span></p>
+            </div>
+            <div class="build-block" hidden>
+              <p><span class="zh" lang="zh-CN">回想第 2 页，独立波的叠加也能在理论曲线附近产生多个亮点。这里多了随时间移动的谱带，以及同一演化阶段中场能和粒子分布的变化。论文用 M25E10 输出彩色谱，因为它的采样足以分辨频率；场能、分布和 N(k) 来自主算例。 <a class="source-ref" href="https://doi.org/10.1017/S0022377824000060">[1]</a></span><span class="en" lang="en">Independent waves on slide 2 could also produce several bright spots on a theoretical curve. Here the spectrum evolves, and field energy and particle distributions change across the same stages. The authors used M25E10 for the color spectra because it was sampled frequently enough to resolve frequency. The energy, distributions and N(k) come from Main. <a class="source-ref" href="https://doi.org/10.1017/S0022377824000060">[1]</a></span></p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="lab-slide " hidden>
+        <h1 tabindex="-1"><span class="zh" lang="zh-CN">换一条探针记录，你会怎样判断？</span><span class="en" lang="en">How would you diagnose a new probe record?</span></h1>
+        <p class="narration"><span class="zh" lang="zh-CN">同事给你一段忽高忽低的电场信号，说“这里有离子声波湍流”。你还想要哪几组记录？</span><span class="en" lang="en">A colleague shows you an irregular electric-field trace and proposes ion-acoustic turbulence. Which additional records would you ask for?</span></p>
+        <div class="slide-layout" data-visual="none">
+
+          <div class="slide-content" data-sequence="true">
+            <div class="build-block">
+              <p><span class="zh" lang="zh-CN">先给出自己的判据。你要用哪张图辨认波的种类？又要怎样检验波与粒子是否在共同演化？</span><span class="en" lang="en">Make your own list. Which plot could identify the wave? What would tell you whether the waves and particles evolve together?</span></p>
+            </div>
+            <div class="build-block" hidden>
+              <p><span class="zh" lang="zh-CN">取多位置、多个时段的电场，按式 <a class="eq-ref" href="#eq-12-spectrum">(12.7)</a> 作谱并叠加离子声色散曲线。再跟踪几个固定波数的幅值，用式 <a class="eq-ref" href="#eq-12-slope">(12.4)</a> 比较早晚增长率。最后，在相同时间取电子和离子的速度分布，对照场能、共振速度附近的电子和离子展宽。</span><span class="en" lang="en">Obtain fields at many positions across several intervals. Form spectra with Eq. <a class="eq-ref" href="#eq-12-spectrum">(12.7)</a> and overlay the acoustic dispersion relation. Track several fixed wavenumbers and compare early and late growth rates with Eq. <a class="eq-ref" href="#eq-12-slope">(12.4)</a>. Then align electron and ion distributions with the field energy to examine resonant electrons and ion broadening.</span></p>
+            </div>
+            <div class="build-block" hidden>
+              <p><span class="zh" lang="zh-CN">本讲的模拟没有背景磁场。如果加入磁场，电子会以回旋频率绕磁力线运动。沿垂直磁场的方向，电子能支持与回旋频率各次谐波有关的静电振荡。下一讲从这个问题引出电子伯恩斯坦波，为理解交叉场中的电子回旋漂移不稳定性做准备。 <a class="source-ref" href="https://doi.org/10.1103/PhysRev.109.10">[2]</a></span><span class="en" lang="en">The simulation in this lesson has no background magnetic field. Add a magnetic field and electrons gyrate at the cyclotron frequency. Across the field, electrons can support electrostatic waves associated with its harmonics. These electron Bernstein waves are the next ingredient for understanding the electron cyclotron drift instability in crossed fields. <a class="source-ref" href="https://doi.org/10.1103/PhysRev.109.10">[2]</a></span></p><details class="lesson-references"><summary><span class="zh" lang="zh-CN">参考文献与图源</span><span class="en" lang="en">References and figure credits</span></summary>
+                <ol>
+                  <li><a href="https://doi.org/10.1017/S0022377824000060">Z. Liu, R. White, M. Francisquez, L. M. Milanese &amp; N. F. Loureiro (2024). <cite>A two-dimensional numerical study of ion-acoustic turbulence</cite>. Journal of Plasma Physics 90, 965900101.</a> <span class="zh" lang="zh-CN">原图 1–5，© 作者，按开放许可转载。图 1 增加时间标记，部分图按分图显示。</span><span class="en" lang="en">Figures 1–5 © the authors. Reproduced under the linked licence. Figure 1 has a time marker and some panels are shown separately.</span> <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</li>
+                  <li><a href="https://doi.org/10.1103/PhysRev.109.10">I. B. Bernstein (1958). <cite>Waves in a Plasma in a Magnetic Field</cite>. Physical Review 109, 10–21.</a></li>
+                </ol></details>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="controls">
+      <div class="progress-group"><span class="stage-count" id="stage-count"></span><div class="build-progress"><span id="build-count"></span><div class="progress" id="progress" aria-hidden="true"></div></div><button type="button" id="restart-lesson" class="restart-lesson"><span class="zh" lang="zh-CN">本课起始</span><span class="en" lang="en">Restart lesson</span></button></div>
+      <p class="keyboard-note" id="keyboard-note"><span class="zh" lang="zh-CN">F 全屏</span><span class="en" lang="en">F fullscreen</span></p>
+      <div class="actions"><button type="button" id="back" class="back"><span class="zh" lang="zh-CN">上一步</span><span class="en" lang="en">Back</span></button><button type="button" id="restart-slide" class="restart-slide"><span class="zh" lang="zh-CN">本页起始</span><span class="en" lang="en">Restart slide</span></button><button class="advance" id="advance" type="button"><span id="advance-kind"></span><span id="advance-text"></span></button></div>
+    </footer>
+  </div>
+  <p id="status" role="status" class="sr-only" aria-live="polite"></p>
+</body>
+</html>
+
+<!-- Plasma-wave contribution history.
+2026-12-07 10:22 +08:00 | Yinjian Zhao | edit (Codex-assisted)
+-->

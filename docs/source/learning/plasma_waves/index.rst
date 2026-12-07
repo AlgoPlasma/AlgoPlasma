@@ -18,6 +18,8 @@ Plasma Waves
 
       接下来，从电子运动方程推导色散关系，看看温度如何改变 Langmuir 波的频率，复频率如何描述振幅的增长与衰减。最后，把模拟中的时空电场转换为 ω–k 谱，比较谱峰与理论曲线。
 
+      第二部分从离子声波的传播出发，考察相对漂移怎样驱动波，再用模拟中的电场谱和粒子速度分布认识离子声波湍流。
+
       贡献者：赵隐剑（哈尔滨工业大学）
 
    .. rubric:: 第一部分 · 波的基础
@@ -72,6 +74,10 @@ Plasma Waves
 
         释放一团压密的等离子体，从电子压强和离子惯性推出声速，用氩、氙的探针记录检验预测。
 
+      * `12 · 从离子声波到离子声波湍流 → <../../_static/plasma_waves/12_ion_acoustic_turbulence.html?lang=zh>`_
+
+        从探针的无规则起伏出发，对照场能、速度分布与时空谱，识别离子声涨落的增长和衰减。
+
 .. container:: ap-lang ap-lang-en
 
    .. container:: wave-overview
@@ -79,6 +85,8 @@ Plasma Waves
       How can a density crest travel while each electron oscillates near its starting point? Use wavelength, period and phase to describe a wave, superpose waves to explain beats and standing waves, then follow a wave packet to distinguish phase velocity from group velocity.
 
       Next, derive a dispersion relation from the electron equations of motion, explore how temperature shifts the Langmuir-wave frequency, and use complex frequency to describe growth and damping. Finally, turn a space–time field record into an ω–k spectrum and compare its peaks with the predicted curve.
+
+      Part 2 follows ion-acoustic waves from propagation to growth driven by relative drift. Compare simulated field spectra and particle velocity distributions to diagnose ion-acoustic turbulence.
 
       Contributor: Yinjian Zhao (Harbin Institute of Technology)
 
@@ -134,6 +142,10 @@ Plasma Waves
 
         Release a compression, derive the sound speed from electron pressure and ion inertia, and test it using argon and xenon probe traces.
 
+      * `12 · From ion-acoustic waves to ion-acoustic turbulence → <../../_static/plasma_waves/12_ion_acoustic_turbulence.html?lang=en>`_
+
+        Compare probe signals, field energy, particle distributions and space–time spectra to diagnose growing and decaying ion-acoustic fluctuations.
+
 .. Plasma-wave contribution history (Git author dates; edit time includes timezone).
    2026-11-17 19:33 +08:00 | Yinjian Zhao | git fb1cc989ad32
    2026-11-17 19:41 +08:00 | Yinjian Zhao | git 7667d669c7ec
@@ -155,3 +167,4 @@ Plasma Waves
    2026-11-19 16:16 +08:00 | Yinjian Zhao | git a23fd84e77e6
    2026-11-19 16:28 +08:00 | Yinjian Zhao | edit (Codex-assisted)
    2026-12-04 10:13 +08:00 | Yinjian Zhao | edit (Codex-assisted)
+   2026-12-07 10:22 +08:00 | Yinjian Zhao | edit (Codex-assisted)
