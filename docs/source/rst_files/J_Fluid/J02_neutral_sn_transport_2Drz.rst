@@ -4,8 +4,8 @@
    2026-11-25 15:14 +08:00 | Yingjie Chen | git 8652258184b5
    2026-11-25 15:59 +08:00 | Yingjie Chen | edit (Codex-assisted)
 
-J02 Discrete Ordinates
-==========================================================================================
+J02_Discrete Ordinates
+======================
 
 .. toctree::
    :maxdepth: 1
@@ -564,3 +564,5 @@ J02 Discrete Ordinates
    *Triangular Mesh Methods for the Neutron Transport Equation*.
    Los Alamos Scientific Laboratory, LA-UR-73-479.
    `Full report <https://www.osti.gov/servlets/purl/4491151>`__
+
+.. 2026-12-07 17:34 +08:00 | Zhongping Zhao | edit (Codex-assisted)
