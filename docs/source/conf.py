@@ -67,6 +67,7 @@ nitpick_ignore_regex = [
 
 extensions = [
     "k05_equations",
+    "l01_download",
     "sphinx_rtd_theme",
     "breathe",
     "myst_parser",
@@ -94,6 +95,8 @@ html_extra_path = ['../../LICENSE', '../../NOTICE']
 html_show_copyright = False
 
 breathe_default_members = ()
+
+toc_object_entries = False
 
 html_theme_options = {
     'collapse_navigation': False,
@@ -226,6 +229,10 @@ def keep_g03_navigation_shallow(app, pagename, templatename, context, doctree):
 
         root_uri = app.builder.get_relative_uri(pagename, root)
         for reference in list(tree.findall(nodes.reference)):
+            # The sidebar uses the English half of bilingual document and section titles.
+            english, separator, translation = reference.astext().partition(" · ")
+            if separator and re.search(r"[\u3400-\u9fff]", translation) and not re.search(r"[\u3400-\u9fff]", english):
+                reference[:] = [nodes.Text(english)]
             if reference.get("refuri") != root_uri or reference.get("anchorname"):
                 continue
             root_item = list_item_for(reference)
@@ -302,6 +309,12 @@ def add_l02_page_assets(app, pagename, templatename, context, doctree):
         app.add_js_file(base + "titles.js", defer="defer")
 
 
+def apply_api_toc_setting(app, _domain, _objtype, contentnode):
+    # Breathe adds signature names to the ToC even when Sphinx disables them.
+    if not app.config.toc_object_entries:
+        contentnode.parent["no-contents-entry"] = True
+
+
 def setup(app):
     app.add_css_file("custom.css")  # Sphinx >= 1.8
     app.add_css_file("ap-home-hero.css")
@@ -312,6 +325,7 @@ def setup(app):
     app.add_js_file("b04-reference-navigation.js")
     app.add_js_file("g02-display-titles.js")
     app.add_js_file("G_Collision/G03_DSMC/collision-embed.js")
+    app.connect("object-description-transform", apply_api_toc_setting)
     app.connect("html-page-context", keep_g03_navigation_shallow)
     app.connect("html-page-context", add_l02_page_assets)
     app.connect("source-read", track_g03_test_plot_inputs)
@@ -323,3 +337,9 @@ def setup(app):
 
 # L02 contribution history (Git author dates; edit times include timezone).
 # 2026-11-29 14:20 +08:00 | Zhe Liu | edit (Codex-assisted)
+
+# Contributor: Yinjian Zhao (Codex-assisted) 2026-12-01 08:43 +0800
+# Contributor: Yinjian Zhao (Codex-assisted) 2026-12-01 09:24 +0800
+# Documentation navigation contribution history.
+# 2026-12-01 10:34 +08:00 | Zhongping Zhao | edit (Codex-assisted)
+# Contributor: Yinjian Zhao (Codex-assisted) 2026-12-03 16:10 +0800

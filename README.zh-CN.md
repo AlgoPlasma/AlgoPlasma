@@ -20,6 +20,7 @@ AlgoPlasma
 ├── J_Fluid           # 流体算法
 ├── K_Diagnostics     # 等离子体诊断算法
 ├── L_Boundary        # 边界算法与嵌入边界方法
+├── L_Physics_Models  # 物理模型
 ├── docs              # Sphinx + Doxygen 文档
 └── tests             # 算法测试与验证案例
 ```
@@ -162,3 +163,6 @@ AlgoPlasma 的原创内容采用 [Apache License 2.0](LICENSE) 开源许可证�
 <!-- Contribution history (edit times include timezone).
 2026-11-20 10:25 +08:00 | Zhongping Zhao | edit (Codex-assisted)
 -->
+
+<!-- Contributor: Yinjian Zhao (Codex-assisted) 2026-12-01 08:43 +0800 -->
+<!-- Contributor: Yinjian Zhao (Codex-assisted) 2026-12-03 16:10 +0800 -->

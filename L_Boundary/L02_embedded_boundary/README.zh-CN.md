@@ -11,7 +11,7 @@ L02 在等距笛卡尔网格上计算切格体积、开放面和壁面几何，�
 ```bash
 cmake -S L_Boundary/L02_embedded_boundary -B build-l02-eb -DCMAKE_BUILD_TYPE=Release
 cmake --build build-l02-eb -j
-cmake -S tests/013_boundary/L02_embedded_boundary -B build-l02-eb-tests -DCMAKE_BUILD_TYPE=Release
+cmake -S tests/014_boundary/L02_embedded_boundary -B build-l02-eb-tests -DCMAKE_BUILD_TYPE=Release
 cmake --build build-l02-eb-tests -j
 ctest --test-dir build-l02-eb-tests --output-on-failure
 ```
@@ -127,7 +127,7 @@ ox oy oz
 dx dy dz
 ```
 
-每轴至少两个节点，间距为正，正值为气体。SDF 至少覆盖 `[-0.5,0.5]^3`，壁面碰到计算箱时可向外多留一层供投影查询。小端 Linux/WSL 上，各 rank 映射同一份只读文件。保持文件内容稳定，直到几何与依赖其 SDF 的查询结束。[合成球形 SDF 脚本](../../tests/013_boundary/L02_embedded_boundary/make_sphere_sdf.py)
+每轴至少两个节点，间距为正，正值为气体。SDF 至少覆盖 `[-0.5,0.5]^3`，壁面碰到计算箱时可向外多留一层供投影查询。小端 Linux/WSL 上，各 rank 映射同一份只读文件。保持文件内容稳定，直到几何与依赖其 SDF 的查询结束。[合成球形 SDF 脚本](../../tests/014_boundary/L02_embedded_boundary/make_sphere_sdf.py)
 
 <!-- L02 contribution history (Git author dates; edit times include timezone).
 2026-11-15 22:19 +08:00 | Zhe Liu | git c67a98f

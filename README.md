@@ -20,6 +20,7 @@ AlgoPlasma
 ├── J_Fluid           # Fluid algorithms
 ├── K_Diagnostics     # Plasma diagnostics algorithms
 ├── L_Boundary        # Boundary algorithms and embedded-boundary methods
+├── L_Physics_Models  # Physics models
 ├── docs              # Sphinx + Doxygen documentation
 └── tests             # Algorithm tests and validation cases
 ```
@@ -162,3 +163,6 @@ Per-file license headers are not yet uniform across the source tree. Original pr
 <!-- Contribution history (edit times include timezone).
 2026-11-20 10:25 +08:00 | Zhongping Zhao | edit (Codex-assisted)
 -->
+
+<!-- Contributor: Yinjian Zhao (Codex-assisted) 2026-12-01 08:43 +0800 -->
+<!-- Contributor: Yinjian Zhao (Codex-assisted) 2026-12-03 16:10 +0800 -->

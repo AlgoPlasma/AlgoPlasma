@@ -367,11 +367,11 @@ L02 High-Order CEB and Verification
       cmake -S L_Boundary/L02_embedded_boundary -B build-l02-eb
       cmake --build build-l02-eb -j
 
-      cmake -S tests/013_boundary/L02_embedded_boundary -B build-l02-eb-tests
+      cmake -S tests/014_boundary/L02_embedded_boundary -B build-l02-eb-tests
       cmake --build build-l02-eb-tests -j
       ctest --test-dir build-l02-eb-tests --output-on-failure
 
-      cmake -S tests/013_boundary/L02_embedded_boundary -B build-l02-ceb-tests \
+      cmake -S tests/014_boundary/L02_embedded_boundary -B build-l02-ceb-tests \
         -DL02_EB_ENABLE_CEB_WALL_FLUX=ON -DL02_EB_ENABLE_CEB_HIGH_ORDER=ON
       cmake --build build-l02-ceb-tests -j
       ctest --test-dir build-l02-ceb-tests --output-on-failure
@@ -380,7 +380,7 @@ L02 High-Order CEB and Verification
 
    .. rubric:: 用测试检查输入、符号和积分
 
-   接口调用成功后，还要检查保留体积、通量符号和退化行为是否符合预期。测试用已知几何或可精确积分的函数核对这些量。文件位于 ``tests/013_boundary/L02_embedded_boundary/``，完整用例清单与运行方式见 :doc:`013_boundary 测试总览 </tests/013_boundary/index>`。配置和注册见 :download:`测试 CMakeLists.txt <../../../../../tests/013_boundary/L02_embedded_boundary/CMakeLists.txt>`。
+   接口调用成功后，还要检查保留体积、通量符号和退化行为是否符合预期。测试用已知几何或可精确积分的函数核对这些量。文件位于 ``tests/014_boundary/L02_embedded_boundary/``，完整用例清单与运行方式见 :doc:`014_boundary 测试总览 </tests/014_boundary/index>`。配置和注册见 :download:`测试 CMakeLists.txt <../../../../../tests/014_boundary/L02_embedded_boundary/CMakeLists.txt>`。
 
    .. list-table:: 测试索引
       :class: l02-api-table
@@ -389,21 +389,21 @@ L02 High-Order CEB and Verification
 
       * - 文件
         - 核对内容
-      * - :download:`test_sampled_sdf.cpp <../../../../../tests/013_boundary/L02_embedded_boundary/test_sampled_sdf.cpp>`
+      * - :download:`test_sampled_sdf.cpp <../../../../../tests/014_boundary/L02_embedded_boundary/test_sampled_sdf.cpp>`
         - 采样格式、插值、覆盖与坏文件。
-      * - :download:`test_eb_geometry.cpp <../../../../../tests/013_boundary/L02_embedded_boundary/test_eb_geometry.cpp>`
+      * - :download:`test_eb_geometry.cpp <../../../../../tests/014_boundary/L02_embedded_boundary/test_eb_geometry.cpp>`
         - 解析和 SDF 几何，MPI 分区与 halo。
-      * - :download:`test_ceb_geometry.cpp <../../../../../tests/013_boundary/L02_embedded_boundary/test_ceb_geometry.cpp>`
+      * - :download:`test_ceb_geometry.cpp <../../../../../tests/014_boundary/L02_embedded_boundary/test_ceb_geometry.cpp>`
         - 三种包版本、坏包、公共几何查询和可选归档包。
-      * - :download:`test_virtual_interpolation.cpp <../../../../../tests/013_boundary/L02_embedded_boundary/test_virtual_interpolation.cpp>`
+      * - :download:`test_virtual_interpolation.cpp <../../../../../tests/014_boundary/L02_embedded_boundary/test_virtual_interpolation.cpp>`
         - 常斜率与变斜率、变化的壁面值和无效数据。
-      * - :download:`test_ceb_wall_flux.cpp <../../../../../tests/013_boundary/L02_embedded_boundary/test_ceb_wall_flux.cpp>`
+      * - :download:`test_ceb_wall_flux.cpp <../../../../../tests/014_boundary/L02_embedded_boundary/test_ceb_wall_flux.cpp>`
         - 参考斜壁与对齐壁面，积分通量和无效样点。
-      * - :download:`test_ceb_high_order.cpp <../../../../../tests/013_boundary/L02_embedded_boundary/test_ceb_high_order.cpp>`
+      * - :download:`test_ceb_high_order.cpp <../../../../../tests/014_boundary/L02_embedded_boundary/test_ceb_high_order.cpp>`
         - 共享面、斜壁、含孔积分、微小平移多边形、不等距轴和无效输入。
-      * - :download:`make_sphere_sdf.py <../../../../../tests/013_boundary/L02_embedded_boundary/make_sphere_sdf.py>`
+      * - :download:`make_sphere_sdf.py <../../../../../tests/014_boundary/L02_embedded_boundary/make_sphere_sdf.py>`
         - 生成球形 EB_SDF_V1 测试输入。
-      * - :download:`make_ceb_fixture.py <../../../../../tests/013_boundary/L02_embedded_boundary/make_ceb_fixture.py>`
+      * - :download:`make_ceb_fixture.py <../../../../../tests/014_boundary/L02_embedded_boundary/make_ceb_fixture.py>`
         - 生成 CEB 几何测试数据包。
 
    若本地有真实归档 CEB 几何包，可配置 ``-DL02_EB_REAL_CEB_PACKET=<路径>``，额外注册核对项 ``L02_EB_ceb_real_packet``，用于按参考包的已知计数和几何量做回归验收。
@@ -831,11 +831,11 @@ L02 High-Order CEB and Verification
       cmake -S L_Boundary/L02_embedded_boundary -B build-l02-eb
       cmake --build build-l02-eb -j
 
-      cmake -S tests/013_boundary/L02_embedded_boundary -B build-l02-eb-tests
+      cmake -S tests/014_boundary/L02_embedded_boundary -B build-l02-eb-tests
       cmake --build build-l02-eb-tests -j
       ctest --test-dir build-l02-eb-tests --output-on-failure
 
-      cmake -S tests/013_boundary/L02_embedded_boundary -B build-l02-ceb-tests \
+      cmake -S tests/014_boundary/L02_embedded_boundary -B build-l02-ceb-tests \
         -DL02_EB_ENABLE_CEB_WALL_FLUX=ON -DL02_EB_ENABLE_CEB_HIGH_ORDER=ON
       cmake --build build-l02-ceb-tests -j
       ctest --test-dir build-l02-ceb-tests --output-on-failure
@@ -844,7 +844,7 @@ L02 High-Order CEB and Verification
 
    .. rubric:: Check inputs, signs and integrals with tests
 
-   A successful call is followed by checks on retained volume, flux signs and fallback behavior. Tests use a known geometry or an exactly integrable function to check these values. Files live in ``tests/013_boundary/L02_embedded_boundary/``; see the :doc:`013_boundary test overview </tests/013_boundary/index>` for the full CTest list and run guide, and the :download:`test CMakeLists.txt <../../../../../tests/013_boundary/L02_embedded_boundary/CMakeLists.txt>` for configuration and registration.
+   A successful call is followed by checks on retained volume, flux signs and fallback behavior. Tests use a known geometry or an exactly integrable function to check these values. Files live in ``tests/014_boundary/L02_embedded_boundary/``; see the :doc:`014_boundary test overview </tests/014_boundary/index>` for the full CTest list and run guide, and the :download:`test CMakeLists.txt <../../../../../tests/014_boundary/L02_embedded_boundary/CMakeLists.txt>` for configuration and registration.
 
    .. list-table:: Test index
       :class: l02-api-table
@@ -853,21 +853,21 @@ L02 High-Order CEB and Verification
 
       * - File
         - Check
-      * - :download:`test_sampled_sdf.cpp <../../../../../tests/013_boundary/L02_embedded_boundary/test_sampled_sdf.cpp>`
+      * - :download:`test_sampled_sdf.cpp <../../../../../tests/014_boundary/L02_embedded_boundary/test_sampled_sdf.cpp>`
         - Sample format, interpolation, coverage and invalid files.
-      * - :download:`test_eb_geometry.cpp <../../../../../tests/013_boundary/L02_embedded_boundary/test_eb_geometry.cpp>`
+      * - :download:`test_eb_geometry.cpp <../../../../../tests/014_boundary/L02_embedded_boundary/test_eb_geometry.cpp>`
         - Analytic and sampled geometries, MPI partitions and halo.
-      * - :download:`test_ceb_geometry.cpp <../../../../../tests/013_boundary/L02_embedded_boundary/test_ceb_geometry.cpp>`
+      * - :download:`test_ceb_geometry.cpp <../../../../../tests/014_boundary/L02_embedded_boundary/test_ceb_geometry.cpp>`
         - Three packet versions, corrupt files, common queries and the optional archived packet.
-      * - :download:`test_virtual_interpolation.cpp <../../../../../tests/013_boundary/L02_embedded_boundary/test_virtual_interpolation.cpp>`
+      * - :download:`test_virtual_interpolation.cpp <../../../../../tests/014_boundary/L02_embedded_boundary/test_virtual_interpolation.cpp>`
         - Constant and varying slopes, changing wall values and invalid input.
-      * - :download:`test_ceb_wall_flux.cpp <../../../../../tests/013_boundary/L02_embedded_boundary/test_ceb_wall_flux.cpp>`
+      * - :download:`test_ceb_wall_flux.cpp <../../../../../tests/014_boundary/L02_embedded_boundary/test_ceb_wall_flux.cpp>`
         - Reference slanted and aligned walls, integrated flux and sample rejections.
-      * - :download:`test_ceb_high_order.cpp <../../../../../tests/013_boundary/L02_embedded_boundary/test_ceb_high_order.cpp>`
+      * - :download:`test_ceb_high_order.cpp <../../../../../tests/014_boundary/L02_embedded_boundary/test_ceb_high_order.cpp>`
         - Shared faces, slanted walls, holes, a tiny translated polygon, nonuniform axes and rejected input.
-      * - :download:`make_sphere_sdf.py <../../../../../tests/013_boundary/L02_embedded_boundary/make_sphere_sdf.py>`
+      * - :download:`make_sphere_sdf.py <../../../../../tests/014_boundary/L02_embedded_boundary/make_sphere_sdf.py>`
         - Generate the spherical EB_SDF_V1 fixture.
-      * - :download:`make_ceb_fixture.py <../../../../../tests/013_boundary/L02_embedded_boundary/make_ceb_fixture.py>`
+      * - :download:`make_ceb_fixture.py <../../../../../tests/014_boundary/L02_embedded_boundary/make_ceb_fixture.py>`
         - Generate the CEB geometry test packets.
 
    When a local archived reference CEB packet is available, configure ``-DL02_EB_REAL_CEB_PACKET=<path>`` to additionally register ``L02_EB_ceb_real_packet``, which validates the reference packet's known counts and geometric values.

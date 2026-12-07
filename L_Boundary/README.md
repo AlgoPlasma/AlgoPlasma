@@ -17,4 +17,4 @@ This group provides boundary geometry and local boundary-discretization algorith
 ## Documentation and tests
 
 - Module documentation, numerical lessons, and API guides: [docs/source/rst_files/L_Boundary.rst](../docs/source/rst_files/L_Boundary.rst)
-- Automated regression tests and build commands: [tests/013_boundary](../tests/013_boundary/README.md) and [docs/source/tests/013_boundary/index.rst](../docs/source/tests/013_boundary/index.rst)
+- Automated regression tests and build commands: [tests/014_boundary](../tests/014_boundary/README.md) and [docs/source/tests/014_boundary/index.rst](../docs/source/tests/014_boundary/index.rst)

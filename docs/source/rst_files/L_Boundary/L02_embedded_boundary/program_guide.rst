@@ -68,7 +68,7 @@ L02 Program Guide
 
          cmake -S L_Boundary/L02_embedded_boundary -B build-l02-eb
          cmake --build build-l02-eb -j
-         cmake -S tests/013_boundary/L02_embedded_boundary -B build-l02-eb-tests
+         cmake -S tests/014_boundary/L02_embedded_boundary -B build-l02-eb-tests
          cmake --build build-l02-eb-tests -j
          ctest --test-dir build-l02-eb-tests --output-on-failure
 
@@ -319,7 +319,7 @@ L02 Program Guide
 
          cmake -S L_Boundary/L02_embedded_boundary -B build-l02-eb
          cmake --build build-l02-eb -j
-         cmake -S tests/013_boundary/L02_embedded_boundary -B build-l02-eb-tests
+         cmake -S tests/014_boundary/L02_embedded_boundary -B build-l02-eb-tests
          cmake --build build-l02-eb-tests -j
          ctest --test-dir build-l02-eb-tests --output-on-failure
 

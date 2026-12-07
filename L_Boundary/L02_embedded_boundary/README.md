@@ -11,7 +11,7 @@ Use CMake 3.20, C++17, MPI and OpenMP. The tests also use Python 3 to generate a
 ```bash
 cmake -S L_Boundary/L02_embedded_boundary -B build-l02-eb -DCMAKE_BUILD_TYPE=Release
 cmake --build build-l02-eb -j
-cmake -S tests/013_boundary/L02_embedded_boundary -B build-l02-eb-tests -DCMAKE_BUILD_TYPE=Release
+cmake -S tests/014_boundary/L02_embedded_boundary -B build-l02-eb-tests -DCMAKE_BUILD_TYPE=Release
 cmake --build build-l02-eb-tests -j
 ctest --test-dir build-l02-eb-tests --output-on-failure
 ```
@@ -127,7 +127,7 @@ ox oy oz
 dx dy dz
 ```
 
-Each axis has at least two nodes and positive spacing. Positive distances indicate gas. Cover at least `[-0.5,0.5]^3`, with a margin for projection when a wall touches the box. Ranks map the same read-only file on little-endian Linux/WSL. Keep it stable while the geometry uses its SDF. [Synthetic sphere fixture](../../tests/013_boundary/L02_embedded_boundary/make_sphere_sdf.py)
+Each axis has at least two nodes and positive spacing. Positive distances indicate gas. Cover at least `[-0.5,0.5]^3`, with a margin for projection when a wall touches the box. Ranks map the same read-only file on little-endian Linux/WSL. Keep it stable while the geometry uses its SDF. [Synthetic sphere fixture](../../tests/014_boundary/L02_embedded_boundary/make_sphere_sdf.py)
 
 <!-- L02 contribution history (Git author dates; edit times include timezone).
 2026-11-15 22:19 +08:00 | Zhe Liu | git c67a98f
