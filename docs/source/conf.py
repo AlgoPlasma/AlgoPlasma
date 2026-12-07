@@ -68,6 +68,7 @@ nitpick_ignore_regex = [
 extensions = [
     "k05_equations",
     "l01_download",
+    "hempt_download",
     "sphinx_rtd_theme",
     "breathe",
     "myst_parser",
@@ -329,3 +330,4 @@ def setup(app):
 # Documentation navigation contribution history.
 # 2026-12-01 10:34 +08:00 | Zhongping Zhao | edit (Codex-assisted)
 # Contributor: Yinjian Zhao (Codex-assisted) 2026-12-03 16:10 +0800
+# Contributor: Codex (HEMPT source download), 2026-12-07 12:22 +0800

@@ -1,0 +1,5 @@
+numpy==2.5.4
+scipy==1.18.1
+matplotlib==3.11.2
+
+# Contributor: Codex (supplement packaging), 2026-12-07 12:20 +0800

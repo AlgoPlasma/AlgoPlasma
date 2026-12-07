@@ -53,6 +53,37 @@ Papers & Supplementary Materials
       :doc:`Model checks against PIC </rst_files/L_Physics_Models/L01_EUV_mask_plasma_1Dz/diagnostics>` ·
       :doc:`Benchmark data </tests/013_l01_euv/index>`
 
+#. :doc:`An Automated Framework for Magnetic-Circuit Optimization of HEMPT Based on Magnetic Separatrix Metrics and Differential Evolution <hempt_magnetic_optimization>`
+
+   .. container:: ap-lang ap-lang-zh
+
+      .. rst-class:: ap-paper-citation
+
+      论文稿配套脚本 · 补充材料整理于 2026 年 12 月
+
+      .. rst-class:: ap-paper-resources
+
+      :doc:`磁环构型、使用与拓展 <hempt_magnetic_optimization>` ·
+      `下载 Python 源码 <../_static/papers/hempt_magnetic_optimization.zip>`__
+
+   .. container:: ap-lang ap-lang-en
+
+      .. rst-class:: ap-paper-citation
+
+      Manuscript supplement · Prepared December 2026
+
+      .. rst-class:: ap-paper-resources
+
+      :doc:`Magnet profiles, usage and extension <hempt_magnetic_optimization>` ·
+      `Download Python source <../_static/papers/hempt_magnetic_optimization.zip>`__
+
+.. toctree::
+   :hidden:
+
+   hempt_magnetic_optimization
+
+
+
 ..
    To add a paper, copy the complete #. item above directly below the last one.
    Give the title once and link it to that paper's supplement landing page.
@@ -74,3 +105,4 @@ Papers & Supplementary Materials
 
 .. Contributor: Yinjian Zhao (Codex-assisted) 2026-12-03 14:38 +0800
 .. Contributor: Yinjian Zhao (Codex-assisted) 2026-12-03 16:10 +0800
+.. Contributor: Codex (HEMPT supplement entry), 2026-12-07 12:22 +0800
