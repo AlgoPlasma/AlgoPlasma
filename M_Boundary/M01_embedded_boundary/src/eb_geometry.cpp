@@ -164,16 +164,37 @@ void tetrahedron(const std::array<Point, 4>& points, CellData& cell, double h) {
   }
 }
 
-bool cell_needs_refinement(const LocalGeometry& geom, std::int64_t i,
+bool in_domain(const LocalGeometry& geom, std::int64_t i, std::int64_t j,
+               std::int64_t k) {
+  return i >= 0 && i < geom.domain_cells[0] &&
+         j >= 0 && j < geom.domain_cells[1] &&
+         k >= 0 && k < geom.domain_cells[2];
+}
+
+bool has_cached_vertex(const LocalGeometry& geom, std::int64_t i,
+                       std::int64_t j, std::int64_t k) {
+  if (geom.empty()) return false;
+  return i >= geom.box_lo[0] && i <= geom.box_hi[0] + 1 &&
+         j >= geom.box_lo[1] && j <= geom.box_hi[1] + 1 &&
+         k >= geom.box_lo[2] && k <= geom.box_hi[2] + 1;
+}
+
+double domain_vertex_level(const LocalGeometry& geom, std::int64_t i,
                            std::int64_t j, std::int64_t k) {
-  if (geom.refinement <= 1) return false;
+  if (has_cached_vertex(geom, i, j, k)) return geom.vertex_level(i, j, k);
+  return geom.level_at(vertex(geom, i, j, k));
+}
+
+bool cell_near_boundary(const LocalGeometry& geom, std::int64_t i,
+                        std::int64_t j, std::int64_t k) {
+  if (geom.refinement <= 1 || !in_domain(geom, i, j, k)) return false;
   double min_level = 1e100;
   double max_level = -1e100;
   double nearest = 1e100;
   for (int b = 0; b < 8; ++b) {
-    const double level = geom.vertex_level(i + ((b >> 0) & 1),
-                                           j + ((b >> 1) & 1),
-                                           k + ((b >> 2) & 1));
+    const double level = domain_vertex_level(geom, i + ((b >> 0) & 1),
+                                             j + ((b >> 1) & 1),
+                                             k + ((b >> 2) & 1));
     min_level = std::min(min_level, level);
     max_level = std::max(max_level, level);
     nearest = std::min(nearest, std::abs(level));
@@ -182,6 +203,119 @@ bool cell_needs_refinement(const LocalGeometry& geom, std::int64_t i,
   const double span = max_level - min_level;
   return span > 0.0 ? nearest <= std::sqrt(3.0) * span
                     : nearest <= std::sqrt(3.0) * geom.h;
+}
+
+bool face_needs_refinement(const LocalGeometry& geom, int axis,
+                           std::int64_t q, std::int64_t t0_index,
+                           std::int64_t t1_index) {
+  if (geom.refinement <= 1) return false;
+  const int t0 = (axis + 1) % 3;
+  const int t1 = (axis + 2) % 3;
+  std::array<std::int64_t, 3> b{0, 0, 0};
+  b[axis] = q;
+  b[t0] = t0_index;
+  b[t1] = t1_index;
+  std::array<std::int64_t, 3> b10 = b;
+  std::array<std::int64_t, 3> b01 = b;
+  std::array<std::int64_t, 3> b11 = b;
+  b10[t0]++;
+  b01[t1]++;
+  b11[t0]++;
+  b11[t1]++;
+  const double l0 = domain_vertex_level(geom, b[0], b[1], b[2]);
+  const double l1 = domain_vertex_level(geom, b10[0], b10[1], b10[2]);
+  const double l2 = domain_vertex_level(geom, b11[0], b11[1], b11[2]);
+  const double l3 = domain_vertex_level(geom, b01[0], b01[1], b01[2]);
+  const double fmin = std::min({l0, l1, l2, l3});
+  const double fmax = std::max({l0, l1, l2, l3});
+  const double nearest = std::min({std::abs(l0), std::abs(l1),
+                                   std::abs(l2), std::abs(l3)});
+  const double fspan = fmax - fmin;
+  if ((fmin <= 0.0 && fmax >= 0.0) ||
+      (fspan > 0.0 ? nearest <= std::sqrt(2.0) * fspan
+                   : nearest <= std::sqrt(2.0) * geom.h)) {
+    return true;
+  }
+  // Check both global adjacent cells regardless of MPI partition/halo so
+  // shared faces refine identically on both ranks and close cut cells.
+  std::array<std::int64_t, 3> adj = b;
+  if (cell_near_boundary(geom, adj[0], adj[1], adj[2])) return true;
+  adj[axis] = q - 1;
+  if (cell_near_boundary(geom, adj[0], adj[1], adj[2])) return true;
+  return false;
+}
+
+bool refined_face_has_opposite_sign(const LocalGeometry& geom, int axis,
+                                    std::int64_t q, std::int64_t t0_index,
+                                    std::int64_t t1_index,
+                                    bool expect_positive) {
+  const int refinement = geom.refinement;
+  const double fine_h = geom.h / refinement;
+  const int t0 = (axis + 1) % 3;
+  const int t1 = (axis + 2) % 3;
+  std::array<std::int64_t, 3> fb{0, 0, 0};
+  fb[axis] = q * refinement;
+  for (int sj = 0; sj <= refinement; ++sj) {
+    fb[t1] = t1_index * refinement + sj;
+    for (int si = 0; si <= refinement; ++si) {
+      fb[t0] = t0_index * refinement + si;
+      const Vec3 x{geom.origin[0] + static_cast<double>(fb[0]) * fine_h,
+                   geom.origin[1] + static_cast<double>(fb[1]) * fine_h,
+                   geom.origin[2] + static_cast<double>(fb[2]) * fine_h};
+      const double level = geom.level_at(x);
+      if (expect_positive ? (level <= 0.0) : (level > 0.0)) return true;
+    }
+  }
+  return false;
+}
+
+bool cell_needs_refinement(const LocalGeometry& geom, std::int64_t i,
+                           std::int64_t j, std::int64_t k) {
+  if (geom.refinement <= 1) return false;
+  if (cell_near_boundary(geom, i, j, k)) return true;
+  // If any of this cell's faces refines (triggered by the neighbor cell) and
+  // actually detects a boundary cut, refine this cell too for Gauss closure.
+  const bool expect_positive = domain_vertex_level(geom, i, j, k) > 0.0;
+  const std::array<std::int64_t, 3> pos{i, j, k};
+  for (int axis = 0; axis < 3; ++axis) {
+    const int t0 = (axis + 1) % 3;
+    const int t1 = (axis + 2) % 3;
+    for (int side = 0; side < 2; ++side) {
+      const std::int64_t q = pos[axis] + side;
+      if (face_needs_refinement(geom, axis, q, pos[t0], pos[t1]) &&
+          refined_face_has_opposite_sign(geom, axis, q, pos[t0], pos[t1],
+                                         expect_positive)) {
+        return true;
+      }
+    }
+  }
+  return false;
+}
+
+Vec3 clamp_to_domain(const LocalGeometry& geom, Vec3 x) {
+  for (int axis = 0; axis < 3; ++axis) {
+    const double lo = geom.origin[axis];
+    const double hi =
+        geom.origin[axis] + static_cast<double>(geom.domain_cells[axis]) * geom.h;
+    x[axis] = std::clamp(x[axis], lo, hi);
+  }
+  return x;
+}
+
+double max_ray_distance_in_domain(const LocalGeometry& geom, const Vec3& p,
+                                  const Vec3& dir) {
+  double limit = std::numeric_limits<double>::infinity();
+  for (int axis = 0; axis < 3; ++axis) {
+    const double lo = geom.origin[axis];
+    const double hi =
+        geom.origin[axis] + static_cast<double>(geom.domain_cells[axis]) * geom.h;
+    if (dir[axis] > 0.0) {
+      limit = std::min(limit, std::max(0.0, (hi - p[axis]) / dir[axis]));
+    } else if (dir[axis] < 0.0) {
+      limit = std::min(limit, std::max(0.0, (lo - p[axis]) / dir[axis]));
+    }
+  }
+  return limit;
 }
 
 void build_cell(LocalGeometry& geom, std::int64_t i, std::int64_t j,
@@ -269,18 +403,39 @@ void build_cell(LocalGeometry& geom, std::int64_t i, std::int64_t j,
     const double step = 1e-4 * geom.h;
     double grad_scale = 1.0;
     for (int iteration = 0; iteration < 12; ++iteration) {
-      const double value = geom.level_at(cell.boundary.point);
-      const double derivative =
-          (geom.level_at(cell.boundary.point + normal * step) -
-           geom.level_at(cell.boundary.point - normal * step)) /
-          (2.0 * step);
+      const Vec3 point = cell.boundary.point;
+      const double value = geom.level_at(point);
+      if (value == 0.0) break;
+      double s_plus =
+          std::min(step, max_ray_distance_in_domain(geom, point, normal));
+      double s_minus = std::min(
+          step, max_ray_distance_in_domain(geom, point, normal * -1.0));
+      if (s_plus < 0.25 * step && s_minus >= step) s_plus = 0.0;
+      if (s_minus < 0.25 * step && s_plus >= step) s_minus = 0.0;
+      const double span = s_plus + s_minus;
+      if (!(span > 1e-15 * geom.h)) {
+        throw std::runtime_error("Boundary projection lost its normal direction");
+      }
+      const double v_plus =
+          s_plus > 0.0
+              ? geom.level_at(clamp_to_domain(geom, point + normal * s_plus))
+              : value;
+      const double v_minus =
+          s_minus > 0.0
+              ? geom.level_at(clamp_to_domain(geom, point - normal * s_minus))
+              : value;
+      const double derivative = (v_plus - v_minus) / span;
       if (!std::isfinite(derivative) || std::abs(derivative) < 1e-12) {
         throw std::runtime_error("Boundary projection lost its normal direction");
       }
       grad_scale = std::abs(derivative);
       const double delta = value / derivative;
       if (std::abs(delta) < 1e-12 * geom.h) break;
-      cell.boundary.point = cell.boundary.point - normal * delta;
+      const Vec3 move_dir = delta > 0.0 ? (normal * -1.0) : normal;
+      const double max_move = max_ray_distance_in_domain(geom, point, move_dir);
+      const double move = std::min(std::abs(delta), max_move);
+      if (!(move > 0.0)) break;
+      cell.boundary.point = clamp_to_domain(geom, point + move_dir * move);
     }
     if (std::abs(geom.level_at(cell.boundary.point)) > 1e-10 * geom.h * grad_scale ||
         norm(cell.boundary.point - cell.boundary.centroid) > 0.5 * geom.h) {
@@ -1308,33 +1463,8 @@ FaceSurface LocalGeometry::face_surface(int axis, int q, int t0_index,
   double area = 0.0;
   Vec3 moment{};
   const int refinement = this->refinement;
-  bool refine_face = false;
-  if (refinement > 1) {
-    const double fmin = std::min({p0.level, p1.level, p2.level, p3.level});
-    const double fmax = std::max({p0.level, p1.level, p2.level, p3.level});
-    const double nearest = std::min({std::abs(p0.level), std::abs(p1.level),
-                                     std::abs(p2.level), std::abs(p3.level)});
-    const double fspan = fmax - fmin;
-    if ((fmin <= 0.0 && fmax >= 0.0) ||
-        (fspan > 0.0 ? nearest <= std::sqrt(2.0) * fspan
-                     : nearest <= std::sqrt(2.0) * h)) {
-      refine_face = true;
-    }
-    if (!refine_face) {
-      // Match adjacent cell refinement so cut-cell face and EB areas close.
-      std::array<std::int64_t, 3> adj = b;
-      if (in_box(adj[0], adj[1], adj[2]) &&
-          cell_needs_refinement(*this, adj[0], adj[1], adj[2])) {
-        refine_face = true;
-      } else {
-        adj[axis] = q - 1;
-        if (in_box(adj[0], adj[1], adj[2]) &&
-            cell_needs_refinement(*this, adj[0], adj[1], adj[2])) {
-          refine_face = true;
-        }
-      }
-    }
-  }
+  const bool refine_face =
+      face_needs_refinement(*this, axis, q, t0_index, t1_index);
   if (refine_face) {
     const double fine_h = h / refinement;
     bool all_open = true;
