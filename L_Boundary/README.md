@@ -1,0 +1,20 @@
+# L_Boundary
+
+[简体中文](README.zh-CN.md)
+
+This group provides boundary geometry and local boundary-discretization algorithms for Cartesian grids. Embedded-boundary (EB) modules describe physical walls cutting through regular meshes and return local geometry and reconstruction weights; host solvers assemble global linear systems and apply outer-box boundary conditions.
+
+## Directories
+
+| Directory | Algorithm | Main outputs |
+| --- | --- | --- |
+| [`L02_embedded_boundary`](L02_embedded_boundary/README.md) | 3-D uniform-grid EB cut-cell geometry (`ExternalAnalytic` / `EB_SDF_V1`), compressed extruded CEB packets (`CARTEB01/02/03`), normal-derivative stencils, virtual interpolation, and optional high-order CEB weights | Cut-cell gas volumes, open-face areas/centroids, wall geometry, and local derivative/integral/interpolation weights |
+
+## Build and dependencies
+
+`L02_embedded_boundary` is a standalone C++17 static library (`AlgoPlasma::L02_EB`) built with CMake 3.20+, MPI, and OpenMP. Optional high-order CEB reconstruction targets (`L02_EB_ENABLE_CEB_WALL_FLUX`, `L02_EB_ENABLE_CEB_HIGH_ORDER`) are off by default and require Eigen when enabled.
+
+## Documentation and tests
+
+- Module documentation, numerical lessons, and API guides: [docs/source/rst_files/L_Boundary.rst](../docs/source/rst_files/L_Boundary.rst)
+- Automated regression tests and build commands: [tests/013_boundary](../tests/013_boundary/README.md) and [docs/source/tests/013_boundary/index.rst](../docs/source/tests/013_boundary/index.rst)

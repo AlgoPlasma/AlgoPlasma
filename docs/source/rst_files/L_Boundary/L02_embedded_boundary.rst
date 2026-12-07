@@ -7,7 +7,8 @@ L02 Embedded Boundaries
 
 .. toctree::
    :hidden:
-   :maxdepth: 2
+   :maxdepth: 1
+   :titlesonly:
 
    L02_embedded_boundary/program_guide
    L02_embedded_boundary/ceb_high_order_and_verification
@@ -47,6 +48,7 @@ L02 Embedded Boundaries
 
       - :doc:`程序说明 · 几何接口、快速构建与基础重构 <L02_embedded_boundary/program_guide>`
       - :doc:`高阶 CEB 与验证 · 可选高阶系数、测试与宿主接入 <L02_embedded_boundary/ceb_high_order_and_verification>`
+      - :doc:`自动化回归测试总览（013_boundary） </tests/013_boundary/index>` （当前仓库提供自动化测试和程序说明示例片段，暂无独立 ``examples/`` 目录算例）
 
    .. rubric:: 教学讲义
 
@@ -79,6 +81,7 @@ L02 Embedded Boundaries
 
       - :doc:`Program guide · Geometry interfaces, quick build and basic reconstruction <L02_embedded_boundary/program_guide>`
       - :doc:`High-order CEB and verification · Optional high-order weights, tests and host integration <L02_embedded_boundary/ceb_high_order_and_verification>`
+      - :doc:`Automated regression test overview (013_boundary) </tests/013_boundary/index>` (automated tests and program-guide snippets are provided; no standalone ``examples/`` case exists yet)
 
    .. rubric:: Numerical lessons
 
@@ -90,3 +93,4 @@ L02 Embedded Boundaries
    2026-11-02 13:08 +08:00 | Zhe Liu | git ddf84ee
    2026-11-15 22:19 +08:00 | Zhe Liu | git c67a98f
    2026-11-29 14:20 +08:00 | Zhe Liu | edit (Codex-assisted)
+   2026-12-07 12:55 +08:00 | Zhe Liu | edit (AI-assisted)

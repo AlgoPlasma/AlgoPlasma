@@ -132,4 +132,5 @@ dx dy dz
 <!-- L02 contribution history (Git author dates; edit times include timezone).
 2026-11-15 22:19 +08:00 | Zhe Liu | git c67a98f
 2026-11-29 14:20 +08:00 | Zhe Liu | edit (Codex-assisted)
+2026-12-07 12:55 +08:00 | Zhe Liu | edit (AI-assisted)
 -->

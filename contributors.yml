@@ -169,6 +169,9 @@ work_catalog:
   K04:
     zh: 探针信号的呼吸振荡波形提取
     en: Breathing-oscillation waveform extraction from probe signals
+  L02:
+    zh: 嵌入边界切格几何与局部重构
+    en: Embedded-boundary cut-cell geometry and local reconstruction
 
 contributors:
   # --- project lead ---------------------------------------------------------
@@ -218,7 +221,7 @@ contributors:
     research_interests:
       zh: 光致电离、稠密等离子体焦点
       en: Photoionization and dense plasma focus
-    work_modules: [E01, E02, E03, F01, F02, F03, F04, G02]
+    work_modules: [E01, E02, E03, F01, F02, F03, F04, G02, L02]
 
   - name: Zhongping Zhao
     name_zh: 赵中平

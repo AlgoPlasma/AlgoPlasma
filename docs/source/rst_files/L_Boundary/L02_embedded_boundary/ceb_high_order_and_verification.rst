@@ -380,7 +380,7 @@ L02 High-Order CEB and Verification
 
    .. rubric:: 用测试检查输入、符号和积分
 
-   接口调用成功后，还要检查保留体积、通量符号和退化行为是否符合预期。测试用已知几何或可精确积分的函数核对这些量。文件位于 ``tests/013_boundary/L02_embedded_boundary/``。配置和注册见 :download:`测试 CMakeLists.txt <../../../../../tests/013_boundary/L02_embedded_boundary/CMakeLists.txt>`。
+   接口调用成功后，还要检查保留体积、通量符号和退化行为是否符合预期。测试用已知几何或可精确积分的函数核对这些量。文件位于 ``tests/013_boundary/L02_embedded_boundary/``，完整用例清单与运行方式见 :doc:`013_boundary 测试总览 </tests/013_boundary/index>`。配置和注册见 :download:`测试 CMakeLists.txt <../../../../../tests/013_boundary/L02_embedded_boundary/CMakeLists.txt>`。
 
    .. list-table:: 测试索引
       :class: l02-api-table
@@ -429,7 +429,7 @@ L02 High-Order CEB and Verification
 
    .. rubric:: 固定几何同阶验证
 
-   **制造解** 是先给定精确电势，再据此构造电荷与边界值，用来测离散误差。下面是 2026 年 11 月 23 日的 WarpX 验证，固定几何、单层网格、静电制造解。每组同一单核做四轮。每组的嵌入壁面通量与横截面节点回填采用相同次数（三、四或五次），轴向回填用四次。
+   **制造解** 是先给定精确电势，再据此构造电荷与边界值，用来测离散误差。下面是 2026 年 11 月 23 日的 WarpX 验证，固定几何、单层网格、静电制造解。每组同一单核做四轮。每组的嵌入壁面通量与横截面节点回填采用相同次数（三、四或五次），轴向回填用四次。**总体来看：L02 同阶高次方案在首次组装分解上耗时更高，但近壁电场相对误差比 WarpX 原生 EB 降低约 3 至 53 倍，且固定几何复用分解后，后续每步场求解速度快 2 倍以上。**
 
    .. figure:: /_static/L_Boundary/L02_embedded_boundary/figures/program/matched-mms.svg
       :alt: 旋转方腔和斜口狭缝的截面、近壁带及四组电场误差
@@ -844,7 +844,7 @@ L02 High-Order CEB and Verification
 
    .. rubric:: Check inputs, signs and integrals with tests
 
-   A successful call is followed by checks on retained volume, flux signs and fallback behavior. Tests use a known geometry or an exactly integrable function to check these values. Files live in ``tests/013_boundary/L02_embedded_boundary/``. See the :download:`test CMakeLists.txt <../../../../../tests/013_boundary/L02_embedded_boundary/CMakeLists.txt>` for configuration and registration.
+   A successful call is followed by checks on retained volume, flux signs and fallback behavior. Tests use a known geometry or an exactly integrable function to check these values. Files live in ``tests/013_boundary/L02_embedded_boundary/``; see the :doc:`013_boundary test overview </tests/013_boundary/index>` for the full CTest list and run guide, and the :download:`test CMakeLists.txt <../../../../../tests/013_boundary/L02_embedded_boundary/CMakeLists.txt>` for configuration and registration.
 
    .. list-table:: Test index
       :class: l02-api-table
@@ -893,7 +893,7 @@ L02 High-Order CEB and Verification
 
    .. rubric:: Matched-degree verification on fixed geometry
 
-   A **manufactured solution** starts with an exact potential and derives the charge and boundary values from it to measure the discretization error. The WarpX comparison below was run on 23 November 2026 with fixed geometry, a single mesh level and electrostatic manufactured solutions. Each configuration ran four times on the same logical CPU. Each L02 configuration uses the same degree, three, four or five, for embedded-wall flux and transverse node recovery. Axial node recovery is quartic.
+   A **manufactured solution** starts with an exact potential and derives the charge and boundary values from it to measure the discretization error. The WarpX comparison below was run on 23 November 2026 with fixed geometry, a single mesh level and electrostatic manufactured solutions. Each configuration ran four times on the same logical CPU. Each L02 configuration uses the same degree, three, four or five, for embedded-wall flux and transverse node recovery. Axial node recovery is quartic. **Overall takeaway: L02's matched high-order solver pays a higher one-time setup cost on the first solve, cuts near-wall electric-field error by roughly 3× to 53× compared with native WarpX EB, and runs more than 2× faster on subsequent solves once the factorization is reused.**
 
    .. figure:: /_static/L_Boundary/L02_embedded_boundary/figures/program/matched-mms.svg
       :alt: Cross-sections and near-wall bands of the rotated cavity and slanted slit, with measured field errors
@@ -942,3 +942,4 @@ L02 High-Order CEB and Verification
 
 .. L02 contribution history (Git author dates; edit times include timezone).
    2026-11-29 14:20 +08:00 | Zhe Liu | edit (Codex-assisted)
+   2026-12-07 12:55 +08:00 | Zhe Liu | edit (AI-assisted)

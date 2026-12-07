@@ -1,4 +1,4 @@
-/* Sphinx keeps the English source titles for navigation and section links. */
+/* Keep English titles in the left sidebar navigation; localize body headings only. */
 (() => {
   'use strict';
 
@@ -39,7 +39,7 @@
   document.addEventListener('DOMContentLoaded', () => {
     const headings = [];
     const titles = document.querySelectorAll(
-      '.ap-eb :is(h1, h2, h3, h4), .wy-menu-vertical a.reference.internal, .rst-breadcrumbs li:last-child'
+      '.ap-eb :is(h1, h2, h3, h4), .rst-breadcrumbs li:last-child'
     );
     for (const heading of titles) {
       if (heading.closest('.ap-lang')) continue;
@@ -75,3 +75,4 @@
 // 2026-11-02 13:08 +08:00 | Zhe Liu | git ddf84ee
 // 2026-11-12 13:53 +08:00 | Zhe Liu | git b11c615
 // 2026-11-29 14:20 +08:00 | Zhe Liu | edit (Codex-assisted)
+// 2026-12-07 12:55 +08:00 | Zhe Liu | edit (AI-assisted)

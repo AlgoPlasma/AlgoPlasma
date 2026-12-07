@@ -17,6 +17,7 @@ Tests
    010_diagnostics/index
    011_K04_breathing_waveform/index
    012_fluid/index
+   013_boundary/index
    kunpeng_compare/index
 
 .. raw:: html
@@ -89,6 +90,10 @@ Tests
         - J01 自由分子历史、J02 SN P1-DG 和 J03 面通量连续性方程测试。
         - :doc:`J_Fluid </rst_files/J_Fluid>`
         - :doc:`012_fluid 测试总览 <012_fluid/index>`
+      * - ``013_boundary``
+        - L02 嵌入边界等距切格、采样 SDF、虚拟插值、CEB 压缩几何及可选高阶重构测试。
+        - :doc:`L_Boundary </rst_files/L_Boundary>`
+        - :doc:`013_boundary 测试总览 <013_boundary/index>`
       * - ``kunpeng_compare``
         - 鲲鹏相关的平台/编译器性能对比测试。
         - :doc:`A_Pusher </rst_files/A_Pusher>`
@@ -101,7 +106,8 @@ Tests
    J02 求积、离散算子、反射边界及并行一致性，以及 J03 瞬态推进和稳态求解。
    应用测试页记录 FM B0、SN B0、SN ION 前处理与各自的 J03 结果。
    ``K_Diagnostics`` 的 K01–K03 由 ``tests/010_diagnostics``、K04 由 ``tests/011_K04_breathing_waveform`` 覆盖；
-   ``H_MPI_Exchange`` 已由 ``tests/008_mpi_exchange`` 覆盖。
+   ``H_MPI_Exchange`` 已由 ``tests/008_mpi_exchange`` 覆盖；
+   ``L_Boundary`` 的 L02 已由 ``tests/013_boundary`` 覆盖。
 
 .. container:: ap-lang ap-lang-en
 
@@ -169,6 +175,10 @@ Tests
         - J01 free-molecular histories, J02 SN P1-DG, and J03 face-flux continuity tests.
         - :doc:`J_Fluid </rst_files/J_Fluid>`
         - :doc:`012_fluid test overview <012_fluid/index>`
+      * - ``013_boundary``
+        - L02 embedded-boundary uniform cut-cell, sampled SDF, virtual interpolation, CEB packet, and optional high-order tests.
+        - :doc:`L_Boundary </rst_files/L_Boundary>`
+        - :doc:`013_boundary test overview <013_boundary/index>`
       * - ``kunpeng_compare``
         - Kunpeng-related platform and compiler performance comparisons.
         - :doc:`A_Pusher </rst_files/A_Pusher>`
@@ -184,3 +194,4 @@ Tests
    and their respective J03 solutions.
    K01–K03 are covered by ``tests/010_diagnostics``; K04 is covered by ``tests/011_K04_breathing_waveform``.
    ``H_MPI_Exchange`` is covered by ``tests/008_mpi_exchange``.
+   ``L_Boundary`` (L02) is covered by ``tests/013_boundary``.
