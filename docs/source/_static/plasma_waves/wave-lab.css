@@ -66,10 +66,36 @@ html[lang="zh-CN"] .en, html[lang="en"] .zh { display:none; }
   .lab-lesson .eq-tag { line-height: 1.15; }
 }
 
+.lab-lesson .equation-preview {
+  position: fixed;
+  z-index: 8;
+  box-sizing: border-box;
+  width: max-content;
+  max-width: min(36rem, calc(100% - 24px));
+  padding: 12px 18px 14px;
+  border: 1px solid #60877a;
+  border-radius: 8px;
+  background: #19292b;
+  box-shadow: 0 6px 20px #0006;
+}
+.equation-preview .preview-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  color: #e0ebe6;
+  font-size: 18px;
+  line-height: 1.35;
+}
+.equation-preview .preview-number { color: var(--mint); white-space: nowrap; }
+.lab-lesson .equation-preview .math { margin: 10px 0 0; font-size: clamp(24px, 2vw, 30px); }
+
 /* Plasma-wave contribution history (Git author dates; edit time includes timezone).
  * 2026-11-19 15:26 +08:00 | Yinjian Zhao | git b9e33596c00f
  * 2026-11-19 16:01 +08:00 | Yinjian Zhao | git 2113cbc05ed4
  * 2026-11-19 16:28 +08:00 | Yinjian Zhao | edit (Codex-assisted)
  * 2026-12-04 10:18 +08:00 | Yinjian Zhao | edit (Codex-assisted)
  * 2026-12-04 13:53 +08:00 | Yinjian Zhao | edit (Codex-assisted)
+ * 2026-12-07 09:09 +08:00 | Yinjian Zhao | edit (Codex-assisted)
+ * 2026-12-07 09:20 +08:00 | Yinjian Zhao | edit (Codex-assisted)
  */
