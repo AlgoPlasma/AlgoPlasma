@@ -115,16 +115,33 @@ void test_analytic(MPI_Comm comm,bool weighted) {
   CaseDefinition sphere_scaled;
   sphere_scaled.name="sphere-10x";
   sphere_scaled.level=[](const Vec3& p){return 10.0*(norm(p)-0.25);};
+  CaseDefinition sphere_tiny;
+  sphere_tiny.name="sphere-1e-8x";
+  sphere_tiny.level=[](const Vec3& p){return 1e-8*(norm(p)-0.25);};
   const auto gs1=build_local_geometry(16,EBCase::ExternalAnalytic,false,4,comm,1,
                                       weighted,nullptr,true,&sphere_unit);
   const auto gs10=build_local_geometry(16,EBCase::ExternalAnalytic,false,4,comm,1,
                                        weighted,nullptr,true,&sphere_scaled);
+  const auto gst=build_local_geometry(16,EBCase::ExternalAnalytic,false,4,comm,1,
+                                      weighted,nullptr,true,&sphere_tiny);
   const auto m1=measure(gs1,comm);
   const auto m10=measure(gs10,comm);
+  const auto mt=measure(gst,comm);
   check(m1.closure<1e-11,"unit sphere cut area vectors fail closure");
   check(m10.closure<1e-11,"10x scaled sphere cut area vectors fail closure");
-  check(std::abs(m1.volume-m10.volume)<1e-12,"10x scaled sphere changed volume");
-  check(std::abs(m1.wall-m10.wall)<1e-12,"10x scaled sphere changed wall area");
+  check(mt.closure<1e-11,"1e-8x scaled sphere cut area vectors fail closure");
+  check(std::abs(m1.volume-m10.volume)<1e-12 && std::abs(m1.volume-mt.volume)<1e-12,
+        "scaled sphere changed volume");
+  check(std::abs(m1.wall-m10.wall)<1e-12 && std::abs(m1.wall-mt.wall)<1e-12,
+        "scaled sphere changed wall area");
+
+  // Built-in cases (including trim_covered=true) must also preserve closure.
+  const auto g_cap=build_local_geometry(16,EBCase::Capacitor,true,2,comm,1,
+                                        weighted,nullptr,true);
+  check(measure(g_cap,comm).closure<1e-11,"Capacitor trim_covered fails closure");
+  const auto g_ic=build_local_geometry(16,EBCase::InclinedCaps,false,0,comm,1,
+                                       weighted,nullptr,true);
+  check(measure(g_ic,comm).closure<1e-11,"InclinedCaps halo=0 fails closure");
 
   // Regression: when alignment leaves an MPI rank with zero owned cells,
   // its local box must stay empty even with a positive halo.
@@ -144,9 +161,99 @@ void test_analytic(MPI_Comm comm,bool weighted) {
       check(!small.in_box(0,0,0),"empty MPI rank must report in_box(0,0,0)==false");
       check(small.cell_at(0,0,0)==nullptr,"empty MPI rank cell_at must return nullptr");
       check(build_wall_stencils(small).empty(),"empty MPI rank wall stencils must be empty");
+      bool threw_oor=false;
+      try { (void)small.vertex_level(0,0,0); }
+      catch (const std::out_of_range&) { threw_oor=true; }
+      check(threw_oor,"empty MPI rank vertex_level(0,0,0) must throw out_of_range");
+      check(std::abs(small.face_surface(0,0,0,0).area-small.h*small.h)<1e-15,
+            "empty MPI rank face_surface must still evaluate in-domain face safely");
     }
     const auto small_total=measure(small,comm);
     check(small_total.owned==4*4*4,"empty-rank partition lost cells");
+
+    // Regression: when an unresolved thin cylinder (diameter ~1.1 cells on 16^3)
+    // causes geometry construction to fail on ONLY ONE MPI rank (with halo=0),
+    // every rank on comm must collectively throw std::runtime_error (including
+    // when another rank has an empty partition) instead of hanging.
+    CaseDefinition one_sided_thin_cyl;
+    one_sided_thin_cyl.name="one-sided-thin-cylinder";
+    one_sided_thin_cyl.level=[](const Vec3& p) {
+      constexpr double radius=0.55/16.0;
+      return std::hypot(p[0]-0.21875,p[1]-0.03125)-radius;
+    };
+    int caught=0;
+    bool has_refine_hint=false;
+    try {
+      (void)build_local_geometry(16,EBCase::ExternalAnalytic,false,0,comm,1,
+                                 false,nullptr,true,&one_sided_thin_cyl);
+    } catch (const std::runtime_error& err) {
+      caught=1;
+      has_refine_hint=std::string(err.what()).find("refine the Cartesian grid")!=std::string::npos;
+    }
+    int total_caught=0;
+    int all_hint=0;
+    const int hint_flag=has_refine_hint ? 1 : 0;
+    MPI_Allreduce(&caught,&total_caught,1,MPI_INT,MPI_SUM,comm);
+    MPI_Allreduce(&hint_flag,&all_hint,1,MPI_INT,MPI_MIN,comm);
+    check(total_caught==size,"MPI ranks did not collectively fail on unresolved geometry");
+    check(all_hint==1,"collective MPI failure lost the grid refinement message");
+
+    // Same collective failure check when at least one MPI rank owns 0 cells
+    // (n=16 with alignment=16 leaves only one owning rank and empty peers).
+    int empty_caught=0;
+    try {
+      (void)build_local_geometry(16,EBCase::ExternalAnalytic,false,4,comm,16,
+                                 false,nullptr,true,&one_sided_thin_cyl);
+    } catch (const std::runtime_error&) {
+      empty_caught=1;
+    }
+    int total_empty_caught=0;
+    MPI_Allreduce(&empty_caught,&total_empty_caught,1,MPI_INT,MPI_SUM,comm);
+    check(total_empty_caught==size,"empty MPI rank missed collective build failure");
+
+    // Once refined to 32^3 and 64^3, a thin cylinder of diameter 1.1/16 crossing
+    // the MPI split plane must succeed with halo=0, close on all cells, and
+    // match open areas on shared MPI faces.
+    CaseDefinition crossing_thin_cyl;
+    crossing_thin_cyl.name="crossing-thin-cylinder";
+    crossing_thin_cyl.level=[](const Vec3& p) {
+      constexpr double radius=0.55/16.0;
+      const Vec3 axis{0.6,0.8,0.0};
+      const Vec3 rel=p-Vec3{0.005,0.015,-0.01};
+      const double axial=dot(rel,axis);
+      return norm(rel-axis*axial)-radius;
+    };
+    for (const int fine_n : {32,64}) {
+      const auto g_fine=build_local_geometry(fine_n,EBCase::ExternalAnalytic,false,0,
+                                             comm,1,false,nullptr,true,&crossing_thin_cyl);
+      const auto m_fine=measure(g_fine,comm);
+      check(m_fine.owned==static_cast<double>(fine_n)*fine_n*fine_n,
+            "refined thin-cylinder partition lost cells");
+      check(m_fine.closure<1e-11,"refined thin-cylinder fails closure");
+      if (size==2) {
+        const int fq=fine_n/2;
+        const int fcount=fine_n*fine_n;
+        const double farea=g_fine.h*g_fine.h;
+        std::vector<double> fl(static_cast<std::size_t>(fcount),0.0);
+        std::vector<double> fr(static_cast<std::size_t>(fcount),0.0);
+        for (int k=0; k<fine_n; ++k) {
+          for (int j=0; j<fine_n; ++j) {
+            const auto idx=static_cast<std::size_t>(k*fine_n+j);
+            if (g_fine.partition.owns(fq-1,j,k)) fl[idx]=g_fine.face_surface(0,fq,j,k).area;
+            if (g_fine.partition.owns(fq,j,k)) fr[idx]=g_fine.face_surface(0,fq,j,k).area;
+          }
+        }
+        std::vector<double> gfl(static_cast<std::size_t>(fcount),0.0);
+        std::vector<double> gfr(static_cast<std::size_t>(fcount),0.0);
+        MPI_Allreduce(fl.data(),gfl.data(),fcount,MPI_DOUBLE,MPI_SUM,comm);
+        MPI_Allreduce(fr.data(),gfr.data(),fcount,MPI_DOUBLE,MPI_SUM,comm);
+        for (int idx=0; idx<fcount; ++idx) {
+          const auto i=static_cast<std::size_t>(idx);
+          check(std::abs(gfl[i]-gfr[i])<1e-13*farea,
+                "refined thin-cylinder halo=0 shared MPI face areas disagree");
+        }
+      }
+    }
   }
 
   // Regression: shared MPI faces must produce identical open areas across both
@@ -309,6 +416,79 @@ void test_analytic(MPI_Comm comm,bool weighted) {
     }
     MPI_Barrier(comm);
     if (rank==0) std::filesystem::remove(path_str);
+
+    // Regression: when a sphere extends past the computational domain boundary
+    // (e.g. x=0.503 while the 16^3 domain stops at 0.5) and the sampled SDF
+    // covers out to 0.5625, boundary projection must use the actual sampled
+    // range (and be unbounded for analytic level functions) rather than
+    // clamping at 0.5 and failing.
+    CaseDefinition crossing_sphere;
+    crossing_sphere.name="domain-crossing-sphere";
+    crossing_sphere.level=[](const Vec3& p){return 0.503-norm(p);};
+    const auto g_cross_analytic=build_local_geometry(16,EBCase::ExternalAnalytic,false,1,
+                                                     comm,1,false,nullptr,true,&crossing_sphere);
+    check(measure(g_cross_analytic,comm).closure<1e-11,
+          "analytic domain-crossing sphere fails closure");
+
+    std::string ext_path_str;
+    if (rank==0) {
+      const auto ext_path=std::filesystem::temp_directory_path()/
+          ("eb_m01_crossing_sphere_"+std::to_string(static_cast<long long>(::getpid()))+".sdf");
+      ext_path_str=ext_path.string();
+      constexpr std::int64_t sn=37;
+      const double ds=1.125/static_cast<double>(sn-1);  // [-0.5625, 0.5625]
+      std::ostringstream header;
+      header.imbue(std::locale::classic());
+      header<<std::setprecision(17)
+            <<"EB_SDF_V1\n"<<sn<<' '<<sn<<' '<<sn<<'\n'
+            <<-0.5625<<' '<<-0.5625<<' '<<-0.5625<<'\n'
+            <<ds<<' '<<ds<<' '<<ds<<'\n';
+      const std::string header_str=header.str();
+      std::vector<unsigned char> payload(static_cast<std::size_t>(sn*sn*sn)*4);
+      std::size_t offset=0;
+      for (std::int64_t k=0; k<sn; ++k) {
+        const double z=-0.5625+static_cast<double>(k)*ds;
+        for (std::int64_t j=0; j<sn; ++j) {
+          const double y=-0.5625+static_cast<double>(j)*ds;
+          for (std::int64_t i=0; i<sn; ++i) {
+            const double x=-0.5625+static_cast<double>(i)*ds;
+            const float value=static_cast<float>(0.503-std::sqrt(x*x+y*y+z*z));
+            std::uint32_t bits=0;
+            std::memcpy(&bits,&value,sizeof(bits));
+            for (int b=0; b<4; ++b) {
+              payload[offset++]=static_cast<unsigned char>((bits>>(8*b))&0xffu);
+            }
+          }
+        }
+      }
+      std::ofstream out(ext_path,std::ios::binary|std::ios::trunc);
+      check(static_cast<bool>(out),"cannot create temporary crossing-sphere SDF");
+      out.write(header_str.data(),static_cast<std::streamsize>(header_str.size()));
+      out.write(reinterpret_cast<const char*>(payload.data()),
+                static_cast<std::streamsize>(payload.size()));
+      check(static_cast<bool>(out),"cannot write temporary crossing-sphere SDF");
+    }
+    int ext_len=static_cast<int>(ext_path_str.size());
+    MPI_Bcast(&ext_len,1,MPI_INT,0,comm);
+    if (rank!=0) ext_path_str.resize(static_cast<std::size_t>(ext_len));
+    MPI_Bcast(ext_path_str.data(),ext_len,MPI_CHAR,0,comm);
+    MPI_Barrier(comm);
+    try {
+      const SampledSdfInput ext_input{eb::SampledSdf::open(ext_path_str)};
+      const auto g_ext=build_local_geometry(16,EBCase::SampledSdf,false,1,comm,1,
+                                            false,&ext_input,true);
+      const auto ext_total=measure(g_ext,comm);
+      check(ext_total.owned==16*16*16,"crossing-sphere SDF partition lost cells");
+      check(ext_total.volume>0.5 && ext_total.wall>2.5,
+            "crossing-sphere SDF volume or wall area invalid");
+      check(ext_total.closure<1e-11,"crossing-sphere SDF fails closure");
+    } catch (...) {
+      MPI_Barrier(comm);
+      if (rank==0) std::filesystem::remove(ext_path_str);
+      throw;
+    }
+    MPI_Barrier(comm);
+    if (rank==0) std::filesystem::remove(ext_path_str);
   }
 }
 

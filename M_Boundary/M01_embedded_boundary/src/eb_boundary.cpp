@@ -155,8 +155,9 @@ Stencil boundary_stencil(const LocalGeometry& geom, std::int64_t owner_i,
     for (int d = 0; d < 3; ++d) {
       if ((mask >> d) & 1) index[d] += signs[d];
     }
-    if (index[0] < 0 || index[0] >= geom.n || index[1] < 0 ||
-        index[1] >= geom.n || index[2] < 0 || index[2] >= geom.n) {
+    if (index[0] < 0 || index[0] >= geom.domain_cells[0] ||
+        index[1] < 0 || index[1] >= geom.domain_cells[1] ||
+        index[2] < 0 || index[2] >= geom.domain_cells[2]) {
       continue;
     }
     const std::int64_t row = owner_row(index[0], index[1], index[2]);

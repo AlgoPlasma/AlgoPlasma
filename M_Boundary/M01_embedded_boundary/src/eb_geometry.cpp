@@ -292,44 +292,52 @@ bool cell_needs_refinement(const LocalGeometry& geom, std::int64_t i,
   return false;
 }
 
-Vec3 clamp_to_domain(const LocalGeometry& geom, Vec3 x) {
+struct QueryBounds {
+  Vec3 lo{-std::numeric_limits<double>::infinity(),
+          -std::numeric_limits<double>::infinity(),
+          -std::numeric_limits<double>::infinity()};
+  Vec3 hi{std::numeric_limits<double>::infinity(),
+          std::numeric_limits<double>::infinity(),
+          std::numeric_limits<double>::infinity()};
+};
+
+Vec3 clamp_to_bounds(const QueryBounds& bounds, Vec3 x) {
   for (int axis = 0; axis < 3; ++axis) {
-    const double lo = geom.origin[axis];
-    const double hi =
-        geom.origin[axis] + static_cast<double>(geom.domain_cells[axis]) * geom.h;
-    x[axis] = std::clamp(x[axis], lo, hi);
+    x[axis] = std::clamp(x[axis], bounds.lo[axis], bounds.hi[axis]);
   }
   return x;
 }
 
-double max_ray_distance_in_domain(const LocalGeometry& geom, const Vec3& p,
+double max_ray_distance_in_bounds(const QueryBounds& bounds, const Vec3& p,
                                   const Vec3& dir) {
   double limit = std::numeric_limits<double>::infinity();
   for (int axis = 0; axis < 3; ++axis) {
-    const double lo = geom.origin[axis];
-    const double hi =
-        geom.origin[axis] + static_cast<double>(geom.domain_cells[axis]) * geom.h;
-    if (dir[axis] > 0.0) {
-      limit = std::min(limit, std::max(0.0, (hi - p[axis]) / dir[axis]));
-    } else if (dir[axis] < 0.0) {
-      limit = std::min(limit, std::max(0.0, (lo - p[axis]) / dir[axis]));
+    if (dir[axis] > 0.0 && std::isfinite(bounds.hi[axis])) {
+      limit = std::min(limit, std::max(0.0, (bounds.hi[axis] - p[axis]) / dir[axis]));
+    } else if (dir[axis] < 0.0 && std::isfinite(bounds.lo[axis])) {
+      limit = std::min(limit, std::max(0.0, (bounds.lo[axis] - p[axis]) / dir[axis]));
     }
   }
   return limit;
 }
 
-void build_cell(LocalGeometry& geom, std::int64_t i, std::int64_t j,
-                std::int64_t k, CellData& cell) {
+void build_cell(LocalGeometry& geom, const QueryBounds& query_bounds,
+                std::int64_t i, std::int64_t j, std::int64_t k,
+                CellData& cell) {
   const std::array<std::array<int, 3>, 6> permutations{{
       {0, 1, 2}, {0, 2, 1}, {1, 0, 2}, {1, 2, 0}, {2, 0, 1}, {2, 1, 0}}};
   std::array<Point, 8> corners;
   int positive = 0;
+  double min_seen_level = std::numeric_limits<double>::infinity();
+  double max_seen_level = -std::numeric_limits<double>::infinity();
   for (int b = 0; b < 8; ++b) {
     const std::int64_t ii = i + ((b >> 0) & 1);
     const std::int64_t jj = j + ((b >> 1) & 1);
     const std::int64_t kk = k + ((b >> 2) & 1);
     corners[b] = {vertex(geom, ii, jj, kk), geom.vertex_level(ii, jj, kk)};
     positive += corners[b].level > 0.0;
+    min_seen_level = std::min(min_seen_level, corners[b].level);
+    max_seen_level = std::max(max_seen_level, corners[b].level);
   }
   const bool refine = cell_needs_refinement(geom, i, j, k);
   if (refine) {
@@ -347,8 +355,10 @@ void build_cell(LocalGeometry& geom, std::int64_t i, std::int64_t j,
           const Vec3 x{geom.origin[0] + static_cast<double>(gi) * fine_h,
                        geom.origin[1] + static_cast<double>(gj) * fine_h,
                        geom.origin[2] + static_cast<double>(gk) * fine_h};
-          subvertices[static_cast<std::size_t>(subid(a, b, c))] = {
-              x, geom.level_at(x)};
+          const double lv = geom.level_at(x);
+          min_seen_level = std::min(min_seen_level, lv);
+          max_seen_level = std::max(max_seen_level, lv);
+          subvertices[static_cast<std::size_t>(subid(a, b, c))] = {x, lv};
         }
       }
     }
@@ -401,15 +411,20 @@ void build_cell(LocalGeometry& geom, std::int64_t i, std::int64_t j,
     }
     const Vec3 normal = cell.boundary.area_vector / magnitude;
     const double step = 1e-4 * geom.h;
-    double grad_scale = 1.0;
+    const double cell_grad_ref =
+        std::max(0.0, max_seen_level - min_seen_level) / geom.h;
+    const double min_valid_grad =
+        cell_grad_ref > 0.0 ? 1e-8 * cell_grad_ref : 1e-12;
+    double grad_scale = cell_grad_ref > 0.0 ? cell_grad_ref : 1.0;
     for (int iteration = 0; iteration < 12; ++iteration) {
       const Vec3 point = cell.boundary.point;
       const double value = geom.level_at(point);
       if (value == 0.0) break;
-      double s_plus =
-          std::min(step, max_ray_distance_in_domain(geom, point, normal));
+      double s_plus = std::min(
+          step, max_ray_distance_in_bounds(query_bounds, point, normal));
       double s_minus = std::min(
-          step, max_ray_distance_in_domain(geom, point, normal * -1.0));
+          step,
+          max_ray_distance_in_bounds(query_bounds, point, normal * -1.0));
       if (s_plus < 0.25 * step && s_minus >= step) s_plus = 0.0;
       if (s_minus < 0.25 * step && s_plus >= step) s_minus = 0.0;
       const double span = s_plus + s_minus;
@@ -418,24 +433,27 @@ void build_cell(LocalGeometry& geom, std::int64_t i, std::int64_t j,
       }
       const double v_plus =
           s_plus > 0.0
-              ? geom.level_at(clamp_to_domain(geom, point + normal * s_plus))
+              ? geom.level_at(
+                    clamp_to_bounds(query_bounds, point + normal * s_plus))
               : value;
       const double v_minus =
           s_minus > 0.0
-              ? geom.level_at(clamp_to_domain(geom, point - normal * s_minus))
+              ? geom.level_at(
+                    clamp_to_bounds(query_bounds, point - normal * s_minus))
               : value;
       const double derivative = (v_plus - v_minus) / span;
-      if (!std::isfinite(derivative) || std::abs(derivative) < 1e-12) {
+      if (!std::isfinite(derivative) || std::abs(derivative) <= min_valid_grad) {
         throw std::runtime_error("Boundary projection lost its normal direction");
       }
       grad_scale = std::abs(derivative);
       const double delta = value / derivative;
       if (std::abs(delta) < 1e-12 * geom.h) break;
       const Vec3 move_dir = delta > 0.0 ? (normal * -1.0) : normal;
-      const double max_move = max_ray_distance_in_domain(geom, point, move_dir);
+      const double max_move =
+          max_ray_distance_in_bounds(query_bounds, point, move_dir);
       const double move = std::min(std::abs(delta), max_move);
       if (!(move > 0.0)) break;
-      cell.boundary.point = clamp_to_domain(geom, point + move_dir * move);
+      cell.boundary.point = clamp_to_bounds(query_bounds, point + move_dir * move);
     }
     if (std::abs(geom.level_at(cell.boundary.point)) > 1e-10 * geom.h * grad_scale ||
         norm(cell.boundary.point - cell.boundary.centroid) > 0.5 * geom.h) {
@@ -942,18 +960,25 @@ Partition make_weighted_partition(
       }
     }
     if (fits && tiles >= size) {
-      grid.work = estimate_tile_work(n, case_def, candidate_lo, candidate_hi,
-                                     grid, alignment);
-      WeightedTreeBuilder builder{grid, candidate_lo, candidate_hi, alignment};
-      builder.bounds.assign(static_cast<std::size_t>(6) * size, 0);
-      const std::array<int, 3> lo{0, 0, 0};
-      const std::array<int, 3> hi{grid.dims[0] - 1, grid.dims[1] - 1,
-                                  grid.dims[2] - 1};
-      if (builder.build(lo, hi, 0, size) == 0 && builder.feasible) {
-        header[0] = 1;
-        header[1] = static_cast<int>(builder.tree.size());
-        tree = std::move(builder.tree);
-        bounds = std::move(builder.bounds);
+      try {
+        grid.work = estimate_tile_work(n, case_def, candidate_lo, candidate_hi,
+                                       grid, alignment);
+        WeightedTreeBuilder builder{grid, candidate_lo, candidate_hi, alignment};
+        builder.bounds.assign(static_cast<std::size_t>(6) * size, 0);
+        const std::array<int, 3> lo{0, 0, 0};
+        const std::array<int, 3> hi{grid.dims[0] - 1, grid.dims[1] - 1,
+                                    grid.dims[2] - 1};
+        if (builder.build(lo, hi, 0, size) == 0 && builder.feasible) {
+          header[0] = 1;
+          header[1] = static_cast<int>(builder.tree.size());
+          tree = std::move(builder.tree);
+          bounds = std::move(builder.bounds);
+        }
+      } catch (...) {
+        // Fall back cleanly so rank 0 never skips MPI_Bcast below; any callback
+        // error will be surfaced collectively during local geometry construction.
+        header[0] = 0;
+        header[1] = 0;
       }
     }
   }
@@ -1377,6 +1402,10 @@ double LocalGeometry::vertex_level(std::int64_t i, std::int64_t j,
     throw std::logic_error(
         "vertex_level is not available for CEB geometry (no analytic level)");
   }
+  if (!has_cached_vertex(*this, i, j, k)) {
+    throw std::out_of_range(
+        "vertex_level: vertex index is outside the local geometry box");
+  }
   const int nx = box_n[0] + 1;
   const int ny = box_n[1] + 1;
   const std::size_t index =
@@ -1427,8 +1456,16 @@ FaceSurface LocalGeometry::face_surface(int axis, int q, int t0_index,
   if (ceb_data) {
     return ceb_face_surface(*ceb_data, axis, q, t0_index, t1_index);
   }
+  if (axis < 0 || axis > 2) {
+    throw std::out_of_range("face_surface: axis must be 0, 1 or 2");
+  }
   const int t0 = (axis + 1) % 3;
   const int t1 = (axis + 2) % 3;
+  if (q < 0 || q > domain_cells[axis] || t0_index < 0 ||
+      t0_index >= domain_cells[t0] || t1_index < 0 ||
+      t1_index >= domain_cells[t1]) {
+    throw std::out_of_range("face_surface: face index is outside the domain");
+  }
   std::array<std::int64_t, 3> b{0, 0, 0};
   b[axis] = q;
   b[t0] = t0_index;
@@ -1440,13 +1477,14 @@ FaceSurface LocalGeometry::face_surface(int axis, int q, int t0_index,
   b01[t1]++;
   b11[t0]++;
   b11[t1]++;
-  const Point p0{vertex(*this, b[0], b[1], b[2]), vertex_level(b[0], b[1], b[2])};
+  const Point p0{vertex(*this, b[0], b[1], b[2]),
+                 domain_vertex_level(*this, b[0], b[1], b[2])};
   const Point p1{vertex(*this, b10[0], b10[1], b10[2]),
-                 vertex_level(b10[0], b10[1], b10[2])};
+                 domain_vertex_level(*this, b10[0], b10[1], b10[2])};
   const Point p2{vertex(*this, b11[0], b11[1], b11[2]),
-                 vertex_level(b11[0], b11[1], b11[2])};
+                 domain_vertex_level(*this, b11[0], b11[1], b11[2])};
   const Point p3{vertex(*this, b01[0], b01[1], b01[2]),
-                 vertex_level(b01[0], b01[1], b01[2])};
+                 domain_vertex_level(*this, b01[0], b01[1], b01[2])};
   // Canonical full faces are an internal-face opt-in.  Box faces keep the
   // legacy clipped-surface accumulation.
   const bool canonical =
@@ -1516,50 +1554,111 @@ FaceSurface LocalGeometry::face_surface(int axis, int q, int t0_index,
   return result;
 }
 
+namespace {
+
+enum class CollectiveErrorKind : int {
+  None = 0,
+  InvalidArgument = 1,
+  RuntimeError = 2,
+};
+
+void check_collective_error(MPI_Comm comm, CollectiveErrorKind local_kind,
+                            const std::string& local_message) {
+  int rank = 0;
+  int size = 1;
+  MPI_Comm_rank(comm, &rank);
+  MPI_Comm_size(comm, &size);
+  const int candidate =
+      (local_kind == CollectiveErrorKind::None) ? size : rank;
+  int source_rank = size;
+  MPI_Allreduce(&candidate, &source_rank, 1, MPI_INT, MPI_MIN, comm);
+  if (source_rank >= size) return;
+
+  int meta[2] = {0, 0};
+  std::string message;
+  if (rank == source_rank) {
+    meta[0] = static_cast<int>(local_kind);
+    meta[1] = static_cast<int>(local_message.size());
+    message = local_message;
+  }
+  MPI_Bcast(meta, 2, MPI_INT, source_rank, comm);
+  if (rank != source_rank) {
+    message.resize(static_cast<std::size_t>(meta[1]));
+  }
+  if (meta[1] > 0) {
+    MPI_Bcast(message.data(), meta[1], MPI_CHAR, source_rank, comm);
+  }
+  if (meta[0] == static_cast<int>(CollectiveErrorKind::InvalidArgument)) {
+    throw std::invalid_argument(message);
+  }
+  throw std::runtime_error(message);
+}
+
+}  // namespace
+
 LocalGeometry build_local_geometry(int n, EBCase kind, bool trim_covered, int halo,
                                    MPI_Comm comm, int alignment,
                                    bool weighted_partition,
                                    const SampledSdfInput* sdf_input,
                                    bool canonical_full_faces,
                                    const CaseDefinition* external_case) {
-  if (n < 4) throw std::invalid_argument("distributed geometry requires n >= 4");
-  if (halo < 0) throw std::invalid_argument("geometry halo must be nonnegative");
   LocalGeometry geom;
-  geom.n = n;
-  geom.h = 1.0 / static_cast<double>(n);
-  geom.origin = {-0.5, -0.5, -0.5};
-  geom.halo = halo;
-  geom.canonical_full_faces = canonical_full_faces;
-  geom.refinement =
-      std::max(1, static_cast<int>(std::ceil(std::sqrt(static_cast<double>(n) / 8.0))));
-  if (kind == EBCase::SampledSdf) {
-    // Validate the input before any rank enters the geometry partitioning.
-    int rank = 0;
-    MPI_Comm_rank(comm, &rank);
-    std::string error;
-    try {
-      geom.case_def = make_case(kind, sdf_input, external_case);
-      if (rank == 0) sdf_input->sdf->validate_values();
-    } catch (const std::exception& problem) {
-      error = problem.what();
+  CandidateBounds bounds;
+  QueryBounds query_bounds;
+  CollectiveErrorKind setup_error_kind = CollectiveErrorKind::None;
+  std::string setup_error;
+  int rank = 0;
+  MPI_Comm_rank(comm, &rank);
+  try {
+    if (n < 4) {
+      throw std::invalid_argument("distributed geometry requires n >= 4");
     }
-    const int local_valid = error.empty() ? 1 : 0;
-    int valid = 0;
-    MPI_Allreduce(&local_valid, &valid, 1, MPI_INT, MPI_MIN, comm);
-    if (!valid) {
-      throw std::invalid_argument(error.empty() ? "sampled SDF rejected on another rank" : error);
+    if (halo < 0) {
+      throw std::invalid_argument("geometry halo must be nonnegative");
     }
-  } else {
+    if (alignment < 1) {
+      throw std::invalid_argument("alignment must be positive");
+    }
+    geom.n = n;
+    geom.h = 1.0 / static_cast<double>(n);
+    geom.origin = {-0.5, -0.5, -0.5};
+    geom.halo = halo;
+    geom.canonical_full_faces = canonical_full_faces;
+    geom.refinement = std::max(
+        1, static_cast<int>(std::ceil(std::sqrt(static_cast<double>(n) / 8.0))));
     geom.case_def = make_case(kind, sdf_input, external_case);
+    if (kind == EBCase::SampledSdf) {
+      if (rank == 0) sdf_input->sdf->validate_values();
+      for (int axis = 0; axis < 3; ++axis) {
+        const double dom_lo = geom.origin[axis];
+        const double dom_hi =
+            geom.origin[axis] + static_cast<double>(n) * geom.h;
+        query_bounds.lo[axis] =
+            std::min(dom_lo, sdf_input->sdf->origin()[axis]);
+        query_bounds.hi[axis] =
+            std::max(dom_hi, sdf_input->sdf->upper()[axis]);
+      }
+    }
+    geom.domain_cells = {n, n, n};
+    if (kind == EBCase::ExternalAnalytic) {
+      // Only ExternalAnalytic consumes the optional axis lengths; every other
+      // case keeps the legacy n^3 domain.
+      geom.domain_cells = resolve_domain_cells(n, geom.case_def);
+    }
+    bounds =
+        candidate_bounds(n, kind, trim_covered, geom.case_def, geom.domain_cells);
+    for (int axis = 0; axis < 3; ++axis) {
+      if (bounds.lo[axis] < 0 || bounds.hi[axis] >= n ||
+          bounds.hi[axis] < bounds.lo[axis]) {
+        throw std::invalid_argument("invalid distributed candidate box");
+      }
+    }
+  } catch (const std::exception& problem) {
+    setup_error_kind = CollectiveErrorKind::InvalidArgument;
+    setup_error = problem.what();
   }
-  geom.domain_cells = {n, n, n};
-  if (kind == EBCase::ExternalAnalytic) {
-    // Only ExternalAnalytic consumes the optional axis lengths; every other
-    // case keeps the legacy n^3 domain.
-    geom.domain_cells = resolve_domain_cells(n, geom.case_def);
-  }
-  const CandidateBounds bounds =
-      candidate_bounds(n, kind, trim_covered, geom.case_def, geom.domain_cells);
+  check_collective_error(comm, setup_error_kind, setup_error);
+
   if (weighted_partition) {
     geom.partition = make_weighted_partition(n, bounds.lo, bounds.hi, comm,
                                              alignment, geom.case_def);
@@ -1573,77 +1672,104 @@ LocalGeometry build_local_geometry(int n, EBCase kind, bool trim_covered, int ha
   for (int axis = 0; axis < 3; ++axis) {
     if (geom.partition.hi[axis] < geom.partition.lo[axis]) empty_block = true;
   }
-  if (empty_block) {
-    geom.box_lo = {0, 0, 0};
-    geom.box_hi = {-1, -1, -1};
-    geom.box_n = {0, 0, 0};
-    return geom;
-  }
-  for (int axis = 0; axis < 3; ++axis) {
-    geom.box_lo[axis] = std::max<std::int64_t>(0, geom.partition.lo[axis] - halo);
-    // Clip the halo to the active rectangle so no cell outside the requested
-    // domain is ever built (which would create spurious solid EB cells).
-    geom.box_hi[axis] = std::min<std::int64_t>(geom.domain_cells[axis] - 1,
-                                               geom.partition.hi[axis] + halo);
-    if (geom.box_hi[axis] < geom.box_lo[axis]) empty_block = true;
-  }
-  if (empty_block) {
-    geom.box_lo = {0, 0, 0};
-    geom.box_hi = {-1, -1, -1};
-    geom.box_n = {0, 0, 0};
-    return geom;
-  }
-  for (int axis = 0; axis < 3; ++axis) {
-    geom.box_n[axis] = static_cast<int>(geom.box_hi[axis] - geom.box_lo[axis] + 1);
-  }
-
-  const int nx = geom.box_n[0];
-  const int ny = geom.box_n[1];
-  const int nz = geom.box_n[2];
-  geom.vertex_levels.assign(static_cast<std::size_t>(nx + 1) * (ny + 1) * (nz + 1),
-                            0.0);
-#pragma omp parallel for collapse(3)
-  for (int kk = 0; kk <= nz; ++kk) {
-    for (int jj = 0; jj <= ny; ++jj) {
-      for (int ii = 0; ii <= nx; ++ii) {
-        const std::int64_t i = geom.box_lo[0] + ii;
-        const std::int64_t j = geom.box_lo[1] + jj;
-        const std::int64_t k = geom.box_lo[2] + kk;
-        const std::size_t index =
-            static_cast<std::size_t>((kk * (ny + 1) + jj) * (nx + 1) + ii);
-        geom.vertex_levels[index] = geom.level_at(vertex(geom, i, j, k));
-      }
+  if (!empty_block) {
+    for (int axis = 0; axis < 3; ++axis) {
+      geom.box_lo[axis] =
+          std::max<std::int64_t>(0, geom.partition.lo[axis] - halo);
+      // Clip the halo to the active rectangle so no cell outside the requested
+      // domain is ever built (which would create spurious solid EB cells).
+      geom.box_hi[axis] = std::min<std::int64_t>(
+          geom.domain_cells[axis] - 1, geom.partition.hi[axis] + halo);
+      if (geom.box_hi[axis] < geom.box_lo[axis]) empty_block = true;
     }
   }
 
-  geom.cells.assign(static_cast<std::size_t>(nx) * ny * nz, CellData{});
-  std::vector<std::string> errors(static_cast<std::size_t>(omp_get_max_threads()));
+  std::string build_error;
+  if (empty_block) {
+    geom.box_lo = {0, 0, 0};
+    geom.box_hi = {-1, -1, -1};
+    geom.box_n = {0, 0, 0};
+  } else {
+    for (int axis = 0; axis < 3; ++axis) {
+      geom.box_n[axis] =
+          static_cast<int>(geom.box_hi[axis] - geom.box_lo[axis] + 1);
+    }
+
+    const int nx = geom.box_n[0];
+    const int ny = geom.box_n[1];
+    const int nz = geom.box_n[2];
+    geom.vertex_levels.assign(
+        static_cast<std::size_t>(nx + 1) * (ny + 1) * (nz + 1), 0.0);
+    std::vector<std::string> errors(
+        static_cast<std::size_t>(omp_get_max_threads()));
 #pragma omp parallel for collapse(3)
-  for (int kk = 0; kk < nz; ++kk) {
-    for (int jj = 0; jj < ny; ++jj) {
-      for (int ii = 0; ii < nx; ++ii) {
-        const std::int64_t i = geom.box_lo[0] + ii;
-        const std::int64_t j = geom.box_lo[1] + jj;
-        const std::int64_t k = geom.box_lo[2] + kk;
-        if (i < geom.candidate_lo[0] || i > geom.candidate_hi[0] ||
-            j < geom.candidate_lo[1] || j > geom.candidate_hi[1] ||
-            k < geom.candidate_lo[2] || k > geom.candidate_hi[2]) {
-          continue;
-        }
-        CellData& cell = geom.cells[static_cast<std::size_t>(geom.cell_index(i, j, k))];
-        try {
-          build_cell(geom, i, j, k, cell);
-        } catch (const std::exception& error) {
-          const int thread = omp_get_thread_num();
+    for (int kk = 0; kk <= nz; ++kk) {
+      for (int jj = 0; jj <= ny; ++jj) {
+        for (int ii = 0; ii <= nx; ++ii) {
+          const std::int64_t i = geom.box_lo[0] + ii;
+          const std::int64_t j = geom.box_lo[1] + jj;
+          const std::int64_t k = geom.box_lo[2] + kk;
+          const std::size_t index =
+              static_cast<std::size_t>((kk * (ny + 1) + jj) * (nx + 1) + ii);
+          try {
+            geom.vertex_levels[index] = geom.level_at(vertex(geom, i, j, k));
+          } catch (const std::exception& error) {
+            const int thread = omp_get_thread_num();
 #pragma omp critical
-          errors[static_cast<std::size_t>(thread)] = error.what();
+            if (errors[static_cast<std::size_t>(thread)].empty()) {
+              errors[static_cast<std::size_t>(thread)] = error.what();
+            }
+          }
+        }
+      }
+    }
+    for (const auto& error : errors) {
+      if (!error.empty()) {
+        build_error = error;
+        break;
+      }
+    }
+
+    if (build_error.empty()) {
+      geom.cells.assign(static_cast<std::size_t>(nx) * ny * nz, CellData{});
+#pragma omp parallel for collapse(3)
+      for (int kk = 0; kk < nz; ++kk) {
+        for (int jj = 0; jj < ny; ++jj) {
+          for (int ii = 0; ii < nx; ++ii) {
+            const std::int64_t i = geom.box_lo[0] + ii;
+            const std::int64_t j = geom.box_lo[1] + jj;
+            const std::int64_t k = geom.box_lo[2] + kk;
+            if (i < geom.candidate_lo[0] || i > geom.candidate_hi[0] ||
+                j < geom.candidate_lo[1] || j > geom.candidate_hi[1] ||
+                k < geom.candidate_lo[2] || k > geom.candidate_hi[2]) {
+              continue;
+            }
+            CellData& cell =
+                geom.cells[static_cast<std::size_t>(geom.cell_index(i, j, k))];
+            try {
+              build_cell(geom, query_bounds, i, j, k, cell);
+            } catch (const std::exception& error) {
+              const int thread = omp_get_thread_num();
+#pragma omp critical
+              if (errors[static_cast<std::size_t>(thread)].empty()) {
+                errors[static_cast<std::size_t>(thread)] = error.what();
+              }
+            }
+          }
+        }
+      }
+      for (const auto& error : errors) {
+        if (!error.empty()) {
+          build_error = error;
+          break;
         }
       }
     }
   }
-  for (const auto& error : errors) {
-    if (!error.empty()) throw std::runtime_error(error);
-  }
+  check_collective_error(comm,
+                         build_error.empty() ? CollectiveErrorKind::None
+                                             : CollectiveErrorKind::RuntimeError,
+                         build_error);
   return geom;
 }
 
