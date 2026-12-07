@@ -299,10 +299,10 @@ def track_g03_test_plot_inputs(app, docname, source):
                                         f"relaxation-{model}-{schedule}.csv"))
 
 
-def add_l02_page_assets(app, pagename, templatename, context, doctree):
-    """Keep EB disclosure styling and math support on the L02 chapter pages."""
-    if pagename == "rst_files/L_Boundary" or pagename.startswith("rst_files/L_Boundary/L02_embedded_boundary"):
-        base = "L_Boundary/L02_embedded_boundary/"
+def add_m01_page_assets(app, pagename, templatename, context, doctree):
+    """Keep EB disclosure styling and math support on the M01 chapter pages."""
+    if pagename == "rst_files/M_Boundary" or pagename.startswith("rst_files/M_Boundary/M01_embedded_boundary"):
+        base = "M_Boundary/M01_embedded_boundary/"
         app.add_css_file(base + "vendor/katex.min.css")
         app.add_css_file(base + "lecture.css")
         app.add_js_file(base + "lecture.js", defer="defer")
@@ -327,7 +327,7 @@ def setup(app):
     app.add_js_file("G_Collision/G03_DSMC/collision-embed.js")
     app.connect("object-description-transform", apply_api_toc_setting)
     app.connect("html-page-context", keep_g03_navigation_shallow)
-    app.connect("html-page-context", add_l02_page_assets)
+    app.connect("html-page-context", add_m01_page_assets)
     app.connect("source-read", track_g03_test_plot_inputs)
     app.connect("build-finished", mark_reference_links_in_html)
 
@@ -335,7 +335,7 @@ def setup(app):
 # 2026-11-19 14:21 +08:00 | Yinjian Zhao | git ee4adc3c832f
 # 2026-11-19 16:28 +08:00 | Yinjian Zhao | edit (Codex-assisted)
 
-# L02 contribution history (Git author dates; edit times include timezone).
+# M01 contribution history (Git author dates; edit times include timezone).
 # 2026-11-29 14:20 +08:00 | Zhe Liu | edit (Codex-assisted)
 
 # Contributor: Yinjian Zhao (Codex-assisted) 2026-12-01 08:43 +0800

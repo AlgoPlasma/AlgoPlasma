@@ -1,0 +1,227 @@
+/* Supplements and the optional exercise share the native Sphinx article. */
+.ap-eb details.supplement {
+  margin: 1.4rem 0;
+  border: 1px solid #dce4e9;
+  border-radius: 4px;
+  background: #f7fafc;
+}
+.ap-eb details.supplement > summary {
+  padding: .85rem 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  line-height: 1.6;
+}
+.ap-eb details.supplement[open] > summary {
+  border-bottom: 1px solid #dce4e9;
+}
+.ap-eb .supplement-body { padding: 1rem; }
+.ap-eb .supplement-body > :last-child { margin-bottom: 0; }
+.ap-eb :is(figure, .figure) {
+  width: 100%;
+  max-width: 100%;
+  margin: 1.5rem auto;
+}
+.ap-eb :is(figure, .figure) > a {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto;
+}
+.ap-eb :is(figure, .figure) img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto;
+}
+.ap-eb .m01-figure-pair {
+  display: grid;
+  grid-template-columns: minmax(0, 2.154fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 1.25rem;
+  max-width: 1045px;
+  margin: 1.5rem auto;
+}
+.ap-eb .m01-figure-pair.m01-normal-pair {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  max-width: 940px;
+}
+@media (max-width: 70rem) {
+  .ap-eb .m01-figure-pair,
+  .ap-eb .m01-figure-pair.m01-normal-pair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.ap-eb .m01-figure-pair > :is(figure, .figure) {
+  min-width: 0;
+  margin: 0;
+}
+.ap-eb .supplement-body figure { margin: 1rem auto; }
+.ap-eb :is(figcaption, .caption) { text-align: left; }
+.ap-eb figcaption, .ap-eb .ref-scope {
+  color: #59636b;
+  font-size: .88rem;
+  line-height: 1.75;
+}
+.ap-eb figcaption { margin-top: .65rem; }
+.ap-eb .equation { margin: 1.1rem 0; overflow-x: auto; }
+.ap-eb .eb-math-display {
+  display: block;
+  margin: .7rem 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+.ap-eb .eb-math-display .katex-display { margin: .4rem 0; }
+.ap-eb .eb-math-error { color: #a32b24; }
+.ap-eb .self-check {
+  padding: 1rem;
+  margin: 1.5rem 0;
+  background: #f1f7fb;
+  border-left: 4px solid #2980b9;
+}
+.ap-eb .check-options { display: flex; flex-wrap: wrap; gap: .65rem; }
+.ap-eb .check-options button {
+  padding: .5rem .8rem;
+  border: 1px solid #2980b9;
+  border-radius: 3px;
+  background: white;
+  color: #20638f;
+  font: inherit;
+  cursor: pointer;
+}
+.ap-eb .check-options button[aria-pressed="true"] { background: #dceef9; }
+.ap-eb :is(button, summary):focus-visible {
+  outline: 2px solid #2980b9;
+  outline-offset: 3px;
+}
+.ap-eb .is-correct { color: #23713c; }
+.ap-eb .try-again { color: #8d421c; }
+.ap-eb .self-check [role="status"] { margin: .7rem 0 0; min-height: 1.6em; }
+.ap-eb .plane-schematic {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+  margin: 1rem auto;
+  text-align: center;
+}
+.ap-eb .sample-grid { line-height: 1.8; letter-spacing: .4em; }
+@media (max-width: 600px) {
+  .ap-eb .supplement-body { padding: .75rem; }
+  .ap-eb .check-options button { flex: 1 1 auto; }
+}
+
+/* M01 known-field worked example: a permanently visible, green callout that is
+   deliberately distinct from the collapsible supplement styling above. */
+.ap-eb .m01-worked-example.admonition {
+  max-width: 1040px;
+  margin: 2rem auto;
+  padding: 0;
+  border: 1px solid #c0cdb7;
+  border-left: 5px solid #486e49;
+  border-radius: 5px;
+  background: #f4f8ef;
+  box-shadow: 0 1px 3px rgba(72, 110, 73, .08);
+  scroll-margin-top: 1rem;
+}
+.ap-eb .m01-worked-example > .admonition-title {
+  margin: 0;
+  padding: .72rem 1.1rem .72rem 1.15rem;
+  border-bottom: 1px solid #c0cdb7;
+  border-radius: 4px 4px 0 0;
+  background: #d2e6bf;
+  color: #365437;
+  font-size: 1.02rem;
+  font-weight: 700;
+  line-height: 1.5;
+}
+.ap-eb .m01-worked-example > .admonition-title::before {
+  content: none !important;
+  display: none !important;
+}
+.ap-eb .m01-worked-example-body { padding: 1.15rem 1.25rem 1.2rem; }
+.ap-eb .m01-worked-example-body > :first-child { margin-top: 0; }
+.ap-eb .m01-worked-example-body > :last-child { margin-bottom: 0; }
+.ap-eb .m01-worked-example-intro {
+  margin: 0 0 1rem;
+  color: #394b35;
+  line-height: 1.8;
+}
+.ap-eb .m01-worked-example-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 500px) minmax(0, 1fr);
+  align-items: start;
+  gap: 1.5rem;
+  max-width: 960px;
+  margin: 0 auto 1.15rem;
+}
+.ap-eb .m01-worked-example-figure { min-width: 0; }
+.ap-eb .m01-worked-example-figure figure,
+.ap-eb .m01-worked-example-figure .figure {
+  width: 100%;
+  max-width: 500px;
+  margin: 0 auto;
+}
+.ap-eb .m01-worked-example-figure img { width: 100%; height: auto; }
+.ap-eb .m01-worked-example-figure figcaption { margin-top: .55rem; }
+.ap-eb .m01-worked-example-geometry {
+  min-width: 0;
+  color: #2f3b2e;
+  font-size: .96rem;
+  line-height: 1.8;
+}
+.ap-eb .m01-worked-example-geometry p { margin: 0 0 .75rem; }
+.ap-eb .m01-worked-example-geometry > :last-child { margin-bottom: 0; }
+.ap-eb .m01-worked-example-field {
+  max-width: 960px;
+  margin: 0 auto 1rem;
+  color: #2f3b2e;
+}
+.ap-eb .m01-worked-example div.math {
+  margin: .75rem 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+.ap-eb .m01-worked-example-source {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: .72rem .9rem .78rem;
+  border-left: 3px solid #c0cdb7;
+  background: #edf4e6;
+  color: #52624c;
+  font-size: .88rem;
+  line-height: 1.75;
+}
+.ap-eb .m01-worked-example-source p { margin: 0; }
+@media (max-width: 1220px) {
+  .ap-eb .m01-worked-example-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 600px) {
+  .ap-eb .m01-worked-example-body { padding: .9rem .8rem 1rem; }
+  .ap-eb .m01-worked-example > .admonition-title { padding: .65rem .8rem; }
+  .ap-eb .m01-worked-example-source { padding: .65rem .7rem .7rem; font-size: .86rem; }
+}
+@media print {
+  .ap-eb .m01-worked-example.admonition {
+    background: #f4f8ef;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .ap-eb .m01-worked-example > .admonition-title { break-after: avoid; }
+  .ap-eb .m01-worked-example-grid { grid-template-columns: minmax(0, 1fr); }
+  .ap-eb .m01-worked-example-figure figure,
+  .ap-eb .m01-worked-example-figure .figure { break-inside: avoid; }
+}
+
+/* Keep typed parameter tables readable within the M01 article width. */
+.ap-eb .wy-table-responsive table.m01-api-table :is(th, td),
+.ap-eb table.m01-api-table code {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+/* M01 contribution history (Git author dates; edit times include timezone).
+ * 2026-10-26 12:19 +08:00 | Zhe Liu | git abf2349
+ * 2026-11-02 12:19 +08:00 | Zhe Liu | git 89c20eb
+ * 2026-11-29 14:20 +08:00 | Zhe Liu | edit (Codex-assisted)
+ */

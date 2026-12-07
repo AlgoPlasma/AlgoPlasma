@@ -19,8 +19,8 @@ AlgoPlasma
 ├── I_Initializer     # Initialization
 ├── J_Fluid           # Fluid algorithms
 ├── K_Diagnostics     # Plasma diagnostics algorithms
-├── L_Boundary        # Boundary algorithms and embedded-boundary methods
 ├── L_Physics_Models  # Physics models
+├── M_Boundary        # Boundary algorithms and embedded-boundary methods
 ├── docs              # Sphinx + Doxygen documentation
 └── tests             # Algorithm tests and validation cases
 ```
