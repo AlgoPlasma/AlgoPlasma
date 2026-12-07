@@ -13,6 +13,7 @@
   <script defer src="wave-ion-acoustic.js"></script>
   <script defer src="wave-lab-deck.js"></script>
   <style>
+    [data-visual="probe"] .reading { white-space: pre-line; }
     @media screen {
       #lesson[data-build] [data-visual="direction"] .build-block:has(~ .build-block:not([hidden])) { display: none; }
     }
@@ -220,7 +221,7 @@
       </section>
       <section class="lab-slide" hidden>
         <h1 tabindex="-1"><span class="zh" lang="zh-CN">同一个密度包，可以只向右走吗？</span><span class="en" lang="en">Can the same density pulse travel only to the right?</span></h1>
-        <p class="narration"><span class="zh" lang="zh-CN">保持背景静止，在 6 cm 处放入同一个密度隆起。滑块只改变离子的初始速度。为什么 α = +1 时，左边的峰会完全消失？</span><span class="en" lang="en">Keep the background at rest and prepare the same density hump at 6 cm. The slider changes only the initial ion velocity. Why does the left peak disappear completely at α = +1?</span></p>
+        <p class="narration"><span class="zh" lang="zh-CN">保持背景静止，固定中心在 6 cm 的初始密度隆起 F(x) = n₁(x,0)。滑块用无量纲系数 α 设定隆起内离子的初始平均速度：正值向右，负值向左，零表示起初静止。为什么 α = +1 时只剩右行波？</span><span class="en" lang="en">Keep the background at rest and fix the initial density hump F(x) = n₁(x,0), centered at 6 cm. The dimensionless slider value α sets the initial mean ion velocity in the hump. Positive values point right, negative values point left, and zero starts the ions at rest. Why does α = +1 give a purely right-going wave?</span></p>
         <div class="slide-layout" data-visual="direction">
           <div>
             <figure class="scene" data-kind="direction">
@@ -228,7 +229,9 @@
               <p class="canvas-fallback" hidden><span class="zh" lang="zh-CN">可用下方公式比较传播方向。</span><span class="en" lang="en">Use the equations below to compare directions.</span></p>
               <figcaption><span class="zh" lang="zh-CN">灰色虚线为初始高斯包 F(x)/n₀，绿线为 10 微秒后的 n₁(x,t)/n₀。纵轴以百分数表示。</span><span class="en" lang="en">The dashed line shows the initial Gaussian F(x)/n₀. Green shows n₁(x,t)/n₀ at 10 µs. Both are plotted as percentages.</span></figcaption>
             </figure>
-            <div class="lab-settings"><label class="lab-control"><span class="zh" lang="zh-CN">初始速度系数 α</span><span class="en" lang="en">Initial velocity factor α</span><output data-value="bias"></output><input type="range" data-param="bias" min="-1" max="1" step="0.1" value="0"></label><p class="reading"></p></div>
+            <div class="lab-settings">
+              <p class="math"><span class="eq-row"><span class="eq-body">uᵢ(x,0) = α cₛ F(x) / n₀</span><a class="eq-tag" href="#eq-11-slider-velocity">(11.36)</a></span></p>
+              <label class="lab-control"><span class="zh" lang="zh-CN">初始速度系数 α</span><span class="en" lang="en">Initial velocity factor α</span><output data-value="bias"></output><input type="range" data-param="bias" min="-1" max="1" step="0.1" value="0"></label><p class="reading"></p></div>
           </div>
           <div class="slide-content" data-sequence="true">
             <div class="build-block">
@@ -318,9 +321,6 @@
             <div class="build-block" hidden>
               <p><span class="zh" lang="zh-CN">把 U₀/cₛ 从 0 调到 1，可以看到金线逐渐变平。当 U₀ = cₛ 时，向上游传播的脉冲恰好停在实验室的释放点。继续调到 1.5，两支在实验室都向右，速度分别为 0.5cₛ 和 2.5cₛ。</span><span class="en" lang="en">Raise U₀/cₛ from 0 to 1 and watch the gold line flatten. At U₀ = cₛ the upstream pulse stays at the release point in the lab. At 1.5 both pulses move right in the lab, at 0.5cₛ and 2.5cₛ.</span></p>
             </div>
-            <div class="build-block" hidden>
-              <p><span class="zh" lang="zh-CN">如果“离子漂移”指离子相对电子流动，电子和离子就没有共同的静止系。那时要分别考虑两种粒子对波的响应，不能只给波速加上同一个 U₀。</span><span class="en" lang="en">If the ions drift relative to the electrons, the two species have no common rest frame. Their responses to the wave must then be treated separately. A single frame shift cannot describe this relative drift.</span></p>
-            </div>
           </div>
         </div>
       </section>
@@ -376,7 +376,7 @@
       </section>
       <section class="lab-slide" hidden>
         <h1 tabindex="-1"><span class="zh" lang="zh-CN">用探针检验声速</span><span class="en" lang="en">Test the sound speed with a probe</span></h1>
-        <p class="narration"><span class="zh" lang="zh-CN">把探针放在初始压缩中心右侧 3 cm。保持电子温度相同，在氩与氙之间切换。先预测哪种离子的波峰较晚到达。</span><span class="en" lang="en">Put a probe 3 cm to the right of the initial compression. Switch between argon and xenon at the same electron temperature. Predict which pulse arrives later.</span></p>
+        <p class="narration"><span class="zh" lang="zh-CN">把探针放在初始压缩中心右侧 3 cm。在相同的电子温度下，同时比较 Ar⁺ 和 Xe⁺ 两次实验的密度记录。哪一个波峰较晚到达？</span><span class="en" lang="en">Put a probe 3 cm to the right of the initial compression. Compare the Ar⁺ and Xe⁺ traces from two runs at the same electron temperature. Which crest arrives later?</span></p>
         <div class="slide-layout" data-visual="probe">
           <figure class="scene" data-kind="probe">
             <canvas role="img"></canvas>
@@ -385,9 +385,9 @@
           </figure>
           <div class="slide-content">
             <div class="build-block">
-              <p><span class="zh" lang="zh-CN">虚线是同一温度的 Ar⁺ 参考记录，实线是所选离子。由飞行时间公式 <a class="eq-ref" href="#eq-11-flight-time">(11.50)</a>，取 Δx = 3 cm 就得到读数 Δt。</span><span class="en" lang="en">Dashes give the Ar⁺ reference at the same temperature. The solid trace is the selected species. The readout Δt is the pulse transit time from Eq. <a class="eq-ref" href="#eq-11-flight-time">(11.50)</a> with Δx = 3 cm.</span></p>
+              <p><span class="zh" lang="zh-CN">金色虚线是 Ar⁺，绿色实线是 Xe⁺。两条曲线的峰位分别给出对应的到达时间。由飞行时间公式 <a class="eq-ref" href="#eq-11-flight-time">(11.50)</a>，取 Δx = 3 cm 就得到读数 Δt。</span><span class="en" lang="en">Gold dashes show Ar⁺ and the solid green line shows Xe⁺. Each peak marks the arrival time for that species. The readout Δt is the pulse transit time from Eq. <a class="eq-ref" href="#eq-11-flight-time">(11.50)</a> with Δx = 3 cm.</span></p>
             </div>
-            <div class="lab-settings"><label class="lab-control"><span class="zh" lang="zh-CN">离子种类</span><span class="en" lang="en">Ion species</span><select data-param="mass"><option value="39.948">Ar⁺</option><option selected value="131.293">Xe⁺</option></select></label><label class="lab-control"><span class="zh" lang="zh-CN">电子热能 k<sub>B</sub>Tₑ</span><span class="en" lang="en">Electron thermal energy k<sub>B</sub>Tₑ</span><output data-value="energy"></output><input type="range" data-param="energy" min="1" max="8" step="0.25" value="4"></label><p class="reading"></p></div>
+            <div class="lab-settings"><label class="lab-control"><span class="zh" lang="zh-CN">电子热能 k<sub>B</sub>Tₑ</span><span class="en" lang="en">Electron thermal energy k<sub>B</sub>Tₑ</span><output data-value="energy"></output><input type="range" data-param="energy" min="1" max="8" step="0.25" value="4"></label><p class="reading"></p></div>
             <div class="build-block" hidden>
               <p><span class="zh" lang="zh-CN">由声速公式 <a class="eq-ref" href="#eq-11-sound">(11.16)</a>，取 k<sub>B</sub>Tₑ = 4 eV，氩约需 9.65 µs，氙约需 17.5 µs。质量更大的离子加速更慢，声速随质量平方根的倒数变化。</span><span class="en" lang="en">Using the sound speed <a class="eq-ref" href="#eq-11-sound">(11.16)</a> at k<sub>B</sub>Tₑ = 4 eV, the transit time is about 9.65 µs in argon and 17.5 µs in xenon. Greater ion inertia reduces the sound speed in proportion to the inverse square root of the mass.</span></p>
               <p class="math"><span class="eq-row" id="eq-11-flight-time" data-title-zh="脉冲在两个探针之间的传播时间" data-title-en="Pulse transit time between two probes" tabindex="-1"><span class="eq-body">Δt = Δx / cₛ</span><span class="eq-tag">(11.50)</span></span>
@@ -395,7 +395,7 @@
                 <span class="eq-row" id="eq-11-transit" tabindex="-1"><span class="eq-body">Δt ≈ (0.030 m) / (3.11 × 10³ m/s)</span><span class="eq-tag">(11.52)</span></span></p>
             </div>
             <div class="build-block" hidden>
-              <p><span class="zh" lang="zh-CN">选定一种离子，把电子热能从 1 eV 调到 4 eV，再核对峰位。热能变为四倍，声速加倍，飞行时间减半。</span><span class="en" lang="en">Choose one species and raise electron thermal energy from 1 to 4 eV. Check the peak position. Four times the energy doubles the sound speed and halves the transit time.</span></p>
+              <p><span class="zh" lang="zh-CN">把电子热能从 1 eV 调到 4 eV，比较两个峰各自的到达时间。两种离子的声速都加倍，飞行时间都减半。</span><span class="en" lang="en">Raise the electron thermal energy from 1 to 4 eV and compare the arrival time of each peak. For both species the sound speed doubles and the transit time halves.</span></p>
             </div>
           </div>
         </div>
@@ -445,4 +445,5 @@
 2026-12-04 13:53 +08:00 | Yinjian Zhao | edit (Codex-assisted)
 2026-12-07 09:09 +08:00 | Yinjian Zhao | edit (Codex-assisted)
 2026-12-07 09:20 +08:00 | Yinjian Zhao | edit (Codex-assisted)
+2026-12-07 09:38 +08:00 | Yinjian Zhao | edit (Codex-assisted)
 -->

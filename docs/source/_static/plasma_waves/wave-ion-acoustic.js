@@ -26,20 +26,22 @@
   // Angular frequency in rad/s for the right-going, long-wave argon branch.
   const acousticOmega = k => soundSpeed(4,argon) * k;
   const mint = '#b5efcf', gold = '#f4c583', white = '#eef4f0', grid = '#42565a';
-  const defaults = {energy:4, mass:xenon, q:0.5, k:100, bias:0, flow:0};
+  const defaults = {energy:4, q:0.5, k:100, bias:0, flow:0};
   function valueText(key, value) {
     if (key==='k') return value+' rad/m';
     if (key==='time') return (3*value).toFixed(1)+' µs';
     if (key==='energy') return value+' eV';
-    if (key==='mass') return value===argon?'Ar⁺':'Xe⁺';
     return value.toFixed(2);
   }
   function reading(kind,s,en) {
     if (kind==='probe') {
-      const c = soundSpeed(s.energy,s.mass);
-      return 'cₛ = '+(c/1000).toFixed(2)+' km/s   ·   Δt = '+((probe-center)/c*1e6).toFixed(2)+' µs';
+      return [[argon,'Ar⁺'], [xenon,'Xe⁺']].map(([mass,name]) => {
+        const c = soundSpeed(s.energy,mass);
+        const transit = (probe-center)/c * 1e6;
+        return name+'　cₛ = '+(c/1000).toFixed(2)+' km/s　·　Δt = '+transit.toFixed(2)+' µs';
+      }).join('\n');
     }
-    if (kind==='shielding') return 'vφ / cₛ = '+phaseRatio(s.q).toFixed(3);
+    if (kind==='shielding') return (en?'Normalized phase speed  ':'归一化相速度　')+'ω / (k cₛ) = '+phaseRatio(s.q).toFixed(3);
     if (kind==='acoustic-branches') {
       const magnitude = (acousticOmega(s.k) / 1e5).toFixed(2);
       return 'ω₊ = +'+magnitude+' × 10⁵ rad/s　·　ω₋ = −'+magnitude+' × 10⁵ rad/s';
@@ -70,7 +72,27 @@
     const font=w<400?16:20;
     ctx.font='600 '+font+'px "Segoe UI",sans-serif';
     function label(text,x,y,color=white,align='left') {
-      ctx.fillStyle=color;ctx.textAlign=align;ctx.fillText(text,x,y);
+      ctx.fillStyle=color;
+      ctx.textAlign=align;
+      if (!Array.isArray(text)) {
+        ctx.fillText(text,x,y);
+        return;
+      }
+      // The Debye-length subscript is a capital D, with no Unicode subscript glyph.
+      const [base,subscript,suffix] = text;
+      ctx.save();
+      const normalFont = ctx.font;
+      const baseWidth = ctx.measureText(base).width;
+      const suffixWidth = ctx.measureText(suffix).width;
+      ctx.font = '600 '+Math.round(font*0.72)+'px "Segoe UI",sans-serif';
+      const subWidth = ctx.measureText(subscript).width;
+      const start = align==='right' ? x-baseWidth-subWidth-suffixWidth : x;
+      ctx.textAlign='left';
+      ctx.fillText(subscript,start+baseWidth,y+font*0.22);
+      ctx.font=normalFont;
+      ctx.fillText(base,start,y);
+      ctx.fillText(suffix,start+baseWidth+subWidth,y);
+      ctx.restore();
     }
     function line(x1,y1,x2,y2,color,weight=1) {
       ctx.strokeStyle=color;ctx.lineWidth=weight;ctx.beginPath();
@@ -80,7 +102,7 @@
       const left=w<400?48:64, right=w-22;
       const X=v=>left+v/xMax*(right-left);
       const Y=v=>bottom-(v-yMin)/(yMax-yMin)*(bottom-top);
-      label(labelY,9,top-8);
+      label(labelY,9,top-12);
       for (const tick of yTicks) {
         line(left,Y(tick),right,Y(tick),tick===0?'#91a4a4':grid);
         label(String(tick),left-6,Y(tick)+font/3,white,'right');
@@ -102,7 +124,7 @@
     }
     if (kind==='probe') {
       const p=panel(49,h-62,50,0,2.5,'δnᵢ / n₀ (%)',[0,10,20,30,40,50],[0,1,2]);
-      p.curve(t=>100*pulse(probe,t*1e-6,s.energy,s.mass).density,mint);
+      p.curve(t=>100*pulse(probe,t*1e-6,s.energy,xenon).density,mint);
       p.curve(t=>100*pulse(probe,t*1e-6,s.energy,argon).density,gold,[7,5]);
       label('t (µs)',w-12,h-9,white,'right');
     } else if (kind==='acoustic-branches') {
@@ -133,11 +155,11 @@
       p.curve(us=>speeds.upstream*us/1000,gold,[7,5]);
       label('t (µs)',w-12,h-9,white,'right');
     } else if (kind==='shielding') {
-      const p=panel(49,h-62,2,0,2.1,'ωλ_D / cₛ',[0,0.5,1,1.5,2],[0,1,2]);
+      const p=panel(49,h-62,2,0,2.1,['ωλ','D',' / cₛ'],[0,0.5,1,1.5,2],[0,1,2]);
       p.curve(q=>q,gold,[7,5]);p.curve(q=>q*phaseRatio(q),mint);
       const px=p.X(s.q),py=p.Y(s.q*phaseRatio(s.q));
       ctx.fillStyle=white;ctx.beginPath();ctx.arc(px,py,5,0,2*Math.PI);ctx.fill();
-      label('kλ_D',w-15,h-9,white,'right');
+      label(['kλ','D',''],w-15,h-9,white,'right');
     } else {
       const seconds=s.time*3e-6, sample=cm=>pulse(cm/100,seconds,4,argon);
       const p=panel(38,h*0.42,12,-0.25,4.4,'δn / n₀ (%)',[],[0,2,4]);
@@ -156,4 +178,5 @@
  * 2026-12-04 10:13 +08:00 | Yinjian Zhao | edit (Codex-assisted)
  * 2026-12-04 12:37 +08:00 | Yinjian Zhao | edit (Codex-assisted)
  * 2026-12-04 13:04 +08:00 | Yinjian Zhao | edit (Codex-assisted)
+ * 2026-12-07 09:38 +08:00 | Yinjian Zhao | edit (Codex-assisted)
  */
