@@ -27,8 +27,10 @@ using namespace eb::parallel;
 CaseDefinition plane;
 plane.name = "slanted-wall";
 plane.level = [](const Vec3& p) { return p[2] - 0.17 * p[0] + 0.08; };
-auto geometry = build_local_geometry(64, EBCase::ExternalAnalytic,
-    false, 4, MPI_COMM_WORLD, 1, false, nullptr, true, &plane);
+auto geometry = build_local_geometry(
+    /*n=*/64, EBCase::ExternalAnalytic, /*trim_covered=*/false, /*halo=*/4,
+    MPI_COMM_WORLD, /*alignment=*/1, /*weighted_partition=*/false,
+    /*sdf_input=*/nullptr, /*canonical_full_faces=*/true, &plane);
 ```
 
 The origin is `(-0.5,-0.5,-0.5)`, with uniform spacing `1/n`. An analytic case can set `domain_cells` for a rectangular domain. A zero extent uses `n` on that axis. Convert lengths, areas and volumes using the same scale when the host works in physical units.
@@ -55,11 +57,11 @@ for (std::uint32_t gid : column.component_ids) {
 
 `cell_geometry()` also works for analytic and SDF geometry. `center()` and `face_surface()` use physical coordinates and shared open area for CEB. CEB axes and derived areas/volumes are in metres, m² and m³. `cell_at()`, `vertex_level()`, `level_at()` and `build_wall_stencils()` explicitly reject CEB because they assume the legacy uniform-cell model; `build_wall_stencils()` remains the uniform-grid stencil only. For CEB, `n` and `h` are placeholders; use `domain_cells`, `box_n`, `center()` or `ceb.axes()`.
 
-The load is deliberately local and makes no MPI call: every calling rank receives the same full-domain copy, so callers must not sum the same CEB cells across ranks. Run the focused tests with `ctest --test-dir build-l02-ceb-tests --output-on-failure`. The optional `L02_EB_ceb_real_packet` test is configured only with `-DL02_EB_REAL_CEB_PACKET=<path>` and checks the exact archived Kerkhof packet counts and target values; it is not a general packet-schema test.
+The load is deliberately local and makes no MPI call: every calling rank receives the same full-domain copy, so callers must not sum the same CEB cells across ranks. Run the focused tests with `ctest --test-dir build-l02-ceb-tests --output-on-failure`. The optional `L02_EB_ceb_real_packet` test is configured only with `-DL02_EB_REAL_CEB_PACKET=<path>` and checks the exact archived reference CEB packet counts and target values; it is not a general packet-schema test.
 
 ## CEB wall flux
 
-`eb/eb_ceb_wall_flux.hpp` provides a per-segment stencil for the weighted Kerkhof cubic potential reconstruction. Supply the wall endpoints and the normal pointing out of the gas, and set `h = sqrt(dx*dz)` using the owner background cell.
+`eb/eb_ceb_wall_flux.hpp` provides a per-segment stencil for distance-weighted cubic potential reconstruction. Supply the wall endpoints and the normal pointing out of the gas, and set `h = sqrt(dx*dz)` using the owner background cell.
 
 ```cpp
 #include "eb/eb_ceb_wall_flux.hpp"

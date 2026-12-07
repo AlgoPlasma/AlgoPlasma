@@ -27,8 +27,10 @@ using namespace eb::parallel;
 CaseDefinition plane;
 plane.name = "slanted-wall";
 plane.level = [](const Vec3& p) { return p[2] - 0.17 * p[0] + 0.08; };
-auto geometry = build_local_geometry(64, EBCase::ExternalAnalytic,
-    false, 4, MPI_COMM_WORLD, 1, false, nullptr, true, &plane);
+auto geometry = build_local_geometry(
+    /*n=*/64, EBCase::ExternalAnalytic, /*trim_covered=*/false, /*halo=*/4,
+    MPI_COMM_WORLD, /*alignment=*/1, /*weighted_partition=*/false,
+    /*sdf_input=*/nullptr, /*canonical_full_faces=*/true, &plane);
 ```
 
 坐标原点为 `(-0.5,-0.5,-0.5)`，间距为 `1/n`。自定义 `domain_cells` 可设各轴不同的格数，零表示沿该轴使用 `n`。所有坐标、面积和体积以同一几何单位计量。宿主使用物理单位时应按相应长度比例换算。
@@ -55,11 +57,11 @@ for (std::uint32_t gid : column.component_ids) {
 
 `cell_geometry()` 同样适用于解析和 SDF 几何。CEB 的 `center()` 与 `face_surface()` 使用物理坐标和共享开口面积。CEB 坐标轴及导出的面积、体积单位为米、平方米和立方米。`cell_at()`、`vertex_level()`、`level_at()` 和 `build_wall_stencils()` 会明确拒绝 CEB，因为它们依赖旧的均匀格模型；`build_wall_stencils()` 仍只适用于均匀网格模板。CEB 的 `n` 与 `h` 只是占位值；请使用 `domain_cells`、`box_n`、`center()` 或 `ceb.axes()`。
 
-读取过程刻意保持本地且不进行 MPI 调用：每个调用 rank 都得到同一份全域副本，调用方不得跨 rank 重复累加同一批 CEB 格。聚焦测试命令为 `ctest --test-dir build-l02-ceb-tests --output-on-failure`。可选的 `L02_EB_ceb_real_packet` 测试仅在配置 `-DL02_EB_REAL_CEB_PACKET=<路径>` 时启用，并检查归档的 Kerkhof 数据包的精确计数和目标值；它不是通用数据包模式测试。
+读取过程刻意保持本地且不进行 MPI 调用：每个调用 rank 都得到同一份全域副本，调用方不得跨 rank 重复累加同一批 CEB 格。聚焦测试命令为 `ctest --test-dir build-l02-ceb-tests --output-on-failure`。可选的 `L02_EB_ceb_real_packet` 测试仅在配置 `-DL02_EB_REAL_CEB_PACKET=<路径>` 时启用，并检查归档参考 CEB 数据包的精确计数和目标值；它不是通用数据包模式测试。
 
 ## CEB 壁面通量
 
-`eb/eb_ceb_wall_flux.hpp` 提供 Kerkhof 加权三次电势重构的逐壁段接口。用壁段的两端和从气体指向固体的法向构造 `wall`，并取壁段所属背景格的 `h = sqrt(dx*dz)`。
+`eb/eb_ceb_wall_flux.hpp` 提供距离加权三次电势重构的逐壁段接口。用壁段的两端和从气体指向固体的法向构造 `wall`，并取壁段所属背景格的 `h = sqrt(dx*dz)`。
 
 ```cpp
 #include "eb/eb_ceb_wall_flux.hpp"

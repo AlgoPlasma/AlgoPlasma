@@ -25,7 +25,27 @@ Lesson 2: Boundary Fluxes and Multigrid
 
 .. container:: ap-lang ap-lang-zh
 
-   第  :math:`(i,j)`  格参与求解的区域记为  :math:`V_{(i,j)}` ，正文简写为  :math:`V_i` ，对应第一节的  :math:`\Omega_i` ；给定壁面电势  :math:`\phi^B`  对应  :math:`\phi_D` 。开放网格面记为  :math:`A_f` ，真实壁面记为  :math:`A_i^B` 。二维中  :math:`|V_i|`  是面积， :math:`|A_f|=\ell_f`  与  :math:`|A_i^B|`  是边长；电压单位写直立的  :math:`\mathrm V` 。本节各小节统一用 :math:`\phi` 表示电势，:math:`\phi_i` 为中心点值，:math:`\langle\phi\rangle_i` 为单元平均值，:math:`\phi^B` 为边界点值；后文的网格层号和材料侧别均加在这套记号上。
+   为了与所引用的几篇经典 EB 论文和配图保持一致，本节在第一节基础上微调了几个记号，先用下表快速对照：
+
+   .. list-table:: 本节记号与第一节的对照
+      :class: l02-api-table
+      :header-rows: 1
+      :widths: 26 26 48
+
+      * - 本节记号
+        - 对应第一节
+        - 含义与单位（二维）
+      * - :math:`V_i`、:math:`A_f`、:math:`A_i^B`、:math:`\phi^B`
+        - :math:`\Omega_i`、开放边 :math:`f`、EB 壁面、:math:`\phi_D`
+        - 保留区域（面积 :math:`|V_i|`）、开放边（长 :math:`\ell_f=|A_f|`）、壁面（长 :math:`|A_i^B|`）及给定壁面电势（:math:`\mathrm V`）
+      * - :math:`F^{\mathrm E}_{i,f}`、:math:`F^{\mathrm E}_{i,B}`
+        - :math:`F_{i,f}`、:math:`F_{i,\mathrm{EB}}`
+        - **积分外向电场通量** （用 :math:`\mathbf E=-\nabla\phi` 沿边积分，单位 :math:`\mathrm V`，直接进入矩阵装配）
+      * - :math:`\mathbf F=\nabla\phi` （分量 :math:`F_0^x,F_f^x,F_i^B` ）
+        - —（论文与配图记号）
+        - **电势梯度** （单位 :math:`\mathrm{V/m}`，与电场通量差一个负号和边长因子）
+
+   本节各小节统一用 :math:`\phi` 表示电势，:math:`\phi_i` 为网格中心点值，:math:`\langle\phi\rangle_i` 为单元平均值，:math:`\phi^B` 为壁面电势；后文的网格层号和材料侧别均加在这套记号上。
 
    .. figure:: /_static/L_Boundary/L02_embedded_boundary/figures/lesson-02/balance.svg
       :alt: 切格控制体及开放面和壁面的外向方向
@@ -34,20 +54,20 @@ Lesson 2: Boundary Fluxes and Multigrid
 
       切格通量平衡示意。蓝箭头标出开放面的外向，橙箭头标出真实壁面的外法向。讲义自绘，控制体构造参考 Devendran 等（2017）图 1。 `[3] <#l02-l2-ref-dev17>`__
 
-   浅蓝色的 :math:`V_{(i,j)}` 是保留区域。绿色的 :math:`A_{(i-1/2,j)}` 和 :math:`A_{(i,j-1/2)}` 是左、下两条完整开放面，上边和右边还各留下一个开口。蓝箭头给出这些开口的外向。橙色壁面 :math:`A_{B,(i,j)}` 的外法向 :math:`\hat{\mathbf n}_{(i,j)}` 指向固体。 把开放面和 EB 面都看作保留区域的边界，各边界上的外向电场通量之和应等于本格源项：开放面上的部分与邻格交换，EB 面上的部分由壁面条件决定。 :math:`s_i=\rho_i/\varepsilon`  是本格体源，单位为 :math:`\mathrm{V/m^2}`； :math:`\rho_i` 专指物理净电荷密度，单位为 :math:`\mathrm{C/m^3}`。上标  :math:`(1)`  标记第一节的积分电场通量， :math:`F^{(1)}_{i,B}`  即第一节的  :math:`F_{i,\mathrm{EB}}` ：
+   浅蓝色的 :math:`V_{(i,j)}` （正文简写为 :math:`V_i` ）是保留区域。绿色的 :math:`A_{(i-1/2,j)}` 和 :math:`A_{(i,j-1/2)}` 是左、下两条完整开放面，上边和右边还各留下一个开口。蓝箭头给出这些开口的外向。橙色壁面 :math:`A_{B,(i,j)}` 的外法向 :math:`\hat{\mathbf n}_{(i,j)}` 指向固体。把开放面和 EB 面都看作保留区域的边界，各边界上的外向电场通量之和等于本格源项：:math:`s_i=\rho_i/\varepsilon` 是本格体源（单位 :math:`\mathrm{V/m^2}`），:math:`\rho_i` 专指物理净电荷密度（单位 :math:`\mathrm{C/m^3}`）。上标 :math:`\mathrm E` 明确标出这是“积分电场通量”：
 
    .. math::
 
-      \underbrace{\sum_fF^{(1)}_{i,f}}_{\text{开放网格边}}
-      +\underbrace{F^{(1)}_{i,B}}_{\text{真实壁面}}
+      \underbrace{\sum_fF^{\mathrm E}_{i,f}}_{\text{开放网格边}}
+      +\underbrace{F^{\mathrm E}_{i,B}}_{\text{真实壁面}}
       =\underbrace{s_i\kappa_i h^2}_{\text{内部源项}}.
 
-   现在要解决的是 **每一个通量怎样近似** 。 :math:`\mathbf F=\nabla\phi`  是电势  :math:`\phi`  的梯度， :math:`F_f^d`  是其沿第  :math:`d`  个坐标方向的分量； :math:`\mathbf n_f,\mathbf n_i^B`  分别为开放边和壁面的单位外法向， :math:`F_i^B=\nabla\phi\cdot\mathbf n_i^B`  是壁面外法向梯度，单位均为  :math:`\mathrm{V/m}` 。第一节用  :math:`\mathbf E=-\nabla\phi` ，还对边长积分，二维单位为  :math:`\mathrm V` ；两者转换为  `[1, §2] <#l02-l2-ref-schwartz06>`__  `[3, §2.1] <#l02-l2-ref-dev17>`__ ：
+   现在要解决的是 **每一个通量怎样近似** 。配图和论文使用电势梯度 :math:`\mathbf F=\nabla\phi` （ :math:`F_f^d` 为第 :math:`d` 坐标方向分量，:math:`F_i^B=\nabla\phi\cdot\mathbf n_i^B` 为壁面外法向梯度，单位均为 :math:`\mathrm{V/m}` ）；其中 :math:`\mathbf n_f,\mathbf n_i^B` 分别为开放边和壁面的单位外法向。因为 :math:`\mathbf E=-\nabla\phi=-\mathbf F`，把它沿边积分再取负号，就换算成装配用的积分电场通量 `[1, §2] <#l02-l2-ref-schwartz06>`__ `[3, §2.1] <#l02-l2-ref-dev17>`__ ：
 
    .. math::
 
-      F^{(1)}_{i,f}=-\int_{A_f}\mathbf F\cdot\mathbf n_f\,\mathrm d\ell,
-      \qquad F^{(1)}_{i,B}\approx-|A_i^B|F_i^B.
+      F^{\mathrm E}_{i,f}=-\int_{A_f}\mathbf F\cdot\mathbf n_f\,\mathrm d\ell,
+      \qquad F^{\mathrm E}_{i,B}\approx-|A_i^B|F_i^B.
 
    .. admonition:: 本页算例：直线壁面与已知电势
       :class: l02-worked-example
@@ -95,7 +115,27 @@ Lesson 2: Boundary Fluxes and Multigrid
 
 .. container:: ap-lang ap-lang-en
 
-   The part of cell :math:`(i,j)` included in the solve is denoted by :math:`V_{(i,j)}` and abbreviated :math:`V_i` in the text, corresponding to :math:`\Omega_i` in Lesson 1. The prescribed wall potential :math:`\phi^B` corresponds to :math:`\phi_D`. Let :math:`A_f` denote an open grid face and :math:`A_i^B` the physical wall. In two dimensions, :math:`|V_i|` is an area, while :math:`|A_f|=\ell_f` and :math:`|A_i^B|` are lengths. Voltage units use the upright symbol :math:`\mathrm V`. Throughout this lesson, :math:`\phi` denotes potential, :math:`\phi_i` a center point value, :math:`\langle\phi\rangle_i` a cell average, and :math:`\phi^B` a boundary point value. Level and material-side indices are added to this same notation below.
+   To stay aligned with the cited EB papers and figures, this lesson adapts a few symbols from Lesson 1. Use this quick lookup table:
+
+   .. list-table:: Notation bridge from Lesson 1
+      :class: l02-api-table
+      :header-rows: 1
+      :widths: 26 26 48
+
+      * - Lesson 2 symbol
+        - Lesson 1 equivalent
+        - Meaning and 2-D units
+      * - :math:`V_i`, :math:`A_f`, :math:`A_i^B`, :math:`\phi^B`
+        - :math:`\Omega_i`, open face :math:`f`, EB wall, :math:`\phi_D`
+        - Retained region (area :math:`|V_i|`), open face (length :math:`\ell_f=|A_f|`), wall (length :math:`|A_i^B|`), and prescribed wall potential (:math:`\mathrm V`)
+      * - :math:`F^{\mathrm E}_{i,f}`, :math:`F^{\mathrm E}_{i,B}`
+        - :math:`F_{i,f}`, :math:`F_{i,\mathrm{EB}}`
+        - **Integrated outward electric-field flux** (integrating :math:`\mathbf E=-\nabla\phi` along the edge; units :math:`\mathrm V`, assembled directly into the matrix)
+      * - :math:`\mathbf F=\nabla\phi` (components :math:`F_0^x,F_f^x,F_i^B`)
+        - — (paper & figure notation)
+        - **Potential gradient** (units :math:`\mathrm{V/m}`; differs from electric-field flux by a minus sign and edge length)
+
+   Throughout this lesson, :math:`\phi` denotes potential, :math:`\phi_i` a center point value, :math:`\langle\phi\rangle_i` a cell average, and :math:`\phi^B` a boundary point value. Level and material-side indices are added to this same notation below.
 
    .. figure:: /_static/L_Boundary/L02_embedded_boundary/figures/lesson-02/balance.svg
       :alt: Cut-cell control volume and outward directions at open faces and the wall
@@ -104,20 +144,20 @@ Lesson 2: Boundary Fluxes and Multigrid
 
       Schematic of the cut-cell flux balance. Blue arrows point out of the open faces and the orange arrow is the wall normal. Independently drawn for this lesson, with Devendran et al. (2017), Fig. 1, as the control-volume reference. `[3] <#l02-l2-ref-dev17-en>`__
 
-   The light blue region :math:`V_{(i,j)}` is the retained gas. The left face :math:`A_{(i-1/2,j)}` and bottom face :math:`A_{(i,j-1/2)}` are fully open, with shorter openings at the top and right. Blue arrows mark their outward directions. The orange wall :math:`A_{B,(i,j)}` has outward normal :math:`\hat{\mathbf n}_{(i,j)}` into solid. Treating the open faces and the EB face as boundaries of the retained region, the sum of outward electric-field fluxes over all these boundaries equals the cell source: the open-face parts exchange flux with neighboring cells, and the EB part is set by the wall condition. :math:`s_i=\rho_i/\varepsilon` is the cell source, in :math:`\mathrm{V/m^2}`; :math:`\rho_i` denotes physical net charge density, in :math:`\mathrm{C/m^3}`. Superscript :math:`(1)` marks the integrated electric-field flux of Lesson 1; :math:`F^{(1)}_{i,B}` is its :math:`F_{i,\mathrm{EB}}`:
+   The light blue region :math:`V_{(i,j)}` (abbreviated :math:`V_i` in text) is the retained gas. The left face :math:`A_{(i-1/2,j)}` and bottom face :math:`A_{(i,j-1/2)}` are fully open, with shorter openings at the top and right. Blue arrows mark their outward directions. The orange wall :math:`A_{B,(i,j)}` has outward normal :math:`\hat{\mathbf n}_{(i,j)}` into solid. Treating the open faces and the EB face as boundaries of the retained region, the sum of outward electric-field fluxes equals the cell source: :math:`s_i=\rho_i/\varepsilon` is the cell source (in :math:`\mathrm{V/m^2}`), and :math:`\rho_i` denotes physical net charge density (in :math:`\mathrm{C/m^3}`). Superscript :math:`\mathrm E` marks the integrated electric-field flux:
 
    .. math::
 
-      \underbrace{\sum_fF^{(1)}_{i,f}}_{\text{open grid faces}}
-      +\underbrace{F^{(1)}_{i,B}}_{\text{physical wall}}
+      \underbrace{\sum_fF^{\mathrm E}_{i,f}}_{\text{open grid faces}}
+      +\underbrace{F^{\mathrm E}_{i,B}}_{\text{physical wall}}
       =\underbrace{s_i\kappa_i h^2}_{\text{volume source}}.
 
-   We now need an approximation for **each flux**. :math:`\mathbf F=\nabla\phi` is the potential gradient, :math:`F_f^d` its component along coordinate direction :math:`d`, and :math:`\mathbf n_f,\mathbf n_i^B` the unit outward normals to the open face and wall. :math:`F_i^B=\nabla\phi\cdot\mathbf n_i^B` is the outward normal gradient at the wall; these gradient quantities have units of :math:`\mathrm{V/m}`. Lesson 1 uses :math:`\mathbf E=-\nabla\phi` and integrates over edge length, giving two-dimensional units of :math:`\mathrm V`. The conversion is `[1, §2] <#l02-l2-ref-schwartz06-en>`__ `[3, §2.1] <#l02-l2-ref-dev17-en>`__:
+   We now need an approximation for **each flux**. The papers and figures use the potential gradient :math:`\mathbf F=\nabla\phi` (with coordinate component :math:`F_f^d` and outward wall-normal gradient :math:`F_i^B=\nabla\phi\cdot\mathbf n_i^B`, all in :math:`\mathrm{V/m}`), where :math:`\mathbf n_f,\mathbf n_i^B` are unit outward normals. Because :math:`\mathbf E=-\nabla\phi=-\mathbf F`, integrating along the edge with a minus sign converts back to the electric-field flux used in assembly `[1, §2] <#l02-l2-ref-schwartz06-en>`__ `[3, §2.1] <#l02-l2-ref-dev17-en>`__:
 
    .. math::
 
-      F^{(1)}_{i,f}=-\int_{A_f}\mathbf F\cdot\mathbf n_f\,\mathrm d\ell,
-      \qquad F^{(1)}_{i,B}\approx-|A_i^B|F_i^B.
+      F^{\mathrm E}_{i,f}=-\int_{A_f}\mathbf F\cdot\mathbf n_f\,\mathrm d\ell,
+      \qquad F^{\mathrm E}_{i,B}\approx-|A_i^B|F_i^B.
 
    .. admonition:: Worked example: straight wall and known potential
       :class: l02-worked-example
@@ -199,10 +239,10 @@ Lesson 2: Boundary Fluxes and Multigrid
       \begin{aligned}
       F_0^x&\approx\frac{\phi_R-\phi_L}{h},\\
       F_f^x&\approx\eta F_0^x+(1-\eta)F_1^x,\qquad
-      F^{(1)}_{i,f}\approx-\ell_f F_f^x.
+      F^{\mathrm E}_{i,f}\approx-\ell_f F_f^x.
       \end{aligned}
 
-   对 2.1 的直线算例代入：右边完整面中心在  :math:`y=5\,\mathrm{mm}` ，开放段为  :math:`7\sim10\,\mathrm{mm}` ，质心高度  :math:`y_f=8.5\,\mathrm{mm}` ，所以  :math:`\Delta y=3.5\,\mathrm{mm}` 、 :math:`\eta=1-3.5/10=0.65` 。同一已知场给出  :math:`F_0^x=-28.7214\,\mathrm{V/m}` 、 :math:`F_1^x=-108.7214\,\mathrm{V/m}` ，于是  :math:`F_f^x=-56.7214\,\mathrm{V/m}` 。再乘开放边长  :math:`\ell_f=3\,\mathrm{mm}`  并取负号，得到第一节约定下的  :math:`F^{(1)}_{i,f}=0.170164\,\mathrm V` 。 **开放比例决定剩下多少，质心决定在哪里近似平均通量。**
+   对 2.1 的直线算例代入：右边完整面中心在  :math:`y=5\,\mathrm{mm}` ，开放段为  :math:`7\sim10\,\mathrm{mm}` ，质心高度  :math:`y_f=8.5\,\mathrm{mm}` ，所以  :math:`\Delta y=3.5\,\mathrm{mm}` 、 :math:`\eta=1-3.5/10=0.65` 。同一已知场给出  :math:`F_0^x=-28.7214\,\mathrm{V/m}` 、 :math:`F_1^x=-108.7214\,\mathrm{V/m}` ，于是  :math:`F_f^x=-56.7214\,\mathrm{V/m}` 。再乘开放边长  :math:`\ell_f=3\,\mathrm{mm}`  并取负号，得到第一节约定下的电场通量 :math:`F^{\mathrm E}_{i,f}=0.170164\,\mathrm V` 。 **开放比例决定剩下多少，质心决定在哪里近似平均通量。**
 
    .. raw:: html
 
@@ -214,7 +254,7 @@ Lesson 2: Boundary Fluxes and Multigrid
       &amp;+\eta_1(1-\eta_2)F_{01}^d+(1-\eta_1)(1-\eta_2)F_{11}^d.
       \end{aligned}
       \]</div>
-      <p>正坐标方向一侧的积分电场通量为 \(F^{(1)}_{i,f}\approx-|A_f|F_f^d\)，其中 \(|A_f|\) 是实际开放面积，负坐标方向一侧符号相反，三维单位为 \(\mathrm{V\,m}\)。样点缺失时，Schwartz 2006 退回较低阶的分片常量近似；共用一张面的两格采用同一通量、相反符号，保持守恒。</p>
+      <p>正坐标方向一侧的积分电场通量为 \(F^{\mathrm E}_{i,f}\approx-|A_f|F_f^d\)，其中 \(|A_f|\) 是实际开放面积，负坐标方向一侧符号相反，三维单位为 \(\mathrm{V\,m}\)。样点缺失时，Schwartz 2006 退回较低阶的分片常量近似；共用一张面的两格采用同一通量、相反符号，保持守恒。</p>
       </div></details>
 
    .. raw:: html
@@ -252,10 +292,10 @@ Lesson 2: Boundary Fluxes and Multigrid
       \begin{aligned}
       F_0^x&\approx\frac{\phi_R-\phi_L}{h},\\
       F_f^x&\approx\eta F_0^x+(1-\eta)F_1^x,\qquad
-      F^{(1)}_{i,f}\approx-\ell_f F_f^x.
+      F^{\mathrm E}_{i,f}\approx-\ell_f F_f^x.
       \end{aligned}
 
-   Substitute the straight-wall example of §2.1: the right full-face center is at :math:`y=5\,\mathrm{mm}`, the open segment spans :math:`7\sim10\,\mathrm{mm}`, and its centroid is at :math:`y_f=8.5\,\mathrm{mm}`. Thus :math:`\Delta y=3.5\,\mathrm{mm}` and :math:`\eta=1-3.5/10=0.65`. For the same known field, :math:`F_0^x=-28.7214\,\mathrm{V/m}` and :math:`F_1^x=-108.7214\,\mathrm{V/m}` give :math:`F_f^x=-56.7214\,\mathrm{V/m}`. Multiplying by the open length :math:`\ell_f=3\,\mathrm{mm}` and reversing the sign gives :math:`F^{(1)}_{i,f}=0.170164\,\mathrm V` in the convention of Lesson 1. **The aperture specifies how much face remains; the centroid specifies where its average flux is approximated.**
+   Substitute the straight-wall example of §2.1: the right full-face center is at :math:`y=5\,\mathrm{mm}`, the open segment spans :math:`7\sim10\,\mathrm{mm}`, and its centroid is at :math:`y_f=8.5\,\mathrm{mm}`. Thus :math:`\Delta y=3.5\,\mathrm{mm}` and :math:`\eta=1-3.5/10=0.65`. For the same known field, :math:`F_0^x=-28.7214\,\mathrm{V/m}` and :math:`F_1^x=-108.7214\,\mathrm{V/m}` give :math:`F_f^x=-56.7214\,\mathrm{V/m}`. Multiplying by the open length :math:`\ell_f=3\,\mathrm{mm}` and reversing the sign gives the electric-field flux :math:`F^{\mathrm E}_{i,f}=0.170164\,\mathrm V` in the convention of Lesson 1. **The aperture specifies how much face remains; the centroid specifies where its average flux is approximated.**
 
    .. raw:: html
 
@@ -267,7 +307,7 @@ Lesson 2: Boundary Fluxes and Multigrid
       &amp;+\eta_1(1-\eta_2)F_{01}^d+(1-\eta_1)(1-\eta_2)F_{11}^d.
       \end{aligned}
       \]</div>
-      <p>For a face on the positive coordinate side, the integrated electric-field flux is \(F^{(1)}_{i,f}\approx-|A_f|F_f^d\), with actual open area \(|A_f|\); the negative-side face has the opposite sign. Its three-dimensional units are \(\mathrm{V\,m}\). When samples are unavailable, Schwartz (2006) falls back to a lower-order piecewise-constant approximation. The adjacent cells use the same shared-face flux with opposite signs to preserve conservation.</p>
+      <p>For a face on the positive coordinate side, the integrated electric-field flux is \(F^{\mathrm E}_{i,f}\approx-|A_f|F_f^d\), with actual open area \(|A_f|\); the negative-side face has the opposite sign. Its three-dimensional units are \(\mathrm{V\,m}\). When samples are unavailable, Schwartz (2006) falls back to a lower-order piecewise-constant approximation. The adjacent cells use the same shared-face flux with opposite signs to preserve conservation.</p>
       </div></details>
 
    .. raw:: html
@@ -323,7 +363,7 @@ Lesson 2: Boundary Fluxes and Multigrid
       F_i^B
       &\approx\frac{3(1\,\mathrm V)-4(3.368034\,\mathrm V)+8.236068\,\mathrm V}{2(0.01118034\,\mathrm m)}
       \approx-100\,\mathrm{V/m},\\
-      F^{(1)}_{i,B}&\approx-(0.0111803\,\mathrm m)(-100\,\mathrm{V/m})
+      F^{\mathrm E}_{i,B}&\approx-(0.0111803\,\mathrm m)(-100\,\mathrm{V/m})
       \approx1.11803\,\mathrm V.
       \end{aligned}
 
@@ -391,7 +431,7 @@ Lesson 2: Boundary Fluxes and Multigrid
       <p>这就是上面数值代入所用的三点式。一般几何不要求 \(d_2=2d_1\)，应使用未简化的公式。两种写法的单位均为 \(\mathrm{V/m}\)；三个电势相同时，计算结果为零。</p>
       <p><strong>得到梯度后怎样成为通量？</strong> 这里得到的 \(F_i^B\) 是壁面外法向电势梯度。接回第一节的二维积分电场通量时，使用 \(\mathbf E=-\nabla\phi\)，再乘实际 EB 边长：</p>
       <div class="equation">\[
-      F^{(1)}_{i,B}\approx-|A_i^B|F_i^B\qquad(\text{二维单位为 }\mathrm V).
+      F^{\mathrm E}_{i,B}\approx-|A_i^B|F_i^B\qquad(\text{二维单位为 }\mathrm V).
       \]</div>
       <p><strong>三维中两个插值电势怎样得到？</strong> </p>
       <p>三维构造选取两个与坐标轴垂直的网格平面 \(P_1,P_2\)；每个平面用 \(3\times3\) 个中心电势做双二次插值，得到法线与该平面交点处的 \(\phi_1^I,\phi_2^I\)。两个平面共需 18 个可用中心值，再结合壁面值做法向二次拟合：</p>
@@ -447,7 +487,7 @@ Lesson 2: Boundary Fluxes and Multigrid
       F_i^B
       &\approx\frac{3(1\,\mathrm V)-4(3.368034\,\mathrm V)+8.236068\,\mathrm V}{2(0.01118034\,\mathrm m)}
       \approx-100\,\mathrm{V/m},\\
-      F^{(1)}_{i,B}&\approx-(0.0111803\,\mathrm m)(-100\,\mathrm{V/m})
+      F^{\mathrm E}_{i,B}&\approx-(0.0111803\,\mathrm m)(-100\,\mathrm{V/m})
       \approx1.11803\,\mathrm V.
       \end{aligned}
 
@@ -515,7 +555,7 @@ Lesson 2: Boundary Fluxes and Multigrid
       <p>This is the three-point expression used in the numerical substitution above. General geometry does not require \(d_2=2d_1\); use the unsimplified formula for other distances. Both forms have units of \(\mathrm{V/m}\) and give zero when all three potentials are equal.</p>
       <p><strong>How does this gradient become a flux?</strong> The derived \(F_i^B\) is the outward normal potential gradient at the wall. To recover the two-dimensional integrated electric-field flux of Lesson 1, use \(\mathbf E=-\nabla\phi\) and multiply by the actual EB length:</p>
       <div class="equation">\[
-      F^{(1)}_{i,B}\approx-|A_i^B|F_i^B\qquad(\text{2D units: }\mathrm V).
+      F^{\mathrm E}_{i,B}\approx-|A_i^B|F_i^B\qquad(\text{2D units: }\mathrm V).
       \]</div>
       <p><strong>How are the two interpolated potentials obtained in three dimensions?</strong> </p>
       <p>The three-dimensional construction selects two coordinate-aligned planes \(P_1,P_2\). Each uses \(3\times3\) center potentials for biquadratic interpolation, giving \(\phi_1^I,\phi_2^I\) at the normal-plane intersections. The two planes require 18 usable center values; a normal quadratic fit then includes the wall value:</p>
@@ -654,6 +694,10 @@ Lesson 2: Boundary Fluxes and Multigrid
 
 .. container:: ap-lang ap-lang-zh
 
+   .. note::
+
+      **阅读提示**：前面 2.2–2.3 节已覆盖工程上最常用的二阶格心点值方法。本节介绍进阶的四阶高精度路线（未知量会从“格心点值”换成“单元平均值”）；第一次阅读如果想先贯通“装配 → 多重网格”全流程，可先跳过本节，直接看 2.6 节。
+
    有了切格的几何，通量仍取决于怎样用有限几个电势值描述附近的电势变化。若希望网格加密时空间误差降得更快，就要同时改进电势重建和通量积分。
 
    第一节的线性重建用于看清系数怎样产生。Schwartz 2006 给出了二阶方法的通量构造；Devendran 2017 则进一步用高阶多项式、加权最小二乘（WLS）与几何矩构造四阶离散  `[3, §2.2–2.3] <#l02-l2-ref-dev17>`__ 。
@@ -703,7 +747,7 @@ Lesson 2: Boundary Fluxes and Multigrid
       S^\mathsf T=G(WM)^\dagger W.
       \end{aligned}
       \]</div>
-      <p>\(\dagger\) 表示伪逆；\(\langle F^d\rangle_f\) 是实际开放面的平均梯度分量；\(G\) 是面矩构成的行向量，将多项式系数变成积分通量。\(S\) 收集各个电势数据在通量表达式中的系数，称为通量模板；上标 \(\mathsf T\) 表示转置，使 \(S^\mathsf T\Phi\) 成为加权和。接回第一节的正坐标方向面时，取 \(F^{(1)}_{i,f}=-S^\mathsf T\Phi\)；负方向面符号相反。曲面还需法向加权矩。见文献 [3] 式 (18)–(23) 与 §2.3.1–2.3.2。</p>
+      <p>\(\dagger\) 表示伪逆；\(\langle F^d\rangle_f\) 是实际开放面的平均梯度分量；\(G\) 是面矩构成的行向量，将多项式系数变成积分通量。\(S\) 收集各个电势数据在通量表达式中的系数，称为通量模板；上标 \(\mathsf T\) 表示转置，使 \(S^\mathsf T\Phi\) 成为加权和。接回第一节的正坐标方向面时，取 \(F^{\mathrm E}_{i,f}=-S^\mathsf T\Phi\)；负方向面符号相反。曲面还需法向加权矩。见文献 [3] 式 (18)–(23) 与 §2.3.1–2.3.2。</p>
       </div></details>
 
    .. raw:: html
@@ -711,6 +755,10 @@ Lesson 2: Boundary Fluxes and Multigrid
       <div class="self-check" id="l02-wls-check" data-check-id="wls" data-correct-answer="averages" data-feedback-correct="正确。该模板用 \(\Phi_j=\langle\phi\rangle_j\) 和归一化几何矩建立平均值方程。同一切格的中心点值与平均值一般不同，重建和通量积分都要使用配套定义。" role="group" aria-labelledby="l02-wls-question"><p id="l02-wls-question"><strong>自测：</strong>使用本节基于单元平均值的四阶 WLS 模板时，应怎样提供电势数据？</p><div class="check-options"><button type="button" data-answer="points" data-feedback="本例的中心点值约为 1.04672 V，切格平均值约为 1.36024 V。将两者混用会改变 WLS 方程的数据含义。">直接把中心点值当作单元平均值</button><button type="button" data-answer="averages">使用单元平均值及配套几何矩</button><button type="button" data-answer="tolerance" data-feedback="减小求解容差只能降低迭代误差，无法修正把点值当作平均值造成的数据定义错误。">沿用点值，只把线性求解容差调小</button></div><p id="l02-wls-feedback" role="status" aria-live="polite"></p></div>
 
 .. container:: ap-lang ap-lang-en
+
+   .. note::
+
+      **Reading guide**: §2.2–2.3 already cover the standard second-order point-value method. This section introduces an advanced fourth-order path (switching unknowns from grid-center point values to cell averages). On a first pass, you can skip ahead to §2.6 to follow assembly and multigrid end-to-end.
 
    Even with the cut-cell geometry in hand, the flux depends on how we use a few potential values to describe the surrounding field. To make spatial error decrease faster as the mesh is refined, improve both the potential reconstruction and the flux integration.
 
@@ -761,7 +809,7 @@ Lesson 2: Boundary Fluxes and Multigrid
       S^\mathsf T=G(WM)^\dagger W.
       \end{aligned}
       \]</div>
-      <p>The dagger \(\dagger\) denotes a pseudoinverse. \(\langle F^d\rangle_f\) is the average gradient component over the actual open face. The row vector \(G\), formed from face moments, converts polynomial coefficients into an integrated flux. \(S\) collects the coefficients multiplying the potential data and is called the flux stencil. Superscript \(\mathsf T\) denotes transpose, making \(S^\mathsf T\Phi\) a weighted sum. On the positive-coordinate face, Lesson 1 uses \(F^{(1)}_{i,f}=-S^\mathsf T\Phi\); the negative-side sign is reversed. Curved surfaces also require normal-weighted moments. See [3], Eqs. (18)–(23), §2.3.1–2.3.2.</p>
+      <p>The dagger \(\dagger\) denotes a pseudoinverse. \(\langle F^d\rangle_f\) is the average gradient component over the actual open face. The row vector \(G\), formed from face moments, converts polynomial coefficients into an integrated flux. \(S\) collects the coefficients multiplying the potential data and is called the flux stencil. Superscript \(\mathsf T\) denotes transpose, making \(S^\mathsf T\Phi\) a weighted sum. On the positive-coordinate face, Lesson 1 uses \(F^{\mathrm E}_{i,f}=-S^\mathsf T\Phi\); the negative-side sign is reversed. Curved surfaces also require normal-weighted moments. See [3], Eqs. (18)–(23), §2.3.1–2.3.2.</p>
       </div></details>
 
    .. raw:: html
@@ -775,7 +823,7 @@ Lesson 2: Boundary Fluxes and Multigrid
 
 .. container:: ap-lang ap-lang-zh
 
-   回到 2.1 的直线几何，仍按第一节的 **中心点值和低阶线性重建** 装配：取本格  :math:`i`  与邻格  :math:`j,k`  的中心电势  :math:`\phi_i,\phi_j,\phi_k` 。图左侧画出这三个中心点和壁面值  :math:`\phi^B` ，右侧列出这一块 EB 面对矩阵行与右端的增量。几何位置已知，可先算出本面通量对三个电势及壁面电势的系数  :math:`c_i,c_j,c_k,c_B` ；电势仍保留为未知量：
+   回到 2.1 的直线几何，仍按第一节的 **中心点值和低阶线性重建** 装配：取本格  :math:`i`  与邻格  :math:`j,k`  的中心电势  :math:`\phi_i,\phi_j,\phi_k` 。图左侧画出这三个中心点和壁面值  :math:`\phi^B` ，右侧列出这一块 EB 面对矩阵行与右端的增量。按第一节 1.3 节的三点线性最小二乘公式，仅凭这三个格心与壁面点的几何坐标就能先算出权重再乘以 :math:`-|A_i^B|`，直接得到本面电场通量的四个精确分数系数 :math:`c_i,c_j,c_k,c_B` （注意它们的和为零，保证常数电势下通量为零）；电势本身仍保留为未知量：
 
    .. figure:: /_static/L_Boundary/L02_embedded_boundary/figures/en/lesson-02/assembly.svg
       :alt: 放大查看面通量进入矩阵
@@ -786,7 +834,7 @@ Lesson 2: Boundary Fluxes and Multigrid
 
    .. math::
 
-      F^{(1)}_{i,B}=\underbrace{\tfrac3{68}}_{c_i}\phi_i
+      F^{\mathrm E}_{i,B}=\underbrace{\tfrac3{68}}_{c_i}\phi_i
       +\underbrace{\tfrac{63}{68}}_{c_j}\phi_j
       +\underbrace{\tfrac12}_{c_k}\phi_k
       \underbrace{-\tfrac{25}{17}}_{c_B}\phi^B.
@@ -808,7 +856,7 @@ Lesson 2: Boundary Fluxes and Multigrid
 
 .. container:: ap-lang ap-lang-en
 
-   Return to the straight geometry of §2.1 and assemble with the **center point values and low-order linear reconstruction** of Lesson 1. Use cell :math:`i` and neighboring potentials :math:`\phi_i,\phi_j,\phi_k`. The left side of the figure shows these three centers and the wall value :math:`\phi^B`; the right side lists the increments this EB face contributes to a matrix row and the right-hand side. Their known geometry gives flux coefficients :math:`c_i,c_j,c_k,c_B` multiplying those three potentials and the wall potential. The potentials remain unknown:
+   Return to the straight geometry of §2.1 and assemble with the **center point values and low-order linear reconstruction** of Lesson 1. Use cell :math:`i` and neighboring potentials :math:`\phi_i,\phi_j,\phi_k`. The left side of the figure shows these three centers and the wall value :math:`\phi^B`; the right side lists the increments this EB face contributes to a matrix row and the right-hand side. Applying the three-point linear least-squares formula from Lesson 1 (§1.3) to these center and wall coordinates and scaling by :math:`-|A_i^B|` yields the four exact rational flux coefficients :math:`c_i,c_j,c_k,c_B` below (notice they sum to zero, so a constant potential gives zero flux). The potentials themselves remain unknown:
 
    .. figure:: /_static/L_Boundary/L02_embedded_boundary/figures/en/lesson-02/assembly.svg
       :alt: How face-flux coefficients enter a matrix row
@@ -819,7 +867,7 @@ Lesson 2: Boundary Fluxes and Multigrid
 
    .. math::
 
-      F^{(1)}_{i,B}=\underbrace{\tfrac3{68}}_{c_i}\phi_i
+      F^{\mathrm E}_{i,B}=\underbrace{\tfrac3{68}}_{c_i}\phi_i
       +\underbrace{\tfrac{63}{68}}_{c_j}\phi_j
       +\underbrace{\tfrac12}_{c_k}\phi_k
       \underbrace{-\tfrac{25}{17}}_{c_B}\phi^B.
@@ -1176,7 +1224,7 @@ References
       <li id="l02-l2-ref-schwartz06"><strong>开放面插值、三维法向梯度与低阶回退</strong><p>Schwartz, P.; Barad, M.; Colella, P.; Ligocki, T. (2006). <a href="https://doi.org/10.1016/j.jcp.2005.06.010" rel="noopener noreferrer" target="_blank">A Cartesian Grid Embedded Boundary Method for the Heat Equation and Poisson’s Equation in Three Dimensions</a>. <em>Journal of Computational Physics</em>, 211(2), 531–550.</p><p class="ref-scope">§2 式 (6)–(7) 对应 2.2；§2.1 式 (8)、(10) 对应 2.3。图中的二维数据是本页自定的手算案例。</p></li>
       <li id="l02-l2-ref-schwartz15"><strong>高精度几何矩生成</strong><p>Schwartz, P. et al. (2015). <a href="https://doi.org/10.2140/camcos.2015.10.83" rel="noopener noreferrer" target="_blank">High-accuracy embedded boundary grid generation using the divergence theorem</a>. <em>Communications in Applied Mathematics and Computational Science</em>, 10(1), 83–96.</p><p class="ref-scope">§3 对应 2.4 的几何积分构造，§3.1–3.2 讨论未充分解析的几何与法向信息。</p></li>
       <li id="l02-l2-ref-dev17"><strong>单元平均值、WLS 与四阶通量离散</strong><p>Devendran, D.; Graves, D. T.; Johansen, H.; Ligocki, T. (2017). <a href="https://doi.org/10.2140/camcos.2017.12.51" rel="noopener noreferrer" target="_blank">A fourth-order Cartesian grid embedded boundary method for Poisson’s equation</a>. <em>Communications in Applied Mathematics and Computational Science</em>, 12(1), 51–79.</p><p class="ref-scope">式 (4) 定义单元平均值，式 (18)–(23) 对应 \(M,C,\Phi,W,G,S\) 与通量模板；本页保留原文 \(\mathbf F=\nabla\phi\)，接回第一节时再转换为积分电场通量。</p></li>
-      <li id="l02-l2-ref-day98"><strong>图结构、粗层几何与多重网格</strong><p>Day, M. S.; Colella, P.; Lijewski, M. J.; Rendleman, C. A.; Marcus, D. L. (1998). <a href="https://escholarship.org/uc/item/7xq402q1" rel="noopener noreferrer" target="_blank">Embedded Boundary Algorithms for Solving the Poisson Equation on Complex Domains</a>. LBNL-41811. <a href="https://ccse.lbl.gov/Publications/day/dclrm98/dclrm_abs.html" rel="noopener noreferrer" target="_blank">LBNL 作者稿入口</a>。</p><p class="ref-scope">图 7对应切格图结构；图 10及 §3.2 算法 2–4 对应连通合并；§3.1 算法 1 与 §3.3 对应 V-cycle、平滑和层间传递。本页两幅配图取自作者发布的 PostScript 版本，保留原有字母与面板标签。</p></li>
+      <li id="l02-l2-ref-day98"><strong>图结构、粗层几何与多重网格</strong><p>Day, M. S.; Colella, P.; Lijewski, M. J.; Rendleman, C. A.; Marcus, D. L. (1998). <a href="https://escholarship.org/uc/item/7xq402q1" rel="noopener noreferrer" target="_blank">Embedded Boundary Algorithms for Solving the Poisson Equation on Complex Domains</a>. LBNL-41811. <a href="https://ccse.lbl.gov/Publications/day/dclrm98/dclrm_abs.html" rel="noopener noreferrer" target="_blank">LBNL 作者稿入口</a>。</p><p class="ref-scope">图 7 对应切格图结构；图 10 及 §3.2 算法 2–4 对应连通合并；§3.1 算法 1 与 §3.3 对应 V-cycle、平滑和层间传递。本页 2.7、2.8 节的两幅配图依据论文图 7、图 10 重新绘制，并保留了原有字母与面板标签以便对照。</p></li>
       <li id="l02-l2-ref-crockett11"><strong>不连续系数与材料界面耦合</strong><p>Crockett, R. K.; Colella, P.; Graves, D. T. (2011). <a href="https://doi.org/10.1016/j.jcp.2010.12.017" rel="noopener noreferrer" target="_blank">A Cartesian grid embedded boundary method for solving the Poisson and heat equations with discontinuous coefficients in three dimensions</a>. <em>Journal of Computational Physics</em>, 230(7), 2451–2469.</p><p class="ref-scope">对应多材料选读框：界面两侧的解与通量由跳跃条件耦合。</p></li>
       </ol>
 
@@ -1188,7 +1236,7 @@ References
       <li id="l02-l2-ref-schwartz06-en"><strong>Open-face interpolation, three-dimensional normal gradients and fallback</strong><p>Schwartz, P.; Barad, M.; Colella, P.; Ligocki, T. (2006). <a href="https://doi.org/10.1016/j.jcp.2005.06.010" rel="noopener noreferrer" target="_blank">A Cartesian Grid Embedded Boundary Method for the Heat Equation and Poisson’s Equation in Three Dimensions</a>. <em>Journal of Computational Physics</em>, 211(2), 531–550.</p><p class="ref-scope">Section 2, Eqs. (6)–(7), supports §2.2; §2.1, Eqs. (8) and (10), supports §2.3. The two-dimensional numerical data are authored hand-calculation examples.</p></li>
       <li id="l02-l2-ref-schwartz15-en"><strong>Accurate geometric moments</strong><p>Schwartz, P. et al. (2015). <a href="https://doi.org/10.2140/camcos.2015.10.83" rel="noopener noreferrer" target="_blank">High-accuracy embedded boundary grid generation using the divergence theorem</a>. <em>Communications in Applied Mathematics and Computational Science</em>, 10(1), 83–96.</p><p class="ref-scope">Section 3 supports the geometric integrals in §2.4; §3.1–3.2 discuss under-resolved geometry and normal information.</p></li>
       <li id="l02-l2-ref-dev17-en"><strong>Cell averages, WLS and fourth-order flux discretization</strong><p>Devendran, D.; Graves, D. T.; Johansen, H.; Ligocki, T. (2017). <a href="https://doi.org/10.2140/camcos.2017.12.51" rel="noopener noreferrer" target="_blank">A fourth-order Cartesian grid embedded boundary method for Poisson’s equation</a>. <em>Communications in Applied Mathematics and Computational Science</em>, 12(1), 51–79.</p><p class="ref-scope">Equation (4) defines cell averages; Eqs. (18)–(23) define \(M,C,\Phi,W,G,S\) and the flux stencil. This lesson retains the paper convention \(\mathbf F=\nabla\phi\), converting to integrated electric-field flux when returning to Lesson 1.</p></li>
-      <li id="l02-l2-ref-day98-en"><strong>Graphs, coarse geometry and multigrid</strong><p>Day, M. S.; Colella, P.; Lijewski, M. J.; Rendleman, C. A.; Marcus, D. L. (1998). <a href="https://escholarship.org/uc/item/7xq402q1" rel="noopener noreferrer" target="_blank">Embedded Boundary Algorithms for Solving the Poisson Equation on Complex Domains</a>. LBNL-41811. <a href="https://ccse.lbl.gov/Publications/day/dclrm98/dclrm_abs.html" rel="noopener noreferrer" target="_blank">LBNL author version</a>.</p><p class="ref-scope">Figure 7 explains cut-cell graphs; Figure 10 and §3.2, Algorithms 2–4, explain connectivity-based merging. Section 3.1, Algorithm 1, and §3.3 explain the V-cycle, smoothing and level transfer. The two figures use the author-hosted PostScript version and retain its original letters and panel labels.</p></li>
+      <li id="l02-l2-ref-day98-en"><strong>Graphs, coarse geometry and multigrid</strong><p>Day, M. S.; Colella, P.; Lijewski, M. J.; Rendleman, C. A.; Marcus, D. L. (1998). <a href="https://escholarship.org/uc/item/7xq402q1" rel="noopener noreferrer" target="_blank">Embedded Boundary Algorithms for Solving the Poisson Equation on Complex Domains</a>. LBNL-41811. <a href="https://ccse.lbl.gov/Publications/day/dclrm98/dclrm_abs.html" rel="noopener noreferrer" target="_blank">LBNL author version</a>.</p><p class="ref-scope">Figure 7 explains cut-cell graphs; Figure 10 and §3.2, Algorithms 2–4, explain connectivity-based merging. Section 3.1, Algorithm 1, and §3.3 explain the V-cycle, smoothing and level transfer. The figures in §2.7 and §2.8 are redrawn from Figs. 7 and 10 of the paper, retaining its original letters and panel labels for cross-reference.</p></li>
       <li id="l02-l2-ref-crockett11-en"><strong>Discontinuous coefficients and material-interface coupling</strong><p>Crockett, R. K.; Colella, P.; Graves, D. T. (2011). <a href="https://doi.org/10.1016/j.jcp.2010.12.017" rel="noopener noreferrer" target="_blank">A Cartesian grid embedded boundary method for solving the Poisson and heat equations with discontinuous coefficients in three dimensions</a>. <em>Journal of Computational Physics</em>, 230(7), 2451–2469.</p><p class="ref-scope">Supports the material-interface supplement: solution and flux on the two sides are coupled through jump conditions.</p></li>
       </ol>
 

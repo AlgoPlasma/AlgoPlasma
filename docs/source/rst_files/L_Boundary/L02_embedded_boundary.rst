@@ -23,24 +23,30 @@ L02 Embedded Boundaries
 
 .. container:: ap-lang ap-lang-zh
 
-   嵌入边界（EB）在规则网格上保留真实壁面切出的气相，用实际体积、开放面和壁面通量建立离散方程。在均匀介质中，给定壁面电势的静电例子满足
+   嵌入边界（EB）在规则背景网格上保留真实壁面切出的气相区域，用实际体积、开放面和壁面通量建立离散方程，而不是把斜壁近似成锯齿状阶梯。以均匀介质中给定壁面电势的静电问题为例：
 
    .. math::
 
       -\nabla^2\phi=\rho/\varepsilon,\qquad \phi|_{\Gamma_{\mathrm{EB}}}=\phi_D.
 
-   其中 :math:`\phi` 为电势，:math:`\rho` 为净电荷密度，:math:`\varepsilon` 为均匀介电率，:math:`\Gamma_{\mathrm{EB}}` 为真实壁面，:math:`\phi_D` 为给定壁面电势。计算盒外侧另有边界条件。
+   其中 :math:`\phi` 为电势，:math:`\rho` 为净电荷密度，:math:`\varepsilon` 为均匀介电率，:math:`\Gamma_{\mathrm{EB}}` 为真实壁面，:math:`\phi_D` 为给定壁面电势；计算盒外侧边界条件另行给定。
 
-   C++17 模块在 ``L_Boundary/L02_embedded_boundary``，用 ``AlgoPlasma::L02_EB`` 链接。**L02 提供几何与局部系数，宿主负责全局编号、装配和泊松求解。** 默认构建依赖 MPI 和 OpenMP。
+   C++17 模块位于 ``L_Boundary/L02_embedded_boundary``，CMake 链接目标为 ``AlgoPlasma::L02_EB`` （默认依赖 MPI 与 OpenMP）。**分工很明确：L02 只负责算切格几何与局部重构权重，宿主程序负责全局编号、矩阵装配和求解泊松方程。**
 
-   - ``build_local_geometry()`` 从解析函数或 ``EB_SDF_V1`` 文件构建等距切格。``build_wall_stencils()`` 和 ``make_virtual_interpolation()`` 提供基础局部权重。
-   - ``load_ceb_geometry()`` 读取 ``CARTEB01/02/03`` 压缩包，按物理坐标查询截面、开放面及按轴向厚度拉伸后的几何。
-   - ``L02_EB_ENABLE_CEB_WALL_FLUX`` 启用壁段平均外法向导数权重。``L02_EB_ENABLE_CEB_HIGH_ORDER`` 启用截面三次面通量、气相截面积分和轴向四次权重。两项均默认关闭，开启的接口使用 Eigen。
+   L02 提供两条几何使用路线，按你的几何类型二选一即可：
+
+   - **通用三维等距网格**：用解析函数或采样距离场文件（``EB_SDF_V1``）描述任意三维壁面。调用 ``build_local_geometry()`` 生成切格，再按需用 ``build_wall_stencils()`` 和 ``make_virtual_interpolation()`` 获取基础壁面导数与近壁插值权重。
+   - **压缩拉伸几何（CEB）**：适用于“沿一个轴向横截面不变”的几何结构。调用 ``load_ceb_geometry()`` 读取 ``CARTEB01/02/03`` 压缩数据包，只存一份横截面并按层厚拉伸；如需高阶壁面通量或截面三次/轴向四次系数，可分别打开可选 CMake 开关 ``L02_EB_ENABLE_CEB_WALL_FLUX``、``L02_EB_ENABLE_CEB_HIGH_ORDER`` （开启时引入 Eigen）。
+
+   .. admonition:: 不知道先看哪一页？按目标选入口
+
+      - **想先把原理搞懂** （切格方程怎么列、斜壁通量怎么算、多重网格怎么解）：从下方的 **教学讲义** 第一节读起。
+      - **想直接把 L02 接入自己的程序**：从 **程序说明** 读起，需要高阶 CEB 接口、完整编译开关或测试验证时再看 **高阶 CEB 与验证**。
 
    .. admonition:: 程序入口
 
-      - :doc:`程序说明 · 几何接口与局部重构 <L02_embedded_boundary/program_guide>`
-      - :doc:`高阶 CEB 与验证 · 参数、构建与宿主接入 <L02_embedded_boundary/ceb_high_order_and_verification>`
+      - :doc:`程序说明 · 几何接口、快速构建与基础重构 <L02_embedded_boundary/program_guide>`
+      - :doc:`高阶 CEB 与验证 · 可选高阶系数、测试与宿主接入 <L02_embedded_boundary/ceb_high_order_and_verification>`
 
    .. rubric:: 教学讲义
 
@@ -49,24 +55,30 @@ L02 Embedded Boundaries
 
 .. container:: ap-lang ap-lang-en
 
-   An embedded boundary (EB) represents the gas region left when a physical wall cuts a regular grid. The discrete equation uses the actual volume, open faces and wall fluxes. An electrostatic example with prescribed wall potential in a uniform medium satisfies
+   An embedded boundary (EB) keeps the exact gas region left when a physical wall cuts a regular background grid, instead of approximating slanted walls with a staircase. Discrete equations use the actual cut-cell volume, open faces, and wall fluxes. As an electrostatic example with prescribed wall potential in a uniform medium:
 
    .. math::
 
       -\nabla^2\phi=\rho/\varepsilon,\qquad \phi|_{\Gamma_{\mathrm{EB}}}=\phi_D.
 
-   Here :math:`\phi` is electric potential, :math:`\rho` net charge density, :math:`\varepsilon` uniform permittivity, :math:`\Gamma_{\mathrm{EB}}` the physical wall, and :math:`\phi_D` its prescribed potential. The outer box has separate boundary conditions.
+   Here :math:`\phi` is electric potential, :math:`\rho` is net charge density, :math:`\varepsilon` is uniform permittivity, :math:`\Gamma_{\mathrm{EB}}` is the physical wall, and :math:`\phi_D` is its prescribed potential. Outer-box boundary conditions are set separately.
 
-   The C++17 module in ``L_Boundary/L02_embedded_boundary`` links as ``AlgoPlasma::L02_EB``. **L02 supplies geometry and local weights. The host numbers unknowns, assembles the system, and solves Poisson's equation.** The base build uses MPI and OpenMP.
+   The C++17 module in ``L_Boundary/L02_embedded_boundary`` links as ``AlgoPlasma::L02_EB`` (base build requires MPI and OpenMP). **The split is simple: L02 supplies cut-cell geometry and local reconstruction weights, while the host numbers unknowns, assembles the matrix, and solves Poisson's equation.**
 
-   - ``build_local_geometry()`` builds uniform cut cells from an analytic function or an ``EB_SDF_V1`` file. ``build_wall_stencils()`` and ``make_virtual_interpolation()`` provide basic local weights.
-   - ``load_ceb_geometry()`` reads the compressed ``CARTEB01/02/03`` formats with physical axes for querying cross-sections, open faces and geometry extruded through an axial layer.
-   - ``L02_EB_ENABLE_CEB_WALL_FLUX`` enables segment-averaged outward derivative weights. ``L02_EB_ENABLE_CEB_HIGH_ORDER`` enables cubic cross-section face and area weights and quartic axial weights. Each option is off by default and uses Eigen when enabled.
+   Choose one of two geometry routes depending on your problem:
+
+   - **General 3-D uniform grid**: describe any wall with an analytic function or a sampled signed-distance file (``EB_SDF_V1``). Call ``build_local_geometry()`` for cut cells, then optionally call ``build_wall_stencils()`` and ``make_virtual_interpolation()`` for basic wall-normal derivatives and near-wall interpolation weights.
+   - **Compressed extruded geometry (CEB)**: suited for geometries whose cross-section stays the same along one extrusion axis. Call ``load_ceb_geometry()`` to read compact ``CARTEB01/02/03`` packets that store a single cross-section and extrude it by layer thickness. For optional high-order wall flux or cubic cross-section / quartic axial weights, enable ``L02_EB_ENABLE_CEB_WALL_FLUX`` or ``L02_EB_ENABLE_CEB_HIGH_ORDER`` (each off by default, adding Eigen when enabled).
+
+   .. admonition:: Where to start?
+
+      - **Learning the numerical method first** (how cut-cell rows are built, how fluxes are reconstructed, and how multigrid solves the system): start with **Lesson 1** below.
+      - **Integrating L02 into a C++ solver right away**: start with the **Program guide**, then read **High-order CEB and verification** when you need optional high-order CEB stencils, extra CMake options, or test details.
 
    .. admonition:: Developer documentation
 
-      - :doc:`Program guide · Geometry interfaces and local reconstruction <L02_embedded_boundary/program_guide>`
-      - :doc:`High-order CEB and verification · Parameters, build and host integration <L02_embedded_boundary/ceb_high_order_and_verification>`
+      - :doc:`Program guide · Geometry interfaces, quick build and basic reconstruction <L02_embedded_boundary/program_guide>`
+      - :doc:`High-order CEB and verification · Optional high-order weights, tests and host integration <L02_embedded_boundary/ceb_high_order_and_verification>`
 
    .. rubric:: Numerical lessons
 

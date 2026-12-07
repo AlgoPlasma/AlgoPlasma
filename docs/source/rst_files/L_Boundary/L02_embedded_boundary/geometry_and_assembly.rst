@@ -35,7 +35,7 @@ Lesson 1: Geometry and Poisson Assembly
 
    本页求解  :math:`-\nabla^2\phi=s` ，其中  :math:`\phi`  是电势，体源  :math:`s=\rho/\varepsilon`  为净电荷密度  :math:`\rho`  除以均匀介电常数  :math:`\varepsilon` ；EB 壁面给定电势  :math:`\phi_D` 。二维按单位出平面厚度计算，以下使用面积与边长。
 
-   方框圈出一个背景格。左下的浅蓝色是保留控制体 :math:`v_{i,j}`，右上的浅橙色是固体。左侧 :math:`f_{i-1/2,j}` 和下侧 :math:`f_{i,j-1/2}` 整段开放，上边靠左和右边靠下还各有一段绿色开口。橙色曲线 :math:`f^B_{i,j}` 是真实 EB 面，外法向 :math:`\hat{\mathbf n}_{i,j}` 从保留区指向固体。这里 :math:`|v|`（也就是后文的 :math:`|\Omega_i|`）是保留区域的面积， :math:`|f|` 是二维开口的长度。面符号 :math:`f` 与 1.4 的几何函数 :math:`f(\mathbf x)` 各有含义。
+   方框圈出一个背景格。左下的浅蓝色是保留控制体 :math:`v_{i,j}`，右上的浅橙色是固体。左侧 :math:`f_{i-1/2,j}` 和下侧 :math:`f_{i,j-1/2}` 整段开放，上边靠左和右边靠下还各有一段绿色开口。橙色曲线 :math:`f^B_{i,j}` 是真实 EB 面，外法向 :math:`\hat{\mathbf n}_{i,j}` 从保留区指向固体。这里 :math:`|v|` （也就是后文的 :math:`|\Omega_i|` ）是保留区域的面积， :math:`|f|` 是二维开口的长度。面符号 :math:`f` 与 1.4 的几何函数 :math:`f(\mathbf x)` 各有含义。
 
    .. figure:: /_static/L_Boundary/L02_embedded_boundary/figures/core-cell.svg
       :alt: 曲线切格的保留区域、四条开放边、物理壁面及外法向
@@ -44,21 +44,26 @@ Lesson 1: Geometry and Poisson Assembly
 
       曲线切格示意。浅蓝区为保留控制体，绿线为开放网格边，橙线为物理壁面。讲义自绘，几何构造参考 Schwartz 等（2015）图 1。 `[7] <#l02-ref-eb-geometry-accuracy>`__
 
-   保留区域（控制体） :math:`\Omega_i=v_{i,j}` ，面积  :math:`|\Omega_i|=\kappa_i h^2`
+   .. list-table:: 本节核心符号速查（二维，单位出平面厚度）
+      :class: l02-api-table
+      :header-rows: 1
+      :widths: 22 38 40
 
-   :math:`h`  是完整格宽， :math:`\kappa_i`  是留下的面积比例， :math:`s_i`  是本格的体源值。 :math:`|\Omega_i|`  在二维表示面积，在三维表示体积；乘  :math:`s_i`  得到源项总量。电压单位写为直立的  :math:`\mathrm V` 。
-
-   开放边长  :math:`\ell_f=|f|=\alpha_f h`
-
-   下标  :math:`f`  指一条开放网格面。面是几何对象， :math:`\ell_f`  是两格共有网格边中落在求解区域内的长度， :math:`\alpha_f`  是开放比例。
-
-   实际 EB 边长  :math:`\ell_{i,\mathrm{EB}}`
-
-   壁面在这一格内截出的长度，单独记录；1.2 节矩形切格手算例中，水平壁面的长度为  :math:`h` 。
-
-   法向距离  :math:`d_{i,\mathrm{EB}}`  与壁面外法向  :math:`\mathbf n_{\mathrm{EB}}`
-
-   从网格中心电势点垂直量到壁面；外法向指向求解区域之外。1.2 节手算例取  :math:`d_{i,\mathrm{EB}}=3\,\mathrm{mm}` 。
+      * - 符号
+        - 物理含义
+        - 表达式或本页例子
+      * - :math:`\Omega_i=v_{i,j}`，:math:`|\Omega_i|`
+        - 第 :math:`i` 格留下的求解区域（控制体）及其面积（三维为体积）
+        - :math:`|\Omega_i|=\kappa_i h^2`；:math:`h` 为完整格宽，:math:`\kappa_i` 为保留比例，体源总量为 :math:`s_i|\Omega_i|`
+      * - :math:`\ell_f=|f|`
+        - 两格共享网格边中落在求解区域内的开放边长
+        - :math:`\ell_f=\alpha_f h`；:math:`\alpha_f` 为该边的开放比例
+      * - :math:`\ell_{i,\mathrm{EB}}`
+        - 真实壁面在这一格内截出的实际长度
+        - 单独记录；1.2 节水平壁面手算例中为 :math:`h`
+      * - :math:`d_{i,\mathrm{EB}}`、:math:`\mathbf n_{\mathrm{EB}}`
+        - 网格中心到壁面的法向距离，以及指向求解区域之外的单位外法向
+        - 1.2 节手算例取 :math:`d_{i,\mathrm{EB}}=3\,\mathrm{mm}`；电压单位记作直立的 :math:`\mathrm V`
 
    本页按保留区域决定是否分配未知量： :math:`\kappa_i>0`  的格子参与求解， :math:`\kappa_i=0`  的完全覆盖格不参与；切格的中心即使落在导体里，也仍可能需要保留。
 
@@ -90,21 +95,26 @@ Lesson 1: Geometry and Poisson Assembly
 
       Cut-cell schematic. Blue marks the retained control volume, green marks open grid edges and orange marks the wall. Independently drawn for this lesson, with Schwartz et al. (2015), Fig. 1, as the geometric reference. `[7] <#l02-ref-eb-geometry-accuracy-en>`__
 
-   Retained region (control volume) :math:`\Omega_i=v_{i,j}`, with area :math:`|\Omega_i|=\kappa_i h^2`
+   .. list-table:: Core notation for this section (2-D, unit out-of-plane thickness)
+      :class: l02-api-table
+      :header-rows: 1
+      :widths: 22 38 40
 
-   :math:`h` is the full-cell width, :math:`\kappa_i` the retained area fraction and :math:`s_i` the cell source value. :math:`|\Omega_i|` denotes area in two dimensions and volume in three; multiplying it by :math:`s_i` gives the total source. Voltage units use upright :math:`\mathrm V`.
-
-   Open edge length :math:`\ell_f=|f|=\alpha_f h`
-
-   Subscript :math:`f` identifies an open grid face. The face is a geometric object, and :math:`\ell_f` is the length of the shared edge that lies in the solution region; :math:`\alpha_f` is its open fraction.
-
-   Actual EB length :math:`\ell_{i,\mathrm{EB}}`
-
-   The physical wall length within the cell is recorded separately. It equals :math:`h` for the horizontal wall in the rectangular cut-cell example of §1.2.
-
-   Normal distance :math:`d_{i,\mathrm{EB}}` and outward wall normal :math:`\mathbf n_{\mathrm{EB}}`
-
-   The distance is measured perpendicularly from the cell-center potential point to the wall. The outward normal points out of the solution region. The hand calculation in §1.2 uses :math:`d_{i,\mathrm{EB}}=3\,\mathrm{mm}`.
+      * - Symbol
+        - Meaning
+        - Formula or value in this lesson
+      * - :math:`\Omega_i=v_{i,j}`, :math:`|\Omega_i|`
+        - Retained control volume of cell :math:`i` and its area (volume in 3-D)
+        - :math:`|\Omega_i|=\kappa_i h^2`; :math:`h` is full cell width, :math:`\kappa_i` is retained fraction, total source is :math:`s_i|\Omega_i|`
+      * - :math:`\ell_f=|f|`
+        - Open length of a shared grid edge lying in the solution region
+        - :math:`\ell_f=\alpha_f h`; :math:`\alpha_f` is the open fraction
+      * - :math:`\ell_{i,\mathrm{EB}}`
+        - Actual physical wall length cut inside this cell
+        - Stored separately; equals :math:`h` for the horizontal wall in §1.2
+      * - :math:`d_{i,\mathrm{EB}}`, :math:`\mathbf n_{\mathrm{EB}}`
+        - Perpendicular distance from cell center to wall, and unit outward normal pointing out of the solution region
+        - §1.2 uses :math:`d_{i,\mathrm{EB}}=3\,\mathrm{mm}`; voltage uses upright :math:`\mathrm V`
 
    Unknown allocation depends on the retained region: cells with :math:`\kappa_i>0` participate in the solve, while fully covered cells with :math:`\kappa_i=0` do not. A cut-cell center may lie inside the conductor and still need to be retained.
 
@@ -206,7 +216,7 @@ Numerical Substitution
 
    :math:`T_L=T_R=0.8` ， :math:`T_T=1` ，  :math:`T_{i,\mathrm{EB}}=10/3` 。
 
-   体源总量  :math:`s_i\kappa_i h^2\approx 4.517637\,\mathrm V` 。
+   体源总量  :math:`s_i\kappa_i h^2\approx 4.517637\,\mathrm V` 。于是对角系数为 :math:`A_{ii}=0.8+0.8+1+10/3=89/15`，右端已知量为 :math:`b_i=s_i\kappa_i h^2+T_{i,\mathrm{EB}}\phi_D\approx 4.517637+(10/3)\times1\approx 7.850970\,\mathrm V`。
 
    代入后，本格方程为：
 
@@ -235,7 +245,7 @@ Numerical Substitution
 
    :math:`T_L=T_R=0.8`, :math:`T_T=1`, :math:`T_{i,\mathrm{EB}}=10/3`.
 
-   The integrated source is :math:`s_i\kappa_i h^2\approx 4.517637\,\mathrm V`.
+   The integrated source is :math:`s_i\kappa_i h^2\approx 4.517637\,\mathrm V`. Thus the diagonal entry is :math:`A_{ii}=0.8+0.8+1+10/3=89/15` and the right-hand side is :math:`b_i=s_i\kappa_i h^2+T_{i,\mathrm{EB}}\phi_D\approx 4.517637+(10/3)\times1\approx 7.850970\,\mathrm V`.
 
    Substitution gives the cell equation:
 
@@ -529,6 +539,10 @@ Option 1: Analytic Surfaces
 
    把球心  :math:`\mathbf c`  和半径  :math:`R`  代进去，就能判断任意位置在哪一侧。例如球心处  :math:`f=20\,\mathrm{mm}` ，点  :math:`(80,50,50)\,\mathrm{mm}`  处  :math:`f=-10\,\mathrm{mm}` 。画出  :math:`f=0`  就得到球面；对于光滑表面，求解区域外法向为  :math:`\mathbf n_{\mathrm{EB}}=\nabla f/\|\nabla f\|` ，本例指向球心。
 
+   .. note::
+
+      **正负号约定因库而异**：本节按 AMReX 等几何库的常见习惯取“电极内部为正、求解区域为负”；而 :doc:`L02 程序说明 <program_guide>` 中的 C++ 接口取相反约定（**气相/求解区域为正，固体为负**）。把这里的隐函数写进 L02 代码时，整体取负号即可。
+
 .. container:: ap-lang ap-lang-en
 
    Define geometry function :math:`f(\mathbf x)` from position :math:`\mathbf x`: positive inside the electrode, negative in the solution region and zero on EB. :math:`\|\mathbf x-\mathbf c\|` is distance to the sphere center. The shape function :math:`f` is distinct from potential :math:`\phi`:
@@ -544,6 +558,10 @@ Option 1: Analytic Surfaces
       \end{cases}
 
    Substituting :math:`\mathbf c` and :math:`R` identifies either side at any position. At the center, :math:`f=20\,\mathrm{mm}`; at :math:`(80,50,50)\,\mathrm{mm}`, :math:`f=-10\,\mathrm{mm}`. The zero contour gives the sphere. On a smooth surface, the solution-region outward normal is :math:`\mathbf n_{\mathrm{EB}}=\nabla f/\|\nabla f\|`, pointing toward the sphere center here.
+
+   .. note::
+
+      **Sign conventions vary by library**: this section uses the common convention (e.g. AMReX) where solid is positive and the solution region is negative. By contrast, L02's own C++ API in the :doc:`program guide <program_guide>` uses **positive in gas (solution region) and negative in solid**; simply negate :math:`f(\mathbf x)` when porting formulas to L02.
 
 .. _l02-geometry-primitives:
 
@@ -591,8 +609,8 @@ Option 3: STL Import
 
    .. raw:: html
 
-      <details class="supplement" id="l02-geometry-input-examples"><summary>可选：这个案例在 AMReX 中的几何输入</summary><div class="supplement-body">
-      <p>以下是三维 AMReX 的几何初始化片段：\(\texttt{geom}\) 已描述计算盒与规则网格，长度统一用 m。用内置球体时，\(\texttt{false}\) 表示求解区域在球外：</p>
+      <details class="supplement" id="l02-geometry-input-examples"><summary>可选：第三方库 AMReX 中的几何输入示例（对照参考）</summary><div class="supplement-body">
+      <p>下面以常用的第三方网格库 AMReX 为例，展示上述球形电极的三维几何初始化（L02 本身独立编译，不依赖 AMReX；L02 自己的 C++ 入口见 <a href="program_guide.html">程序说明</a>）。设 \(\texttt{geom}\) 已描述计算盒与规则网格，长度统一用 m；内置球体中 \(\texttt{false}\) 表示求解区域在球外：</p>
       <pre><code>amrex::EB2::SphereIF sphere(0.020, {0.050, 0.050, 0.050}, false);
       auto shop = amrex::EB2::makeShop(sphere);
       amrex::EB2::Build(shop, geom, 0, 0);</code></pre>
@@ -611,8 +629,8 @@ Option 3: STL Import
 
    .. raw:: html
 
-      <details class="supplement" id="l02-geometry-input-examples-en"><summary>Optional: Geometry input for this example in AMReX</summary><div class="supplement-body">
-      <p>The following three-dimensional AMReX fragment assumes \(\texttt{geom}\) already describes the computational box and regular mesh, with lengths in m. For the built-in sphere, \(\texttt{false}\) selects the solution region outside the sphere:</p>
+      <details class="supplement" id="l02-geometry-input-examples-en"><summary>Optional: Third-party AMReX geometry input example (for reference)</summary><div class="supplement-body">
+      <p>As a reference from the third-party library AMReX (L02 itself is standalone and does not depend on AMReX; see the <a href="program_guide.html">program guide</a> for L02's own C++ API), assume \(\texttt{geom}\) already describes the computational box and regular mesh, with lengths in m. For the built-in sphere, \(\texttt{false}\) selects the solution region outside the sphere:</p>
       <pre><code>amrex::EB2::SphereIF sphere(0.020, {0.050, 0.050, 0.050}, false);
       auto shop = amrex::EB2::makeShop(sphere);
       amrex::EB2::Build(shop, geom, 0, 0);</code></pre>

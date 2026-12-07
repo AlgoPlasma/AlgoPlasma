@@ -14,15 +14,30 @@ L02 High-Order CEB and Verification
 
 .. container:: ap-lang ap-lang-zh
 
-   本页接续 :doc:`L02 程序说明 <program_guide>`。下文使用物理长度，壁面外法向 :math:`\boldsymbol n_{\rm out}` 从气体指向固体。
+   本页接续 :doc:`L02 程序说明 <program_guide>` （第 1–3 节），介绍可选的高阶 CEB 重构接口、完整 CMake 选项、测试索引与参考宿主验证。若只需基础等距网格或普通 CEB 几何查询，可先查看程序说明。下文均使用物理长度（m），壁面外法向 :math:`\boldsymbol n_{\rm out}` 从气体指向固体。
 
    .. rubric:: 4. 斜壁与狭缝的可选高阶系数
 
    斜壁两端可能有不同的电场，狭缝转角附近的变化也可能很快。用格心和壁面两点估计整段通量时，沿壁的变化只能靠局部近似反映。高阶方法从一组附近的格心重构电势，使沿壁变化的法向导数能进入积分。两套 CEB 接口都按需启用，基础构建保持只用 MPI 和 OpenMP。
 
+   .. list-table:: 路线一与路线二怎么选？
+      :class: l02-api-table
+      :header-rows: 1
+      :widths: 22 36 42
+
+      * - 路线
+        - 包含接口（对应 CMake 开关）
+        - 适用场景
+      * - **路线一（4.1 节）**
+        - ``build_ceb_wall_flux_stencil()`` （``L02_EB_ENABLE_CEB_WALL_FLUX``）
+        - 只想把 **壁面通量** 升级为高阶（其余开放面保持简单通量），或需要同时支持固定/浮置等势壁段。
+      * - **路线二（4.2–4.4 节）**
+        - ``build_ceb_cubic_face_flux()``、``build_ceb_cubic_cell_integral()``、``build_ceb_quartic_axis()`` （``L02_EB_ENABLE_CEB_HIGH_ORDER``）
+        - 希望 **开放面通量、含孔截面积分和不等距轴向** 整体采用一致的高阶守恒装配。
+
    .. admonition:: 在装配前确认权重的含义！
 
-      一个接口返回 **平均导数**，另一个接口已完成 **截面线积分**。若 :math:`F_{i,\rm w}` 表示电位移朝气相外侧的积分通量，施加的几何因子如下。
+      路线一返回 **平均导数**，路线二已完成 **截面线积分**。若 :math:`F_{i,\rm w}` 表示电位移朝气相外侧的积分通量，施加的几何因子如下。
 
       .. list-table::
          :class: l02-api-table
@@ -36,12 +51,12 @@ L02 High-Order CEB and Verification
            - 格心项和壁面项，权重单位 :math:`1/L`。对应电势加权求和后得到壁段平均外法向导数。
            - 乘 :math:`-\epsilon A`，其中 :math:`A=\ell\Delta y` 是拉伸后的实际面积。
          * - ``build_ceb_cubic_face_flux()``
-           - 无量纲的格心权重。乘格心电势求和得到截面上的 :math:`-\int \partial_{n_{\rm out}}\phi\,\mathrm ds`。
+           - 无量纲的格心权重。乘格心电势求和得到截面上的 :math:`-\int \partial_{n_{\rm out}}\varphi\,\mathrm ds`。
            - 拉伸后乘 :math:`\epsilon\Delta y`。共享面用同一组系数，相邻控制体取相反符号。
 
    .. rubric:: 4.1 路线一 · 得到壁段平均外法向导数
 
-   已知一段平壁的电势时，希望重构始终满足壁面值。取沿壁的坐标 :math:`s` 和朝气相的法距 :math:`d`，令 :math:`\varphi_h=\varphi_{\rm w}+dP_2(s,d)`，其中 :math:`P_2` 是二次多项式。壁上 :math:`d=0`，所以电势自动等于 :math:`\varphi_{\rm w}`。Kerkhof 加权模板用附近格心约束这个三次电势，再对壁上的导数取平均。
+   已知一段平壁的电势时，希望重构始终满足壁面值。取沿壁的坐标 :math:`s` 和朝气相的法距 :math:`d`，令 :math:`\varphi_h=\varphi_{\rm w}+dP_2(s,d)`，其中 :math:`P_2` 是二次多项式。壁上 :math:`d=0`，所以电势自动等于 :math:`\varphi_{\rm w}`。距离加权的矩修正模板用附近格心约束这个三次电势，再对壁上的导数取平均。
 
    .. figure:: /_static/L_Boundary/L02_embedded_boundary/figures/program/wall-fit-and-integral.svg
       :alt: 壁面局部坐标和气相样点，对照平均法向导数和整段积分
@@ -275,7 +290,7 @@ L02 High-Order CEB and Verification
       <summary>展开 · 多面约束与样点数量</summary>
       <div class="supplement-body">
 
-   ``eb_ceb_high_order.cpp`` 在局部坐标上沿用距离加权的矩修正。若选了 :math:`m` 个零电势平面，重构先乘这 :math:`m` 个平面的带符号法距，再乘总次数不超过 :math:`3-m` 的截面多项式。由此至少分别需要 10、6、3、1 个样点对应 :math:`m=0,1,2,3`。样点还需能给出独立的矩条件。每面使用五点 Gauss 积分，面积项对各有向三角形采用 Duffy 变换积分。
+   ``eb_ceb_high_order.cpp`` 在局部坐标上沿用距离加权的矩修正。若选了 :math:`m` 个零电势平面，重构先乘这 :math:`m` 个平面的带符号法距，再乘总次数不超过 :math:`3-m` 的截面多项式。由此至少分别需要 10、6、3、1 个样点对应 :math:`m=0,1,2,3`。样点还需能给出独立的矩条件。每面使用五点 Gauss 积分，面积项对各有向三角形采用 Duffy 变换（将三角形映射到正方形做数值积分）求积。
 
    宿主决定哪些边界约束适合当前模板，以及样点是否跨越固体。几何、积分或权重结果非有限，以及矩系统欠秩，均返回 ``std::nullopt``。
 
@@ -382,24 +397,28 @@ L02 High-Order CEB and Verification
         - 三种包版本、坏包、公共几何查询和可选归档包。
       * - :download:`test_virtual_interpolation.cpp <../../../../../tests/013_boundary/L02_embedded_boundary/test_virtual_interpolation.cpp>`
         - 常斜率与变斜率、变化的壁面值和无效数据。
-      * - ``test_ceb_wall_flux.cpp``
+      * - :download:`test_ceb_wall_flux.cpp <../../../../../tests/013_boundary/L02_embedded_boundary/test_ceb_wall_flux.cpp>`
         - 参考斜壁与对齐壁面，积分通量和无效样点。
-      * - ``test_ceb_high_order.cpp``
+      * - :download:`test_ceb_high_order.cpp <../../../../../tests/013_boundary/L02_embedded_boundary/test_ceb_high_order.cpp>`
         - 共享面、斜壁、含孔积分、微小平移多边形、不等距轴和无效输入。
       * - :download:`make_sphere_sdf.py <../../../../../tests/013_boundary/L02_embedded_boundary/make_sphere_sdf.py>`
         - 生成球形 EB_SDF_V1 测试输入。
       * - :download:`make_ceb_fixture.py <../../../../../tests/013_boundary/L02_embedded_boundary/make_ceb_fixture.py>`
         - 生成 CEB 几何测试数据包。
 
-   可配置 ``-DL02_EB_REAL_CEB_PACKET=<路径>``，在文件存在时注册归档的 Kerkhof 几何包核对项 ``L02_EB_ceb_real_packet``。该项按目标包的已知计数和量值验收。
+   若本地有真实归档 CEB 几何包，可配置 ``-DL02_EB_REAL_CEB_PACKET=<路径>``，额外注册核对项 ``L02_EB_ceb_real_packet``，用于按参考包的已知计数和几何量做回归验收。
 
-   .. rubric:: 宿主怎样消费这些系数
+   .. rubric:: 参考宿主接入方式（示例，L02 本身不依赖下列求解器）
 
-   **WarpX。** 宿主的电荷和电势位于节点，L02 适配器使用切格内的格心未知量。C++ 对照程序在 ``LabFrameExplicitES::ComputeSpaceChargeField()`` 处切换原生 EB 或 L02。它把节点电荷积分成切格右端，解出格心电势，把这些电势重构到宿主节点，再由 AMReX 的 EB 梯度计算电场。**节点回填** 就是把已求出的格心电势转成节点值。壁面重构决定求解方程，节点回填决定解怎样交回宿主。
+   不同求解器的未知量存放位置不同，接入 L02 的方式也有差别。下面用两个典型宿主为例，说明 L02 输出的几何和系数如何被消费：
 
-   同阶试验的 ``build_ceb_face_flux(..., degree)`` 和三、四、五次节点回填位于外部 WarpX 对照副本。当前工作区的横截面公开入口是 ``build_ceb_cubic_face_flux()`` 和 ``build_ceb_cubic_cell_integral()``。轴向公开入口是 ``build_ceb_quartic_axis()``。
+   **节点型宿主（以 WarpX 对照为例）。** 宿主的电荷和电势位于网格节点，而 L02 适配器使用切格内的格心未知量。C++ 对照程序在 ``LabFrameExplicitES::ComputeSpaceChargeField()`` 处切换原生 EB 或 L02：先把节点电荷积分成切格右端，求解格心电势，再把格心电势重构回宿主节点（这一步叫 **节点回填**），最后由 AMReX 的 EB 梯度算出电场。简言之，壁面重构决定方程怎么列，节点回填决定解怎么交回宿主。
 
-   **LumiPIC。** Kerkhof 格心路径在粒子位置直接根据周围格心电势及相关壁面值求场。CDE 接入试验通过 ``cde_l02_topology.cpp`` 取 L02 几何和虚拟插值，随后由 LumiPIC 自己的模态/Schur 路径求解。
+   .. note::
+
+      下文同阶基准试验中的通用高次接口 ``build_ceb_face_flux(..., degree)`` 以及三、四、五次节点回填代码位于外部 WarpX 对照分支，不属于当前仓库公开 API。当前仓库直接公开的高阶接口为横截面的 ``build_ceb_cubic_face_flux()``、``build_ceb_cubic_cell_integral()`` 与轴向的 ``build_ceb_quartic_axis()``。
+
+   **格心型宿主（以 LumiPIC 接入为例）。** 格心路径在粒子位置直接用周围格心电势和相关壁面值求场，无需再回填到节点；另一种轻量接入方式只从 L02 获取切格几何和近壁虚拟插值，随后交由宿主自身的求解器（如模态/Schur 求解路径）完成全局求解。
 
    .. figure:: /_static/L_Boundary/L02_embedded_boundary/figures/program/host-node-recovery.svg
       :alt: WarpX 从节点电荷经过格心求解后回填节点，LumiPIC 直接在粒子位置取场
@@ -459,15 +478,30 @@ L02 High-Order CEB and Verification
 
 .. container:: ap-lang ap-lang-en
 
-   This page follows the :doc:`L02 program guide <program_guide>`. It uses physical lengths. The wall's outward normal :math:`\boldsymbol n_{\rm out}` points from gas into solid.
+   This page continues from the :doc:`L02 program guide <program_guide>` (§1–3) and covers optional high-order CEB weights, full CMake options, the test index, and reference host verification. If you only need uniform-grid geometry or basic CEB queries, start with the program guide. Physical lengths (m) are used below, and the wall's outward normal :math:`\boldsymbol n_{\rm out}` points from gas into solid.
 
    .. rubric:: 4. Optional high-order weights for slanted walls and slits
 
    The electric field can vary along a slanted wall and change rapidly near a slit corner. A two-point estimate from the wall and a cell center gives a local approximation to the flux over the segment. A higher-order reconstruction uses a group of nearby centers so that variation of the normal derivative along the wall contributes to the integral. Both CEB interfaces are opt-in. The base build uses MPI and OpenMP.
 
+   .. list-table:: Choosing between Route 1 and Route 2
+      :class: l02-api-table
+      :header-rows: 1
+      :widths: 22 36 42
+
+      * - Route
+        - Entry points (CMake option)
+        - When to choose it
+      * - **Route 1 (§4.1)**
+        - ``build_ceb_wall_flux_stencil()`` (``L02_EB_ENABLE_CEB_WALL_FLUX``)
+        - You only want higher-order **wall fluxes** (keeping simpler fluxes on open faces), or need shared stencils for fixed and floating equipotential wall segments.
+      * - **Route 2 (§4.2–4.4)**
+        - ``build_ceb_cubic_face_flux()``, ``build_ceb_cubic_cell_integral()``, ``build_ceb_quartic_axis()`` (``L02_EB_ENABLE_CEB_HIGH_ORDER``)
+        - You want consistent high-order conservative assembly across **open faces, cross-section integrals with holes, and nonuniform axial layers**.
+
    .. admonition:: Check the meaning of the weights before assembly
 
-      One interface returns a **mean derivative**. The other has already performed the **cross-section line integral**. For the integrated outward electric-displacement flux :math:`F_{i,\rm w}`, apply the following geometric factors.
+      Route 1 returns a **mean derivative**. Route 2 has already performed the **cross-section line integral**. For the integrated outward electric-displacement flux :math:`F_{i,\rm w}`, apply the following geometric factors.
 
       .. list-table::
          :class: l02-api-table
@@ -481,12 +515,12 @@ L02 High-Order CEB and Verification
            - Cell and wall weights with units :math:`1/L`. Their sum weighted by potential gives the mean outward normal derivative on the segment.
            - Multiply by :math:`-\epsilon A`, where :math:`A=\ell\Delta y` is the actual extruded area.
          * - ``build_ceb_cubic_face_flux()``
-           - Dimensionless cell weights. Apply them to cell potentials to obtain :math:`-\int \partial_{n_{\rm out}}\phi\,\mathrm ds` over the cross-section segment.
+           - Dimensionless cell weights. Apply them to cell potentials to obtain :math:`-\int \partial_{n_{\rm out}}\varphi\,\mathrm ds` over the cross-section segment.
            - Multiply by :math:`\epsilon\Delta y` after extrusion. Adjacent volumes use opposite signs on a shared face.
 
    .. rubric:: 4.1 Route 1 · Average the outward derivative on the wall
 
-   For a planar wall with a prescribed potential, the reconstruction should match that value along the whole wall. Let :math:`s` run along the wall and :math:`d` point into the gas. Write :math:`\varphi_h=\varphi_{\rm w}+dP_2(s,d)`, where :math:`P_2` is quadratic. At :math:`d=0` the potential equals :math:`\varphi_{\rm w}`. The weighted Kerkhof stencil constrains the cubic reconstruction with nearby cell centers and averages the derivative over the wall.
+   For a planar wall with a prescribed potential, the reconstruction should match that value along the whole wall. Let :math:`s` run along the wall and :math:`d` point into the gas. Write :math:`\varphi_h=\varphi_{\rm w}+dP_2(s,d)`, where :math:`P_2` is quadratic. At :math:`d=0` the potential equals :math:`\varphi_{\rm w}`. The distance-weighted moment-corrected stencil constrains this cubic reconstruction with nearby cell centers and averages the derivative over the wall.
 
    .. figure:: /_static/L_Boundary/L02_embedded_boundary/figures/program/wall-fit-and-integral.svg
       :alt: Wall-local coordinates and gas samples with the derivative mean and line integral
@@ -720,7 +754,7 @@ L02 High-Order CEB and Verification
       <summary>More · Multiple wall constraints and sample counts</summary>
       <div class="supplement-body">
 
-   ``eb_ceb_high_order.cpp`` uses the same distance-weighted moment correction in local coordinates. For :math:`m` zero-potential planes, multiply the signed distances to the :math:`m` planes by a cross-section polynomial of degree at most :math:`3-m`. This needs at least 10, 6, 3 or 1 samples for :math:`m=0,1,2,3`, respectively. The samples must also give independent moment equations. Each face uses five-point Gauss quadrature. The area rule integrates oriented triangles through the Duffy transform.
+   ``eb_ceb_high_order.cpp`` uses the same distance-weighted moment correction in local coordinates. For :math:`m` zero-potential planes, multiply the signed distances to the :math:`m` planes by a cross-section polynomial of degree at most :math:`3-m`. This needs at least 10, 6, 3 or 1 samples for :math:`m=0,1,2,3`, respectively. The samples must also give independent moment equations. Each face uses five-point Gauss quadrature. The area rule integrates oriented triangles through the Duffy transform (which maps each triangle onto a square for numerical quadrature).
 
    The host chooses which boundary planes fit the local stencil and keeps sample paths within the gas. A nonfinite geometry, integral or weight, or a rank-deficient system, yields ``std::nullopt``.
 
@@ -827,24 +861,28 @@ L02 High-Order CEB and Verification
         - Three packet versions, corrupt files, common queries and the optional archived packet.
       * - :download:`test_virtual_interpolation.cpp <../../../../../tests/013_boundary/L02_embedded_boundary/test_virtual_interpolation.cpp>`
         - Constant and varying slopes, changing wall values and invalid input.
-      * - ``test_ceb_wall_flux.cpp``
+      * - :download:`test_ceb_wall_flux.cpp <../../../../../tests/013_boundary/L02_embedded_boundary/test_ceb_wall_flux.cpp>`
         - Reference slanted and aligned walls, integrated flux and sample rejections.
-      * - ``test_ceb_high_order.cpp``
+      * - :download:`test_ceb_high_order.cpp <../../../../../tests/013_boundary/L02_embedded_boundary/test_ceb_high_order.cpp>`
         - Shared faces, slanted walls, holes, a tiny translated polygon, nonuniform axes and rejected input.
       * - :download:`make_sphere_sdf.py <../../../../../tests/013_boundary/L02_embedded_boundary/make_sphere_sdf.py>`
         - Generate the spherical EB_SDF_V1 fixture.
       * - :download:`make_ceb_fixture.py <../../../../../tests/013_boundary/L02_embedded_boundary/make_ceb_fixture.py>`
         - Generate the CEB geometry test packets.
 
-   Configure ``-DL02_EB_REAL_CEB_PACKET=<path>`` to register ``L02_EB_ceb_real_packet`` when the file exists. It checks the known counts and values of the archived Kerkhof fixture.
+   When a local archived reference CEB packet is available, configure ``-DL02_EB_REAL_CEB_PACKET=<path>`` to additionally register ``L02_EB_ceb_real_packet``, which validates the reference packet's known counts and geometric values.
 
-   .. rubric:: How hosts use the weights
+   .. rubric:: Reference host integration patterns (examples; L02 does not depend on these solvers)
 
-   **WarpX.** Host charge and potential sit at nodes, and the adapter works with cut-cell-centered unknowns. The C++ benchmark selects native EB or L02 in ``LabFrameExplicitES::ComputeSpaceChargeField()``. It integrates nodal charge to the cut-cell right-hand side, solves for cell-center potentials, reconstructs them at host nodes, and uses AMReX EB gradients to obtain the field. **Node recovery** is that transfer of solved cell values to grid nodes. Wall reconstruction determines the equation and node recovery determines how the result is returned to the host.
+   Different solvers store unknowns in different places. Two representative host patterns show how L02's geometry and weights are consumed:
 
-   The matched-degree experiments use ``build_ceb_face_flux(..., degree)`` and degree-three, four or five node recovery in external WarpX benchmark copies. The current working tree exports ``build_ceb_cubic_face_flux()`` and ``build_ceb_cubic_cell_integral()`` in the transverse section and ``build_ceb_quartic_axis()`` along the axis.
+   **Node-centered host (WarpX benchmark example).** Host charge and potential sit at mesh nodes, while the L02 adapter solves for cut-cell-centered unknowns. The C++ benchmark selects native EB or L02 in ``LabFrameExplicitES::ComputeSpaceChargeField()``: it integrates nodal charge to the cut-cell right-hand side, solves for cell-center potentials, reconstructs them back onto host nodes (**node recovery**), and uses AMReX EB gradients to obtain the field. In short, wall reconstruction sets the discrete equation and node recovery transfers the solution back to the host.
 
-   **LumiPIC.** The cell-centered Kerkhof path gathers the field at a particle position from nearby gas potentials and any relevant wall potential. In the CDE integration experiment, ``cde_l02_topology.cpp`` obtains L02 geometry and virtual interpolation, and LumiPIC solves through its own modal/Schur path.
+   .. note::
+
+      The variable-degree ``build_ceb_face_flux(..., degree)`` helper and degree-three, four, or five node-recovery routines used in the benchmark below live in an external WarpX benchmark fork rather than this repository's public API. This working tree exports ``build_ceb_cubic_face_flux()`` and ``build_ceb_cubic_cell_integral()`` in the cross-section and ``build_ceb_quartic_axis()`` along the extrusion axis.
+
+   **Cell-centered host (LumiPIC example).** A cell-centered path gathers the field directly at a particle position from nearby gas cell-center potentials and any relevant wall potential, with no node recovery step. In another lightweight mode, the host queries only cut-cell geometry and near-wall virtual interpolation from L02 and runs its own solver (such as a modal/Schur path).
 
    .. figure:: /_static/L_Boundary/L02_embedded_boundary/figures/program/host-node-recovery.svg
       :alt: WarpX node recovery after a cell-centered solve and LumiPIC field gathering at a particle

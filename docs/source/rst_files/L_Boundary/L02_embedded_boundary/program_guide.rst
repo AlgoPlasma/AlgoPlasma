@@ -28,7 +28,7 @@ L02 Program Guide
       （a）解析壁面、采样距离或 CEB 数据包描述几何。（b）L02 给出气相体积、开放面、壁面和重构权重。（c）宿主把局部系数装入泊松方程，求得电势和电场。
 
    C++17 静态库目标为 ``algoplasma_l02_eb``，CMake 别名为 ``AlgoPlasma::L02_EB``。
-   下表文件分别位于模块的 ``include/eb/`` 和 ``src/``。构建命令见 :doc:`高阶 CEB 与验证 <ceb_high_order_and_verification>`。
+   下表文件分别位于模块的 ``include/eb/`` 和 ``src/``。其中 **CEB（Compressed Embedded Boundary，压缩嵌入边界）** 是专为“沿一个轴向截面相同”的拉伸几何设计的紧凑格式。
 
    .. list-table:: 从需求定位到源码
       :class: l02-api-table
@@ -60,9 +60,27 @@ L02 Program Guide
         - ``eb_ceb_high_order.hpp`` / ``eb_ceb_high_order.cpp``
         - ``build_ceb_cubic_face_flux()``、``build_ceb_cubic_cell_integral()``、``build_ceb_quartic_axis()``
 
+   .. admonition:: 快速构建与运行基础测试
+
+      默认构建只需要 CMake 3.20、C++17、MPI 与 OpenMP（运行测试另需 Python 3）。从仓库根目录执行：
+
+      .. code-block:: bash
+
+         cmake -S L_Boundary/L02_embedded_boundary -B build-l02-eb
+         cmake --build build-l02-eb -j
+         cmake -S tests/013_boundary/L02_embedded_boundary -B build-l02-eb-tests
+         cmake --build build-l02-eb-tests -j
+         ctest --test-dir build-l02-eb-tests --output-on-failure
+
+      在宿主 CMake 工程中，直接 ``add_subdirectory(L_Boundary/L02_embedded_boundary)`` 并链接 ``AlgoPlasma::L02_EB`` 即可。可选的高阶 CEB 开关和 Eigen 配置见 :doc:`高阶 CEB 与验证 <ceb_high_order_and_verification>`。
+
    .. rubric:: 2. 几何输入与查询
 
-   **路径 A** 适合已有解析壁面函数或节点距离采样的等距网格。正值表示气相，负值表示固体，零点构成壁面。L02 从顶点值和局部切割几何求气相体积与质心，开放面可再按索引查询。采样距离场（SDF）用三线性插值生成节点之间的函数值。
+   **路径 A** 适合已有解析壁面函数或节点距离采样的等距网格。L02 约定 **正值表示气相（求解区域），负值表示固体，零点构成壁面**。L02 从顶点值和局部切割几何求气相体积与质心，开放面可再按索引查询。采样距离场（SDF）用三线性插值生成节点之间的函数值。
+
+   .. admonition:: 注意正负号约定与讲义第一节的差别
+
+      教学讲义 :doc:`第一节 1.4 节 <geometry_and_assembly>` 沿用常见几何库的习惯，写的是“电极内部为正、求解区域为负”。而 L02 的 C++ 接口采用 **气相为正、固体为负**。把讲义里的隐函数搬进 L02 代码时，整体取个负号即可。
 
    .. figure:: /_static/L_Boundary/L02_embedded_boundary/figures/program/uniform-cut-cell.svg
       :alt: 等距网格内的斜壁、气相切格和四个顶点的距离符号
@@ -71,7 +89,7 @@ L02 Program Guide
 
       （a）浅蓝区域是切格的气相截面，示意气相体积 :math:`V_i`。绿色线段示意开放面 :math:`A_f`。（b）顶点的距离符号给出气相和固体的位置，橙线是 :math:`\psi=0` 的壁面。
 
-   接口位于 ``eb/eb_geometry.hpp`` 和 ``eb/sampled_sdf.hpp``。下面的程序默认生成斜壁，传入 SDF 路径时读取文件。示例选用略偏的截距，以避开切面恰好穿过网格顶点的情形。各 MPI rank（并行进程）用相同网格、几何和 communicator 集体调用 ``build_local_geometry()``。
+   接口位于 ``eb/eb_geometry.hpp`` 和 ``eb/sampled_sdf.hpp``。下面的程序默认生成斜壁，传入 SDF 路径时读取文件。示例选用略偏的截距，以避开切面恰好穿过网格顶点的情形。各 MPI rank（并行进程）需用相同网格、几何和 communicator 集体调用 ``build_local_geometry()``。
 
    .. code-block:: cpp
 
@@ -82,23 +100,30 @@ L02 Program Guide
       LocalGeometry make_geometry(MPI_Comm comm, const char* sdf_path) {
         if (sdf_path) {
           const SampledSdfInput input{eb::SampledSdf::open(sdf_path)};
-          return build_local_geometry(64, EBCase::SampledSdf, false, 4,
-                                      comm, 1, false, &input);
+          return build_local_geometry(
+              /*n=*/64, EBCase::SampledSdf, /*trim_covered=*/false, /*halo=*/4,
+              comm, /*alignment=*/1, /*weighted_partition=*/false, &input);
         }
         CaseDefinition plane;
         plane.name = "slanted-wall";
+        // 正值为气相、负值为固体、零等值面为壁面
         plane.level = [](const Vec3& p) { return p[2] - 0.17 * p[0] + 0.083137; };
-        return build_local_geometry(64, EBCase::ExternalAnalytic, false, 4,
-                                    comm, 1, false, nullptr, false, &plane);
+        return build_local_geometry(
+            /*n=*/64, EBCase::ExternalAnalytic, /*trim_covered=*/false, /*halo=*/4,
+            comm, /*alignment=*/1, /*weighted_partition=*/false,
+            /*sdf_input=*/nullptr, /*canonical_full_faces=*/false, &plane);
       }
 
       int main(int argc, char** argv) {
         MPI_Init(&argc, &argv);
         const auto geom = make_geometry(MPI_COMM_WORLD, argc > 1 ? argv[1] : nullptr);
-        if (const auto* cell = geom.cell_at(0, 0, 0)) {
-          const auto face = geom.face_surface(0, 0, 0, 0);
-          (void)cell->volume;
-          (void)face.area;
+        if (geom.partition.owns(0, 0, 0)) {
+          if (const auto* cell = geom.cell_at(0, 0, 0)) {
+            const auto face = geom.face_surface(0, 0, 0, 0);
+            // 宿主用 cell->volume 乘体源 s_i 写入右端，用 face.area 组装共享面通量
+            (void)cell->volume;
+            (void)face.area;
+          }
         }
         MPI_Finalize();
       }
@@ -107,7 +132,7 @@ L02 Program Guide
 
       原点是 :math:`(-0.5,-0.5,-0.5)`，三轴格宽均为 :math:`h=1/n`，且 ``n >= 4``。``ExternalAnalytic`` 可用 ``domain_cells`` 截取各轴，单轴的 ``0`` 表示 ``n``，其余长度为 ``1`` 至 ``n``。回调应支持并发读取。
 
-      ``halo`` 是拥有块外附带的几何层数，必须非负。``cell_at()`` 用全局格索引查询本地块和 halo，范围外返回 ``nullptr``。分配矩阵行时用 ``geom.partition.owns(i,j,k)`` 判断拥有者。``face_surface(axis,q,t0_index,t1_index)`` 中 ``q`` 是法向面索引，两切向索引按 ``(axis+1)%3``、``(axis+2)%3`` 排列。面查询使用本地保存的顶点，等距路径由调用者保证面索引有效。
+      ``halo`` 是本进程拥有块外附带的几层缓冲几何（供近边界重构读取邻格），必须非负。``cell_at()`` 用全局格索引查询本地块和 halo，范围外返回 ``nullptr``。分配矩阵行时用 ``geom.partition.owns(i,j,k)`` 判断拥有者。``face_surface(axis,q,t0_index,t1_index)`` 中 ``q`` 是法向面索引，两切向索引按 ``(axis+1)%3``、``(axis+2)%3`` 排列。面查询使用本地保存的顶点，等距路径由调用者保证面索引有效。
 
    .. raw:: html
 
@@ -199,7 +224,7 @@ L02 Program Guide
 
       （a）法线从壁点 :math:`B` 伸入气相，:math:`P_1,P_2` 位于两个格心插值面，蓝点是这些面上的格心样点。（b）后面代码里的镜像例子。格心到壁面、壁面到目标点各为 :math:`h/2`，因此 4 V 的格心值和 2 V 的壁面值给出 0 V 的目标值。
 
-   ``eb/eb_boundary.hpp`` 的 ``build_wall_stencils(const LocalGeometry& geom)`` 对 **本 rank 拥有且有壁面的活动格** 返回 ``std::vector<WallStencil>``。列可引用 halo，编号为 ``(k*n+j)*n+i``。``cell_coefficients`` 和 ``wall_coefficient`` 的单位是 :math:`1/L`，乘对应电势后求和得到代表点的外法向导数。均匀介质中宿主用 :math:`-\varepsilon\,\mathtt{normal\_area}` 缩放这个表达式。``normal_area`` 是 ``boundary.area_vector`` 的模。
+   ``eb/eb_boundary.hpp`` 的 ``build_wall_stencils(const LocalGeometry& geom)`` 对 **本 rank 拥有且有壁面的活动格** 返回 ``std::vector<WallStencil>``。列可引用 halo，编号为 ``(k*n+j)*n+i``。``cell_coefficients`` 和 ``wall_coefficient`` 的单位是 :math:`1/L`，乘对应电势后求和得到代表点的外法向导数。均匀介质中宿主用 :math:`-\varepsilon\,\mathtt{normal\_area}` 缩放这个表达式（其中 ``normal_area`` 是 ``boundary.area_vector`` 的模）：把格心项乘以 :math:`-\varepsilon\,\mathtt{normal\_area}` 累加到矩阵对应列，把已知壁面电势项乘以 :math:`+\varepsilon\,\mathtt{normal\_area}` 移到方程右端。
 
    .. code-block:: cpp
 
@@ -254,7 +279,7 @@ L02 Program Guide
 
       **(a)** An analytic wall, sampled distances or a CEB packet describes the geometry. (b) L02 supplies gas volumes, open faces, walls and local weights. (c) The host assembles its Poisson system and obtains the potential and field.
 
-   The C++17 static library target is ``algoplasma_l02_eb``, with the alias ``AlgoPlasma::L02_EB``. The headers and implementations below live in the module's ``include/eb/`` and ``src/`` directories. See :doc:`high-order CEB and verification <ceb_high_order_and_verification>` for build commands.
+   The C++17 static library target is ``algoplasma_l02_eb``, with the alias ``AlgoPlasma::L02_EB``. The headers and implementations below live in the module's ``include/eb/`` and ``src/`` directories. Here **CEB (Compressed Embedded Boundary)** is a compact format for extruded geometries whose cross-section stays the same along one axis.
 
    .. list-table:: Find the source by the problem it solves
       :class: l02-api-table
@@ -286,9 +311,27 @@ L02 Program Guide
         - ``eb_ceb_high_order.hpp`` / ``eb_ceb_high_order.cpp``
         - ``build_ceb_cubic_face_flux()``, ``build_ceb_cubic_cell_integral()``, ``build_ceb_quartic_axis()``
 
+   .. admonition:: Quick build and base tests
+
+      The default build requires CMake 3.20, C++17, MPI and OpenMP (running the tests also uses Python 3). From the repository root:
+
+      .. code-block:: bash
+
+         cmake -S L_Boundary/L02_embedded_boundary -B build-l02-eb
+         cmake --build build-l02-eb -j
+         cmake -S tests/013_boundary/L02_embedded_boundary -B build-l02-eb-tests
+         cmake --build build-l02-eb-tests -j
+         ctest --test-dir build-l02-eb-tests --output-on-failure
+
+      In a host CMake project, call ``add_subdirectory(L_Boundary/L02_embedded_boundary)`` and link ``AlgoPlasma::L02_EB``. See :doc:`high-order CEB and verification <ceb_high_order_and_verification>` for optional high-order CMake flags and Eigen configuration.
+
    .. rubric:: 2. Geometry input and queries
 
-   **Route A** fits a uniform grid with an analytic wall function or nodal distance samples. Positive values mark gas, negative values mark solid, and zeros locate the wall. L02 uses vertex values and local cut geometry to derive the gas volume and centroid. Open faces can be queried by index. A sampled signed-distance field (SDF) supplies values between nodes through trilinear interpolation.
+   **Route A** fits a uniform grid with an analytic wall function or nodal distance samples. In L02, **positive values mark gas (solution region), negative values mark solid, and zeros locate the wall**. L02 uses vertex values and local cut geometry to derive the gas volume and centroid. Open faces can be queried by index. A sampled signed-distance field (SDF) supplies values between nodes through trilinear interpolation.
+
+   .. admonition:: Sign convention vs. Lesson 1
+
+      :doc:`Lesson 1 (§1.4) <geometry_and_assembly>` follows the common geometry-library convention where solid is positive and the solution region is negative. L02's C++ API uses the opposite sign (**positive in gas, negative in solid**); negate an implicit function from Lesson 1 before passing it to L02.
 
    .. figure:: /_static/L_Boundary/L02_embedded_boundary/figures/program/uniform-cut-cell.svg
       :alt: A slanted wall, the gas cut cell and signed distances at four corners
@@ -308,23 +351,30 @@ L02 Program Guide
       LocalGeometry make_geometry(MPI_Comm comm, const char* sdf_path) {
         if (sdf_path) {
           const SampledSdfInput input{eb::SampledSdf::open(sdf_path)};
-          return build_local_geometry(64, EBCase::SampledSdf, false, 4,
-                                      comm, 1, false, &input);
+          return build_local_geometry(
+              /*n=*/64, EBCase::SampledSdf, /*trim_covered=*/false, /*halo=*/4,
+              comm, /*alignment=*/1, /*weighted_partition=*/false, &input);
         }
         CaseDefinition plane;
         plane.name = "slanted-wall";
+        // Positive in gas, negative in solid, zero on the embedded wall
         plane.level = [](const Vec3& p) { return p[2] - 0.17 * p[0] + 0.083137; };
-        return build_local_geometry(64, EBCase::ExternalAnalytic, false, 4,
-                                    comm, 1, false, nullptr, false, &plane);
+        return build_local_geometry(
+            /*n=*/64, EBCase::ExternalAnalytic, /*trim_covered=*/false, /*halo=*/4,
+            comm, /*alignment=*/1, /*weighted_partition=*/false,
+            /*sdf_input=*/nullptr, /*canonical_full_faces=*/false, &plane);
       }
 
       int main(int argc, char** argv) {
         MPI_Init(&argc, &argv);
         const auto geom = make_geometry(MPI_COMM_WORLD, argc > 1 ? argv[1] : nullptr);
-        if (const auto* cell = geom.cell_at(0, 0, 0)) {
-          const auto face = geom.face_surface(0, 0, 0, 0);
-          (void)cell->volume;
-          (void)face.area;
+        if (geom.partition.owns(0, 0, 0)) {
+          if (const auto* cell = geom.cell_at(0, 0, 0)) {
+            const auto face = geom.face_surface(0, 0, 0, 0);
+            // Host multiplies cell->volume by source s_i for the RHS and uses face.area for open-face flux
+            (void)cell->volume;
+            (void)face.area;
+          }
         }
         MPI_Finalize();
       }
@@ -333,7 +383,7 @@ L02 Program Guide
 
       The origin is :math:`(-0.5,-0.5,-0.5)` and all three axes use :math:`h=1/n` with ``n >= 4``. ``ExternalAnalytic`` can shorten the axes with ``domain_cells``. An entry of ``0`` means ``n``, and other entries are in ``[1,n]``. The callback must support concurrent reads.
 
-      ``halo`` is the number of geometry layers beside the owned block and must be nonnegative. ``cell_at()`` takes global indices and returns ``nullptr`` outside the local box including halo. Use ``geom.partition.owns(i,j,k)`` to assign matrix rows. In ``face_surface(axis,q,t0_index,t1_index)``, ``q`` selects a face along the normal axis. The tangential indices follow ``(axis+1)%3`` and ``(axis+2)%3``. The uniform-grid caller supplies indices with vertices stored in the local box.
+      ``halo`` is the number of extra neighbor geometry layers cached around the owned block (so near-boundary reconstruction can read neighbors) and must be nonnegative. ``cell_at()`` takes global indices and returns ``nullptr`` outside the local box including halo. Use ``geom.partition.owns(i,j,k)`` to assign matrix rows. In ``face_surface(axis,q,t0_index,t1_index)``, ``q`` selects a face along the normal axis. The tangential indices follow ``(axis+1)%3`` and ``(axis+2)%3``. The uniform-grid caller supplies indices with vertices stored in the local box.
 
    .. raw:: html
 
@@ -425,7 +475,7 @@ L02 Program Guide
 
       **(a)** The ray goes into the gas from :math:`B`. Points :math:`P_1,P_2` are on two interpolation planes and the blue dots mark their cell-center samples. (b) The mirror example in the code below. The gas sample and target are each :math:`h/2` from the wall. A 4 V gas value and a 2 V wall value give 0 V at the target.
 
-   ``build_wall_stencils(const LocalGeometry& geom)`` in ``eb/eb_boundary.hpp`` returns a ``std::vector<WallStencil>`` for **active, owned cells with a wall**. Columns may refer to halo cells and use ``(k*n+j)*n+i``. ``cell_coefficients`` and ``wall_coefficient`` have units :math:`1/L`. Their sum weighted by potentials yields the representative outward derivative. With uniform permittivity the host scales this expression by :math:`-\varepsilon\,\mathtt{normal\_area}`. ``normal_area`` is the magnitude of ``boundary.area_vector``.
+   ``build_wall_stencils(const LocalGeometry& geom)`` in ``eb/eb_boundary.hpp`` returns a ``std::vector<WallStencil>`` for **active, owned cells with a wall**. Columns may refer to halo cells and use ``(k*n+j)*n+i``. ``cell_coefficients`` and ``wall_coefficient`` have units :math:`1/L`. Their sum weighted by potentials yields the representative outward derivative. With uniform permittivity the host scales this expression by :math:`-\varepsilon\,\mathtt{normal\_area}` (where ``normal_area`` is the magnitude of ``boundary.area_vector``): add the scaled cell terms to the corresponding matrix columns and move ``wall_coefficient * wall_value`` (scaled by :math:`+\varepsilon\,\mathtt{normal\_area}`) to the right-hand side.
 
    .. code-block:: cpp
 
