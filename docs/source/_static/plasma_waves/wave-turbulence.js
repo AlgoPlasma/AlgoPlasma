@@ -24,7 +24,40 @@
     if (key==='drift') return v.toFixed(1)+' vₜₑ';
     return String(v);
   }
+  // Selected readings of Liu et al. (2024), figure 5, run M25E10.
+  // Coordinates are k λDe / (2π) and ω / ωpe. See the author note for digitization.
+  const earlyRidge = [[-.20,.20],[-.16,.17],[-.12,.12],[-.08,.10],[-.04,.04]];
+  const lateRidge = [[-.20,.10],[-.16,.07],[-.12,.06],[-.08,.08],[-.04,.07],[.10,.19],[.14,.23],[.18,.29]];
+  // Two additional high-frequency local peaks visible in the broad late band.
+  const lateUpperPeaks = [[-.12,.20],[-.08,.14]];
+  const linearBranch = [[-.24,.188],[-.22,.181],[-.20,.172],[-.18,.163],[-.16,.154],
+    [-.14,.142],[-.12,.131],[-.10,.114],[-.08,.094],[-.06,.074],[-.04,.051],[-.02,.023],[0,0]];
+  // Figure 4(a), run Main: |k| λDe / (2π), N(k) at ωpe t = 1000 and 2000.
+  const powerSamples = [[.16,11,3.8],[.20,2.2,.95],[.25,1.5,.22],[.30,.64,.10],[.32,.58,.053]];
+  const stages = [1,2,3];
+  function normal(v,mean,sigma) {
+    return Math.exp(-0.5*((v-mean)/sigma)**2)/(Math.sqrt(2*Math.PI)*sigma);
+  }
+  function electrons(v,stage) {
+    if (stage===1) return normal(v,1.15,0.70);
+    const tail=stage===2?0.22:0.35;
+    return (1-tail)*normal(v,0.29,0.89)+tail*normal(v,stage===2?1.9:2.7,1.2);
+  }
+  const ionWidths = [0.32,0.52,0.72];
+  // Both heating views use the same variance, in units of the early-stage value.
+  function relativeIonTemperature(time) {
+    const i = time<=2?0:1;
+    const width = ionWidths[i]+(time-1-i)*(ionWidths[i+1]-ionWidths[i]);
+    return (width/ionWidths[0])**2;
+  }
+  const relativeElectronTemperature = t=>1+0.28*(t-1);
+  // A normalized teaching sketch with a smooth maximum at stage 2.
+  function fieldEnergy(t) {
+    const scale=t<=2?0.83:1.15;
+    return 0.14+0.86*Math.exp(-Math.pow((t-2)/scale,2));
+  }
   function reading(kind,s,en) {
+    if (['feedback','heating','ridge','comparison'].includes(kind)) return '';
     if (kind==='modes') {
       const j=s.count;
       return (en?'Component ':'第 ')+j+(en?' · amplitude ':' 支 · 振幅 ')+(1/Math.sqrt(j)).toFixed(2)+'% n₀'+
@@ -54,20 +87,34 @@
     const size=w<500?15:18;
     ctx.font='600 '+size+'px "Segoe UI",sans-serif';
     function label(str,x,y,align='left',color=pale) {
-      ctx.fillStyle=color;ctx.textAlign=align;ctx.fillText(str,x,y);
+      ctx.fillStyle=color;ctx.textAlign=align;
+      if (!String(str).includes('<sub>')) {ctx.fillText(str,x,y);return;}
+      const parts=str.split(/<sub>(.*?)<\/sub>/g);
+      const normalFont=ctx.font, subFont='600 '+Math.round(size*0.72)+'px "Segoe UI",sans-serif';
+      const widths=parts.map((part,i)=>{
+        ctx.font=i%2?subFont:normalFont;
+        return ctx.measureText(part).width;
+      });
+      const total=widths.reduce((a,b)=>a+b,0);
+      let start=align==='center'?x-total/2:align==='right'?x-total:x;
+      ctx.textAlign='left';
+      parts.forEach((part,i)=>{
+        ctx.font=i%2?subFont:normalFont;
+        ctx.fillText(part,start,y+(i%2?size*0.22:0));start+=widths[i];
+      });
+      ctx.font=normalFont;
     }
     function line(x,y,x2,y2,color,dash=[]) {
       ctx.beginPath();ctx.strokeStyle=color;ctx.lineWidth=1.3;ctx.setLineDash(dash);
       ctx.moveTo(x,y);ctx.lineTo(x2,y2);ctx.stroke();ctx.setLineDash([]);
     }
-    function panel(top,bottom,xmin,xmax,ymin,ymax,xt,yt,title,unit) {
-      const left=42,right=w-18;
+    function panel(top,bottom,xmin,xmax,ymin,ymax,xt,yt,title,unit,left=42,right=w-18,formatY=String) {
       const X=x=>left+(x-xmin)/(xmax-xmin)*(right-left);
       const Y=y=>bottom-(y-ymin)/(ymax-ymin)*(bottom-top);
-      label(title,8,top-9);
+      label(title,left===42?8:left+3,top-12);
       for (const y of yt) {
         line(left,Y(y),right,Y(y),y===0?'#a2b7b5':grid);
-        label(y,left-5,Y(y)+5,'right');
+        label(formatY(y),left-5,Y(y)+5,'right');
       }
       for (const x of xt) {
         line(X(x),top,X(x),bottom,grid);label(x,X(x),bottom+size,'center');
@@ -85,7 +132,76 @@
       function dot(x,y,color) {
         ctx.beginPath();ctx.fillStyle=color;ctx.arc(X(x),Y(y),4,0,2*Math.PI);ctx.fill();
       }
-      return {X,Y,curve,dot};
+      return {X,Y,curve,dot,top,bottom};
+    }
+    function triangle(p,x,y,color) {
+      const px=p.X(x), py=p.Y(y);
+      ctx.beginPath();ctx.moveTo(px,py-6);ctx.lineTo(px+6,py+5);ctx.lineTo(px-6,py+5);
+      ctx.closePath();ctx.strokeStyle=color;ctx.lineWidth=2.3;ctx.stroke();
+    }
+    function phaseMarker(p,stage,value) {
+      line(p.X(stage),p.Y(0),p.X(stage),p.Y(value),pale,[3,5]);
+      p.dot(stage,value,gold);
+    }
+    function distribution(p,current,previous,vmin,vmax,fn) {
+      ctx.fillStyle='rgba(244,197,131,0.14)';
+      ctx.fillRect(p.X(vmin),p.top,p.X(vmax)-p.X(vmin),p.bottom-p.top);
+      if (previous) p.curve(v=>fn(v,previous),pale,[5,5]);
+      p.curve(v=>fn(v,current),mint);
+    }
+    function evolution(stage) {
+      const wide=w>=650;
+      const rightEdge=wide?w/2-18:w-20;
+      const secondLeft=wide?w/2+55:50;
+      const secondTop=wide?40:h/2+36;
+      const firstBottom=wide?h-54:h/2-50;
+      if (kind==='feedback') {
+        const energy=panel(40,firstBottom,.65,3.25,0,1.1,stages,[0,.5,1],
+          'Field energy (scaled)','Stage',50,rightEdge);
+        energy.curve(fieldEnergy,mint);phaseMarker(energy,stage,fieldEnergy(stage));
+        const velocity=panel(secondTop,h-54,-2,5,0,.63,[-2,0,2,4],[0,.3,.6],
+          'Electron distribution (a.u.)','v / v<sub>Te0</sub>',secondLeft,w-20);
+        distribution(velocity,stage,stage-1,.05,.35,electrons);
+      } else {
+        const velocity=panel(40,firstBottom,-2,2,0,1.4,[-2,-1,0,1,2],[0,.6,1.2],
+          'Ion distribution (a.u.)','v / c<sub>s0</sub>',50,rightEdge);
+        distribution(velocity,stage,stage-1,.85,1.15,(v,i)=>normal(v,0,ionWidths[i-1]));
+        const temp=panel(secondTop,h-54,.88,3.12,0,5.5,stages,[0,1,3,5],
+          'T / T(initial)','Stage',secondLeft,w-20);
+        for (const [law,color,dash] of [[relativeIonTemperature,mint,[]],[relativeElectronTemperature,gold,[5,5]]]) {
+          temp.curve(t=>t<1||t>3?NaN:law(t),color,dash);
+          temp.dot(stage,law(stage),color);
+        }
+      }
+    }
+    function spectralPositions(compare,stage) {
+      const p=panel(37,h-52,-.24,.20,0,.32,[-.20,-.12,0,.10,.18],[0,.08,.16,.24,.32],
+        'ω / ω<sub>pe</sub>','k λ<sub>De</sub> / (2π)',54,w-23);
+      if (compare || stage>=2) {
+        ctx.beginPath();ctx.strokeStyle=pale;ctx.lineWidth=2;ctx.setLineDash([7,5]);
+        linearBranch.forEach(([x,y],i)=>{if (i===0) ctx.moveTo(p.X(x),p.Y(y));else ctx.lineTo(p.X(x),p.Y(y));});
+        ctx.stroke();ctx.setLineDash([]);
+      }
+      if (compare || stage===3) {
+        line(p.X(-.12),p.Y(0),p.X(-.12),p.Y(.30),'#789499',[2,5]);
+      }
+      for (const [x,y] of earlyRidge) p.dot(x,y,mint);
+      if (compare) for (const [x,y] of [...lateRidge,...lateUpperPeaks]) triangle(p,x,y,gold);
+    }
+    function spectralPower() {
+      const p=panel(38,h-53,.14,.34,-1.45,1.25,[.16,.20,.25,.30],[-1,0,1],
+        'N(k) · log scale','|k| λ<sub>De</sub> / (2π)',55,w-24,n=>String(10**n));
+      for (const [k,early,late] of powerSamples) {
+        const a=Math.log10(early), b=Math.log10(late);
+        line(p.X(k),p.Y(b),p.X(k),p.Y(a),grid);
+        p.dot(k,a,mint);triangle(p,k,b,gold);
+      }
+    }
+    const stage = Number(canvas.closest('#lesson').dataset.build);
+    if (kind==='feedback' || kind==='heating') return evolution(stage);
+    if (kind==='ridge' || kind==='comparison') {
+      if (kind==='comparison' && stage===2) return spectralPower();
+      return spectralPositions(kind==='comparison',stage);
     }
     const t=s.time*2.5e-6;
     if (kind==='pulse-pair') {
@@ -117,4 +233,5 @@
 
 /* Plasma-wave contribution history.
  * 2026-12-07 10:22 +08:00 | Yinjian Zhao | edit (Codex-assisted)
+ * 2026-12-07 12:52 +08:00 | Yinjian Zhao | edit (Codex-assisted)
  */
