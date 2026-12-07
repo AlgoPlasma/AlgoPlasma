@@ -1,5 +1,5 @@
-L01 · First-pulse reference data
-================================================
+L01_First-pulse reference data
+==============================
 
 .. raw:: html
 
@@ -39,3 +39,5 @@ L01 · First-pulse reference data
 .. Contributor: Yinjian Zhao (Codex-assisted) 2026-12-01 13:54 +0800
 .. Contributor: Yinjian Zhao (Codex-assisted) 2026-12-03 14:37 +0800
 .. Contributor: Yinjian Zhao (Codex-assisted) 2026-12-03 16:10 +0800
+
+.. 2026-12-07 17:38 +08:00 | Zhongping Zhao | edit (Codex-assisted)
