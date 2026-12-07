@@ -30,7 +30,7 @@ for(const mass of [argon,xenon]) {
   const recorded=Array.from({length:5001},(_,i)=>pulse(probe,i*1e-8,4,mass).density);
   near(recorded.indexOf(Math.max(...recorded))*1e-8,transit,1e-8);
 }
-for (const bias of [-1,-0.4,0,0.4,1]) {
+for (const bias of [-1.5,-1.1,-1,-0.4,0,0.4,1,1.1,1.5]) {
   for (const x of [center-0.003,center,center+0.005]) {
     const initial = pulse(x,0,4,argon,bias);
     near(initial.density,pulse(x,0,4,argon).density,1e-12);
@@ -40,6 +40,13 @@ for (const bias of [-1,-0.4,0,0.4,1]) {
     const right = pulse(x-c*t,0,4,argon).density*(1+bias)/2;
     near(pulse(x,t,4,argon,bias).density,left+right,1e-12);
   }
+}
+// At 10 µs the two profiles are separated by nearly nine Gaussian widths.
+const comparisonTime = 10e-6;
+for (const bias of [-1.5,1.5]) {
+  const crestOffset = Math.sign(bias) * c * comparisonTime;
+  near(pulse(center+crestOffset,comparisonTime,4,argon,bias).density,0.05,1e-12);
+  near(pulse(center-crestOffset,comparisonTime,4,argon,bias).density,-0.01,1e-12);
 }
 for (const ratio of [0,0.5,1,1.5]) {
   const {upstream,downstream} = labSpeeds(c,ratio*c);
@@ -51,4 +58,5 @@ console.log('Ion-acoustic continuity, momentum, field signs, sound speed, finite
 /* Plasma-wave contribution history.
  * 2026-12-04 10:14 +08:00 | Yinjian Zhao | edit (Codex-assisted)
  * 2026-12-04 12:37 +08:00 | Yinjian Zhao | edit (Codex-assisted)
+ * 2026-12-07 09:49 +08:00 | Yinjian Zhao | edit (Codex-assisted)
  */

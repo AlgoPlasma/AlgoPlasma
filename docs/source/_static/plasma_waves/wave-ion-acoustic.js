@@ -48,8 +48,9 @@
     }
     if (kind==='direction') {
       const right = Math.round(50 * (1 + s.bias));
-      return en ? 'Initial hump: '+(100-right)+'% left, '+right+'% right'
-        : '初始隆起的分配　左行 '+(100-right)+'%，右行 '+right+'%';
+      const signed = percent => (percent > 0 ? '+' : percent < 0 ? '−' : '') + Math.abs(percent) + '%';
+      return en ? 'Relative to the initial peak: left '+signed(100-right)+' · right '+signed(right)
+        : '相对初始峰值　左行 '+signed(100-right)+' · 右行 '+signed(right);
     }
     if (kind==='flow') {
       const c = soundSpeed(4,argon);
@@ -142,7 +143,7 @@
       }
       label('k (rad/m)',w-12,h-9,white,'right');
     } else if (kind==='direction') {
-      const p = panel(49,h-62,12,0,4.4,'δn / n₀ (%)',[0,3,6,9,12],[0,2,4]);
+      const p = panel(49,h-62,12,-1.5,5.5,'δn / n₀ (%)',[0,3,6,9,12],[-1,0,2,4,5]);
       p.curve(cm=>100*gaussian(cm/100),'#aab5b8',[7,5]);
       p.curve(cm=>100*pulse(cm/100,10e-6,4,argon,s.bias).density,mint);
       label('x (cm)',w-12,h-9,white,'right');
@@ -179,4 +180,5 @@
  * 2026-12-04 12:37 +08:00 | Yinjian Zhao | edit (Codex-assisted)
  * 2026-12-04 13:04 +08:00 | Yinjian Zhao | edit (Codex-assisted)
  * 2026-12-07 09:38 +08:00 | Yinjian Zhao | edit (Codex-assisted)
+ * 2026-12-07 09:49 +08:00 | Yinjian Zhao | edit (Codex-assisted)
  */
