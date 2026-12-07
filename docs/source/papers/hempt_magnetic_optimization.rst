@@ -81,13 +81,14 @@ Magnetic design with Python and FEMM · 用 Python 和 FEMM 自动优化磁路
 
    三条命令依次预检梯形构型、计算一个指定磁环、运行一代小规模搜索。第二条中的四个数对应图中 :math:`t_{\rm up}, t_{\rm exit}, s_{\rm start}, s_{\rm end}`，单位均为 mm。到指定的输出目录查看 ``separatrix_metrics.json`` 中的跨度和 ``diagnostics.json`` 中的 ``J_body``。第三条在本次运行的 ``summary.json`` 中记录最佳已评价可行构型，可增大 ``--max-generations`` 继续探索更多组合。
 
-   **引用 AlgoPlasma**　Y. Zhao 等，*AlgoPlasma: Open algorithms for plasma modeling*，SoftwareX 36 (2026), 103176。 `DOI <https://doi.org/10.1016/j.softx.2026.103176>`__
+   **软件引用**　D. C. Meeker，*Finite Element Method Magnetics*，版本 5.0.20261021（2026）。 `FEMM 发布记录 <https://github.com/dcm3c/femm-qt/releases/tag/v5.0.20261021>`__
 
 .. container:: ap-lang ap-lang-en
 
    These commands check the trapezoidal geometries, solve one specified magnet and run a small one-generation search. The four dimensions in the second command are :math:`t_{\rm up}, t_{\rm exit}, s_{\rm start}, s_{\rm end}`, in mm. In its output directory, read the span from ``separatrix_metrics.json`` and ``J_body`` from ``diagnostics.json``. The search records the best feasible candidate evaluated in ``summary.json``. Increase ``--max-generations`` for a longer search.
 
-   **Cite AlgoPlasma**　Y. Zhao et al., *AlgoPlasma: Open algorithms for plasma modeling*, SoftwareX 36 (2026), 103176. `DOI <https://doi.org/10.1016/j.softx.2026.103176>`__
+   **Software reference**　D. C. Meeker, *Finite Element Method Magnetics*, version 5.0.20261021 (2026). `FEMM release <https://github.com/dcm3c/femm-qt/releases/tag/v5.0.20261021>`__
 
 .. Contributor: Codex (supplement preparation), 2026-12-07 12:22 +0800
 .. Contributor: Codex (method overview and supplement credits), 2026-12-07 12:44 +0800
+.. Contributor: Codex (FEMM software citation), 2026-12-07 12:52 +0800

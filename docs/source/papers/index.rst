@@ -81,8 +81,10 @@ Papers & Supplementary Materials
 
 .. toctree::
    :hidden:
+   :maxdepth: 1
 
-   hempt_magnetic_optimization
+   EUV-induced hydrogen plasma near a photoemitting mask </rst_files/L_Physics_Models/L01_EUV_mask_plasma_1Dz>
+   HEMPT magnetic-circuit optimization with FEMM <hempt_magnetic_optimization>
 
 
 
@@ -109,3 +111,4 @@ Papers & Supplementary Materials
 .. Contributor: Yinjian Zhao (Codex-assisted) 2026-12-03 16:10 +0800
 .. Contributor: Codex (HEMPT supplement entry), 2026-12-07 12:22 +0800
 .. Contributor: Codex (HEMPT supplement credits), 2026-12-07 12:44 +0800
+.. Contributor: Codex (paper navigation), 2026-12-07 12:52 +0800
