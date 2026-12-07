@@ -55,6 +55,32 @@ Magnetic design with Python and FEMM · 用 Python 和 FEMM 自动优化磁路
 
    The same approach can be applied to other axisymmetric magnetic circuits. For example, to design coils for a uniform axial field, vary the coil spacing and current and score the mean squared deviation of :math:`B_z` from its target over a working region. Adapt the geometry, excitation, sampling region and scoring function, then use the same sequence of FEMM solves and search updates.
 
+.. _hempt-separatrix-comparison:
+
+.. container:: ap-lang ap-lang-zh
+
+   .. rubric:: 优化前后的出口磁分界线
+
+.. container:: ap-lang ap-lang-en
+
+   .. rubric:: Exit separatrix before and after optimization
+
+.. image:: figures/hempt_exit_separatrix_comparison.png
+   :alt: Exit separatrices in the r–z plane for the uncut, stepped and trapezoidal magnets, with field maps above
+   :width: 100%
+
+.. container:: ap-lang ap-lang-zh
+
+   **图 2** （取自早期论文稿图 12）。上排对比未切削磁环 (a) 和优化梯形磁环 (b) 的磁场强度与磁力线。下图 (c) 放大出口附近的分界线，竖虚线标出通道出口（:math:`z=46` mm）。沿横轴看每条曲线所跨的宽度，就是分界线的轴向跨度 :math:`H`。
+
+   灰色虚线是未切削基准（:math:`H=1.057365` mm）。蓝色实线对应台阶型（11、3.5 mm），跨度减至 0.607997 mm；红色点划线对应梯形（4、2、2、30 mm），跨度进一步减至 0.449941 mm。原稿中两个优化构型均满足 :math:`J_{\rm body}<0.01`，相对基准的跨度分别减少 42.50% 和 57.45%。
+
+.. container:: ap-lang ap-lang-en
+
+   **Figure 2** (Fig. 12 in the earlier manuscript). Panels (a) and (b) compare the field magnitude and field lines for the uncut and optimized trapezoidal magnets. Panel (c) enlarges the exit region. The vertical dashed line marks the channel exit at :math:`z=46` mm. The horizontal extent of each curve is its axial span :math:`H`.
+
+   The uncut baseline (gray dashed) spans 1.057365 mm. The stepped design (blue solid, 11 and 3.5 mm) spans 0.607997 mm, and the trapezoidal design (red dash-dot, 4, 2, 2 and 30 mm) spans 0.449941 mm. Both optimized designs satisfied :math:`J_{\rm body}<0.01` in the manuscript calculations, reducing the span by 42.50% and 57.45% relative to the baseline, respectively.
+
 .. container:: ap-lang ap-lang-zh
 
    .. rubric:: 如何使用代码
@@ -79,16 +105,17 @@ Magnetic design with Python and FEMM · 用 Python 和 FEMM 自动优化磁路
 
 .. container:: ap-lang ap-lang-zh
 
-   三条命令依次预检梯形构型、计算一个指定磁环、运行一代小规模搜索。第二条中的四个数对应图中 :math:`t_{\rm up}, t_{\rm exit}, s_{\rm start}, s_{\rm end}`，单位均为 mm。到指定的输出目录查看 ``separatrix_metrics.json`` 中的跨度和 ``diagnostics.json`` 中的 ``J_body``。第三条在本次运行的 ``summary.json`` 中记录最佳已评价可行构型，可增大 ``--max-generations`` 继续探索更多组合。
+   三条命令依次预检梯形构型、计算一个指定磁环、运行一代小规模搜索。第二条中的四个数对应图 1 中的 :math:`t_{\rm up}, t_{\rm exit}, s_{\rm start}, s_{\rm end}`，单位均为 mm。到指定的输出目录查看 ``separatrix_metrics.json`` 中的跨度和 ``diagnostics.json`` 中的 ``J_body``。第三条在本次运行的 ``summary.json`` 中记录最佳已评价可行构型，可增大 ``--max-generations`` 继续探索更多组合。
 
    **软件引用**　D. C. Meeker，*Finite Element Method Magnetics*，版本 5.0.20261021（2026）。 `FEMM 发布记录 <https://github.com/dcm3c/femm-qt/releases/tag/v5.0.20261021>`__
 
 .. container:: ap-lang ap-lang-en
 
-   These commands check the trapezoidal geometries, solve one specified magnet and run a small one-generation search. The four dimensions in the second command are :math:`t_{\rm up}, t_{\rm exit}, s_{\rm start}, s_{\rm end}`, in mm. In its output directory, read the span from ``separatrix_metrics.json`` and ``J_body`` from ``diagnostics.json``. The search records the best feasible candidate evaluated in ``summary.json``. Increase ``--max-generations`` for a longer search.
+   These commands check the trapezoidal geometries, solve one specified magnet and run a small one-generation search. The four dimensions in the second command correspond to the labels in Fig. 1, :math:`t_{\rm up}, t_{\rm exit}, s_{\rm start}, s_{\rm end}`, in mm. In its output directory, read the span from ``separatrix_metrics.json`` and ``J_body`` from ``diagnostics.json``. The search records the best feasible candidate evaluated in ``summary.json``. Increase ``--max-generations`` for a longer search.
 
    **Software reference**　D. C. Meeker, *Finite Element Method Magnetics*, version 5.0.20261021 (2026). `FEMM release <https://github.com/dcm3c/femm-qt/releases/tag/v5.0.20261021>`__
 
 .. Contributor: Codex (supplement preparation), 2026-12-07 12:22 +0800
 .. Contributor: Codex (method overview and supplement credits), 2026-12-07 12:44 +0800
 .. Contributor: Codex (FEMM software citation), 2026-12-07 12:52 +0800
+.. Contributor: Codex (manuscript separatrix comparison), 2026-12-07 13:02 +0800
