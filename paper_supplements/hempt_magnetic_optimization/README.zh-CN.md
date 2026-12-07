@@ -2,6 +2,8 @@
 
 [English](README.md)
 
+**补充材料贡献者**　田兆彦（Zhaoyan Tian）、赵隐剑（Yinjian Zhao）
+
 修削末级永磁环，能否使出口磁分界线更平坦，同时让末级主体区保持以轴向为主的磁场？本例用二维轴对称 FEMM 静磁场模型评价不同磁环形状，并在离散的几何参数网格上搜索可行解。
 
 ## 设计问题
@@ -70,3 +72,4 @@ HEMPT 实现和示例数值来自所提供的 `hempt-source.zip`。引用 AlgoPl
 
 <!-- Contributor: Codex (supplement preparation), 2026-12-07 12:20 +0800 -->
 <!-- Contributor: Codex (verified preview environment), 2026-12-07 12:25 +0800 -->
+<!-- Contributor: Codex (supplement credits), 2026-12-07 12:44 +0800 -->

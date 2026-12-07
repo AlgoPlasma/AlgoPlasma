@@ -1,5 +1,5 @@
-HEMPT magnetic-circuit optimization · HEMPT 磁路优化
-====================================================
+Magnetic design with Python and FEMM · 用 Python 和 FEMM 自动优化磁路
+======================================================================
 
 .. raw:: html
 
@@ -7,56 +7,87 @@ HEMPT magnetic-circuit optimization · HEMPT 磁路优化
 
 .. container:: ap-lang ap-lang-zh
 
-   .. rubric:: 如何让出口磁分界线更平坦？
+   **补充材料贡献者**　田兆彦（Zhaoyan Tian）、赵隐剑（Yinjian Zhao）
 
-   改变三级 HEMPT 的末级磁环形状，用 FEMM 求轴对称静磁场。从出口附近的轴上磁零点向外追踪同一条零磁通分界线，以整条线（含轴点）的轴向跨度 :math:`H=\max z-\min z` 衡量平坦度。在主体区径向磁场能量占比 :math:`J_{\rm body}<0.01` 的构型中，搜索更小的 :math:`H`。
+   .. rubric:: 从一次磁场计算到自动寻优
 
-   `下载 Python 源码和使用说明 <../_static/papers/hempt_magnetic_optimization.zip>`__ · :download:`入口脚本 run.py <../../../paper_supplements/hempt_magnetic_optimization/run.py>`
+   给定磁环尺寸，有限元软件 FEMM 可以算出磁场。如果希望磁场具有特定形状，又该怎样选尺寸？这套脚本用 Python 接管反复试算的过程。优化器给出一组尺寸，Python 通过 FEMM 5 的接口 ``pyfemm-qt`` 建模、求解并读取磁场，再把计算得到的指标返回给优化器，供它选择下一批尺寸。 `FEMM 的 Python 接口 <https://www.femm.info/doku/doku.php?id=pyfemm-qt>`__
+
+   这里以高效率多级等离子体推力器（High-Efficiency Multistage Plasma Thruster，HEMPT）为例。这类电推力器在放电通道外布置磁化方向交替的永磁环，形成多级尖点磁场，帮助约束电子、促进推进剂电离。本例保留三级磁路，只改变最靠近出口的磁环轮廓，研究怎样使出口磁分界线更平坦，同时让末级通道主体区的磁场保持以轴向为主。 `HEMPT 磁路与工作原理 <https://doi.org/10.1002/ctpp.201900199>`__
 
 .. container:: ap-lang ap-lang-en
 
-   .. rubric:: How flat is the exit magnetic separatrix?
+   **Supplement contributors**　Zhaoyan Tian and Yinjian Zhao
 
-   Vary the terminal magnet of a three-stage HEMPT and solve the axisymmetric magnetostatic field with FEMM. Starting at the on-axis magnetic null near the exit, follow the same zero-flux branch out to the channel radius. Search for a smaller axial span :math:`H=\max z-\min z` (including the axis point) while keeping the radial fraction of the magnetic energy in the channel body below 0.01.
+   .. rubric:: From a field calculation to an automated design search
 
-   `Download the Python source and guide <../_static/papers/hempt_magnetic_optimization.zip>`__ · :download:`Entry script run.py <../../../paper_supplements/hempt_magnetic_optimization/run.py>`
+   Given a set of magnet dimensions, the finite-element program FEMM can compute the field. How should those dimensions be chosen to produce a desired field shape? Here the optimizer proposes dimensions, and Python uses the FEMM 5 interface, ``pyfemm-qt``, to build and solve each model and read out its field. Python returns a score and a constraint value to the optimizer, which then selects the next designs to evaluate. `FEMM Python interface <https://www.femm.info/doku/doku.php?id=pyfemm-qt>`__
+
+   The example is a high-efficiency multistage plasma thruster (HEMPT). Permanent-magnet rings with alternating magnetization surround its discharge channel. The resulting magnetic cusps help confine electrons and promote propellant ionization. In this three-stage design, only the profile of the magnet nearest the exit varies. The aim is to flatten the exit magnetic separatrix while keeping the field predominantly axial in the body of the final stage. `HEMPT magnetic circuit and operating principle <https://doi.org/10.1002/ctpp.201900199>`__
 
 .. image:: figures/hempt_terminal_magnet.png
-   :alt: Cross sections and dimensions of the step-shaped and trapezoidal terminal magnets
+   :alt: Dimensions of the stepped and trapezoidal terminal magnets in axial cross section
    :width: 100%
 
 .. container:: ap-lang ap-lang-zh
 
-   早期论文稿图 4。左图台阶型的输入顺序为 ``Ls ts``；右图梯形型为 ``t_up t_exit s_start s_end``，单位均为 mm。
+   图 1（取自早期论文稿图 4）。左图用台阶长度和剩余厚度描述出口端切口，右图用斜面两端的厚度和轴向位置描述梯形轮廓。虚线为未切削磁环的外缘。
 
-   .. rubric:: 使用与拓展
+   .. rubric:: 自动寻优的四个步骤
 
-   解压后进入含 ``run.py`` 的目录。按中文 README 安装数值依赖即可预检几何。后两条命令还需要 Linux 或 WSL 下的 FEMM 5 headless 和配套的 Python TCP 绑定。
+   #. **确定哪些尺寸可变。** 为图中的尺寸指定范围和步长，得到候选几何。先计算未切削磁环作为比较基准，再从允许的尺寸组合中选出一批初始构型。
+   #. **对每个构型求磁场。** Python 将磁环轮廓、材料和边界条件送入 FEMM，求解二维轴对称静磁场。程序先用粗网格定位出口附近的轴上磁零点，再在该处加密网格重新求解，为追踪分界线提供起点。
+   #. **把磁场变成评价指标。** 从轴上磁零点沿径向追踪同一条零磁通分支，直到通道半径。整条分界线（含轴点）的轴向跨度 :math:`H=\max z-\min z` 越小，分界线越平坦，即使弯曲出现在中段也能反映出来。程序同时计算末级主体区内径向磁场能量占比 :math:`J_{\rm body}`，要求它低于 1%。
+   #. **根据评价产生下一代。** 差分进化利用当前种群中候选尺寸的差异，经变异和交叉产生新组合，再重复求场和评价。选择时优先保留满足约束的构型，在可行构型中比较 :math:`H`。搜索收敛或达到代数上限后，程序汇总已评价的可行构型，给出其中跨度最小者及其尺寸。
+
+   同样的流程可以用于其他轴对称磁路。例如，设计一组产生均匀轴向磁场的线圈时，可把线圈间距和电流作为设计变量，把工作区内 :math:`B_z` 相对目标值的均方误差作为评价指标。相应地替换几何与激励、场采样和评分函数，就可以沿用 FEMM 求解和迭代搜索的思路。
 
 .. container:: ap-lang ap-lang-en
 
-   Figure 4 from the earlier manuscript. The step profile (left) takes ``Ls ts``; the trapezoid (right) takes ``t_up t_exit s_start s_end``, all in mm.
+   Figure 1 (Fig. 4 in the earlier manuscript). The step is specified by its length and remaining thickness. The trapezoid is specified by the thicknesses and axial positions at the two ends of the slope. Dashed lines mark the outer edge of the uncut magnet.
 
-   .. rubric:: Run and extend
+   .. rubric:: Four steps in the optimization
 
-   Unzip the package and enter the directory containing ``run.py``. Install the numerical dependencies listed in the README to preview the geometry. The solve and optimization commands also require FEMM 5 headless and its matching Python TCP binding on Linux or WSL.
+   #. **Define the design variables.** Assign a range and an increment to each dimension in the figure. Evaluate the uncut magnet as a reference and draw an initial population from the admissible geometries.
+   #. **Solve the field for each candidate.** Python passes the magnet profile, materials and boundary conditions to FEMM for a two-dimensional axisymmetric magnetostatic solve. A coarse mesh locates the on-axis magnetic null near the exit. A second solve refines the mesh around the null to locate the starting point for the trace.
+   #. **Score the field.** Follow the same zero-flux branch radially from the null to the channel radius. Its axial span, :math:`H=\max z-\min z`, includes the axis point and captures a bend even if it occurs midway along the trace. A flatter separatrix gives a smaller span. The radial fraction of the magnetic energy in the body of the final stage, :math:`J_{\rm body}`, must also stay below 1%.
+   #. **Generate the next population.** Differential evolution uses differences between candidate dimensions, then mutation and crossover, to propose new combinations. Repeat the field solve and scoring for each trial. Selection favors feasible candidates and compares their spans. At convergence or the generation limit, the program reports the smallest span among the feasible candidates evaluated and the dimensions that produced it.
 
-.. code-block:: bash
-
-   python run.py step preview
-   python run.py trapezoid solve --variables 4 2 2 30 --output output/trapezoid-example
-   python run.py step optimize --seed 42 --searches 1 --population 5 --max-generations 1 --workers 2
+   The same approach can be applied to other axisymmetric magnetic circuits. For example, to design coils for a uniform axial field, vary the coil spacing and current and score the mean squared deviation of :math:`B_z` from its target over a working region. Adapt the geometry, excitation, sampling region and scoring function, then use the same sequence of FEMM solves and search updates.
 
 .. container:: ap-lang ap-lang-zh
 
-   第二条命令把分界线坐标和跨度写入 ``separatrix_points.csv`` 和 ``separatrix_metrics.json``，主体区约束值见 ``diagnostics.json``。第三条命令运行一代差分进化，最优已评价可行构型见本次运行的 ``summary.json``。更换磁环轮廓时改对应构型的 ``geometry.py``，调整主体区约束时改 ``common/physics_constraints.py``。包内 README 给出了基准构型和参考数值。
+   .. rubric:: 如何使用代码
 
-   **引用 AlgoPlasma**　Y. Zhao 等，*AlgoPlasma: Open algorithms for plasma modeling*，SoftwareX 36 (2026), 103176。`DOI <https://doi.org/10.1016/j.softx.2026.103176>`__
+   `下载源码与中英文 README <../_static/papers/hempt_magnetic_optimization.zip>`__ · :download:`查看入口脚本 run.py <../../../paper_supplements/hempt_magnetic_optimization/run.py>`
+
+   解压后进入含 ``run.py`` 的目录。安装 ``requirements.txt`` 中的数值库即可运行 ``preview``，检查几何是否有效。``solve`` 和 ``optimize`` 还需要 Linux 或 WSL 下的 FEMM 5 headless 及配套的 Python 绑定，安装步骤见包内中文 README。
 
 .. container:: ap-lang ap-lang-en
 
-   The second command writes the separatrix coordinates and span to ``separatrix_points.csv`` and ``separatrix_metrics.json``, and the body-field metric to ``diagnostics.json``. The third runs one generation of differential evolution and reports the best evaluated feasible design in ``summary.json``. Edit the corresponding ``geometry.py`` to change the terminal profile, or ``common/physics_constraints.py`` to change the body-field constraint. The bundled README lists the baseline and reference values.
+   .. rubric:: Using the code
+
+   `Download the source and bilingual README <../_static/papers/hempt_magnetic_optimization.zip>`__ · :download:`View the entry script run.py <../../../paper_supplements/hempt_magnetic_optimization/run.py>`
+
+   Unzip the package and enter the directory containing ``run.py``. Install the numerical libraries in ``requirements.txt`` to run the geometry check with ``preview``. For ``solve`` and ``optimize``, follow the bundled README to set up FEMM 5 headless and its matching Python binding on Linux or WSL.
+
+.. code-block:: bash
+
+   python run.py trapezoid preview
+   python run.py trapezoid solve --variables 4 2 2 30 --output output/trapezoid-example
+   python run.py trapezoid optimize --seed 42 --searches 1 --population 5 --max-generations 1 --workers 2
+
+.. container:: ap-lang ap-lang-zh
+
+   三条命令依次预检梯形构型、计算一个指定磁环、运行一代小规模搜索。第二条中的四个数对应图中 :math:`t_{\rm up}, t_{\rm exit}, s_{\rm start}, s_{\rm end}`，单位均为 mm。到指定的输出目录查看 ``separatrix_metrics.json`` 中的跨度和 ``diagnostics.json`` 中的 ``J_body``。第三条在本次运行的 ``summary.json`` 中记录最佳已评价可行构型，可增大 ``--max-generations`` 继续探索更多组合。
+
+   **引用 AlgoPlasma**　Y. Zhao 等，*AlgoPlasma: Open algorithms for plasma modeling*，SoftwareX 36 (2026), 103176。 `DOI <https://doi.org/10.1016/j.softx.2026.103176>`__
+
+.. container:: ap-lang ap-lang-en
+
+   These commands check the trapezoidal geometries, solve one specified magnet and run a small one-generation search. The four dimensions in the second command are :math:`t_{\rm up}, t_{\rm exit}, s_{\rm start}, s_{\rm end}`, in mm. In its output directory, read the span from ``separatrix_metrics.json`` and ``J_body`` from ``diagnostics.json``. The search records the best feasible candidate evaluated in ``summary.json``. Increase ``--max-generations`` for a longer search.
 
    **Cite AlgoPlasma**　Y. Zhao et al., *AlgoPlasma: Open algorithms for plasma modeling*, SoftwareX 36 (2026), 103176. `DOI <https://doi.org/10.1016/j.softx.2026.103176>`__
 
 .. Contributor: Codex (supplement preparation), 2026-12-07 12:22 +0800
+.. Contributor: Codex (method overview and supplement credits), 2026-12-07 12:44 +0800

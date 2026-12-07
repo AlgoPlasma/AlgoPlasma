@@ -59,7 +59,8 @@ Papers & Supplementary Materials
 
       .. rst-class:: ap-paper-citation
 
-      论文稿配套脚本 · 补充材料整理于 2026 年 12 月
+      | 论文稿配套脚本 · 补充材料整理于 2026 年 12 月
+      | 补充材料贡献者 · 田兆彦（Zhaoyan Tian）、赵隐剑（Yinjian Zhao）
 
       .. rst-class:: ap-paper-resources
 
@@ -70,7 +71,8 @@ Papers & Supplementary Materials
 
       .. rst-class:: ap-paper-citation
 
-      Manuscript supplement · Prepared December 2026
+      | Manuscript supplement · Prepared December 2026
+      | Supplement contributors · Zhaoyan Tian and Yinjian Zhao
 
       .. rst-class:: ap-paper-resources
 
@@ -106,3 +108,4 @@ Papers & Supplementary Materials
 .. Contributor: Yinjian Zhao (Codex-assisted) 2026-12-03 14:38 +0800
 .. Contributor: Yinjian Zhao (Codex-assisted) 2026-12-03 16:10 +0800
 .. Contributor: Codex (HEMPT supplement entry), 2026-12-07 12:22 +0800
+.. Contributor: Codex (HEMPT supplement credits), 2026-12-07 12:44 +0800
