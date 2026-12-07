@@ -4,8 +4,8 @@
    2026-11-25 15:14 +08:00 | Yingjie Chen | git 8652258184b5
    2026-11-25 15:59 +08:00 | Yingjie Chen | edit (Codex-assisted)
 
-J01 Free Molecular
-==========================================================================================
+J01_Free Molecular
+==================
 
 .. toctree::
    :maxdepth: 1
@@ -183,3 +183,5 @@ J01 Free Molecular
    independent per-thread streams nor spatial partition communication. To change inlet sampling or wall
    reflection, modify the corresponding implementation file and ensure the statistical weights match the
    new model.
+
+.. 2026-12-07 17:34 +08:00 | Zhongping Zhao | edit (Codex-assisted)
