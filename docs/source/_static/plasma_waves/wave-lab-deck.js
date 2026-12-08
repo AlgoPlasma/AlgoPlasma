@@ -86,10 +86,10 @@
     }
     syncFigure();
   }
-  function bindEquationPreview() {
+  function bindPreviews() {
     const lesson = $('lesson');
     if (!(Number(lesson.dataset.page) >= 11)) return;
-    const links = lesson.querySelectorAll('a.eq-ref[href^="#eq-"]');
+    const links = lesson.querySelectorAll('a.eq-ref[href^="#eq-"], a.source-ref');
     if (!links.length) return;
 
     const box = document.createElement('div');
@@ -97,17 +97,19 @@
     box.id = 'equation-preview';
     box.setAttribute('role', 'tooltip');
     box.hidden = true;
-    box.innerHTML = '<div class="preview-heading"><span class="preview-title"></span><span class="preview-number"></span></div><div class="math"></div>';
+    box.innerHTML = '<div class="preview-heading"><span class="preview-title"></span><span class="preview-number"></span></div><div class="preview-body"></div><div class="preview-hint" hidden></div>';
     lesson.append(box);
     const title = box.querySelector('.preview-title');
     const number = box.querySelector('.preview-number');
-    const formula = box.querySelector('.math');
-    let anchor, hideTimer;
+    const body = box.querySelector('.preview-body');
+    const hint = box.querySelector('.preview-hint');
+    let anchor, hideTimer, touchLink;
 
     function close() {
       clearTimeout(hideTimer);
       anchor?.removeAttribute('aria-describedby');
       anchor = null;
+      hint.hidden = true;
       box.hidden = true;
     }
     function position() {
@@ -115,24 +117,45 @@
       const rect = anchor.getBoundingClientRect();
       if (!rect.width || rect.bottom <= 0 || rect.top >= innerHeight) return close();
       const gutter = 12, gap = 6;
+      if (body.className === 'citation-text') {
+        const room = Math.max(rect.top, innerHeight - rect.bottom) - gutter - gap;
+        box.style.maxHeight = Math.max(0, Math.floor(room)) + 'px';
+      } else {
+        box.style.removeProperty('max-height');
+      }
       const left = rect.left + (rect.width - box.offsetWidth) / 2;
       const above = rect.top - gap - box.offsetHeight;
       const top = above >= gutter ? above : rect.bottom + gap;
       box.style.left = Math.max(gutter, Math.min(left, document.documentElement.clientWidth - box.offsetWidth - gutter)) + 'px';
       box.style.top = Math.max(gutter, Math.min(top, innerHeight - box.offsetHeight - gutter)) + 'px';
     }
-    function open(link) {
+    function open(link, fromTouch = false) {
       close();
-      const row = $(link.hash.slice(1));
-      const body = row?.querySelector('.eq-body');
-      if (!body || row.getClientRects().length) return;
-      const copies = section().querySelectorAll('.eq-row a.eq-tag');
-      if ([...copies].some(tag => tag.hash === link.hash && tag.getClientRects().length)) return;
+      if (link.classList.contains('source-ref')) {
+        const sources = section().querySelector('.slide-sources.is-compact');
+        const row = sources && [...sources.querySelectorAll('li')].find(item => item.querySelector('a').href === link.href);
+        if (!row) return;
+        title.textContent = words('参考文献', 'Reference');
+        number.textContent = row.querySelector('.source-number').textContent;
+        body.className = 'citation-text';
+        body.lang = 'en';
+        body.textContent = row.lastElementChild.textContent;
+        hint.hidden = !fromTouch;
+        if (fromTouch) hint.textContent = words('再次轻点引用可打开原文。', 'Tap the citation again to open the source.');
+      } else {
+        const row = $(link.hash.slice(1));
+        const formula = row?.querySelector('.eq-body');
+        if (!formula || row.getClientRects().length) return;
+        const copies = section().querySelectorAll('.eq-row a.eq-tag');
+        if ([...copies].some(tag => tag.hash === link.hash && tag.getClientRects().length)) return;
+        const sourceHeading = row.closest('.lab-slide').querySelector('h1 .' + language);
+        title.textContent = words(row.dataset.titleZh, row.dataset.titleEn) || sourceHeading?.textContent || words('公式', 'Equation');
+        number.textContent = row.querySelector('.eq-tag').textContent;
+        body.className = 'math';
+        body.removeAttribute('lang');
+        body.replaceChildren(formula.cloneNode(true));
+      }
       anchor = link;
-      const sourceHeading = row.closest('.lab-slide').querySelector('h1 .' + language);
-      title.textContent = words(row.dataset.titleZh, row.dataset.titleEn) || sourceHeading?.textContent || words('公式', 'Equation');
-      number.textContent = row.querySelector('.eq-tag').textContent;
-      formula.replaceChildren(body.cloneNode(true));
       box.hidden = false;
       link.setAttribute('aria-describedby', box.id);
       position();
@@ -140,15 +163,31 @@
     function queueClose() {
       clearTimeout(hideTimer);
       hideTimer = setTimeout(() => {
-        if (anchor !== document.activeElement && !anchor?.matches(':hover') && !box.matches(':hover')) close();
+        if (hint.hidden && anchor !== document.activeElement && !anchor?.matches(':hover') && !box.matches(':hover')) close();
       }, 150);
     }
     for (const link of links) {
       link.addEventListener('pointerenter', event => { if (event.pointerType !== 'touch') open(link); });
       link.addEventListener('pointerleave', queueClose);
-      link.addEventListener('focus', () => open(link));
+      link.addEventListener('focus', () => { if (anchor !== link) open(link); });
+      if (link.classList.contains('source-ref')) {
+        link.addEventListener('pointerdown', event => { touchLink = event.pointerType === 'touch' ? link : null; });
+        link.addEventListener('click', event => {
+          const tapped = touchLink === link && event.detail !== 0;
+          touchLink = null;
+          if (!tapped || (anchor === link && !hint.hidden)) return;
+          open(link, true);
+          if (anchor === link) event.preventDefault();
+        });
+      }
       link.addEventListener('blur', queueClose);
     }
+    document.addEventListener('pointerdown', event => {
+      if (anchor && !anchor.contains(event.target) && !box.contains(event.target)) close();
+    });
+    document.addEventListener('focusin', event => {
+      if (anchor && !hint.hidden && event.target !== anchor) close();
+    });
     box.addEventListener('pointerenter', () => clearTimeout(hideTimer));
     box.addEventListener('pointerleave', queueClose);
     document.addEventListener('keydown', event => { if (event.key === 'Escape') close(); });
@@ -156,9 +195,23 @@
     window.addEventListener('resize', position);
     return close;
   }
-  const closeEquationPreview = bindEquationPreview();
+  const closePreview = bindPreviews();
+  function fitSlideSources() {
+    const sources = section().querySelector('.slide-sources');
+    if (!sources) return;
+    const wasCompact = sources.classList.contains('is-compact');
+    sources.classList.remove('is-compact');
+    if (!sources.getClientRects().length) return;
+    // Compare the complete step at the top of the page, independently of the reader's scroll position.
+    const bottom = sources.getBoundingClientRect().bottom + window.scrollY;
+    const padding = parseFloat(getComputedStyle(sources.closest('main')).paddingBottom);
+    const controls = document.querySelector('footer.controls').offsetHeight;
+    const compact = bottom + padding + controls > document.documentElement.clientHeight + 1;
+    sources.classList.toggle('is-compact', compact);
+    if (wasCompact && !compact) closePreview?.();
+  }
   function showPosition(reason,referenceHash) {
-    closeEquationPreview?.();
+    closePreview?.();
     const current=section(), blocks=parts[page];
     slides.forEach((node,i)=>{node.hidden=i!==page;});
     blocks.forEach((block,i)=>{block.hidden=i>step;});
@@ -194,6 +247,7 @@
       }
     } else if (reason==='back' || reason==='reset') window.scrollTo(0,0);
     syncFigure();
+    fitSlideSources();
   }
   function enter(p,s,reason,referenceHash) {
     const changed=p!==page;
@@ -257,6 +311,16 @@
   });
   reduced.addEventListener('change',()=>{if(reduced.matches){stop();syncFigure();}});
   document.addEventListener('visibilitychange',()=>{if(document.hidden){stop();syncFigure();}});
+  const sourceLists = document.querySelectorAll('.slide-sources');
+  if (sourceLists.length) {
+    const resizeSources = new ResizeObserver(entries => {
+      if (entries.some(({target}) => !target.closest('.lab-slide') || section().contains(target))) fitSlideSources();
+    });
+    for (const list of sourceLists) resizeSources.observe(list.closest('.lab-slide').querySelector('.slide-layout'));
+    resizeSources.observe(document.querySelector('footer.controls'));
+    resizeSources.observe(document.querySelector('header.masthead'));
+    window.addEventListener('resize', fitSlideSources);
+  }
   window.addEventListener('hashchange',readHash);
   let initial=new URLSearchParams(location.search).get('lang');
   if (!['zh','en'].includes(initial)) {try {initial=localStorage.getItem('ap-doc-language');}catch(_){}}
@@ -276,4 +340,5 @@
  * 2026-12-07 09:09 +08:00 | Yinjian Zhao | edit (Codex-assisted)
  * 2026-12-07 09:20 +08:00 | Yinjian Zhao | edit (Codex-assisted)
  * 2026-12-08 09:19 +08:00 | Yinjian Zhao | edit (Codex-assisted)
+ * 2026-12-08 12:45 +08:00 | Yinjian Zhao | edit (Codex-assisted)
  */

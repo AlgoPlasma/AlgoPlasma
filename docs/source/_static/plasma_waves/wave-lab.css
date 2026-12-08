@@ -69,6 +69,7 @@ html[lang="zh-CN"] .en, html[lang="en"] .zh { display:none; }
 .slide-sources li + li { margin-top: .3em; }
 .slide-sources .source-number { color: var(--mint); font-variant-numeric: tabular-nums; }
 @media screen {
+  .slide-sources.is-compact { display: none; }
   #lesson[data-build="1"] [data-source-steps]:not([data-source-steps~="1"]),
   #lesson[data-build="2"] [data-source-steps]:not([data-source-steps~="2"]),
   #lesson[data-build="3"] [data-source-steps]:not([data-source-steps~="3"]),
@@ -92,6 +93,20 @@ html[lang="zh-CN"] .en, html[lang="en"] .zh { display:none; }
   background: #19292b;
   box-shadow: 0 6px 20px #0006;
 }
+.lab-lesson .equation-preview:has(.citation-text) {
+  max-height: calc(100dvh - 24px);
+  overflow: auto;
+}
+.equation-preview .citation-text {
+  margin-top: .35em;
+  font-size: max(18px, calc(var(--annotation-size) * .84));
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.equation-preview .preview-hint { margin-top: .5em; color: var(--mint); font-size: 16px; }
+@media print {
+  .lab-lesson .equation-preview { display: none !important; }
+}
 .equation-preview .preview-heading {
   display: flex;
   align-items: baseline;
@@ -113,4 +128,5 @@ html[lang="zh-CN"] .en, html[lang="en"] .zh { display:none; }
  * 2026-12-07 09:09 +08:00 | Yinjian Zhao | edit (Codex-assisted)
  * 2026-12-07 09:20 +08:00 | Yinjian Zhao | edit (Codex-assisted)
  * 2026-12-08 12:29 +08:00 | Yinjian Zhao | edit (Codex-assisted)
+ * 2026-12-08 12:45 +08:00 | Yinjian Zhao | edit (Codex-assisted)
  */
