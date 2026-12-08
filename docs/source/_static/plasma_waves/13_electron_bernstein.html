@@ -16,6 +16,17 @@
   <script defer src="wave-lab-deck.js"></script>
   <style>
     .lab-lesson .visuals { min-width: 0; }
+    .slide-sources { margin-top: 1.25rem; padding-top: .65rem; border-top: 1px solid var(--line); font-size: var(--annotation-size); line-height: 1.4; }
+    .slide-sources h2 { margin: 0 0 .25em; font: inherit; font-weight: 700; }
+    .slide-sources ul { margin: 0; padding: 0; list-style: none; }
+    .slide-sources li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .45em; overflow-wrap: anywhere; }
+    .slide-sources li + li { margin-top: .3em; }
+    .slide-sources .source-number { color: var(--mint); font-variant-numeric: tabular-nums; }
+    @media screen {
+      #lesson[data-build="1"] [data-source-steps]:not([data-source-steps~="1"]),
+      #lesson[data-build="2"] [data-source-steps]:not([data-source-steps~="2"]),
+      #lesson[data-build="3"] [data-source-steps]:not([data-source-steps~="3"]) { display: none; }
+    }
     .lab-lesson .limits { display: inline-grid; vertical-align: middle; text-align: center; line-height: 1; margin: 0 .12em; }
     .limits sup, .limits sub { position: static; font-size: .60em; line-height: 1.12 !important; }
     .lab-lesson .limits > span { font-size: 1.25em; }
@@ -86,6 +97,12 @@
             <div class="lab-settings"><button class="motion" type="button" aria-pressed="false"><span class="zh" lang="zh-CN">播放</span><span class="en" lang="en">Play</span></button><label class="lab-control"><span class="zh" lang="zh-CN">回旋进度 t/T</span><span class="en" lang="en">Gyroperiod fraction t/T</span><output data-value="time"></output><input type="range" data-param="time" min="0" max="4" step="0.04" value="0"></label><label class="lab-control"><span class="zh" lang="zh-CN">条纹疏密 kρ</span><span class="en" lang="en">Stripe spacing control kρ</span><output data-value="a"></output><input type="range" data-param="a" min="0" max="4" step="0.1" value="1"></label><p class="reading"></p></div>
           </div>
         </div>
+        <aside class="slide-sources" data-source-steps="3">
+          <h2><span class="zh" lang="zh-CN">本页参考文献</span><span class="en" lang="en">References on this slide</span></h2>
+          <ul>
+            <li><span class="source-number">[1]</span> <span lang="en">I. B. Bernstein (1958). <cite>Waves in a Plasma in a Magnetic Field</cite>. Physical Review 109, 10–21. <a href="https://doi.org/10.1103/PhysRev.109.10" target="_blank" rel="noopener noreferrer">DOI 10.1103/PhysRev.109.10</a></span></li>
+          </ul>
+        </aside>
       </section>
       <section class="lab-slide" hidden>
         <h1 tabindex="-1"><span class="zh" lang="zh-CN">电子为什么画圆？</span><span class="en" lang="en">Why does the electron follow a circle?</span></h1>
@@ -185,6 +202,12 @@
             </div>
           </div>
         </div>
+        <aside class="slide-sources" data-source-steps="2">
+          <h2><span class="zh" lang="zh-CN">本页参考文献</span><span class="en" lang="en">References on this slide</span></h2>
+          <ul>
+            <li><span class="source-number">[2]</span> <span lang="en">Yinjian Zhao (2026). <cite>Unperturbed-orbit integration of the linearized Vlasov equation: a crossed-field plasma example</cite>. European Journal of Physics 47, 055202. <a href="https://doi.org/10.1088/1361-6404/aea041" target="_blank" rel="noopener noreferrer">DOI 10.1088/1361-6404/aea041</a></span></li>
+          </ul>
+        </aside>
       </section>
       <section class="lab-slide" hidden>
         <h1 tabindex="-1"><span class="zh" lang="zh-CN">许多不同半径的电子怎样合起来？</span><span class="en" lang="en">How do electrons with different orbit sizes add up?</span></h1>
@@ -210,6 +233,13 @@
             <div class="lab-settings"><label class="lab-control"><span class="zh" lang="zh-CN">归一化波数 q</span><span class="en" lang="en">Normalized wavenumber q</span><output data-value="q"></output><input type="range" data-param="q" min="0.3" max="3" step="0.1" value="1"></label><p class="reading"></p></div>
           </div>
         </div>
+        <aside class="slide-sources" data-source-steps="2 3">
+          <h2><span class="zh" lang="zh-CN">本页参考文献</span><span class="en" lang="en">References on this slide</span></h2>
+          <ul>
+            <li><span class="source-number">[2]</span> <span lang="en">Yinjian Zhao (2026). <cite>Unperturbed-orbit integration of the linearized Vlasov equation: a crossed-field plasma example</cite>. European Journal of Physics 47, 055202. <a href="https://doi.org/10.1088/1361-6404/aea041" target="_blank" rel="noopener noreferrer">DOI 10.1088/1361-6404/aea041</a></span></li>
+            <li data-source-steps="2"><span class="source-number">[3]</span> <span lang="en">J. K. de Wit, M. G. Senstius &amp; S. K. Nielsen (2026). <cite>An introduction to perpendicularly propagating Bernstein waves</cite>. Physics of Plasmas 33, 050901. <a href="https://doi.org/10.1063/5.0316617" target="_blank" rel="noopener noreferrer">DOI 10.1063/5.0316617</a></span></li>
+          </ul>
+        </aside>
       </section>
       <section class="lab-slide" hidden>
         <h1 tabindex="-1"><span class="zh" lang="zh-CN">电子密度怎样响应一个试探电势？</span><span class="en" lang="en">How does the density respond to a trial potential?</span></h1>
@@ -231,6 +261,13 @@
             </div>
           </div>
         </div>
+        <aside class="slide-sources" data-source-steps="1">
+          <h2><span class="zh" lang="zh-CN">本页参考文献</span><span class="en" lang="en">References on this slide</span></h2>
+          <ul>
+            <li><span class="source-number">[2]</span> <span lang="en">Yinjian Zhao (2026). <cite>Unperturbed-orbit integration of the linearized Vlasov equation: a crossed-field plasma example</cite>. European Journal of Physics 47, 055202. <a href="https://doi.org/10.1088/1361-6404/aea041" target="_blank" rel="noopener noreferrer">DOI 10.1088/1361-6404/aea041</a></span></li>
+            <li><span class="source-number">[3]</span> <span lang="en">J. K. de Wit, M. G. Senstius &amp; S. K. Nielsen (2026). <cite>An introduction to perpendicularly propagating Bernstein waves</cite>. Physics of Plasmas 33, 050901. <a href="https://doi.org/10.1063/5.0316617" target="_blank" rel="noopener noreferrer">DOI 10.1063/5.0316617</a></span></li>
+          </ul>
+        </aside>
       </section>
       <section class="lab-slide" hidden>
         <h1 tabindex="-1"><span class="zh" lang="zh-CN">什么频率能让波自己维持？</span><span class="en" lang="en">At which frequencies can the wave sustain itself?</span></h1>
@@ -252,6 +289,13 @@
             </div>
           </div>
         </div>
+        <aside class="slide-sources" data-source-steps="3">
+          <h2><span class="zh" lang="zh-CN">本页参考文献</span><span class="en" lang="en">References on this slide</span></h2>
+          <ul>
+            <li><span class="source-number">[1]</span> <span lang="en">I. B. Bernstein (1958). <cite>Waves in a Plasma in a Magnetic Field</cite>. Physical Review 109, 10–21. <a href="https://doi.org/10.1103/PhysRev.109.10" target="_blank" rel="noopener noreferrer">DOI 10.1103/PhysRev.109.10</a></span></li>
+            <li><span class="source-number">[3]</span> <span lang="en">J. K. de Wit, M. G. Senstius &amp; S. K. Nielsen (2026). <cite>An introduction to perpendicularly propagating Bernstein waves</cite>. Physics of Plasmas 33, 050901. <a href="https://doi.org/10.1063/5.0316617" target="_blank" rel="noopener noreferrer">DOI 10.1063/5.0316617</a></span></li>
+          </ul>
+        </aside>
       </section>
       <section class="lab-slide" hidden>
         <h1 tabindex="-1"><span class="zh" lang="zh-CN">在两个谐波之间找一个波模</span><span class="en" lang="en">Find a mode between two harmonics</span></h1>
@@ -284,7 +328,7 @@
           <div class="visuals">
             <figure class="scene" data-kind="branches"><canvas role="img" aria-labelledby="cap-branches"></canvas>
               <p class="canvas-fallback" hidden><span class="zh" lang="zh-CN">本页正文给出了图中的读数和变化。</span><span class="en" lang="en">The text gives the readings and changes shown in the figure.</span></p>
-              <figcaption id="cap-branches"><span class="zh" lang="zh-CN">金色竖线标出当前波数，三个金点对应同一波数的三个频率。曲线从 q = 0.3 开始，每一点都由本讲色散方程求得。</span><span class="en" lang="en">The gold guide selects one wavenumber and the three dots give three frequencies at that wavenumber. Curves start at q = 0.3. Every point is calculated from the lesson’s dispersion equation.</span></figcaption></figure>
+              <figcaption id="cap-branches"><span class="zh" lang="zh-CN">金色竖线标出当前波数，三个金点对应同一波数的三个频率。曲线从 q = 0.3 开始，每一点都由本讲色散方程求得。前面的轨道和谐波柱图也由页面按所列公式绘制。</span><span class="en" lang="en">The gold guide selects one wavenumber and the three dots give three frequencies at that wavenumber. Curves start at q = 0.3. Each point is calculated from the dispersion equation. The earlier orbit and harmonic plots are also drawn from the equations shown.</span></figcaption></figure>
           </div>
           <div class="slide-content" data-sequence="true">
             <div class="build-block">
@@ -316,10 +360,15 @@
             <div class="build-block" hidden>
               <p><span class="zh" lang="zh-CN">下一步把电子放进交叉电场与磁场中。设电子相对离子沿 x 漂移，速度为 Uₑ（m/s）。在电子参考系 x′ = x − Uₑt 中，同一波的角频率变成 ω − kUₑ。于是电子回旋响应可以移到离子声波所在的频段。判断电子回旋漂移不稳定性（ECDI）还需把离子响应也放回色散方程，并检验是否出现正增长率。 <a class="source-ref" href="https://doi.org/10.1088/1361-6404/aea041" target="_blank" rel="noopener noreferrer">[2]</a></span><span class="en" lang="en">Next, place the electrons in crossed electric and magnetic fields. Suppose they drift along x relative to the ions at Uₑ in m/s. In the electron frame x′ = x − Uₑt the same wave has frequency ω − kUₑ. The electron cyclotron response can then enter the ion-acoustic frequency range. To test for electron cyclotron drift instability (ECDI), restore the ion response in the dispersion equation and check for positive growth. <a class="source-ref" href="https://doi.org/10.1088/1361-6404/aea041" target="_blank" rel="noopener noreferrer">[2]</a></span></p>
               <div class="math"><span class="eq-row" id="eq-13-20" tabindex="-1" data-title-zh="电子漂移参考系中的波相位" data-title-en="Wave phase in the electron drift frame"><span class="eq-body">kx − ωt = kx′ − (ω − kUₑ)t</span><span class="eq-tag">(13.20)</span></span></div>
-              <details class="lesson-references"><summary><span class="zh" lang="zh-CN">参考文献与图源</span><span class="en" lang="en">References and figure credits</span></summary><ol><li><a href="https://doi.org/10.1103/PhysRev.109.10" target="_blank" rel="noopener noreferrer">I. B. Bernstein (1958). <cite>Waves in a Plasma in a Magnetic Field</cite>. Physical Review 109, 10–21.</a></li><li><a href="https://doi.org/10.1088/1361-6404/aea041" target="_blank" rel="noopener noreferrer">Yinjian Zhao (2026). <cite>Unperturbed-orbit integration of the linearized Vlasov equation: a crossed-field plasma example</cite>. European Journal of Physics 47, 055202.</a></li><li><a href="https://doi.org/10.1063/5.0316617" target="_blank" rel="noopener noreferrer">J. K. de Wit, M. G. Senstius &amp; S. K. Nielsen (2026). <cite>An introduction to perpendicularly propagating Bernstein waves</cite>. Physics of Plasmas 33, 050901.</a></li></ol><p><span class="zh" lang="zh-CN">本讲的轨道、谐波柱图与色散曲线均由页面根据所列公式现场计算绘制。</span><span class="en" lang="en">All orbit, harmonic-weight and dispersion figures are calculated in the lesson from the displayed equations.</span></p></details>
             </div>
           </div>
         </div>
+        <aside class="slide-sources" data-source-steps="3">
+          <h2><span class="zh" lang="zh-CN">本页参考文献</span><span class="en" lang="en">References on this slide</span></h2>
+          <ul>
+            <li><span class="source-number">[2]</span> <span lang="en">Yinjian Zhao (2026). <cite>Unperturbed-orbit integration of the linearized Vlasov equation: a crossed-field plasma example</cite>. European Journal of Physics 47, 055202. <a href="https://doi.org/10.1088/1361-6404/aea041" target="_blank" rel="noopener noreferrer">DOI 10.1088/1361-6404/aea041</a></span></li>
+          </ul>
+        </aside>
       </section>
     </main>
     <footer class="controls">
@@ -339,4 +388,5 @@
 2026-12-08 10:31 +08:00 | Yinjian Zhao | edit (Codex-assisted)
 2026-12-08 10:46 +08:00 | Yinjian Zhao | edit (Codex-assisted)
 2026-12-08 12:04 +08:00 | Yinjian Zhao | edit (Codex-assisted)
+2026-12-08 12:09 +08:00 | Yinjian Zhao | edit (Codex-assisted)
 -->
