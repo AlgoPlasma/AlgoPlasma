@@ -31,6 +31,20 @@
     .harmonic-lesson .lab-settings .lab-control { margin: 0; }
     .harmonic-lesson .lab-control:has(input), .harmonic-lesson .reading { flex: 1 0 100%; }
     .lesson.lab-lesson .scene[data-kind="travelling"] canvas { height: clamp(350px, 31vw, 435px); }
+    .dispersion-figure { min-width: 0; margin: 0; }
+    .dispersion-viewport { overflow-x: auto; }
+    .dispersion-viewport img { display: block; width: 100%; height: auto; }
+    .dispersion-zoom { display: inline-flex; align-items: center; gap: .4em; margin-top: .4em; font-size: var(--annotation-size); cursor: pointer; }
+    @media screen {
+      .dispersion-figure:has(.dispersion-zoom input:checked) img { min-width: 1280px; }
+    }
+    @media screen and (min-width: 1101px) {
+      .dispersion-review .slide-layout { grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr); }
+    }
+    @media print {
+      .dispersion-zoom { display: none; }
+      .dispersion-review .slide-layout { display: block; }
+    }
     .trace-lesson .samples { border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: var(--annotation-size); margin: .5em 0; }
     .trace-lesson .samples th, .trace-lesson .samples td { padding: .12em .5em; border-bottom: 1px solid #455a60; text-align: right; }
     .lab-lesson .reading { font-variant-numeric: tabular-nums; }
@@ -389,6 +403,24 @@
           </ul>
         </aside>
       </section>
+      <section class="lab-slide dispersion-review" hidden>
+        <h1 tabindex="-1"><span class="zh" lang="zh-CN">三种静电波，在图上相隔多远？</span><span class="en" lang="en">How far apart are the three waves in frequency?</span></h1>
+        <p class="narration"><span class="zh" lang="zh-CN">沿着 kρ<sub>T</sub> = 1 的竖线读图。上一页动画的波峰对应最低的绿点，离子声波则贴近上图的零线。下图沿用同一波数轴，放大了低频区。</span><span class="en" lang="en">Follow the vertical line at kρ<sub>T</sub> = 1. The crest in the preceding animation belongs to the lowest green dot. The ion-acoustic wave lies near zero in the upper plot. The lower plot magnifies this frequency range at the same wavenumbers.</span></p>
+        <div class="slide-layout">
+          <figure class="dispersion-figure">
+            <div class="dispersion-viewport" tabindex="0"><img src="13_dispersion_review.png" width="2100" height="1434" lang="en" alt="Frequency versus wavenumber at zero drift. At kρT = 1 the lowest electron Bernstein branch is at 1.286 electron gyrofrequencies and the ion-acoustic branch is at 0.0031."></div>
+            <label class="dispersion-zoom"><input type="checkbox"><span class="zh" lang="zh-CN">放大图，横向查看</span><span class="en" lang="en">Enlarge and scroll across the plot</span></label>
+          </figure>
+          <div class="slide-content">
+            <div class="build-block">
+              <p><span class="zh" lang="zh-CN"><strong>橙色 · 朗缪尔波。</strong>冷电子模型给出水平虚线。加入电子压强后，波长越短，振荡越快。</span><span class="en" lang="en"><strong>Orange · Langmuir wave.</strong> Cold electrons give the horizontal dashed line. With electron pressure, shorter waves oscillate faster.</span></p>
+              <p><span class="zh" lang="zh-CN"><strong>绿色 · 电子伯恩斯坦波。</strong>灰色水平点线是回旋谐波，相邻谐波之间的绿线是式 <a class="eq-ref" href="#eq-13-17">(13.17)</a> 给出的波模。同一个波数可以有多个频率。</span><span class="en" lang="en"><strong>Green · Electron Bernstein waves.</strong> The dotted levels mark cyclotron harmonics. The green curves between them are modes of <a class="eq-ref" href="#eq-13-17">(13.17)</a>. Several frequencies are possible at the same wavenumber.</span></p>
+              <p><span class="zh" lang="zh-CN"><strong>蓝色 · 离子声波。</strong>长波端的频率近似与波数成正比。波长缩短后，考虑有限德拜长度的实线逐渐低于长波近似的虚线。</span><span class="en" lang="en"><strong>Blue · Ion-acoustic wave.</strong> At long wavelengths the frequency is proportional to wavenumber. As the wavelength shortens, the finite-Debye-length curve falls below the dashed long-wave approximation.</span></p>
+              <p><span class="zh" lang="zh-CN">本图取零漂移。橙、蓝线对应沿磁场传播，绿线对应垂直磁场传播。图上曲线相交，本身不足以判断共振或不稳定性。</span><span class="en" lang="en">The drift is zero. Orange and blue represent propagation along the magnetic field, green across it. A crossing on this comparison plot alone cannot establish resonance or instability.</span></p>
+            </div>
+          </div>
+        </div>
+      </section>
     </main>
     <footer class="controls">
       <div class="progress-group"><span class="stage-count" id="stage-count"></span><div class="build-progress"><span id="build-count"></span><div class="progress" id="progress" aria-hidden="true"></div></div><button type="button" id="restart-lesson" class="restart-lesson"><span class="zh" lang="zh-CN">本课起始</span><span class="en" lang="en">Restart lesson</span></button></div>
@@ -410,4 +442,5 @@
 2026-12-08 12:09 +08:00 | Yinjian Zhao | edit (Codex-assisted)
 2026-12-08 12:29 +08:00 | Yinjian Zhao | edit (Codex-assisted)
 2026-12-08 18:30 +08:00 | Yinjian Zhao | edit (Codex-assisted)
+2026-12-08 19:09 +08:00 | Yinjian Zhao | edit (Codex-assisted)
 -->
