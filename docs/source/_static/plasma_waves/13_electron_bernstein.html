@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="dark">
+  <title>电子伯恩斯坦波 | AlgoPlasma</title>
+  <link rel="stylesheet" href="wave-intro.css">
+  <link rel="stylesheet" href="wave-course.css">
+  <link rel="stylesheet" href="wave-presentation.css">
+  <link rel="stylesheet" href="wave-packet.css">
+  <link rel="stylesheet" href="wave-derivation.css">
+  <link rel="stylesheet" href="wave-lab.css">
+  <script defer src="wave-navigation.js"></script>
+  <script defer src="wave-derivation-model.js"></script>
+  <script defer src="wave-bernstein-model.js"></script>
+  <script defer src="wave-bernstein.js"></script>
+  <script defer src="wave-lab-deck.js"></script>
+  <style>
+    .lab-lesson .visuals { min-width: 0; }
+    .lab-lesson .limits { display: inline-grid; vertical-align: middle; text-align: center; line-height: 1; margin: 0 .12em; }
+    .limits sup, .limits sub { position: static; font-size: .60em; line-height: 1.12 !important; }
+    .lab-lesson .limits > span { font-size: 1.25em; }
+    .lab-lesson .reading { font-variant-numeric: tabular-nums; }
+    .lab-lesson .lab-settings:has(.motion) .motion { margin-bottom: .25em; }
+    .lab-lesson .eq-body { overflow-wrap: anywhere; }
+    .lab-lesson .eq-body .eq-frac { white-space: nowrap; }
+    @media (max-width: 1100px) {
+      .lab-lesson .slide-layout:not([data-visual="none"]) .slide-content { display: flex; flex-direction: column; }
+      .lab-lesson .lab-settings { order: -1; }
+    }
+    @media screen {
+      .lab-lesson[data-build] .slide-content .build-block:has(~ .build-block:not([hidden])) { display: none; }
+    }
+    @media print {
+      .lab-slide[hidden], .build-block[hidden] { display: block !important; }
+      .lab-lesson .lab-settings, .lab-lesson .controls, .lab-lesson canvas { display: none; }
+      .lab-lesson .lab-slide { break-before: page; }
+    }
+  </style>
+  <noscript><style>.lesson .lab-slide[hidden], .lesson .build-block[hidden],html[lang] .en { display:block !important; } .lab-slide{margin-bottom:3em} .lesson .scene,.lesson .controls,.lesson .lab-settings,.language-switch {display:none!important} .lab-lesson .slide-layout{display:block}</style></noscript>
+</head>
+<body>
+  <div id="lesson" class="lesson course-lesson packet-lesson derivation-lesson lab-lesson" data-page="13">
+    <header class="masthead">
+      <a class="brand" href="../../learning/plasma_waves/index.html" id="return-link">Algo<span>Plasma</span></a>
+      <nav class="page-navigation" id="page-navigation" aria-label="课程导航">
+        <a id="previous-lesson" rel="prev" href="12_ion_acoustic_turbulence.html?lang=zh"><span class="zh" lang="zh-CN">上一课</span><span class="en" lang="en">Previous lesson</span></a>
+        <a id="lesson-index" href="../../learning/plasma_waves/index.html?lang=zh">课程目录</a>
+        <a id="next-lesson" rel="next" aria-disabled="true" tabindex="-1"><span class="zh" lang="zh-CN">下一课</span><span class="en" lang="en">Next lesson</span></a>
+      </nav>
+      <div class="header-actions"><div class="language-switch" id="language-switch" role="group" aria-label="选择语言"><button type="button" data-language="zh" lang="zh-CN" aria-pressed="true">中文</button><button type="button" data-language="en" lang="en" aria-pressed="false">EN</button></div></div>
+    </header>
+    <main>
+      <p class="slide-label" id="slide-label"><span class="zh" lang="zh-CN">第二部分 · 第 3 讲 · 电子伯恩斯坦波</span><span class="en" lang="en">Part 2 · Lesson 3 · Electron Bernstein waves</span></p>
+      <section class="lab-slide">
+        <h1 tabindex="-1"><span class="zh" lang="zh-CN">一个回旋电子会经过哪些电场？</span><span class="en" lang="en">Which fields does a gyrating electron cross?</span></h1>
+        <p class="narration"><span class="zh" lang="zh-CN">第 12 讲末尾，电子在无磁等离子体中来回运动。现在加上垂直屏幕向外的均匀磁场，让一个电子绕圈，再把一幅电场条纹放在它的轨道上。</span><span class="en" lang="en">At the end of lesson 12 the electrons oscillated in an unmagnetized plasma. Now apply a uniform magnetic field out of the screen. Place a striped electric field across the circular orbit of one electron.</span></p>
+        <div class="slide-layout">
+          <div class="visuals">
+            <figure class="scene" data-kind="orbit"><canvas role="img" aria-labelledby="cap-orbit"></canvas>
+              <p class="canvas-fallback" hidden><span class="zh" lang="zh-CN">本页正文给出了图中的读数和变化。</span><span class="en" lang="en">The text gives the readings and changes shown in the figure.</span></p>
+              <figcaption id="cap-orbit"><span class="zh" lang="zh-CN">白圈是未加波电场时的轨道，ρ 是回旋半径。调大条纹疏密值，条纹变窄，轨道保持原来的大小。读数以条纹峰值 E₀ 为单位。</span><span class="en" lang="en">The white circle is the unperturbed orbit of radius ρ. Increase the stripe setting to narrow the stripes while keeping the orbit the same size. The field reading is in units of the peak E₀.</span></figcaption></figure>
+          </div>
+          <div class="slide-content" data-sequence="true">
+            <div class="build-block">
+              <p><span class="zh" lang="zh-CN">先把电场图样定格。暖色表示电场指向右，冷色表示指向左，颜色越亮，电场越强。绿点从圆的底部向右出发。它在半圈时会读到与起点相同的电场吗？</span><span class="en" lang="en">Freeze the field pattern. Warm colors point right and cool colors point left. Brighter colors mean a stronger field. The green electron starts at the bottom of the circle moving right. Will it sample the starting field again after half a turn?</span></p>
+            </div>
+            <div class="build-block" hidden>
+              <p><span class="zh" lang="zh-CN">拖到半圈。电子到了圆的顶部，却回到了同一条竖纹上，读数也回到了起始值。电场只随横坐标 x 改变。同一圈中，电子可以多次经过同一处电场强度。</span><span class="en" lang="en">Drag to half a turn. At the top of the circle the electron is back on its starting stripe and the reading matches. The field varies only with the horizontal coordinate x. An electron can sample the same field strength several times per orbit.</span></p>
+            </div>
+            <div class="build-block" hidden>
+              <p><span class="zh" lang="zh-CN">以下取均匀、无碰撞、无背景漂移的等离子体。波沿 x 传播，电场也沿 x，二者都垂直于背景磁场。考虑电子振荡的快时间尺度，把离子当作均匀的正电背景。这群回旋电子能共同支持的垂直静电波，称为电子伯恩斯坦波。 <a class="source-ref" href="https://doi.org/10.1103/PhysRev.109.10" target="_blank" rel="noopener noreferrer">[1]</a></span><span class="en" lang="en">Take a uniform collisionless plasma with no mean drift. The wave travels along x and its electric field points along x, both perpendicular to the background magnetic field. On the fast electron time scale the ions form a uniform positive background. The perpendicular electrostatic modes sustained by this population of gyrating electrons are called electron Bernstein waves. <a class="source-ref" href="https://doi.org/10.1103/PhysRev.109.10" target="_blank" rel="noopener noreferrer">[1]</a></span></p>
+            </div>
+            <div class="lab-settings"><button class="motion" type="button" aria-pressed="false"><span class="zh" lang="zh-CN">播放</span><span class="en" lang="en">Play</span></button><label class="lab-control"><span class="zh" lang="zh-CN">回旋进度 t/T</span><span class="en" lang="en">Gyroperiod fraction t/T</span><output data-value="time"></output><input type="range" data-param="time" min="0" max="4" step="0.04" value="0"></label><label class="lab-control"><span class="zh" lang="zh-CN">条纹疏密 kρ</span><span class="en" lang="en">Stripe spacing control kρ</span><output data-value="a"></output><input type="range" data-param="a" min="0" max="4" step="0.1" value="1"></label><p class="reading"></p></div>
+          </div>
+        </div>
+      </section>
+      <section class="lab-slide" hidden>
+        <h1 tabindex="-1"><span class="zh" lang="zh-CN">电子为什么画圆？</span><span class="en" lang="en">Why does the electron follow a circle?</span></h1>
+        <p class="narration"><span class="zh" lang="zh-CN">先关掉微弱的波电场，只保留沿 +z 的背景磁场 B₀。把电子进入磁场时的速度取在 x–y 平面内，大小记为 v⊥。</span><span class="en" lang="en">Switch off the weak wave field and keep only the magnetic field B₀ along +z. Give the electron an initial velocity in the x–y plane with speed v⊥.</span></p>
+        <div class="slide-layout" data-visual="none">
+
+          <div class="slide-content" data-sequence="true">
+            <div class="build-block">
+              <p><span class="zh" lang="zh-CN">电子电荷为 −e，质量为 mₑ。洛伦兹力始终垂直于速度，只改变速度方向。把速度与磁场的叉乘按 x、y 展开，可以直接看出向右运动的电子最初向上弯。</span><span class="en" lang="en">The electron has charge −e and mass mₑ. The magnetic force is perpendicular to the velocity, so it turns the velocity while preserving its magnitude. The x and y components show why a right-moving electron initially bends upward.</span></p>
+              <div class="math"><span class="eq-row" id="eq-13-1" tabindex="-1" data-title-zh="电子的横向加速度" data-title-en="Perpendicular electron acceleration"><span class="eq-body">mₑ dvₓ/dt = −eB₀vᵧ<br>mₑ dvᵧ/dt = +eB₀vₓ</span><span class="eq-tag">(13.1)</span></span></div>
+            </div>
+            <div class="build-block" hidden>
+              <p><span class="zh" lang="zh-CN">定义正的回旋角频率 Ωₑ，单位 rad/s。对式 <a class="eq-ref" href="#eq-13-1">(13.1)</a> 的第一行再求一次时间导数，再用第二行消去 dvᵧ/dt。所得简谐振动每转一圈积累 2π 弧度。</span><span class="en" lang="en">Define the positive gyrofrequency Ωₑ in rad/s. Differentiate the first line of <a class="eq-ref" href="#eq-13-1">(13.1)</a> and substitute the second line for dvᵧ/dt. This gives a harmonic oscillator whose phase advances by 2π in one period.</span></p>
+              <div class="math"><span class="eq-row" id="eq-13-2" tabindex="-1" data-title-zh="回旋频率与周期" data-title-en="Gyrofrequency and period"><span class="eq-body">Ωₑ = eB₀/mₑ,　T = 2π/Ωₑ<br>d²vₓ/dt² = −Ωₑ²vₓ</span><span class="eq-tag">(13.2)</span></span></div>
+            </div>
+            <div class="build-block" hidden>
+              <p><span class="zh" lang="zh-CN">取起始速度朝右，便有 vₓ = v⊥ cos θ、vᵧ = v⊥ sin θ。将速度对时间积分，积分常数 X、Y 给出圆心位置。图中 B₀ = 10 mT，v⊥ = 10⁶ m/s，算得一圈约 3.57 ns，半径约 0.569 mm。</span><span class="en" lang="en">Start with velocity along +x, so vₓ = v⊥ cos θ and vᵧ = v⊥ sin θ. Integrating the velocity gives the orbit, with constants X and Y locating its center. With B₀ = 10 mT and v⊥ = 10⁶ m/s, a turn takes 3.57 ns and the radius is 0.569 mm.</span></p>
+              <div class="math"><span class="eq-row" id="eq-13-3" tabindex="-1" data-title-zh="未扰动回旋轨道" data-title-en="Unperturbed gyro-orbit"><span class="eq-body">θ = Ωₑt,　ρ = v⊥/Ωₑ<br>x = X + ρ sin θ<br>y = Y − ρ cos θ</span><span class="eq-tag">(13.3)</span></span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="lab-slide" hidden>
+        <h1 tabindex="-1"><span class="zh" lang="zh-CN">一圈的电场记录是什么形状？</span><span class="en" lang="en">What does the field record look like over one orbit?</span></h1>
+        <p class="narration"><span class="zh" lang="zh-CN">固定磁场、电子速度和圆心 X = 0，只改变条纹的间距。用滑块缩短波长，预测同一个电子在一圈内会遇到怎样的变化。</span><span class="en" lang="en">Hold the field, electron speed and orbit center X = 0 fixed. Change only the spacing of the stripes. Predict what the same electron samples in one turn as the wavelength gets shorter.</span></p>
+        <div class="slide-layout">
+          <div class="visuals">
+            <figure class="scene" data-kind="trace"><canvas role="img" aria-labelledby="cap-trace"></canvas>
+              <p class="canvas-fallback" hidden><span class="zh" lang="zh-CN">本页正文给出了图中的读数和变化。</span><span class="en" lang="en">The text gives the readings and changes shown in the figure.</span></p>
+              <figcaption id="cap-trace"><span class="zh" lang="zh-CN">绿线把一个回旋周期的局部电场读数连起来，金点是当前时刻。横轴是一圈的进度，纵轴与第 1 页的条纹用同一标度。</span><span class="en" lang="en">Green traces the local field over one orbit. Gold marks the current sample. Time is measured in gyroperiods and the field has the same normalization as the stripes on slide 1.</span></figcaption></figure>
+          </div>
+          <div class="slide-content" data-sequence="true">
+            <div class="build-block">
+              <p><span class="zh" lang="zh-CN">取定格电场 Eₓ(x) = E₀ cos(kx + π/4)。E₀ 是峰值，单位 V/m，λ 是波长，单位 m，k = 2π/λ 是波数，单位 rad/m。π/4 让圆心落在一条条纹的斜坡上。将式 <a class="eq-ref" href="#eq-13-3">(13.3)</a> 的位置代入电场，就得到了图中的曲线。</span><span class="en" lang="en">Freeze the field at Eₓ(x) = E₀ cos(kx + π/4). E₀ is the peak in V/m, λ the wavelength in m and k = 2π/λ the wavenumber in rad/m. The offset π/4 places the orbit center on the slope of a stripe. Insert the position from <a class="eq-ref" href="#eq-13-3">(13.3)</a> into this field to obtain the trace.</span></p>
+              <div class="math"><span class="eq-row" id="eq-13-4" tabindex="-1" data-title-zh="沿轨道采样的定格电场" data-title-en="Frozen field sampled on the orbit"><span class="eq-body">a = kρ = 2πρ/λ<br>Eₓ(t)/E₀ = cos(π/4 + a sin θ)</span><span class="eq-tag">(13.4)</span></span></div>
+            </div>
+            <div class="build-block" hidden>
+              <p><span class="zh" lang="zh-CN">a 表示从圆心到轨道最右端跨过的空间相位，单位 rad。把 a 调到 0，整圈的读数只剩 cos(π/4)。调到 0.2，轨道只扫过条纹的一小段，读数在原值附近近似正弦起伏。</span><span class="en" lang="en">The parameter a is the spatial phase change in radians from the center to the right edge of the orbit. Set a to zero and the entire trace becomes cos(π/4). At 0.2 the orbit covers a small piece of a stripe, giving a nearly sinusoidal ripple about that value.</span></p>
+            </div>
+            <div class="build-block" hidden>
+              <p><span class="zh" lang="zh-CN">把 a 调到 3。一圈的读数出现更多转折，下一圈仍原样重复。一个周期函数完全可以在同一周期里含有几次起伏。下一页把这些起伏分解成各个频率。</span><span class="en" lang="en">Set a to 3. The trace turns several times in one orbit and repeats on the next. A periodic function can have several oscillations within its period. We next resolve those variations into frequencies.</span></p>
+            </div>
+            <div class="lab-settings"><label class="lab-control"><span class="zh" lang="zh-CN">空间相位变化尺度 a</span><span class="en" lang="en">Spatial phase scale a</span><output data-value="a"></output><input type="range" data-param="a" min="0" max="4" step="0.1" value="1"></label><button class="motion" type="button" aria-pressed="false"><span class="zh" lang="zh-CN">播放</span><span class="en" lang="en">Play</span></button><label class="lab-control"><span class="zh" lang="zh-CN">回旋进度 t/T</span><span class="en" lang="en">Gyroperiod fraction t/T</span><output data-value="time"></output><input type="range" data-param="time" min="0" max="4" step="0.04" value="0"></label><p class="reading"></p></div>
+          </div>
+        </div>
+      </section>
+      <section class="lab-slide" hidden>
+        <h1 tabindex="-1"><span class="zh" lang="zh-CN">一次回旋怎样产生多个谐波？</span><span class="en" lang="en">How can one orbit contain several harmonics?</span></h1>
+        <p class="narration"><span class="zh" lang="zh-CN">如果某个分量在电子转一圈时恰好振荡两次，它的角频率就是 2Ωₑ。每圈振荡 n 次的分量称为第 n 次回旋谐波。</span><span class="en" lang="en">A component that oscillates twice per turn has angular frequency 2Ωₑ. A component that completes n cycles per turn is called the nth cyclotron harmonic.</span></p>
+        <div class="slide-layout">
+          <div class="visuals">
+            <figure class="scene" data-kind="harmonics"><canvas role="img" aria-labelledby="cap-harmonics"></canvas>
+              <p class="canvas-fallback" hidden><span class="zh" lang="zh-CN">本页正文给出了图中的读数和变化。</span><span class="en" lang="en">The text gives the readings and changes shown in the figure.</span></p>
+              <figcaption id="cap-harmonics"><span class="zh" lang="zh-CN">P₀ = J₀²，Pₙ = 2Jₙ²（n ≥ 1）。绘出前六柱，全部阶次之和为 1。它们是复空间相位的权重。</span><span class="en" lang="en">P₀ = J₀² and Pₙ = 2Jₙ² for n ≥ 1. The first six bars are shown. The weights of the complex spatial phase sum to one over all orders.</span></figcaption></figure>
+          </div>
+          <div class="slide-content" data-sequence="true">
+            <div class="build-block">
+              <p><span class="zh" lang="zh-CN">式 <a class="eq-ref" href="#eq-13-4">(13.4)</a> 的空间因子可写成复指数。把它按同一圈的角度 θ 作傅里叶展开，每项的系数叫第一类贝塞尔函数 Jₙ(a)。n 取所有整数。乘回 exp(iπ/4)，再取实部，就回到上一页的实数记录。</span><span class="en" lang="en">Write the spatial factor in <a class="eq-ref" href="#eq-13-4">(13.4)</a> as a complex exponential. Its Fourier coefficients in the angle θ are Bessel functions of the first kind, Jₙ(a), with integer n. Multiplying by exp(iπ/4) and taking the real part recovers the preceding trace.</span></p>
+              <div class="math"><span class="eq-row" id="eq-13-5" tabindex="-1" data-title-zh="回旋相位的傅里叶展开" data-title-en="Fourier series of the orbit phase"><span class="eq-body">e<sup>ia sin θ</sup> = <span class="limits"><sup>∞</sup><span>∑</span><sub>n=−∞</sub></span> Jₙ(a) e<sup>inθ</sup></span><span class="eq-tag">(13.5)</span></span></div>
+            </div>
+            <div class="build-block" hidden>
+              <p><span class="zh" lang="zh-CN">看 a 很小时的前两项。把指数展开到一阶，再把正弦写成两个指数，便出现 n = +1 和 −1。更高阶的正弦幂会产生更高次谐波。</span><span class="en" lang="en">For small a, keep the first two terms of the exponential. Writing the sine as two exponentials exposes the n = +1 and −1 components. Higher powers of the sine bring in higher harmonics.</span></p>
+              <div class="math"><span class="eq-row" id="eq-13-6" tabindex="-1" data-title-zh="小轨道的前两个阶次" data-title-en="First two orders for a small orbit"><span class="eq-body">e<sup>ia sin θ</sup> ≈ 1 + ia sin θ<br> = 1 + (a/2)(e<sup>iθ</sup> − e<sup>−iθ</sup>)</span><span class="eq-tag">(13.6)</span></span></div>
+            </div>
+            <div class="build-block" hidden>
+              <p><span class="zh" lang="zh-CN">柱高表示式 <a class="eq-ref" href="#eq-13-5">(13.5)</a> 中复相位的平方权重。零次是一项，非零次把 ±n 的两项相加。a 从 0.2 增至 3，第 2 次的份额从不足 0.01% 升到约 47%。这些数描述一个轨道怎样采样空间相位。</span><span class="en" lang="en">The bars show squared weights of the complex phase in <a class="eq-ref" href="#eq-13-5">(13.5)</a>. Order zero is a single term, and each higher bar combines ±n. Increasing a from 0.2 to 3 raises the second harmonic from below 0.01% to about 47%. These weights describe spatial phase sampling on one orbit.</span></p>
+            </div>
+            <div class="lab-settings"><label class="lab-control"><span class="zh" lang="zh-CN">空间相位变化尺度 a</span><span class="en" lang="en">Spatial phase scale a</span><output data-value="a"></output><input type="range" data-param="a" min="0" max="4" step="0.1" value="1"></label><p class="reading"></p></div>
+          </div>
+        </div>
+      </section>
+      <section class="lab-slide" hidden>
+        <h1 tabindex="-1"><span class="zh" lang="zh-CN">波也在振荡，哪一项能积累？</span><span class="en" lang="en">When the wave also oscillates, which contribution adds up?</span></h1>
+        <p class="narration"><span class="zh" lang="zh-CN">把定格的条纹放回行波。电子每次回到相近的位置时，波的相位也已经向前走了。</span><span class="en" lang="en">Let the frozen pattern become a travelling wave. Each time the electron revisits a position, the phase of the wave itself has advanced.</span></p>
+        <div class="slide-layout" data-visual="none">
+
+          <div class="slide-content" data-sequence="true">
+            <div class="build-block">
+              <p><span class="zh" lang="zh-CN">取波的约定 exp[i(kx − ωt)]，其中 ω 是波的角频率，单位 rad/s。将式 <a class="eq-ref" href="#eq-13-3">(13.3)</a> 和 <a class="eq-ref" href="#eq-13-5">(13.5)</a> 代入，圆心只贡献固定相位 kX。每一项随时间积累的是波与该次回旋谐波的频率差。</span><span class="en" lang="en">Use exp[i(kx − ωt)] for the wave, with angular frequency ω in rad/s. Substitute <a class="eq-ref" href="#eq-13-3">(13.3)</a> and <a class="eq-ref" href="#eq-13-5">(13.5)</a>. The orbit center supplies only the constant phase kX. Each harmonic then accumulates phase at the difference between the wave and harmonic frequencies.</span></p>
+              <div class="math"><span class="eq-row" id="eq-13-7" tabindex="-1" data-title-zh="沿回旋轨道的行波相位" data-title-en="Travelling-wave phase along the orbit"><span class="eq-body">e<sup>i(kx−ωt)</sup> = e<sup>ikX</sup><span class="limits"><sup>∞</sup><span>∑</span><sub>n=−∞</sub></span> Jₙ(a) e<sup>−i(ω−nΩₑ)t</sup></span><span class="eq-tag">(13.7)</span></span></div>
+            </div>
+            <div class="build-block" hidden>
+              <p><span class="zh" lang="zh-CN">用 f₀ 表示平衡速度分布，f₁ 表示弱波引起的一阶改变量。沿未扰动轨道，线性化的 Vlasov 方程给出 f₁ 的变化率 S。∇ᵥ 是对速度求梯度。设遥远过去没有扰动，今天的 f₁ 就是沿同一条轨道把过去的作用累加起来。 <a class="source-ref" href="https://doi.org/10.1088/1361-6404/aea041" target="_blank" rel="noopener noreferrer">[2]</a></span><span class="en" lang="en">Let f₀ be the equilibrium velocity distribution and f₁ its first-order change. Along an unperturbed orbit the linearized Vlasov equation gives the rate of change S of f₁. Here ∇ᵥ differentiates with respect to velocity. Starting with no perturbation in the remote past, add up the forcing along the orbit to obtain f₁ today. <a class="source-ref" href="https://doi.org/10.1088/1361-6404/aea041" target="_blank" rel="noopener noreferrer">[2]</a></span></p>
+              <div class="math"><span class="eq-row" id="eq-13-8" tabindex="-1" data-title-zh="沿过去轨道累积波的作用" data-title-en="Retarded forcing along the orbit"><span class="eq-body">df₁/dt = S = (e/mₑ) E₁ · ∇ᵥf₀<br>f₁(t) = ∫<sub>−∞</sub><sup>t</sup> S(t′) dt′</span><span class="eq-tag">(13.8)</span></span></div>
+            </div>
+            <div class="build-block" hidden>
+              <p><span class="zh" lang="zh-CN">令 τ = t − t′。式 <a class="eq-ref" href="#eq-13-7">(13.7)</a> 的第 n 项在过去多出相位 (ω − nΩₑ)τ。用很小的 η > 0（单位 s⁻¹）让遥远过去的贡献逐渐消失，积分后再令 η 趋于零。失谐大时正负贡献抵消，接近谐波时作用可以连续多圈积累。</span><span class="en" lang="en">Set τ = t − t′. At the earlier time, harmonic n in <a class="eq-ref" href="#eq-13-7">(13.7)</a> has the additional phase (ω − nΩₑ)τ. A small positive η in s⁻¹ switches the forcing on from the remote past. Take η to zero after integration. Far from resonance successive contributions cancel, while near a harmonic they can add over many orbits.</span></p>
+              <div class="math"><span class="eq-row" id="eq-13-9" tabindex="-1" data-title-zh="回旋共振分母" data-title-en="Cyclotron resonance denominator"><span class="eq-body">Δₙ = ω − nΩₑ<br>∫₀<sup>∞</sup> e<sup>(iΔₙ−η)τ</sup> dτ = <span class="eq-frac"><span>i</span><span class="sr-only"> / </span><span class="eq-den">Δₙ + iη</span></span></span><span class="eq-tag">(13.9)</span></span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="lab-slide" hidden>
+        <h1 tabindex="-1"><span class="zh" lang="zh-CN">许多不同半径的电子怎样合起来？</span><span class="en" lang="en">How do electrons with different orbit sizes add up?</span></h1>
+        <p class="narration"><span class="zh" lang="zh-CN">同一磁场中，非相对论电子的回旋频率相同，半径却随垂直速度而变。求密度时，必须把各个半径和起始角度的电子都算进去。</span><span class="en" lang="en">In the same field, nonrelativistic electrons have the same gyrofrequency but different perpendicular speeds and radii. The density includes electrons of every radius and initial gyrophase.</span></p>
+        <div class="slide-layout">
+          <div class="visuals">
+            <figure class="scene" data-kind="weights"><canvas role="img" aria-labelledby="cap-weights"></canvas>
+              <p class="canvas-fallback" hidden><span class="zh" lang="zh-CN">本页正文给出了图中的读数和变化。</span><span class="en" lang="en">The text gives the readings and changes shown in the figure.</span></p>
+              <figcaption id="cap-weights"><span class="zh" lang="zh-CN">每根柱给出一个阶次的热权重 Γₙ，图中显示 n = 0 到 5。负阶与相应正阶等高，这里每柱只计一次。</span><span class="en" lang="en">Each bar gives the thermal weight Γₙ for one order. Orders 0 through 5 are shown. Each negative order has the same weight as its positive partner and is counted separately.</span></figcaption></figure>
+          </div>
+          <div class="slide-content" data-sequence="true">
+            <div class="build-block">
+              <p><span class="zh" lang="zh-CN">取各向同性麦克斯韦分布。定义单方向热速 v<sub>T</sub>（m/s）和对应的热回旋半径 ρ<sub>T</sub>（m）。单粒子用 a = kρ，整群电子用无量纲波数 q 和它的平方 b 描述。</span><span class="en" lang="en">Use an isotropic Maxwellian. Define the one-component thermal speed v<sub>T</sub> in m/s and its thermal gyroradius ρ<sub>T</sub> in m. The single-electron parameter is a = kρ. For the population we use the dimensionless wavenumber q and its square b.</span></p>
+              <div class="math"><span class="eq-row" id="eq-13-10" tabindex="-1" data-title-zh="热回旋半径与波数" data-title-en="Thermal gyroradius and wavenumber"><span class="eq-body">v<sub>T</sub> = √(k<sub>B</sub>Tₑ/mₑ),　ρ<sub>T</sub> = v<sub>T</sub>/Ωₑ<br>q = kρ<sub>T</sub>,　b = q²</span><span class="eq-tag">(13.10)</span></span></div>
+            </div>
+            <div class="build-block" hidden>
+              <p><span class="zh" lang="zh-CN">先对初始回旋角度平均。不同阶次的相位相乘后平均为零，同阶项留下 Jₙ²。再按麦克斯韦分布对 v⊥ 平均，得到每一个带符号阶次的热权重 Γₙ。Iₙ 是第一类修正贝塞尔函数。 <a class="source-ref" href="https://doi.org/10.1088/1361-6404/aea041" target="_blank" rel="noopener noreferrer">[2]</a> <a class="source-ref" href="https://doi.org/10.1063/5.0316617" target="_blank" rel="noopener noreferrer">[3]</a></span><span class="en" lang="en">First average over initial gyrophases. Cross terms of different orders vanish and matching orders leave Jₙ². Averaging over Maxwellian perpendicular speeds then gives a thermal weight Γₙ for each signed order. Iₙ is the modified Bessel function of the first kind. <a class="source-ref" href="https://doi.org/10.1088/1361-6404/aea041" target="_blank" rel="noopener noreferrer">[2]</a> <a class="source-ref" href="https://doi.org/10.1063/5.0316617" target="_blank" rel="noopener noreferrer">[3]</a></span></p>
+              <div class="math"><span class="eq-row" id="eq-13-11" tabindex="-1" data-title-zh="麦克斯韦电子的谐波权重" data-title-en="Maxwellian harmonic weight"><span class="eq-body">Γₙ(b) = ⟨Jₙ²(kv⊥/Ωₑ)⟩<br> = e<sup>−b</sup> Iₙ(b)</span><span class="eq-tag">(13.11)</span></span></div>
+            </div>
+            <div class="build-block" hidden>
+              <p><span class="zh" lang="zh-CN">把 q 从 0.3 调到 2。长波时大部分权重在零次附近，缩短波长后较高阶也分到明显的权重。正、负阶对称，所有带符号阶次之和为 1。轨道积分、角度平均和速度积分的完整步骤见 Zhao 第 3.2–3.6 节及附录 D、F。 <a class="source-ref" href="https://doi.org/10.1088/1361-6404/aea041" target="_blank" rel="noopener noreferrer">[2]</a></span><span class="en" lang="en">Increase q from 0.3 to 2. At long wavelength most of the weight is near order zero. Shorter wavelengths give appreciable weight to higher orders. Positive and negative orders are symmetric, and the sum over all signed orders is one. For the full orbit, gyrophase and speed integrals see Zhao, §§3.2–3.6 and Appendices D and F. <a class="source-ref" href="https://doi.org/10.1088/1361-6404/aea041" target="_blank" rel="noopener noreferrer">[2]</a></span></p>
+            </div>
+            <div class="lab-settings"><label class="lab-control"><span class="zh" lang="zh-CN">归一化波数 q</span><span class="en" lang="en">Normalized wavenumber q</span><output data-value="q"></output><input type="range" data-param="q" min="0.3" max="3" step="0.1" value="1"></label><p class="reading"></p></div>
+          </div>
+        </div>
+      </section>
+      <section class="lab-slide" hidden>
+        <h1 tabindex="-1"><span class="zh" lang="zh-CN">电子密度怎样响应一个试探电势？</span><span class="en" lang="en">How does the density respond to a trial potential?</span></h1>
+        <p class="narration"><span class="zh" lang="zh-CN">先给定很小的电势振幅 φ₁（V），求电子数密度的改变量 nₑ₁（m⁻³）。下一页再检查这些电子产生的电势能否重建原来的 φ₁。</span><span class="en" lang="en">Prescribe a small potential amplitude φ₁ in volts and find the electron number-density perturbation nₑ₁ in m⁻³. On the next slide we test whether those electrons produce the prescribed potential themselves.</span></p>
+        <div class="slide-layout" data-visual="none">
+
+          <div class="slide-content" data-sequence="true">
+            <div class="build-block">
+              <p><span class="zh" lang="zh-CN">将式 <a class="eq-ref" href="#eq-13-8">(13.8)</a> 得到的 f₁ 对全部速度积分。在严格垂直传播、零漂移的条件下，把轨道响应写成下面的谐波和。括号里，式 <a class="eq-ref" href="#eq-13-9">(13.9)</a> 提供频率分母，式 <a class="eq-ref" href="#eq-13-11">(13.11)</a> 给出热权重。n₀ 是平衡数密度，k<sub>B</sub>Tₑ 是电子热能（J）。式子写在谐波极点以外。 <a class="source-ref" href="https://doi.org/10.1088/1361-6404/aea041" target="_blank" rel="noopener noreferrer">[2]</a> <a class="source-ref" href="https://doi.org/10.1063/5.0316617" target="_blank" rel="noopener noreferrer">[3]</a></span><span class="en" lang="en">Integrate f₁ from <a class="eq-ref" href="#eq-13-8">(13.8)</a> over all velocities. For strictly perpendicular propagation and zero drift the result is the harmonic sum below. The denominators come from <a class="eq-ref" href="#eq-13-9">(13.9)</a> and the thermal weights from <a class="eq-ref" href="#eq-13-11">(13.11)</a>. Here n₀ is the equilibrium number density and k<sub>B</sub>Tₑ is the electron thermal energy in joules. This expression is evaluated away from the poles. <a class="source-ref" href="https://doi.org/10.1088/1361-6404/aea041" target="_blank" rel="noopener noreferrer">[2]</a> <a class="source-ref" href="https://doi.org/10.1063/5.0316617" target="_blank" rel="noopener noreferrer">[3]</a></span></p>
+              <div class="math"><span class="eq-row" id="eq-13-12" tabindex="-1" data-title-zh="给定电势时的电子密度响应" data-title-en="Electron density for a trial potential"><span class="eq-body">n<sub>e1</sub> = <span class="eq-frac"><span>e n₀φ₁</span><span class="sr-only"> / </span><span class="eq-den">k<sub>B</sub>Tₑ</span></span> H<br>H = 1 − <span class="limits"><sup>∞</sup><span>∑</span><sub>n=−∞</sub></span> Γₙ <span class="eq-frac"><span>ω</span><span class="sr-only"> / </span><span class="eq-den">ω − nΩₑ</span></span></span><span class="eq-tag">(13.12)</span></span></div>
+            </div>
+            <div class="build-block" hidden>
+              <p><span class="zh" lang="zh-CN">H 是无量纲响应。把式 <a class="eq-ref" href="#eq-13-12">(13.12)</a> 开头的 1 写成全部 Γₙ 之和。n = 0 项在两项相减时抵消。对于 n > 0，利用 Γ₋ₙ = Γₙ，把 +n 与 −n 配对。方括号通分后，两个一次分母合成一个平方差。</span><span class="en" lang="en">H is dimensionless. Write the leading 1 in <a class="eq-ref" href="#eq-13-12">(13.12)</a> as the sum of all Γₙ. The n = 0 terms cancel. For n > 0, use Γ₋ₙ = Γₙ to pair the positive and negative orders. Taking a common denominator combines the two linear factors into a difference of squares.</span></p>
+              <div class="math"><span class="eq-row" id="eq-13-13" tabindex="-1" data-title-zh="合并正负次谐波" data-title-en="Pairing opposite harmonic orders"><span class="eq-body">2 − <span class="eq-frac"><span>ω</span><span class="sr-only"> / </span><span class="eq-den">ω − nΩₑ</span></span> − <span class="eq-frac"><span>ω</span><span class="sr-only"> / </span><span class="eq-den">ω + nΩₑ</span></span><br> = −<span class="eq-frac"><span>2n²Ωₑ²</span><span class="sr-only"> / </span><span class="eq-den">ω² − n²Ωₑ²</span></span></span><span class="eq-tag">(13.13)</span></span></div>
+            </div>
+            <div class="build-block" hidden>
+              <p><span class="zh" lang="zh-CN">将每对的结果乘以各自的 Γₙ，再只对正整数求和。现在每项都有一个清楚的共振位置。一支波的频率靠近哪个谐波，哪一项的分母就变小。</span><span class="en" lang="en">Multiply each pair by its Γₙ and sum only over positive integers. Each term now has an identifiable resonance. Approaching a given harmonic makes the corresponding denominator small.</span></p>
+              <div class="math"><span class="eq-row" id="eq-13-14" tabindex="-1" data-title-zh="正整数谐波和" data-title-en="Response summed over positive orders"><span class="eq-body">H = −2 <span class="limits"><sup>∞</sup><span>∑</span><sub>n=1</sub></span> <span class="eq-frac"><span>n²Ωₑ² Γₙ(b)</span><span class="sr-only"> / </span><span class="eq-den">ω² − n²Ωₑ²</span></span></span><span class="eq-tag">(13.14)</span></span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="lab-slide" hidden>
+        <h1 tabindex="-1"><span class="zh" lang="zh-CN">什么频率能让波自己维持？</span><span class="en" lang="en">At which frequencies can the wave sustain itself?</span></h1>
+        <p class="narration"><span class="zh" lang="zh-CN">给定电势可以算出密度，但一个自由波还需要满足泊松方程。这里的离子背景固定，因此净电荷密度的扰动为 −e nₑ₁。</span><span class="en" lang="en">A trial potential gives a density response. A free wave must also obey Poisson’s equation. With a fixed ion background the perturbed charge density is −e nₑ₁.</span></p>
+        <div class="slide-layout" data-visual="none">
+
+          <div class="slide-content" data-sequence="true">
+            <div class="build-block">
+              <p><span class="zh" lang="zh-CN">对平面波取两次 x 导数会带来 −k²。把式 <a class="eq-ref" href="#eq-13-12">(13.12)</a> 的密度代入泊松方程，将所有含 φ₁ 的项移到左边。ε₀ 是真空介电常数。</span><span class="en" lang="en">Taking two x derivatives of a plane wave gives −k². Substitute the density from <a class="eq-ref" href="#eq-13-12">(13.12)</a> into Poisson’s equation and move every term proportional to φ₁ to the left. Here ε₀ is the vacuum permittivity.</span></p>
+              <div class="math"><span class="eq-row" id="eq-13-15" tabindex="-1" data-title-zh="泊松方程的闭合条件" data-title-en="Closure with Poisson’s equation"><span class="eq-body">ε₀ k²φ₁ = −e n<sub>e1</sub><br>[k² + <span class="eq-frac"><span>n₀e²</span><span class="sr-only"> / </span><span class="eq-den">ε₀ k<sub>B</sub>Tₑ</span></span> H] φ₁ = 0</span><span class="eq-tag">(13.15)</span></span></div>
+            </div>
+            <div class="build-block" hidden>
+              <p><span class="zh" lang="zh-CN">存在波时 φ₁ 可以非零，所以方括号必须为零。引入电子等离子体角频率 ωₚₑ 和德拜长度 λ<sub>D</sub>。把方括号除以 k²，再用式 <a class="eq-ref" href="#eq-13-10">(13.10)</a> 代换 k，就能把单位消去。</span><span class="en" lang="en">For a wave, φ₁ can be nonzero, so the bracket must vanish. Introduce the electron plasma angular frequency ωₚₑ and the Debye length λ<sub>D</sub>. Divide the bracket by k², then eliminate k using <a class="eq-ref" href="#eq-13-10">(13.10)</a> to obtain dimensionless quantities.</span></p>
+              <div class="math"><span class="eq-row" id="eq-13-16" tabindex="-1" data-title-zh="归一化所需的两个尺度" data-title-en="Two scales for normalization"><span class="eq-body">ω<sub>pe</sub>² = n₀e²/(ε₀mₑ),　λ<sub>D</sub> = v<sub>T</sub>/ω<sub>pe</sub><br>R = ω<sub>pe</sub>/Ωₑ,　k²λ<sub>D</sub>² = b/R²</span><span class="eq-tag">(13.16)</span></span></div>
+            </div>
+            <div class="build-block" hidden>
+              <p><span class="zh" lang="zh-CN">令 u = ω/Ωₑ。将式 <a class="eq-ref" href="#eq-13-14">(13.14)</a> 代入 1 + H/(k²λ<sub>D</sub>²) = 0，再用式 <a class="eq-ref" href="#eq-13-16">(13.16)</a>，得到下面的色散方程。在给定 q 下，能使 D 等于零的 u 就是允许的波频率。 <a class="source-ref" href="https://doi.org/10.1103/PhysRev.109.10" target="_blank" rel="noopener noreferrer">[1]</a> <a class="source-ref" href="https://doi.org/10.1063/5.0316617" target="_blank" rel="noopener noreferrer">[3]</a></span><span class="en" lang="en">Set u = ω/Ωₑ. Insert <a class="eq-ref" href="#eq-13-14">(13.14)</a> into 1 + H/(k²λ<sub>D</sub>²) = 0 and use <a class="eq-ref" href="#eq-13-16">(13.16)</a> to obtain the dispersion equation. At a specified q, the allowed frequencies are the values of u that bring D to zero. <a class="source-ref" href="https://doi.org/10.1103/PhysRev.109.10" target="_blank" rel="noopener noreferrer">[1]</a> <a class="source-ref" href="https://doi.org/10.1063/5.0316617" target="_blank" rel="noopener noreferrer">[3]</a></span></p>
+              <div class="math"><span class="eq-row" id="eq-13-17" tabindex="-1" data-title-zh="电子伯恩斯坦波的色散方程" data-title-en="Electron Bernstein wave dispersion equation"><span class="eq-body">D(u,q) = 1 − <span class="eq-frac"><span>2R²</span><span class="sr-only"> / </span><span class="eq-den">b</span></span> <span class="math-term"><span class="limits"><sup>∞</sup><span>∑</span><sub>n=1</sub></span> <span class="eq-frac"><span>n² Γₙ(b)</span><span class="sr-only"> / </span><span class="eq-den">u² − n²</span></span></span><br>D(u,q) = 0,　b = q²</span><span class="eq-tag">(13.17)</span></span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="lab-slide" hidden>
+        <h1 tabindex="-1"><span class="zh" lang="zh-CN">在两个谐波之间找一个波模</span><span class="en" lang="en">Find a mode between two harmonics</span></h1>
+        <p class="narration"><span class="zh" lang="zh-CN">固定 q = 1，也就是 kρ<sub>T</sub> = 1。取频率比 R = 1.5，把候选频率 u 依次代入色散方程。让绿色曲线与零线的交点给出答案。</span><span class="en" lang="en">Fix q = 1, meaning k times the thermal gyroradius is one. Set the frequency ratio R = 1.5 and try a range of frequencies u in the dispersion equation. Read the allowed mode at the crossing of the green curve and the zero line.</span></p>
+        <div class="slide-layout">
+          <div class="visuals">
+            <figure class="scene" data-kind="zero"><canvas role="img" aria-labelledby="cap-zero"></canvas>
+              <p class="canvas-fallback" hidden><span class="zh" lang="zh-CN">本页正文给出了图中的读数和变化。</span><span class="en" lang="en">The text gives the readings and changes shown in the figure.</span></p>
+              <figcaption id="cap-zero"><span class="zh" lang="zh-CN">横轴 u = ω/Ωₑ，纵轴是无量纲 D。金点是数值求出的零点。图只显示 −4 到 +4，靠近竖虚线的曲线在绘图区外继续延伸。</span><span class="en" lang="en">The horizontal axis is u = ω/Ωₑ and the vertical axis is dimensionless D. Gold marks the numerical zero. Only −4 to +4 is shown. The curve continues beyond the frame near the vertical dashes.</span></figcaption></figure>
+          </div>
+          <div class="slide-content" data-sequence="true">
+            <div class="build-block">
+              <p><span class="zh" lang="zh-CN">先看 1 < u < 2。金色竖虚线是相邻的回旋谐波。靠近每条虚线都有一项分母趋于零，使 D 发散。横轴上方与下方的曲线分别代表正负的 D。</span><span class="en" lang="en">Start with 1 < u < 2. The gold vertical dashes mark consecutive cyclotron harmonics. As a denominator approaches zero, D diverges. Above and below the horizontal zero line, D has opposite signs.</span></p>
+            </div>
+            <div class="build-block" hidden>
+              <p><span class="zh" lang="zh-CN">为什么每个区间内恰有一个根？式 <a class="eq-ref" href="#eq-13-17">(13.17)</a> 中各项权重为正。对 −1/(u² − n²) 求导，在 u > 0 且离开极点时结果为正。因此 D 从左端右侧的负无穷持续上升，到右端左侧的正无穷，途中恰好过零一次。</span><span class="en" lang="en">Why is there one root in each interval? All weights in <a class="eq-ref" href="#eq-13-17">(13.17)</a> are positive. Differentiate −1/(u² − n²). Away from poles its derivative is positive for u > 0. Thus D rises continuously from negative infinity just above the lower pole to positive infinity just below the upper one, crossing zero once.</span></p>
+              <div class="math"><span class="eq-row" id="eq-13-18" tabindex="-1" data-title-zh="极点之间的单调性" data-title-en="Monotonicity between poles"><span class="eq-body"><span class="eq-frac"><span>d</span><span class="sr-only"> / </span><span class="eq-den">du</span></span> (<span class="eq-frac"><span>−1</span><span class="sr-only"> / </span><span class="eq-den">u² − n²</span></span>) = <span class="eq-frac"><span>2u</span><span class="sr-only"> / </span><span class="eq-den">(u² − n²)²</span></span> > 0</span><span class="eq-tag">(13.18)</span></span></div>
+            </div>
+            <div class="build-block" hidden>
+              <p><span class="zh" lang="zh-CN">第一个交点约为 1.2856，实际角频率约为 1.2856 Ωₑ。将区间换成 2 < u < 3，第二个交点约为 2.2463。若把频率直接设成 2Ωₑ，代入的恰好是极点。</span><span class="en" lang="en">The first crossing is at about 1.2856, giving an angular frequency of 1.2856 Ωₑ. Switch to 2 < u < 3 to find a second crossing near 2.2463. Setting the frequency directly to 2Ωₑ lands on a pole.</span></p>
+            </div>
+            <div class="lab-settings"><label class="lab-control"><span class="zh" lang="zh-CN">选择谐波之间的区间</span><span class="en" lang="en">Select a harmonic interval</span><output data-value="interval"></output><input type="range" data-param="interval" min="1" max="3" step="1" value="1"></label><p class="reading"></p></div>
+          </div>
+        </div>
+      </section>
+      <section class="lab-slide" hidden>
+        <h1 tabindex="-1"><span class="zh" lang="zh-CN">把零点连起来，就是色散分支</span><span class="en" lang="en">Connecting the roots gives dispersion branches</span></h1>
+        <p class="narration"><span class="zh" lang="zh-CN">保留同一个等离子体，逐渐缩短波长。在每个新波数上重复上一页的求根，观察三个零点怎样移动。</span><span class="en" lang="en">Keep the plasma fixed and shorten the wavelength. Repeat the root search at each new wavenumber and follow the three zeros.</span></p>
+        <div class="slide-layout">
+          <div class="visuals">
+            <figure class="scene" data-kind="branches"><canvas role="img" aria-labelledby="cap-branches"></canvas>
+              <p class="canvas-fallback" hidden><span class="zh" lang="zh-CN">本页正文给出了图中的读数和变化。</span><span class="en" lang="en">The text gives the readings and changes shown in the figure.</span></p>
+              <figcaption id="cap-branches"><span class="zh" lang="zh-CN">金色竖线标出当前波数，三个金点对应同一波数的三个频率。曲线从 q = 0.3 开始，每一点都由本讲色散方程求得。</span><span class="en" lang="en">The gold guide selects one wavenumber and the three dots give three frequencies at that wavenumber. Curves start at q = 0.3. Every point is calculated from the lesson’s dispersion equation.</span></figcaption></figure>
+          </div>
+          <div class="slide-content" data-sequence="true">
+            <div class="build-block">
+              <p><span class="zh" lang="zh-CN">横轴 q = kρ<sub>T</sub>，纵轴 u = ω/Ωₑ。水平虚线依次是一次、二次、三次和四次回旋谐波。每条绿线连接同一个谐波区间内由式 <a class="eq-ref" href="#eq-13-17">(13.17)</a> 算出的零点。这里只画最低三个正频率分支。</span><span class="en" lang="en">The axes are q = kρ<sub>T</sub> and u = ω/Ωₑ. Horizontal dashes mark the first through fourth cyclotron harmonics. Each green curve joins the zeros of <a class="eq-ref" href="#eq-13-17">(13.17)</a> in one harmonic interval. The lowest three positive-frequency branches are displayed.</span></p>
+            </div>
+            <div class="build-block" hidden>
+              <p><span class="zh" lang="zh-CN">把竖线从 q = 1 移到 2。最低分支从约 1.286 Ωₑ 降到 1.074 Ωₑ，已接近一次谐波。同一波数上的其他金点也是允许的波模。第 10 讲的 ω–k 谱还能告诉你，某次实验或模拟实际激发了哪些分支。</span><span class="en" lang="en">Move the guide from q = 1 to 2. The lowest branch drops from about 1.286 Ωₑ to 1.074 Ωₑ, close to the first harmonic. The other gold points at the same wavenumber are allowed modes too. An ω–k spectrum, as in lesson 10, can show which branches an experiment or simulation actually excites.</span></p>
+            </div>
+            <div class="build-block" hidden>
+              <p><span class="zh" lang="zh-CN">检查长波极限。b 趋于零时 Γ₁ ≈ b/2，更高阶 Γₙ 按 bⁿ 缩小。对离开谐波的频率，式 <a class="eq-ref" href="#eq-13-17">(13.17)</a> 只保留 n = 1 项。解出频率，再乘回 Ωₑ，得到上混杂频率。这个算例中它约为 1.803 Ωₑ，落在第一、二次谐波之间。</span><span class="en" lang="en">Check the long-wavelength limit. As b tends to zero, Γ₁ ≈ b/2 and higher Γₙ scale as bⁿ. For frequencies away from the harmonics only n = 1 survives in <a class="eq-ref" href="#eq-13-17">(13.17)</a>. Solve for u and restore Ωₑ to get the upper hybrid frequency. Here it is about 1.803 Ωₑ, between harmonics one and two.</span></p>
+              <div class="math"><span class="eq-row" id="eq-13-19" tabindex="-1" data-title-zh="长波的上混杂频率" data-title-en="Upper hybrid frequency at long wavelength"><span class="eq-body">1 − <span class="eq-frac"><span>R²</span><span class="sr-only"> / </span><span class="eq-den">u² − 1</span></span> = 0<br>ω<sub>UH</sub>² = Ωₑ² + ω<sub>pe</sub>²</span><span class="eq-tag">(13.19)</span></span></div>
+            </div>
+            <div class="lab-settings"><label class="lab-control"><span class="zh" lang="zh-CN">归一化波数 q</span><span class="en" lang="en">Normalized wavenumber q</span><output data-value="q"></output><input type="range" data-param="q" min="0.3" max="3" step="0.1" value="1"></label><p class="reading"></p></div>
+          </div>
+        </div>
+      </section>
+      <section class="lab-slide" hidden>
+        <h1 tabindex="-1"><span class="zh" lang="zh-CN">谱峰靠近两倍回旋频率，够了吗？</span><span class="en" lang="en">Is a peak near twice the gyrofrequency enough?</span></h1>
+        <p class="narration"><span class="zh" lang="zh-CN">设你测得 R = 1.5、q = 1。同事在谱图上指出 u ≈ 2.25 的亮点，认为它可能是一支电子伯恩斯坦波。你会怎样检验？</span><span class="en" lang="en">Suppose R = 1.5 and q = 1. A colleague points to a bright spot at u ≈ 2.25 in a spectrum and suggests an electron Bernstein wave. How would you check?</span></p>
+        <div class="slide-layout" data-visual="none">
+
+          <div class="slide-content" data-sequence="true">
+            <div class="build-block">
+              <p><span class="zh" lang="zh-CN">先独立判断。能否从单个亮点区分回旋谐波、集体波模和正在增长的不稳定性？想一想，还可以沿哪个方向多读几个点。</span><span class="en" lang="en">Decide first. Can a single bright spot distinguish a cyclotron harmonic, a collective mode and a growing instability? Along which axis would you take more readings?</span></p>
+            </div>
+            <div class="build-block" hidden>
+              <p><span class="zh" lang="zh-CN">在 q = 1 处，二次谐波在 u = 2，而第二条波模分支在 u ≈ 2.246，两者可由式 <a class="eq-ref" href="#eq-13-17">(13.17)</a> 区分。再取相邻 q 的谱峰，看它们是否随同一条分支弯曲。如果还要判断增长，就跟踪固定 k 的振幅随时间的变化，像第 12 讲那样测增长率。</span><span class="en" lang="en">At q = 1 the second harmonic is at u = 2, while the second mode is at u ≈ 2.246 by <a class="eq-ref" href="#eq-13-17">(13.17)</a>. Read peaks at neighboring q and check whether they trace the same branch. To test for growth, track amplitude in time at fixed k and measure its growth rate as in lesson 12.</span></p>
+            </div>
+            <div class="build-block" hidden>
+              <p><span class="zh" lang="zh-CN">下一步把电子放进交叉电场与磁场中。设电子相对离子沿 x 漂移，速度为 Uₑ（m/s）。在电子参考系 x′ = x − Uₑt 中，同一波的角频率变成 ω − kUₑ。于是电子回旋响应可以移到离子声波所在的频段。判断电子回旋漂移不稳定性（ECDI）还需把离子响应也放回色散方程，并检验是否出现正增长率。 <a class="source-ref" href="https://doi.org/10.1088/1361-6404/aea041" target="_blank" rel="noopener noreferrer">[2]</a></span><span class="en" lang="en">Next, place the electrons in crossed electric and magnetic fields. Suppose they drift along x relative to the ions at Uₑ in m/s. In the electron frame x′ = x − Uₑt the same wave has frequency ω − kUₑ. The electron cyclotron response can then enter the ion-acoustic frequency range. To test for electron cyclotron drift instability (ECDI), restore the ion response in the dispersion equation and check for positive growth. <a class="source-ref" href="https://doi.org/10.1088/1361-6404/aea041" target="_blank" rel="noopener noreferrer">[2]</a></span></p>
+              <div class="math"><span class="eq-row" id="eq-13-20" tabindex="-1" data-title-zh="电子漂移参考系中的波相位" data-title-en="Wave phase in the electron drift frame"><span class="eq-body">kx − ωt = kx′ − (ω − kUₑ)t</span><span class="eq-tag">(13.20)</span></span></div>
+              <details class="lesson-references"><summary><span class="zh" lang="zh-CN">参考文献与图源</span><span class="en" lang="en">References and figure credits</span></summary><ol><li><a href="https://doi.org/10.1103/PhysRev.109.10" target="_blank" rel="noopener noreferrer">I. B. Bernstein (1958). <cite>Waves in a Plasma in a Magnetic Field</cite>. Physical Review 109, 10–21.</a></li><li><a href="https://doi.org/10.1088/1361-6404/aea041" target="_blank" rel="noopener noreferrer">Yinjian Zhao (2026). <cite>Unperturbed-orbit integration of the linearized Vlasov equation: a crossed-field plasma example</cite>. European Journal of Physics 47, 055202.</a></li><li><a href="https://doi.org/10.1063/5.0316617" target="_blank" rel="noopener noreferrer">J. K. de Wit, M. G. Senstius &amp; S. K. Nielsen (2026). <cite>An introduction to perpendicularly propagating Bernstein waves</cite>. Physics of Plasmas 33, 050901.</a></li></ol><p><span class="zh" lang="zh-CN">本讲的轨道、谐波柱图与色散曲线均由页面根据所列公式现场计算绘制。</span><span class="en" lang="en">All orbit, harmonic-weight and dispersion figures are calculated in the lesson from the displayed equations.</span></p></details>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="controls">
+      <div class="progress-group"><span class="stage-count" id="stage-count"></span><div class="build-progress"><span id="build-count"></span><div class="progress" id="progress" aria-hidden="true"></div></div><button type="button" id="restart-lesson" class="restart-lesson"><span class="zh" lang="zh-CN">本课起始</span><span class="en" lang="en">Restart lesson</span></button></div>
+      <p class="keyboard-note" id="keyboard-note"><span class="zh" lang="zh-CN">F 全屏</span><span class="en" lang="en">F fullscreen</span></p>
+      <div class="actions"><button type="button" id="back" class="back"><span class="zh" lang="zh-CN">上一步</span><span class="en" lang="en">Back</span></button><button type="button" id="restart-slide" class="restart-slide"><span class="zh" lang="zh-CN">本页起始</span><span class="en" lang="en">Restart slide</span></button><button class="advance" id="advance" type="button"><span id="advance-kind"></span><span id="advance-text"></span></button></div>
+    </footer>
+  </div>
+  <p id="status" role="status" class="sr-only" aria-live="polite"></p>
+</body>
+</html>
+
+
+<!-- Plasma-wave contribution history.
+2026-12-08 09:40 +08:00 | Yinjian Zhao | edit (Codex-assisted)
+-->
