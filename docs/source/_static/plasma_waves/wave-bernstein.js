@@ -10,8 +10,12 @@
   });
   function valueText(key, value) {
     if (key === 'time') return (value/4).toFixed(2)+' T';
+    if (key === 'order') return String(value);
     if (key === 'interval') return value+' < u < '+(value+1);
     return value.toFixed(1);
+  }
+  function harmonicWeight(n, a) {
+    return (n === 0 ? 1 : 2) * M.bessel(n,a)**2;
   }
   function reading(kind, s, en) {
     const turns = s.time/4;
@@ -24,7 +28,19 @@
       }
       return time+'　·　E / E₀ = '+E.toFixed(2);
     }
-    if (kind === 'harmonics') return 'P₂ = '+(200*M.bessel(2,s.a)**2).toFixed(1)+'%';
+    if (kind === 'harmonics') {
+      const n = s.order, weight = harmonicWeight(n,s.a);
+      const subscript = '₀₁₂₃₄₅'[n];
+      const percent = weight > 0 && weight < 0.0001 ? '<0.01%' : (100*weight).toFixed(2)+'%';
+      let summary = en ? 'Constant in time · ω = 0' : '零次项恒定 · ω = 0';
+      if (n > 0) {
+        const period = (1e9*M.period/n).toFixed(2)+' ns';
+        summary = (en ? (n===1?'1 cycle per turn':n+' cycles per turn') : '每圈 '+n+' 次')+
+          '　·　'+(n===1?'T':'T/'+n)+' ≈ '+period;
+      }
+      if (weight === 0) summary += en ? '　·　Absent at this a' : '　·　当前 a 下该阶权重为零';
+      return summary+'　·　P'+subscript+' = '+percent;
+    }
     if (kind === 'weights') return 'Γ₀ = '+M.gyroWeight(0,s.q).toFixed(3)+'　·　Γ₁ = '+M.gyroWeight(1,s.q).toFixed(3);
     const weights = M.residues(kind === 'zero' ? 1 : s.q);
     if (kind === 'zero') return (en?'Zero of D at u = ':'D 的零点在 u = ')+M.modeRoot(s.interval,weights).toFixed(4);
@@ -71,9 +87,10 @@
       label('1',cx+radius,top+height+20,'center'); label('x / ρ',left+width,top+height+20,'right');
       return;
     }
-    const splitTrace = kind === 'trace' && w >= 520;
-    const plotWidth = splitTrace ? w/2 : w;
-    const plotHeight = kind === 'trace' && !splitTrace ? h/2 : h;
+    const paired = kind === 'trace' || kind === 'harmonics';
+    const sideBySide = paired && w >= 520;
+    const plotWidth = sideBySide ? w/2 : w;
+    const plotHeight = paired && !sideBySide ? h/2 : h;
     const l=44,r=plotWidth-21,t=35,b=plotHeight-48;
     function axes(xmin,xmax,ymin,ymax,xt,yt,xlabel,ylabel) {
       const X=x=>l+(r-l)*(x-xmin)/(xmax-xmin), Y=y=>b-(b-t)*(y-ymin)/(ymax-ymin);
@@ -88,9 +105,9 @@
       line(l,b,r,b,grid);label(xlabel,(l+r)/2,plotHeight-5,'center');
       return {X,Y};
     }
-    function curve(points,X,Y,color) {
+    function curve(points,X,Y,color,dash=[]) {
       ctx.save();ctx.beginPath();ctx.rect(l,t,r-l,b-t);ctx.clip();
-      ctx.strokeStyle=color; ctx.lineWidth=2.8;ctx.beginPath();
+      ctx.strokeStyle=color; ctx.lineWidth=2.8;ctx.setLineDash(dash);ctx.beginPath();
       points.forEach(([x,y],i)=>i?ctx.lineTo(X(x),Y(y)):ctx.moveTo(X(x),Y(y)));
       ctx.stroke();ctx.restore();
     }
@@ -105,7 +122,7 @@
       line(spaceX(pos),b,spaceX(pos),spaceY(current),gold,[3,4]);
       dot(spaceX(pos),spaceY(current),gold);
       ctx.save();
-      ctx.translate(splitTrace ? plotWidth : 0, splitTrace ? 0 : plotHeight);
+      ctx.translate(sideBySide ? plotWidth : 0, sideBySide ? 0 : plotHeight);
       const {X,Y}=axes(0,1,-1,1,[0,.25,.5,.75,1],[-1,0,1],'t / T','Eₓ(t) / E₀');
       const record=Array.from({length:201},(_,i)=>{
         const phase=i/200;
@@ -120,12 +137,37 @@
       ctx.restore();
     } else if(kind==='harmonics' || kind==='weights') {
       const harmonics=kind==='harmonics';
+      if (harmonics) {
+        const n = s.order;
+        const {X,Y} = axes(0,1,-1.12,1.45,[0,.25,.5,.75,1],[-1,0,1],'t / T','cos(nΩₑt)');
+        const wave = (order, phase) => Math.cos(2*Math.PI*order*phase);
+        const points = order => Array.from({length:241},(_,i)=>[i/240,wave(order,i/240)]);
+        if (n!==1) curve(points(1),X,Y,'#a7bdb7',[5,5]);
+        curve(points(n),X,Y,gold);
+        if (n>0) {
+          const end = X(1/n), y = Y(1.15);
+          line(X(0),y,end,y,gold);
+          for(const x of [X(0),end]) line(x,y-3,x,y+3,gold);
+          label(n===1?'T':'T/'+n,(X(0)+end)/2,y-6,'center',gold);
+        }
+        const value = wave(n,turns);
+        line(X(turns),b,X(turns),Y(value),ink,[2,5]);
+        dot(X(turns),Y(value),ink,4.5);
+        ctx.save();
+        ctx.translate(sideBySide ? plotWidth : 0, sideBySide ? 0 : plotHeight);
+      }
       const {X,Y}=axes(-.5,5.5,0,1,[0,1,2,3,4,5],[0,.5,1],'n',harmonics?'Pₙ':'Γₙ');
       const bar=(r-l)/12;
-      for(let n=0;n<=5;n++) {
-        const value=harmonics?(n===0?1:2)*M.bessel(n,s.a)**2:M.gyroWeight(n,s.q);
-        ctx.fillStyle=n===2?gold:mint; ctx.fillRect(X(n)-bar/2,Y(value),bar,b-Y(value));
+      const selected=harmonics?s.order:2;
+      if (harmonics) {
+        ctx.fillStyle='rgba(255,198,124,0.11)';
+        ctx.fillRect(X(selected)-bar,t,2*bar,b-t);
       }
+      for(let n=0;n<=5;n++) {
+        const value=harmonics?harmonicWeight(n,s.a):M.gyroWeight(n,s.q);
+        ctx.fillStyle=n===selected?gold:mint; ctx.fillRect(X(n)-bar/2,Y(value),bar,b-Y(value));
+      }
+      if (harmonics) ctx.restore();
     } else if(kind==='zero') {
       const n=s.interval, weights=M.residues(1), u=M.modeRoot(n,weights);
       const {X,Y}=axes(n,n+1,-4,4,[n,n+.5,n+1],[-4,-2,0,2,4],'u','D(u)');
@@ -142,10 +184,11 @@
       for(const n of [1,2,3]) dot(X(s.q),Y(M.modeRoot(n,weights)),gold,4.5);
     }
   }
-  globalThis.WaveLessonFigure={defaults:{a:1,q:1,interval:1},valueText,reading,draw};
+  globalThis.WaveLessonFigure={defaults:{a:1,q:1,interval:1,order:2},valueText,reading,draw};
 })();
 
 /* Plasma-wave contribution history.
  * 2026-12-08 09:40 +08:00 | Yinjian Zhao | edit (Codex-assisted)
  * 2026-12-08 10:16 +08:00 | Yinjian Zhao | edit (Codex-assisted)
+ * 2026-12-08 10:46 +08:00 | Yinjian Zhao | edit (Codex-assisted)
  */

@@ -19,14 +19,17 @@
     .lab-lesson .limits { display: inline-grid; vertical-align: middle; text-align: center; line-height: 1; margin: 0 .12em; }
     .limits sup, .limits sub { position: static; font-size: .60em; line-height: 1.12 !important; }
     .lab-lesson .limits > span { font-size: 1.25em; }
-    .lab-lesson .scene[data-kind="trace"] { container-type: inline-size; }
-    .lesson.lab-lesson .scene[data-kind="trace"] canvas { height: 255px; min-height: 0; }
+    .lab-lesson .scene:is([data-kind="trace"], [data-kind="harmonics"]) { container-type: inline-size; }
+    .lesson.lab-lesson .scene:is([data-kind="trace"], [data-kind="harmonics"]) canvas { height: 255px; min-height: 0; }
     @container (max-width: 519px) {
-      .lesson.lab-lesson .scene[data-kind="trace"] canvas { height: 408px; }
+      .lesson.lab-lesson .scene:is([data-kind="trace"], [data-kind="harmonics"]) canvas { height: 408px; }
     }
     .trace-lesson .lab-settings { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: .35em .75em; }
     .trace-lesson .lab-settings .lab-control { margin: 0; }
     .trace-lesson .lab-settings .lab-control:last-of-type, .trace-lesson .lab-settings .reading { grid-column: 1 / -1; }
+    .harmonic-lesson .lab-settings { display: flex; flex-wrap: wrap; align-items: center; gap: .3em 1em; }
+    .harmonic-lesson .lab-settings .lab-control { margin: 0; }
+    .harmonic-lesson .lab-control:has(input), .harmonic-lesson .reading { flex: 1 0 100%; }
     .trace-lesson .samples { border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: var(--annotation-size); margin: .5em 0; }
     .trace-lesson .samples th, .trace-lesson .samples td { padding: .12em .5em; border-bottom: 1px solid #455a60; text-align: right; }
     .lab-lesson .reading { font-variant-numeric: tabular-nums; }
@@ -136,17 +139,19 @@
           </div>
         </div>
       </section>
-      <section class="lab-slide" hidden>
+      <section class="lab-slide harmonic-lesson" hidden>
         <h1 tabindex="-1"><span class="zh" lang="zh-CN">一次回旋怎样产生多个谐波？</span><span class="en" lang="en">How can one orbit contain several harmonics?</span></h1>
         <p class="narration"><span class="zh" lang="zh-CN">如果某个分量在电子转一圈时恰好振荡两次，它的角频率就是 2Ωₑ。每圈振荡 n 次的分量称为第 n 次回旋谐波。</span><span class="en" lang="en">A component that oscillates twice per turn has angular frequency 2Ωₑ. A component that completes n cycles per turn is called the nth cyclotron harmonic.</span></p>
         <div class="slide-layout">
           <div class="visuals">
             <figure class="scene" data-kind="harmonics"><canvas role="img" aria-labelledby="cap-harmonics"></canvas>
               <p class="canvas-fallback" hidden><span class="zh" lang="zh-CN">本页正文给出了图中的读数和变化。</span><span class="en" lang="en">The text gives the readings and changes shown in the figure.</span></p>
-              <figcaption id="cap-harmonics"><span class="zh" lang="zh-CN">P₀ = J₀²，Pₙ = 2Jₙ²（n ≥ 1）。绘出前六柱，全部阶次之和为 1。它们是复空间相位的权重。</span><span class="en" lang="en">P₀ = J₀² and Pₙ = 2Jₙ² for n ≥ 1. The first six bars are shown. The weights of the complex spatial phase sum to one over all orders.</span></figcaption></figure>
+              <figcaption id="cap-harmonics"><span class="zh" lang="zh-CN">横轴 0 到 1 是一个回旋周期。灰虚线是基频，金线是所选阶次。两条曲线用单位振幅来数周期，选 n = 1 时重合。对应的金柱给出这一阶在复相位展开中的平方权重。</span><span class="en" lang="en">From 0 to 1 the electron makes one turn. The dashed fundamental and the gold harmonic have unit amplitude for counting cycles. They coincide for n = 1. Its gold bar gives the squared weight in the complex phase expansion.</span></figcaption></figure>
+            <div class="lab-settings"><label class="lab-control"><span class="zh" lang="zh-CN">谐波阶次 n</span><span class="en" lang="en">Harmonic order n</span><select data-param="order"><option value="0">0</option><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select></label><button class="motion" type="button" aria-pressed="false"><span class="zh" lang="zh-CN">播放</span><span class="en" lang="en">Play</span></button><label class="lab-control"><span class="zh" lang="zh-CN">回旋进度 t/T</span><span class="en" lang="en">Gyroperiod fraction t/T</span><output data-value="time"></output><input type="range" data-param="time" min="0" max="4" step="0.04" value="0"></label><label class="lab-control"><span class="zh" lang="zh-CN">条纹疏密 a = kρ</span><span class="en" lang="en">Stripe spacing control a = kρ</span><output data-value="a"></output><input type="range" data-param="a" min="0" max="4" step="0.1" value="1"></label><p class="reading"></p></div>
           </div>
           <div class="slide-content" data-sequence="true">
             <div class="build-block">
+              <p><span class="zh" lang="zh-CN">先看默认的 n = 2。金线在起点、半圈和一圈处各有一个波峰。由峰走到下一个峰算一次，所以这三个峰之间恰有两次完整振荡。每次用时 T/2，角频率就是 2π/(T/2) = 2Ωₑ。把 n 换成 3，再数一次。</span><span class="en" lang="en">Start with n = 2. The gold curve has a crest at the start, at half a turn and at one full turn. Counting from crest to crest gives two complete cycles. Each takes T/2, giving an angular frequency of 2π/(T/2) = 2Ωₑ. Switch to n = 3 and count again.</span></p>
               <p><span class="zh" lang="zh-CN">式 <a class="eq-ref" href="#eq-13-4">(13.4)</a> 的空间因子可写成复指数。把它按同一圈的角度 θ 作傅里叶展开，每项的系数叫第一类贝塞尔函数 Jₙ(a)。n 取所有整数。乘回 exp(iπ/4)，再取实部，就回到上一页的实数记录。</span><span class="en" lang="en">Write the spatial factor in <a class="eq-ref" href="#eq-13-4">(13.4)</a> as a complex exponential. Its Fourier coefficients in the angle θ are Bessel functions of the first kind, Jₙ(a), with integer n. Multiplying by exp(iπ/4) and taking the real part recovers the preceding trace.</span></p>
               <div class="math"><span class="eq-row" id="eq-13-5" tabindex="-1" data-title-zh="回旋相位的傅里叶展开" data-title-en="Fourier series of the orbit phase"><span class="eq-body">e<sup>ia sin θ</sup> = <span class="limits"><sup>∞</sup><span>∑</span><sub>n=−∞</sub></span> Jₙ(a) e<sup>inθ</sup></span><span class="eq-tag">(13.5)</span></span></div>
             </div>
@@ -155,9 +160,8 @@
               <div class="math"><span class="eq-row" id="eq-13-6" tabindex="-1" data-title-zh="小轨道的前两个阶次" data-title-en="First two orders for a small orbit"><span class="eq-body">e<sup>ia sin θ</sup> ≈ 1 + ia sin θ<br> = 1 + (a/2)(e<sup>iθ</sup> − e<sup>−iθ</sup>)</span><span class="eq-tag">(13.6)</span></span></div>
             </div>
             <div class="build-block" hidden>
-              <p><span class="zh" lang="zh-CN">柱高表示式 <a class="eq-ref" href="#eq-13-5">(13.5)</a> 中复相位的平方权重。零次是一项，非零次把 ±n 的两项相加。a 从 0.2 增至 3，第 2 次的份额从不足 0.01% 升到约 47%。这些数描述一个轨道怎样采样空间相位。</span><span class="en" lang="en">The bars show squared weights of the complex phase in <a class="eq-ref" href="#eq-13-5">(13.5)</a>. Order zero is a single term, and each higher bar combines ±n. Increasing a from 0.2 to 3 raises the second harmonic from below 0.01% to about 47%. These weights describe spatial phase sampling on one orbit.</span></p>
+              <p><span class="zh" lang="zh-CN">金线画的是 e<sup>inθ</sup> 的实部 cos(nθ)，其中 θ = Ωₑt。柱高表示式 <a class="eq-ref" href="#eq-13-5">(13.5)</a> 中复相位的平方权重。零次的柱高是 P₀ = J₀²，正阶合并 ±n 两项得到 Pₙ = 2Jₙ²。图中列出前六柱，所有阶次之和为 1。a 从 0.2 增至 3，第 2 次的份额从不足 0.01% 升到约 47%。这些数描述一个轨道怎样采样空间相位。</span><span class="en" lang="en">The gold curve is cos(nθ), the real part of e<sup>inθ</sup>, with θ = Ωₑt. The bars show squared weights of the complex phase in <a class="eq-ref" href="#eq-13-5">(13.5)</a>. P₀ = J₀² is a single term, and Pₙ = 2Jₙ² combines ±n for positive n. The first six bars are shown. The weights sum to one over all orders. Increasing a from 0.2 to 3 raises the second harmonic from below 0.01% to about 47%. These weights describe spatial phase sampling on one orbit.</span></p>
             </div>
-            <div class="lab-settings"><label class="lab-control"><span class="zh" lang="zh-CN">空间相位变化尺度 a</span><span class="en" lang="en">Spatial phase scale a</span><output data-value="a"></output><input type="range" data-param="a" min="0" max="4" step="0.1" value="1"></label><p class="reading"></p></div>
           </div>
         </div>
       </section>
@@ -333,4 +337,5 @@
 2026-12-08 09:40 +08:00 | Yinjian Zhao | edit (Codex-assisted)
 2026-12-08 10:16 +08:00 | Yinjian Zhao | edit (Codex-assisted)
 2026-12-08 10:31 +08:00 | Yinjian Zhao | edit (Codex-assisted)
+2026-12-08 10:46 +08:00 | Yinjian Zhao | edit (Codex-assisted)
 -->
