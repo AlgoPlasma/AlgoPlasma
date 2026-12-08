@@ -18,6 +18,7 @@ Tests
    011_K04_breathing_waveform/index
    012_fluid/index
    013_l01_euv/index
+   014_boundary/index
    kunpeng_compare/index
 
 .. raw:: html
@@ -94,6 +95,10 @@ Tests
         - 首脉冲物理与论文数据回归。
         - :doc:`L01 </rst_files/L_Physics_Models/L01_EUV_mask_plasma_1Dz>`
         - :doc:`参考数据 <013_l01_euv/index>`
+      * - ``014_boundary``
+        - M01 嵌入边界等距切格、采样 SDF、虚拟插值、CEB 压缩几何及可选高阶重构测试。
+        - :doc:`M_Boundary </rst_files/M_Boundary>`
+        - :doc:`014_boundary 测试总览 <014_boundary/index>`
       * - ``kunpeng_compare``
         - 鲲鹏相关的平台/编译器性能对比测试。
         - :doc:`A_Pusher </rst_files/A_Pusher>`
@@ -106,7 +111,8 @@ Tests
    J02 求积、离散算子、反射边界及并行一致性，以及 J03 瞬态推进和稳态求解。
    应用测试页记录 FM B0、SN B0、SN ION 前处理与各自的 J03 结果。
    ``K_Diagnostics`` 的 K01–K03 由 ``tests/010_diagnostics``、K04 由 ``tests/011_K04_breathing_waveform`` 覆盖；
-   ``H_MPI_Exchange`` 已由 ``tests/008_mpi_exchange`` 覆盖。
+   ``H_MPI_Exchange`` 已由 ``tests/008_mpi_exchange`` 覆盖；
+   ``M_Boundary`` 的 M01 已由 ``tests/014_boundary`` 覆盖。
 
 .. container:: ap-lang ap-lang-en
 
@@ -178,6 +184,10 @@ Tests
         - First-pulse physics and manuscript data regression.
         - :doc:`L01 </rst_files/L_Physics_Models/L01_EUV_mask_plasma_1Dz>`
         - :doc:`Reference data <013_l01_euv/index>`
+      * - ``014_boundary``
+        - M01 embedded-boundary uniform cut-cell, sampled SDF, virtual interpolation, CEB packet, and optional high-order tests.
+        - :doc:`M_Boundary </rst_files/M_Boundary>`
+        - :doc:`014_boundary test overview <014_boundary/index>`
       * - ``kunpeng_compare``
         - Kunpeng-related platform and compiler performance comparisons.
         - :doc:`A_Pusher </rst_files/A_Pusher>`
@@ -193,6 +203,7 @@ Tests
    and their respective J03 solutions.
    K01–K03 are covered by ``tests/010_diagnostics``; K04 is covered by ``tests/011_K04_breathing_waveform``.
    ``H_MPI_Exchange`` is covered by ``tests/008_mpi_exchange``.
+   ``M_Boundary`` (M01) is covered by ``tests/014_boundary``.
 
 .. Contributor: Yinjian Zhao (Codex-assisted) 2026-12-01 08:43 +0800
 .. Contributor: Yinjian Zhao (Codex-assisted) 2026-12-03 16:10 +0800
