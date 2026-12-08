@@ -19,6 +19,16 @@
     .lab-lesson .limits { display: inline-grid; vertical-align: middle; text-align: center; line-height: 1; margin: 0 .12em; }
     .limits sup, .limits sub { position: static; font-size: .60em; line-height: 1.12 !important; }
     .lab-lesson .limits > span { font-size: 1.25em; }
+    .lab-lesson .scene[data-kind="trace"] { container-type: inline-size; }
+    .lesson.lab-lesson .scene[data-kind="trace"] canvas { height: 255px; min-height: 0; }
+    @container (max-width: 519px) {
+      .lesson.lab-lesson .scene[data-kind="trace"] canvas { height: 408px; }
+    }
+    .trace-lesson .lab-settings { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: .35em .75em; }
+    .trace-lesson .lab-settings .lab-control { margin: 0; }
+    .trace-lesson .lab-settings .lab-control:last-of-type, .trace-lesson .lab-settings .reading { grid-column: 1 / -1; }
+    .trace-lesson .samples { border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: var(--annotation-size); margin: .5em 0; }
+    .trace-lesson .samples th, .trace-lesson .samples td { padding: .12em .5em; border-bottom: 1px solid #455a60; text-align: right; }
     .lab-lesson .reading { font-variant-numeric: tabular-nums; }
     .lab-lesson .lab-settings:has(.motion) .motion { margin-bottom: .25em; }
     .lab-lesson .eq-body { overflow-wrap: anywhere; }
@@ -95,27 +105,31 @@
           </div>
         </div>
       </section>
-      <section class="lab-slide" hidden>
-        <h1 tabindex="-1"><span class="zh" lang="zh-CN">一圈的电场记录是什么形状？</span><span class="en" lang="en">What does the field record look like over one orbit?</span></h1>
-        <p class="narration"><span class="zh" lang="zh-CN">固定磁场、电子速度和圆心 X = 0，只改变条纹的间距。用滑块缩短波长，预测同一个电子在一圈内会遇到怎样的变化。</span><span class="en" lang="en">Hold the field, electron speed and orbit center X = 0 fixed. Change only the spacing of the stripes. Predict what the same electron samples in one turn as the wavelength gets shorter.</span></p>
+      <section class="lab-slide trace-lesson" hidden>
+        <h1 tabindex="-1"><span class="zh" lang="zh-CN">怎样把一圈的电场读数画成曲线？</span><span class="en" lang="en">How do we plot the field sampled in one orbit?</span></h1>
+        <p class="narration"><span class="zh" lang="zh-CN">想象电子带着一只电场表绕圈。条纹定格在空间中，电场表却在移动。拖动回旋进度，看同一个读数怎样从位置图搬到时间图上。</span><span class="en" lang="en">Imagine an electron carrying a field meter around its orbit. The stripes are frozen in space while the meter moves. Drag through a turn to see how a reading on the position plot becomes a point on the time plot.</span></p>
         <div class="slide-layout">
           <div class="visuals">
             <figure class="scene" data-kind="trace"><canvas role="img" aria-labelledby="cap-trace"></canvas>
-              <p class="canvas-fallback" hidden><span class="zh" lang="zh-CN">本页正文给出了图中的读数和变化。</span><span class="en" lang="en">The text gives the readings and changes shown in the figure.</span></p>
-              <figcaption id="cap-trace"><span class="zh" lang="zh-CN">绿线把一个回旋周期的局部电场读数连起来，金点是当前时刻。横轴是一圈的进度，纵轴与第 1 页的条纹用同一标度。</span><span class="en" lang="en">Green traces the local field over one orbit. Gold marks the current sample. Time is measured in gyroperiods and the field has the same normalization as the stripes on slide 1.</span></figcaption></figure>
+              <p class="canvas-fallback" hidden><span class="zh" lang="zh-CN">可在下一步的表格里读出一圈中五个时刻的电场。</span><span class="en" lang="en">The next step lists the field at five times during a turn.</span></p>
+              <figcaption id="cap-trace"><span class="zh" lang="zh-CN">蓝线按位置画电场，绿线按时间记电场。两图的金点是同一次读数。播放后，绿线上已经经过的部分会变亮。</span><span class="en" lang="en">Blue gives the field by position. Green records the field by time. The gold dots show the same reading. As you play, the elapsed part of the green trace brightens.</span></figcaption></figure>
+            <div class="lab-settings"><button class="motion" type="button" aria-pressed="false"><span class="zh" lang="zh-CN">播放</span><span class="en" lang="en">Play</span></button><label class="lab-control"><span class="zh" lang="zh-CN">回旋进度 t/T</span><span class="en" lang="en">Gyroperiod fraction t/T</span><output data-value="time"></output><input type="range" data-param="time" min="0" max="4" step="0.04" value="0"></label><label class="lab-control"><span class="zh" lang="zh-CN">条纹疏密 a = kρ</span><span class="en" lang="en">Stripe spacing control a = kρ</span><output data-value="a"></output><input type="range" data-param="a" min="0" max="4" step="0.1" value="1"></label><p class="reading"></p></div>
           </div>
           <div class="slide-content" data-sequence="true">
             <div class="build-block">
-              <p><span class="zh" lang="zh-CN">取定格电场 Eₓ(x) = E₀ cos(kx + π/4)。E₀ 是峰值，单位 V/m，λ 是波长，单位 m，k = 2π/λ 是波数，单位 rad/m。π/4 让圆心落在一条条纹的斜坡上。将式 <a class="eq-ref" href="#eq-13-3">(13.3)</a> 的位置代入电场，就得到了图中的曲线。</span><span class="en" lang="en">Freeze the field at Eₓ(x) = E₀ cos(kx + π/4). E₀ is the peak in V/m, λ the wavelength in m and k = 2π/λ the wavenumber in rad/m. The offset π/4 places the orbit center on the slope of a stripe. Insert the position from <a class="eq-ref" href="#eq-13-3">(13.3)</a> into this field to obtain the trace.</span></p>
-              <div class="math"><span class="eq-row" id="eq-13-4" tabindex="-1" data-title-zh="沿轨道采样的定格电场" data-title-en="Frozen field sampled on the orbit"><span class="eq-body">a = kρ = 2πρ/λ<br>Eₓ(t)/E₀ = cos(π/4 + a sin θ)</span><span class="eq-tag">(13.4)</span></span></div>
+              <p><span class="zh" lang="zh-CN">先选时刻 t。圆心取 X = 0，由式 <a class="eq-ref" href="#eq-13-3">(13.3)</a>，电子此刻的横坐标是 x(t) = ρ sin(2πt/T)，其中 T 是回旋周期。再按这个位置去蓝线上读数。蓝线给定的是定格电场 Eₓ(x) = E₀ cos(kx + π/4)，E₀ 是峰值（V/m），k = 2π/λ 是波数（rad/m），λ 是波长（m）。</span><span class="en" lang="en">Choose a time t. With orbit center X = 0, Eq. <a class="eq-ref" href="#eq-13-3">(13.3)</a> puts the electron at x(t) = ρ sin(2πt/T), where T is the gyroperiod. Read the blue curve at that position. It gives the frozen field Eₓ(x) = E₀ cos(kx + π/4), with peak E₀ in V/m, wavenumber k = 2π/λ in rad/m and wavelength λ in m.</span></p>
+              <div class="math"><span class="eq-row" id="eq-13-4" tabindex="-1" data-title-zh="从位置读出电场" data-title-en="Sampling the field at the orbit position"><span class="eq-body">a = kρ = 2πρ/λ<br>Eₓ(t)/E₀ = cos[π/4 + kx(t)]<br>= cos[π/4 + a sin(2πt/T)]</span><span class="eq-tag">(13.4)</span></span></div>
+              <p><span class="zh" lang="zh-CN">例如 a = 1，经过四分之一圈时 x = ρ。在蓝线上读到 −0.213，就在时间图上标出 (0.25, −0.213)。对一圈内的每个时刻这样取点，连起来就是绿线。</span><span class="en" lang="en">For example, set a = 1. After a quarter-turn, x = ρ. The blue curve reads −0.213 there, so mark (0.25, −0.213) on the time plot. Connecting the samples over the whole turn gives the green trace.</span></p>
             </div>
             <div class="build-block" hidden>
-              <p><span class="zh" lang="zh-CN">a 表示从圆心到轨道最右端跨过的空间相位，单位 rad。把 a 调到 0，整圈的读数只剩 cos(π/4)。调到 0.2，轨道只扫过条纹的一小段，读数在原值附近近似正弦起伏。</span><span class="en" lang="en">The parameter a is the spatial phase change in radians from the center to the right edge of the orbit. Set a to zero and the entire trace becomes cos(π/4). At 0.2 the orbit covers a small piece of a stripe, giving a nearly sinusoidal ripple about that value.</span></p>
+              <p><span class="zh" lang="zh-CN">先把 a 设为 1。电子从圆底出发，x = 0，电场读数为 cos(π/4) ≈ 0.707。四分之一圈后，电子到达最右端，x = ρ，于是 kx = 1。读数变成 cos(π/4 + 1) ≈ −0.213，负号表示电场朝左。</span><span class="en" lang="en">Set a to 1. The electron starts at the bottom of the orbit with x = 0, so the reading is cos(π/4) ≈ 0.707. A quarter-turn later it reaches the right edge, where x = ρ and kx = 1. The reading is now cos(π/4 + 1) ≈ −0.213. The negative sign means the field points left.</span></p>
+              <table class="samples"><thead><tr><th scope="col">t/T</th><th scope="col">x/ρ</th><th scope="col">Eₓ/E₀</th></tr></thead><tbody><tr><td>0</td><td>0</td><td>+0.707</td></tr><tr><td>¼</td><td>+1</td><td>−0.213</td></tr><tr><td>½</td><td>0</td><td>+0.707</td></tr><tr><td>¾</td><td>−1</td><td>+0.977</td></tr><tr><td>1</td><td>0</td><td>+0.707</td></tr></tbody></table>
+              <p><span class="zh" lang="zh-CN">半圈时为什么又是 0.707？电子到了圆顶，横坐标又是 0。它回到同一条电场条纹，绿线便回到了同一高度。</span><span class="en" lang="en">Why is the half-turn reading 0.707 again? At the top of the circle the electron is back at x = 0. Sampling the same stripe puts the green trace back at the same height.</span></p>
             </div>
             <div class="build-block" hidden>
-              <p><span class="zh" lang="zh-CN">把 a 调到 3。一圈的读数出现更多转折，下一圈仍原样重复。一个周期函数完全可以在同一周期里含有几次起伏。下一页把这些起伏分解成各个频率。</span><span class="en" lang="en">Set a to 3. The trace turns several times in one orbit and repeats on the next. A periodic function can have several oscillations within its period. We next resolve those variations into frequencies.</span></p>
+              <p><span class="zh" lang="zh-CN">现在只改变条纹的间距，电子仍沿同一个圆运动。a = kρ 表示从圆心到最右端跨过的空间相位。取 a = 0，处处都是 cos(π/4)，时间记录是一条水平线。取 a = 0.2，电子只扫过一小段缓坡，读数近似正弦起伏。</span><span class="en" lang="en">Now change only the stripe spacing, keeping the orbit fixed. The parameter a = kρ is the spatial phase change from the center to the right edge. At a = 0 the field is cos(π/4) everywhere and the time trace is flat. At a = 0.2 the electron samples a short slope, producing a nearly sinusoidal ripple.</span></p>
+              <p><span class="zh" lang="zh-CN">把 a 调到 3，再播放一圈。电子沿途跨过更多条纹，绿线就多了几个转折。下一圈沿相同轨道依次经过相同位置，整段记录也就重复。下一页分解的正是这种周期变化。</span><span class="en" lang="en">Set a to 3 and play one turn. The electron crosses more stripes, so the green trace has more turning points. On the next turn it samples the same positions in the same order and the record repeats. The next slide decomposes this periodic variation.</span></p>
             </div>
-            <div class="lab-settings"><label class="lab-control"><span class="zh" lang="zh-CN">空间相位变化尺度 a</span><span class="en" lang="en">Spatial phase scale a</span><output data-value="a"></output><input type="range" data-param="a" min="0" max="4" step="0.1" value="1"></label><button class="motion" type="button" aria-pressed="false"><span class="zh" lang="zh-CN">播放</span><span class="en" lang="en">Play</span></button><label class="lab-control"><span class="zh" lang="zh-CN">回旋进度 t/T</span><span class="en" lang="en">Gyroperiod fraction t/T</span><output data-value="time"></output><input type="range" data-param="time" min="0" max="4" step="0.04" value="0"></label><p class="reading"></p></div>
           </div>
         </div>
       </section>
@@ -314,4 +328,5 @@
 
 <!-- Plasma-wave contribution history.
 2026-12-08 09:40 +08:00 | Yinjian Zhao | edit (Codex-assisted)
+2026-12-08 10:16 +08:00 | Yinjian Zhao | edit (Codex-assisted)
 -->

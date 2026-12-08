@@ -16,8 +16,13 @@
   function reading(kind, s, en) {
     const turns = s.time/4;
     if (kind === 'orbit' || kind === 'trace') {
-      const E = M.field(M.orbit(turns).x,s.a);
-      return 't = '+(turns*M.period*1e9).toFixed(2)+' ns　·　E / E₀ = '+E.toFixed(2);
+      const x = M.orbit(turns).x, E = M.field(x,s.a);
+      const time = 't = '+(turns*M.period*1e9).toFixed(2)+' ns';
+      if (kind === 'trace') {
+        const position = (Math.round(1000*x)/1000).toFixed(3);
+        return time+'　·　x / ρ = '+position+'　·　Eₓ / E₀ = '+E.toFixed(3);
+      }
+      return time+'　·　E / E₀ = '+E.toFixed(2);
     }
     if (kind === 'harmonics') return 'P₂ = '+(200*M.bessel(2,s.a)**2).toFixed(1)+'%';
     if (kind === 'weights') return 'Γ₀ = '+M.gyroWeight(0,s.q).toFixed(3)+'　·　Γ₁ = '+M.gyroWeight(1,s.q).toFixed(3);
@@ -66,7 +71,10 @@
       label('1',cx+radius,top+height+20,'center'); label('x / ρ',left+width,top+height+20,'right');
       return;
     }
-    const l=44,r=w-21,t=35,b=h-48;
+    const splitTrace = kind === 'trace' && w >= 520;
+    const plotWidth = splitTrace ? w/2 : w;
+    const plotHeight = kind === 'trace' && !splitTrace ? h/2 : h;
+    const l=44,r=plotWidth-21,t=35,b=plotHeight-48;
     function axes(xmin,xmax,ymin,ymax,xt,yt,xlabel,ylabel) {
       const X=x=>l+(r-l)*(x-xmin)/(xmax-xmin), Y=y=>b-(b-t)*(y-ymin)/(ymax-ymin);
       label(ylabel,8,t-12);
@@ -77,7 +85,7 @@
       for(const x of xt) {
         line(X(x),b,X(x),b+4,ink);label(x,X(x),b+20,'center');
       }
-      line(l,b,r,b,grid);label(xlabel,(l+r)/2,h-5,'center');
+      line(l,b,r,b,grid);label(xlabel,(l+r)/2,plotHeight-5,'center');
       return {X,Y};
     }
     function curve(points,X,Y,color) {
@@ -87,10 +95,29 @@
       ctx.stroke();ctx.restore();
     }
     if(kind==='trace') {
-      const {X,Y}=axes(0,1,-1,1,[0,.25,.5,.75,1],[-1,0,1],'t / T','E / E₀');
-      const sample=f=>M.field(M.orbit(f).x,s.a);
-      curve(Array.from({length:201},(_,i)=>[i/200,sample(i/200)]),X,Y,mint);
-      line(X(turns),t,X(turns),b,gold,[4,4]);dot(X(turns),Y(sample(turns)),gold);
+      const pos = M.orbit(turns).x, current = M.field(pos,s.a);
+      const {X: spaceX,Y: spaceY} = axes(-1,1,-1,1,[-1,0,1],[-1,0,1],'x / ρ','Eₓ(x) / E₀');
+      const spatial = Array.from({length:201},(_,i)=>{
+        const x = i/100-1;
+        return [x,M.field(x,s.a)];
+      });
+      curve(spatial,spaceX,spaceY,'#91c9f3');
+      line(spaceX(pos),b,spaceX(pos),spaceY(current),gold,[3,4]);
+      dot(spaceX(pos),spaceY(current),gold);
+      ctx.save();
+      ctx.translate(splitTrace ? plotWidth : 0, splitTrace ? 0 : plotHeight);
+      const {X,Y}=axes(0,1,-1,1,[0,.25,.5,.75,1],[-1,0,1],'t / T','Eₓ(t) / E₀');
+      const record=Array.from({length:201},(_,i)=>{
+        const phase=i/200;
+        return [phase,M.field(M.orbit(phase).x,s.a)];
+      });
+      curve(record,X,Y,'#648f80');
+      const elapsed=record.slice(0,Math.ceil(turns*200));
+      elapsed.push([turns,current]);
+      curve(elapsed,X,Y,mint);
+      line(X(turns),b,X(turns),Y(current),gold,[3,4]);
+      dot(X(turns),Y(current),gold);
+      ctx.restore();
     } else if(kind==='harmonics' || kind==='weights') {
       const harmonics=kind==='harmonics';
       const {X,Y}=axes(-.5,5.5,0,1,[0,1,2,3,4,5],[0,.5,1],'n',harmonics?'Pₙ':'Γₙ');
@@ -120,4 +147,5 @@
 
 /* Plasma-wave contribution history.
  * 2026-12-08 09:40 +08:00 | Yinjian Zhao | edit (Codex-assisted)
+ * 2026-12-08 10:16 +08:00 | Yinjian Zhao | edit (Codex-assisted)
  */
