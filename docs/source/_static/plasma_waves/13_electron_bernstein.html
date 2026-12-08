@@ -30,6 +30,7 @@
     .harmonic-lesson .lab-settings { display: flex; flex-wrap: wrap; align-items: center; gap: .3em 1em; }
     .harmonic-lesson .lab-settings .lab-control { margin: 0; }
     .harmonic-lesson .lab-control:has(input), .harmonic-lesson .reading { flex: 1 0 100%; }
+    .lesson.lab-lesson .scene[data-kind="travelling"] canvas { height: clamp(350px, 31vw, 435px); }
     .trace-lesson .samples { border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: var(--annotation-size); margin: .5em 0; }
     .trace-lesson .samples th, .trace-lesson .samples td { padding: .12em .5em; border-bottom: 1px solid #455a60; text-align: right; }
     .lab-lesson .reading { font-variant-numeric: tabular-nums; }
@@ -359,6 +360,35 @@
           </ul>
         </aside>
       </section>
+      <section class="lab-slide" hidden>
+        <h1 tabindex="-1"><span class="zh" lang="zh-CN">电子在回旋，波峰怎样向前走？</span><span class="en" lang="en">How does a crest travel while electrons gyrate?</span></h1>
+        <p class="narration"><span class="zh" lang="zh-CN">开始时，带亮圈的电子和金色波峰位于同一个 x。按下播放，先跟着这个电子看一遍，再跟着波峰看一遍。</span><span class="en" lang="en">The highlighted electron and the gold crest start at the same x. Play once to follow the electron, then replay to follow the crest.</span></p>
+        <div class="slide-layout">
+          <div class="visuals">
+            <figure class="scene" data-kind="travelling"><canvas role="img" aria-labelledby="cap-travelling"></canvas>
+              <p class="canvas-fallback" hidden><span class="zh" lang="zh-CN">一个回旋周期内，标记电子绕行一圈左右，密度波峰向右前进约 1.29 个波长。</span><span class="en" lang="en">In one gyroperiod the tagged electron makes about one turn while the density crest travels about 1.29 wavelengths to the right.</span></p>
+              <figcaption id="cap-travelling"><span class="zh" lang="zh-CN">上图俯视电子运动，磁场指向屏幕外。灰色虚圆是关掉波动电场时标记电子的轨道，绿色实线是它在波场中走过的路径。底色越亮，电子密度越高。下图画出同一密度起伏，横坐标与上图对齐。</span><span class="en" lang="en">Top view with the magnetic field out of the screen. The dashed circle is the tagged electron’s orbit with the wave field switched off. Its green trail includes the wave field. Brighter shading means higher electron density. The lower curve shows the same density variation on the same horizontal scale.</span></figcaption>
+            </figure>
+            <div class="lab-settings"><button class="motion" type="button" aria-pressed="false"><span class="zh" lang="zh-CN">播放</span><span class="en" lang="en">Play</span></button><label class="lab-control"><span class="zh" lang="zh-CN">时间（T 为电子回旋周期）</span><span class="en" lang="en">Time (T is one electron gyroperiod)</span><output data-value="time"></output><input type="range" data-param="time" min="0" max="4" step="0.02" value="0"></label><p class="reading"></p></div>
+          </div>
+          <div class="slide-content" data-sequence="true">
+            <div class="build-block">
+              <p><span class="zh" lang="zh-CN">看金色竖线经过的位置。这里的电子密度先升高、达到峰值，再降低；随后，右边的位置也经历同样的变化。单个电子在磁场中回旋，向右传播的是密度起伏的波峰。</span><span class="en" lang="en">Watch a position as the gold line passes. The electron density there rises, peaks and falls. A position farther right experiences the same sequence a little later. Each electron gyrates in the magnetic field while the crest of the density perturbation travels to the right.</span></p>
+              <p><span class="zh" lang="zh-CN">图中的点只选取了少量电子来显示轨迹。背景和下方曲线画的是整个电子群的线性波模，离子作为均匀的静止背景。</span><span class="en" lang="en">The dots follow a few sample electrons. The shading and the curve show the linear mode of the whole electron population. The ions form a uniform stationary background.</span></p>
+            </div>
+            <div class="build-block" hidden>
+              <p><span class="zh" lang="zh-CN">把时间拖到 T。为什么波峰走了约 1.29 个波长？本图取 q = 1、R = 1.5，由色散方程 <a class="eq-ref" href="#eq-13-17">(13.17)</a> 的最低正频率分支得到 ω ≈ 1.2856 Ωₑ。一个回旋周期内，波就振荡了约 1.2856 次。每振荡一次，右行波峰前进一个波长。 <a class="source-ref" href="https://doi.org/10.1063/5.0316617" target="_blank" rel="noopener noreferrer">[3]</a></span><span class="en" lang="en">Drag the time to T. Why has the crest travelled about 1.29 wavelengths? At q = 1 and R = 1.5 the lowest positive-frequency branch of <a class="eq-ref" href="#eq-13-17">(13.17)</a> gives ω ≈ 1.2856 Ωₑ. The wave completes about 1.2856 cycles during one gyroperiod. Each cycle advances the right-going crest by one wavelength. <a class="source-ref" href="https://doi.org/10.1063/5.0316617" target="_blank" rel="noopener noreferrer">[3]</a></span></p>
+              <div class="math"><span class="eq-row" id="eq-13-21" tabindex="-1" data-title-zh="一个回旋周期内波峰前进的距离" data-title-en="Crest displacement in one gyroperiod"><span class="eq-body">Δx / λ = (ω/k) T / λ<br>= ωT / (2π) = ω / Ωₑ</span><span class="eq-tag">(13.21)</span></span></div>
+            </div>
+          </div>
+        </div>
+        <aside class="slide-sources" data-source-steps="2">
+          <h2><span class="zh" lang="zh-CN">本页参考文献</span><span class="en" lang="en">References on this slide</span></h2>
+          <ul>
+            <li><span class="source-number">[3]</span> <span lang="en">J. K. de Wit, M. G. Senstius &amp; S. K. Nielsen (2026). <cite>An introduction to perpendicularly propagating Bernstein waves</cite>. Physics of Plasmas 33, 050901. <a href="https://doi.org/10.1063/5.0316617" target="_blank" rel="noopener noreferrer">DOI 10.1063/5.0316617</a></span></li>
+          </ul>
+        </aside>
+      </section>
     </main>
     <footer class="controls">
       <div class="progress-group"><span class="stage-count" id="stage-count"></span><div class="build-progress"><span id="build-count"></span><div class="progress" id="progress" aria-hidden="true"></div></div><button type="button" id="restart-lesson" class="restart-lesson"><span class="zh" lang="zh-CN">本课起始</span><span class="en" lang="en">Restart lesson</span></button></div>
@@ -379,4 +409,5 @@
 2026-12-08 12:04 +08:00 | Yinjian Zhao | edit (Codex-assisted)
 2026-12-08 12:09 +08:00 | Yinjian Zhao | edit (Codex-assisted)
 2026-12-08 12:29 +08:00 | Yinjian Zhao | edit (Codex-assisted)
+2026-12-08 18:30 +08:00 | Yinjian Zhao | edit (Codex-assisted)
 -->

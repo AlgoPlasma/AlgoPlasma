@@ -60,10 +60,34 @@
     }
     return (lo + hi) / 2;
   }
+  // One travelling eigenmode at q = 1. Use kx, ky, Omega*t and kv/Omega as units.
+  const waveFrequency = modeRoot(1, residues(1));
+  const densityAmplitude = 0.03;
+  const crest = turns => 0.25 + waveFrequency * turns; // In wavelengths.
+  const wavePhase = (kx, turns) => kx - twoPi * crest(turns);
+  function electronTrack(x, y, vx, vy, steps = 240) {
+    const points = [{x, y}];
+    const dt = twoPi / steps, sine = Math.sin(dt), cosine = Math.cos(dt);
+    // Poisson: E is proportional to -sin(phase). The electron charge is negative.
+    const kick = (kx, turns) => 0.5 * dt * ratio ** 2 * densityAmplitude * Math.sin(wavePhase(kx, turns));
+    for (let j = 0; j < steps; j++) {
+      vx += kick(x, j / steps);
+      // Exact uniform-field gyration between the two half electric impulses.
+      x += sine * vx - (1 - cosine) * vy;
+      y += (1 - cosine) * vx + sine * vy;
+      const nextVx = cosine * vx - sine * vy;
+      vy = sine * vx + cosine * vy;
+      vx = nextVx + kick(x, (j + 1) / steps);
+      points.push({x, y});
+    }
+    return points;
+  }
+
   globalThis.BernsteinModel = {ratio, period, orbitRadius, orbit, field, bessel,
-    gyroWeight, residues, dielectric, modeRoot};
+    gyroWeight, residues, dielectric, modeRoot, crest, wavePhase, densityAmplitude, electronTrack};
 })();
 
 /* Plasma-wave contribution history.
  * 2026-12-08 09:40 +08:00 | Yinjian Zhao | edit (Codex-assisted)
+ * 2026-12-08 18:30 +08:00 | Yinjian Zhao | edit (Codex-assisted)
  */

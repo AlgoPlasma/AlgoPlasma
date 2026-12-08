@@ -37,8 +37,17 @@ for(const q of [0.3,1,2,3]) {
 near(M.modeRoot(1,M.residues(1)),1.285564857,1e-9);
 near(M.modeRoot(2,M.residues(1)),2.246292271,1e-9);
 near(M.modeRoot(1,M.residues(0.0001)),Math.hypot(1,M.ratio),1e-7);
+// Independent fine-step RK4 solution of the Lorentz equation in the travelling mode.
+const track = M.electronTrack(Math.PI / 2, -0.75, 0.75, 0);
+near(track[60].x, 2.29799391, 3e-5);
+near(track[60].y, -0.00909976, 3e-5);
+near(track[240].x, 1.62094660, 3e-5);
+near(track[240].y, -0.75096781, 3e-5);
+near(M.crest(1) - M.crest(0), 1.285564857, 1e-9);
+near(M.wavePhase(2 * Math.PI * M.crest(0.5), 0.5), 0, 1e-14);
 console.log('Bernstein orbit, harmonic weights, branch roots and upper hybrid limit passed.');
 
 /* Plasma-wave contribution history.
  * 2026-12-08 09:40 +08:00 | Yinjian Zhao | edit (Codex-assisted)
+ * 2026-12-08 18:30 +08:00 | Yinjian Zhao | edit (Codex-assisted)
  */

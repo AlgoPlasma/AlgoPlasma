@@ -8,6 +8,22 @@
     const q = 0.3 + 2.7*j/108, weights = M.residues(q);
     return {q, u: [1,2,3].map(n => M.modeRoot(n,weights))};
   });
+  // A tagged electron initially shares the crest's x coordinate. The other dots
+  // sample orbits for illustration; the density is the prescribed linear mode.
+  let tracks;
+  function waveTracks() {
+    if (tracks) return tracks;
+    tracks = [M.electronTrack(Math.PI / 2, -0.75, 0.75, 0)];
+    for (let j = 0; j < 22; j++) {
+      const phase = 2 * Math.PI * j * 0.618034;
+      const radius = 0.35 + 0.12 * (j % 4);
+      const vx = radius * Math.cos(phase), vy = radius * Math.sin(phase);
+      const cx = 4 * Math.PI * ((j % 11) + (j < 11 ? 0.3 : 0.8)) / 11;
+      tracks.push(M.electronTrack(cx + vy, (j < 11 ? -0.57 : 0.57) - vx, vx, vy));
+    }
+    return tracks;
+  }
+
   function valueText(key, value) {
     if (key === 'time') return (value/4).toFixed(2)+' T';
     if (key === 'order') return String(value);
@@ -19,6 +35,10 @@
   }
   function reading(kind, s, en) {
     const turns = s.time/4;
+    if (kind === 'travelling') {
+      const distance = (M.crest(turns) - M.crest(0)).toFixed(2);
+      return (en ? 'Crest displacement: ' : '波峰向右移动了 ')+distance+' λ';
+    }
     if (kind === 'orbit' || kind === 'trace') {
       const x = M.orbit(turns).x, E = M.field(x,s.a);
       const time = 't = '+(turns*M.period*1e9).toFixed(2)+' ns';
@@ -67,6 +87,63 @@
       ctx.beginPath(); ctx.fillStyle=color; ctx.arc(x,y,r,0,2*Math.PI); ctx.fill();
     }
     const turns=s.time/4;
+    if (kind === 'travelling') {
+      const left = 36, right = w - 14, width = right - left;
+      const X = wavelengths => left + width * wavelengths / 2;
+      const top = 34, bottom = Math.round(h * 0.55), mid = (top + bottom) / 2;
+      const scale = width / (4 * Math.PI); // Equal lengths in x and y.
+      const Y = ky => mid - ky * scale;
+      const waveMid = h * 0.77, height = h * 0.096;
+      const waveY = fraction => waveMid - height * fraction;
+      const crestX = X(M.crest(turns));
+      label('⊙ B₀', left, 23);
+      label('k →', right, 23, 'right');
+      const density = x => Math.cos(M.wavePhase(2 * Math.PI * x, turns));
+      const bands = ctx.createLinearGradient(left, 0, right, 0);
+      for (let i = 0; i <= 64; i++) {
+        bands.addColorStop(i / 64, 'rgba(107,220,184,' + (0.05 + 0.15 * (1 + density(i / 32))) + ')');
+      }
+      ctx.fillStyle = bands;
+      ctx.fillRect(left, top, width, bottom - top);
+      ctx.save();
+      ctx.beginPath(); ctx.rect(left, top, width, bottom - top); ctx.clip();
+      line(crestX, top, crestX, bottom, gold, [5,4], 2);
+      const paths = waveTracks();
+      const frame = Math.round(turns * (paths[0].length - 1));
+      for (const path of paths.slice(1)) {
+        const pos = path[frame];
+        const wrapped = ((pos.x / (2 * Math.PI)) % 2 + 2) % 2;
+        dot(X(wrapped), Y(pos.y), '#9bbfb9', w < 420 ? 2.7 : 3.5);
+      }
+      const tagged = paths[0], pos = tagged[frame];
+      ctx.beginPath(); ctx.setLineDash([3,4]); ctx.strokeStyle = '#bdc9c6';
+      ctx.arc(X(0.25), Y(0), 0.75 * scale, 0, 2 * Math.PI); ctx.stroke(); ctx.setLineDash([]);
+      ctx.beginPath(); ctx.strokeStyle = mint; ctx.lineWidth = 2.4;
+      for (let j = 0; j <= frame; j++) {
+        const px = X(tagged[j].x / (2 * Math.PI)), py = Y(tagged[j].y);
+        if (j === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+      }
+      ctx.stroke();
+      dot(X(pos.x / (2 * Math.PI)), Y(pos.y), ink, 8);
+      dot(X(pos.x / (2 * Math.PI)), Y(pos.y), background, 6.5);
+      dot(X(pos.x / (2 * Math.PI)), Y(pos.y), mint, 5);
+      ctx.restore();
+      label('δnₑ / n₀ (%)', left, bottom + 23);
+      for (const sign of [-1,0,1]) {
+        const y = waveY(sign);
+        line(left, y, right, y, grid, sign ? [3,5] : []);
+        label(String(100 * M.densityAmplitude * sign), left - 7, y + 5, 'right');
+      }
+      ctx.beginPath(); ctx.strokeStyle = mint; ctx.lineWidth = 2.6;
+      for (let i = 0; i <= 180; i++) {
+        const x = i / 90, y = waveY(density(x));
+        if (i === 0) ctx.moveTo(X(x), y); else ctx.lineTo(X(x), y);
+      }
+      ctx.stroke(); dot(crestX, waveY(1), gold, 5);
+      for (const x of [0,0.5,1,1.5,2]) label(String(x), X(x), h - 20, 'center');
+      label('x / λ', (left + right) / 2, h - 2, 'center');
+      return;
+    }
     if (kind==='orbit') {
       const radius=Math.min((w-79)/3.3,(h-72)/3.0);
       const cx=w/2, cy=h/2-1, left=cx-1.55*radius, top=cy-1.37*radius;
@@ -191,4 +268,5 @@
  * 2026-12-08 09:40 +08:00 | Yinjian Zhao | edit (Codex-assisted)
  * 2026-12-08 10:16 +08:00 | Yinjian Zhao | edit (Codex-assisted)
  * 2026-12-08 10:46 +08:00 | Yinjian Zhao | edit (Codex-assisted)
+ * 2026-12-08 18:30 +08:00 | Yinjian Zhao | edit (Codex-assisted)
  */
