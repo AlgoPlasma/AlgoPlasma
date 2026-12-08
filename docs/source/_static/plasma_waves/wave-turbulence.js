@@ -18,7 +18,26 @@
   }
   const envelope = (gamma, time) => Math.exp(gamma*time);
   const estimate = (a,b,dt) => Math.log(b/a)/dt;
-  function valueText(key,v) {
+  // Compare one phase cycle of each wave at the same wavelength in argon.
+  const wavelength = 0.06, density = 1e15, energyEV = 4;
+  const k = 2 * Math.PI / wavelength;
+  const electron = globalThis.PlasmaDerivationModel;
+  const thermalSpeed = Math.sqrt(energyEV * electron.E / electron.ME);
+  const kDebye = k * thermalSpeed / electron.plasmaFrequency(density);
+  const langmuirPeriod = 2 * Math.PI / electron.omega(k, density, Math.sqrt(3) * thermalSpeed);
+  const acousticPeriod = wavelength / (sound * IonAcoustic.phaseRatio(kDebye));
+
+  // Coordinates are in wavelengths. The slope of the displacement is most
+  // negative at phase + 1/4, where neighboring markers bunch most closely.
+  function markerPosition(origin, phase, displacement) {
+    return origin - displacement * Math.sin(2 * Math.PI * (origin - phase - 0.25));
+  }
+  function clockText(acoustic, phase) {
+    return acoustic ? (acousticPeriod * phase * 1e6).toFixed(2) + ' µs'
+      : (langmuirPeriod * phase * 1e9).toFixed(2) + ' ns';
+  }
+  function valueText(key,v,kind) {
+    if (key==='time' && kind==='particle-pair') return Math.round(25*v)+'%';
     if (key==='time') return (2.5*v).toFixed(1)+' µs';
     if (key==='rate') return v.toFixed(1)+' s⁻¹';
     if (key==='drift') return v.toFixed(1)+' vₜₑ';
@@ -58,6 +77,11 @@
   }
   function reading(kind,s,en) {
     if (['feedback','heating','ridge','comparison'].includes(kind)) return '';
+    if (kind==='particle-pair') {
+      const phase = s.time / 4;
+      return (en?'Langmuir wave ':'朗缪尔波 ')+clockText(false,phase)+
+        (en?' · Ion-acoustic wave ':' · 离子声波 ')+clockText(true,phase);
+    }
     if (kind==='modes') {
       const j=s.count;
       return (en?'Component ':'第 ')+j+(en?' · amplitude ':' 支 · 振幅 ')+(1/Math.sqrt(j)).toFixed(2)+'% n₀'+
@@ -197,6 +221,64 @@
         p.dot(k,a,mint);triangle(p,k,b,gold);
       }
     }
+    function particlePair(phase) {
+      const stacked = w < 740;
+      const panelWidth = stacked ? w : w / 2;
+      const panelHeight = stacked ? h / 2 : h;
+      const blue = '#9cc8ee';
+      function particlePanel(acoustic, left, top) {
+        const start = left + 48, end = left + panelWidth - 18;
+        const axisY = top + panelHeight - 41;
+        const X = position => start + position / 1.5 * (end - start);
+        label(acoustic ? 'Ion-acoustic wave' : 'Langmuir wave', left + 10, top + 26);
+        label(clockText(acoustic,phase), end, top + 26, 'right', gold);
+        const crest = X(phase + 0.25);
+        line(crest, top + 42, crest, axisY, pale, [4, 4]);
+        const perWave = 4 * Math.max(3, Math.min(9, Math.floor((end-start)/70)));
+        const radius = Math.min(3.2, (end-start)/(1.5*perWave)*0.23);
+        const ionDisplacement = acoustic ? 0.06 : 0;
+        const electronDisplacement = acoustic ? ionDisplacement / (1 + kDebye**2) : 0.06;
+        for (const ions of [false, true]) {
+          const centerY = top + (ions ? 0.62 : 0.35) * panelHeight;
+          const displacement = ions ? ionDisplacement : electronDisplacement;
+          label(ions ? 'Ar⁺' : 'e⁻', left + 8, centerY + 6, 'left', ions ? blue : mint);
+          ctx.save();
+          ctx.beginPath();
+          ctx.rect(start - 1, centerY - 23, end - start + 2, 46);
+          ctx.clip();
+          for (let row = -1; row <= 1; row++) {
+            const y = centerY + row * 12;
+            for (let j = -perWave; j <= 2 * perWave; j++) {
+              const x = X(markerPosition(j/perWave, phase, displacement));
+              if (x < start-radius || x > end+radius) continue;
+              if (ions) {
+                line(x-radius, y, x+radius, y, blue);
+                line(x, y-radius, x, y+radius, blue);
+              } else {
+                ctx.beginPath(); ctx.fillStyle = mint;
+                ctx.arc(x,y,radius,0,2*Math.PI); ctx.fill();
+              }
+            }
+          }
+          // The ring stays on the same fluid element as the crest passes it.
+          ctx.beginPath(); ctx.strokeStyle = gold; ctx.lineWidth = 2;
+          ctx.arc(X(markerPosition(0.75, phase, displacement)), centerY, radius+4, 0, 2*Math.PI);
+          ctx.stroke(); ctx.restore();
+        }
+        line(start,axisY,end,axisY,grid);
+        for (const cm of [0,3,6,9]) {
+          const x = X(cm / (100*wavelength));
+          line(x,axisY,x,axisY+4,grid);
+          label(cm,x,axisY+19,'center');
+        }
+        label('x (cm)',(start+end)/2,axisY+36,'center');
+      }
+      particlePanel(false, 0, 0);
+      if (stacked) line(8, panelHeight, w-8, panelHeight, grid);
+      else line(panelWidth, 8, panelWidth, h-8, grid);
+      particlePanel(true, stacked ? 0 : panelWidth, stacked ? panelHeight : 0);
+    }
+    if (kind==='particle-pair') return particlePair(s.time / 4);
     const stage = Number(canvas.closest('#lesson').dataset.build);
     if (kind==='feedback' || kind==='heating') return evolution(stage);
     if (kind==='ridge' || kind==='comparison') {
@@ -234,4 +316,5 @@
 /* Plasma-wave contribution history.
  * 2026-12-07 10:22 +08:00 | Yinjian Zhao | edit (Codex-assisted)
  * 2026-12-07 12:52 +08:00 | Yinjian Zhao | edit (Codex-assisted)
+ * 2026-12-08 09:19 +08:00 | Yinjian Zhao | edit (Codex-assisted)
  */

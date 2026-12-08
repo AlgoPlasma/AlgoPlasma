@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="wave-derivation.css">
   <link rel="stylesheet" href="wave-lab.css">
   <script defer src="wave-navigation.js"></script>
+  <script defer src="wave-derivation-model.js"></script>
   <script defer src="wave-ion-acoustic.js"></script>
   <script defer src="wave-turbulence.js"></script>
   <script defer src="wave-lab-deck.js"></script>
@@ -49,6 +50,15 @@
     @container (max-width: 649px) {
       .lab-lesson .snapshots .scene.redraw canvas, .lab-lesson .heating .scene.redraw canvas { height: 470px; }
     }
+    .lab-lesson .particle-review .slide-layout { display: block; }
+    .particle-review .scene { container-type: inline-size; }
+    .lesson.lab-lesson .particle-review canvas { height: 228px; min-height: 0; }
+    @container (max-width: 739px) {
+      .lesson.lab-lesson .particle-review canvas { height: 424px; }
+    }
+    .particle-review .lab-settings { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem 1.2rem; }
+    .particle-review .lab-control { flex: 1 1 14rem; max-width: 32rem; margin: 0; }
+    .particle-review details summary { cursor: pointer; color: var(--mint); }
   </style>
   <noscript><style>.lesson .lab-slide[hidden], .lesson .build-block[hidden],html[lang] .en { display:block !important; } .lab-slide{margin-bottom:3em} .lesson .scene,.lesson .controls,.lesson .lab-settings,.language-switch {display:none!important} .lab-lesson .slide-layout{display:block}</style></noscript>
 </head>
@@ -254,7 +264,40 @@
               <p><span class="zh" lang="zh-CN">取多位置、多个时段的电场，按式 <a class="eq-ref" href="#eq-12-spectrum">(12.7)</a> 作谱并叠加离子声色散曲线。再跟踪几个固定波数的幅值，用式 <a class="eq-ref" href="#eq-12-slope">(12.4)</a> 比较早晚增长率。最后，在相同时间取电子和离子的速度分布，对照场能、共振速度附近的电子和离子展宽。</span><span class="en" lang="en">Obtain fields at many positions across several intervals. Form spectra with Eq. <a class="eq-ref" href="#eq-12-spectrum">(12.7)</a> and overlay the acoustic dispersion relation. Track several fixed wavenumbers and compare early and late growth rates with Eq. <a class="eq-ref" href="#eq-12-slope">(12.4)</a>. Then align electron and ion distributions with the field energy to examine resonant electrons and ion broadening.</span></p>
             </div>
             <div class="build-block" hidden>
-              <p><span class="zh" lang="zh-CN">本讲的模拟没有背景磁场。如果加入磁场，电子会以回旋频率绕磁力线运动。沿垂直磁场的方向，电子能支持与回旋频率各次谐波有关的静电振荡。下一讲从这个问题引出电子伯恩斯坦波，为理解交叉场中的电子回旋漂移不稳定性做准备。 <a class="source-ref" href="https://doi.org/10.1103/PhysRev.109.10">[2]</a></span><span class="en" lang="en">The simulation in this lesson has no background magnetic field. Add a magnetic field and electrons gyrate at the cyclotron frequency. Across the field, electrons can support electrostatic waves associated with its harmonics. These electron Bernstein waves are the next ingredient for understanding the electron cyclotron drift instability in crossed fields. <a class="source-ref" href="https://doi.org/10.1103/PhysRev.109.10">[2]</a></span></p><details class="lesson-references"><summary><span class="zh" lang="zh-CN">参考文献与图源</span><span class="en" lang="en">References and figure credits</span></summary>
+              <p><span class="zh" lang="zh-CN">如果还能分别记录电子和离子密度，可以再做一个判断。在同一个波峰经过探针时，只有电子变密，还是两种粒子一起变密？最后用两支熟悉的波试一次。</span><span class="en" lang="en">Suppose you can also record electron and ion densities separately. When a crest passes the probe, do only the electrons bunch up, or do both species compress together? Try this with two familiar waves.</span></p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="lab-slide particle-review" hidden>
+        <h1 tabindex="-1"><span class="zh" lang="zh-CN">波峰经过时，哪些粒子挤在一起？</span><span class="en" lang="en">Which particles bunch up as a crest passes?</span></h1>
+        <p class="narration"><span class="zh" lang="zh-CN">比较同一波长的朗缪尔波和离子声波。先盯住一个金圈，再看标出电子密度峰的白色虚线。播放一个周期，它们各走了多远？</span><span class="en" lang="en">Compare a Langmuir wave and an ion-acoustic wave of the same wavelength. Watch a gold ring, then the white dashed line marking an electron density crest. How far does each travel in one period?</span></p>
+        <div class="slide-layout">
+          <figure class="scene" data-kind="particle-pair">
+            <canvas role="img" aria-labelledby="particle-legend"></canvas>
+            <p class="canvas-fallback" hidden><span class="zh" lang="zh-CN">一个周期后，密度峰从 1.5 cm 移至 7.5 cm，金圈中的标记回到原位。</span><span class="en" lang="en">In one period the density crest moves from 1.5 to 7.5 cm and each ringed marker returns to its starting point.</span></p>
+            <figcaption id="particle-legend"><span class="zh" lang="zh-CN">绿点是电子，蓝色加号是氩离子。每个标记跟随一小团同种粒子的平均运动，位移已放大，略去随机热运动。</span><span class="en" lang="en">Green dots represent electrons and blue plus signs represent argon ions. Each marker follows the mean motion of a small group of like particles. Displacements are enlarged and random thermal motion is omitted.</span></figcaption>
+          </figure>
+          <div class="lab-settings">
+            <button class="motion" type="button" aria-pressed="false"><span class="zh" lang="zh-CN">播放</span><span class="en" lang="en">Play</span></button>
+            <label class="lab-control"><span class="zh" lang="zh-CN">各自周期的进度</span><span class="en" lang="en">Fraction of each wave’s period</span><output data-value="time">0%</output><input type="range" data-param="time" min="0" max="4" step="0.04" value="0"></label>
+            <p class="reading sr-only"></p>
+          </div>
+          <div class="slide-content" data-sequence="true">
+            <div class="build-block">
+              <p><span class="zh" lang="zh-CN">拖到 50%，观察白线处两种标记的间距。两幅图各走了半个周期，看图角的时钟，实际各过了多久？</span><span class="en" lang="en">Drag to 50% and compare the spacing of the two species at the dashed line. Each wave has advanced half a cycle. How much time has actually elapsed on each clock?</span></p>
+            </div>
+            <div class="build-block" hidden>
+              <p><span class="zh" lang="zh-CN"><strong>朗缪尔波</strong>中，电子在近乎静止的离子背景中交替聚集、散开。电荷分离产生的电场把电子拉回，电子的惯性使它们越过平衡位置。</span><span class="en" lang="en">In the <strong>Langmuir wave</strong>, electrons bunch and spread against an almost stationary ion background. Charge separation creates a restoring electric field, and electron inertia carries the electrons past equilibrium.</span></p>
+              <p><span class="zh" lang="zh-CN"><strong>离子声波</strong>中，电子和离子在同一处变密，两者的密度扰动几乎相等。电子压强梯度通过电场推动离子，离子提供惯性。两幅图的波峰都向右移了一个波长，金圈中的标记只在原处附近往复。</span><span class="en" lang="en">In the <strong>ion-acoustic wave</strong>, electrons and ions bunch at the same place, with nearly equal density perturbations. The electron pressure gradient drives the ions through the electric field. The ions provide inertia. In both panels the crest travels one wavelength to the right while the ringed markers oscillate locally.</span></p>
+              <details><summary><span class="zh" lang="zh-CN">两个时钟怎样算？</span><span class="en" lang="en">How are the two clocks calculated?</span></summary>
+                <p><span class="zh" lang="zh-CN">两图都取无背景漂移的氩等离子体，背景密度 10¹⁵ m⁻³，电子热能 4 eV，忽略离子压强，波长 6 cm。将这个波长换算为波数 k = 2π/λ，分别代入第 8 讲式 <a href="08_warm_langmuir.html?lang=zh#eq-8-9">(8.9)</a> 和第 11 讲式 <a href="11_ion_acoustic.html?lang=zh#eq-11-finite-dispersion">(11.49)</a>。用周期 T = 2π/ω 换算，得到朗缪尔波约 3.51 ns，离子声波约 19.33 µs。</span><span class="en" lang="en">Both panels use argon plasma with zero mean drift, a background density of 10¹⁵ m⁻³, electron thermal energy of 4 eV, negligible ion pressure and a wavelength of 6 cm. Convert wavelength to wavenumber using k = 2π/λ and insert it into Eqs. <a href="08_warm_langmuir.html?lang=en#eq-8-9">(8.9)</a> and <a href="11_ion_acoustic.html?lang=en#eq-11-finite-dispersion">(11.49)</a>. The period T = 2π/ω is about 3.51 ns for the Langmuir wave and 19.33 µs for the ion-acoustic wave.</span></p>
+              </details>
+            </div>
+            <div class="build-block" hidden>
+              <p><span class="zh" lang="zh-CN">这里每幅点图只画一支振幅固定的波。回到本讲的湍流案例，辨认出离子声波只是第一步，还要看多个波数的谱强如何随时间变化，以及粒子的速度分布是否随之改变。</span><span class="en" lang="en">Each panel shows one wave of fixed amplitude. In the turbulence example, identifying ion-acoustic waves was the first step. We also examined how power at several wavenumbers evolved and how the particle velocity distributions changed with it.</span></p>
+              <p><span class="zh" lang="zh-CN">本讲的模拟没有背景磁场。如果加入磁场，电子会以回旋频率绕磁力线运动。沿垂直磁场的方向，电子能支持与回旋频率各次谐波有关的静电振荡。下一讲从这个问题引出电子伯恩斯坦波，为理解交叉场中的电子回旋漂移不稳定性做准备。 <a class="source-ref" href="https://doi.org/10.1103/PhysRev.109.10">[2]</a></span><span class="en" lang="en">The simulation in this lesson has no background magnetic field. Add a magnetic field and electrons gyrate at the cyclotron frequency. Across the field, electrons can support electrostatic waves associated with its harmonics. These electron Bernstein waves are the next ingredient for understanding the electron cyclotron drift instability in crossed fields. <a class="source-ref" href="https://doi.org/10.1103/PhysRev.109.10">[2]</a></span></p>
+              <details class="lesson-references"><summary><span class="zh" lang="zh-CN">参考文献与图源</span><span class="en" lang="en">References and figure credits</span></summary>
                 <ol>
                   <li><a href="https://doi.org/10.1017/S0022377824000060">Z. Liu, R. White, M. Francisquez, L. M. Milanese &amp; N. F. Loureiro (2024). <cite>A two-dimensional numerical study of ion-acoustic turbulence</cite>. Journal of Plasma Physics 90, 965900101.</a> <span class="zh" lang="zh-CN">第 5–6 页依据图 1–3 的演化过程绘制教学示意图。第 7–8 页转载图 5 的原始云图，按分图展示；另据图 5、图 4(a) 的近似读数重绘谱点。原论文 © 作者。</span><span class="en" lang="en">Slides 5–6 use teaching schematics based on the evolution in Figs. 1–3. Slides 7–8 reproduce the panels of Fig. 5 and show separate plots redrawn from approximate readings of Figs. 5 and 4(a). Original work © the authors.</span> <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</li>
                   <li><a href="https://doi.org/10.1103/PhysRev.109.10">I. B. Bernstein (1958). <cite>Waves in a Plasma in a Magnetic Field</cite>. Physical Review 109, 10–21.</a></li>
@@ -280,4 +323,5 @@
 2026-12-07 12:52 +08:00 | Yinjian Zhao | edit (Codex-assisted)
 2026-12-07 13:21 +08:00 | Yinjian Zhao | edit (Codex-assisted)
 2026-12-07 13:34 +08:00 | Yinjian Zhao | edit (Codex-assisted)
+2026-12-08 09:19 +08:00 | Yinjian Zhao | edit (Codex-assisted)
 -->

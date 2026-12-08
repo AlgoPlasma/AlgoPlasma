@@ -29,7 +29,7 @@
       const key = input.dataset.param;
       if (input.type==='checkbox') {input.checked=state[key];continue;}
       input.value=state[key];
-      let display=figure ? figure.valueText(key,state[key]) : Number(state[key].toFixed(2))+' '+units[key];
+      let display=figure ? figure.valueText(key,state[key],kind) : Number(state[key].toFixed(2))+' '+units[key];
       if (kind==='pressure' && key==='time') display=Math.round(100*state.time/4)+'%';
       if (kind==='field' && key==='time') display=(Math.round(state.time*31/4)*WaveLabModel.dt*1e9).toFixed(1)+' ns';
       const output=section().querySelector('[data-value="'+key+'"]');
@@ -275,4 +275,5 @@
  * 2026-12-04 13:53 +08:00 | Yinjian Zhao | edit (Codex-assisted)
  * 2026-12-07 09:09 +08:00 | Yinjian Zhao | edit (Codex-assisted)
  * 2026-12-07 09:20 +08:00 | Yinjian Zhao | edit (Codex-assisted)
+ * 2026-12-08 09:19 +08:00 | Yinjian Zhao | edit (Codex-assisted)
  */
