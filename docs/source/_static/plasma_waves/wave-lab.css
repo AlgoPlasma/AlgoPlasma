@@ -61,6 +61,20 @@ html[lang="zh-CN"] .en, html[lang="en"] .zh { display:none; }
 .lab-lesson .eq-ref, .lab-lesson .source-ref { white-space: nowrap; }
 .lab-lesson .lesson-references { margin-top: 1em; }
 .lab-lesson .lesson-references summary { cursor: pointer; }
+
+.slide-sources { margin-top: 1.25rem; padding-top: .65rem; border-top: 1px solid var(--line); font-size: max(18px, calc(var(--annotation-size) * .84)); line-height: 1.4; }
+.slide-sources h2 { margin: 0 0 .25em; font: inherit; font-weight: 700; }
+.slide-sources ul { margin: 0; padding: 0; list-style: none; }
+.slide-sources li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .45em; overflow-wrap: anywhere; }
+.slide-sources li + li { margin-top: .3em; }
+.slide-sources .source-number { color: var(--mint); font-variant-numeric: tabular-nums; }
+@media screen {
+  #lesson[data-build="1"] [data-source-steps]:not([data-source-steps~="1"]),
+  #lesson[data-build="2"] [data-source-steps]:not([data-source-steps~="2"]),
+  #lesson[data-build="3"] [data-source-steps]:not([data-source-steps~="3"]),
+  #lesson[data-build="4"] [data-source-steps]:not([data-source-steps~="4"]) { display: none; }
+}
+
 @container (max-width: 420px) {
   .lab-lesson .eq-row { grid-template-columns: minmax(0, 1fr); }
   .lab-lesson .eq-tag { line-height: 1.15; }
@@ -98,4 +112,5 @@ html[lang="zh-CN"] .en, html[lang="en"] .zh { display:none; }
  * 2026-12-04 13:53 +08:00 | Yinjian Zhao | edit (Codex-assisted)
  * 2026-12-07 09:09 +08:00 | Yinjian Zhao | edit (Codex-assisted)
  * 2026-12-07 09:20 +08:00 | Yinjian Zhao | edit (Codex-assisted)
+ * 2026-12-08 12:29 +08:00 | Yinjian Zhao | edit (Codex-assisted)
  */
