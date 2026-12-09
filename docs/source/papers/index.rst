@@ -3,7 +3,7 @@ Papers & Supplementary Materials
 
 .. raw:: html
 
-   <div class="ap-language-switch" role="group" aria-label="Language"><button type="button" class="ap-lang-button" data-ap-set-lang="zh">中文</button><button type="button" class="ap-lang-button" data-ap-set-lang="en">English</button></div>
+   <div class="ap-language-switch" role="group" aria-label="Language"><button type="button" class="ap-lang-button" data-ap-set-lang="zh"><span class="ap-lang-zh">中文</span><span class="ap-lang-en">Chinese</span></button><button type="button" class="ap-lang-button" data-ap-set-lang="en">English</button></div>
 
 .. container:: ap-lang ap-lang-zh
 
@@ -41,7 +41,7 @@ Papers & Supplementary Materials
       | School of Energy Science and Engineering, Harbin Institute of Technology, Harbin 150001, China
       | arXiv preprint · 1 December 2026
       | `arXiv:2612.01003v1 <https://arxiv.org/abs/2612.01003v1>`__ · `DOI 10.48550/arXiv.2612.01003 <https://doi.org/10.48550/arXiv.2612.01003>`__
-      | Supplementary materials contributor · Yinjian Zhao (赵隐剑)
+      | Supplementary materials contributor · Yinjian Zhao
 
       .. rst-class:: ap-paper-resources
 
@@ -120,3 +120,5 @@ Papers & Supplementary Materials
 .. Contributor: Codex (paper navigation), 2026-12-07 12:52 +0800
 
 .. 2026-12-09 13:33 +08:00 | Yinjian Zhao (Codex-assisted)
+
+.. 2026-12-09 13:52 +08:00 | Yinjian Zhao (Codex-assisted)

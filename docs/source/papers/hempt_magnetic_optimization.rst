@@ -1,11 +1,15 @@
-Magnetic design with Python and FEMM · 用 Python 和 FEMM 自动优化磁路
-======================================================================
+.. _magnetic-design-with-python-and-femm-python-femm:
+
+Magnetic design with Python and FEMM
+====================================
 
 .. raw:: html
 
-   <div class="ap-language-switch" role="group" aria-label="Language"><button type="button" class="ap-lang-button" data-ap-set-lang="zh">中文</button><button type="button" class="ap-lang-button" data-ap-set-lang="en">English</button></div>
+   <div class="ap-language-switch" role="group" aria-label="Language"><button type="button" class="ap-lang-button" data-ap-set-lang="zh"><span class="ap-lang-zh">中文</span><span class="ap-lang-en">Chinese</span></button><button type="button" class="ap-lang-button" data-ap-set-lang="en">English</button></div>
 
 .. container:: ap-lang ap-lang-zh
+
+   .. rubric:: 用 Python 和 FEMM 自动优化磁路
 
    **对应论文**　Zhaoyan Tian, Yinjian Zhao, Tongyu Li, and Daren Yu. *An Automated Framework for Magnetic-Circuit Optimization of HEMPT Based on Magnetic Separatrix Metrics and Differential Evolution* (2026). `arXiv:2612.12410 <https://arxiv.org/abs/2612.12410>`__
 
@@ -125,3 +129,5 @@ Magnetic design with Python and FEMM · 用 Python 和 FEMM 自动优化磁路
 .. Contributor: Codex (manuscript separatrix comparison), 2026-12-07 13:02 +0800
 
 .. 2026-12-09 13:33 +08:00 | Yinjian Zhao (Codex-assisted)
+
+.. 2026-12-09 13:52 +08:00 | Yinjian Zhao (Codex-assisted)
