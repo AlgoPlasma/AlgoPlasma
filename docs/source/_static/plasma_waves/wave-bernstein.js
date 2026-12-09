@@ -24,7 +24,11 @@
     return tracks;
   }
 
-  function valueText(key, value) {
+  // Illustrative peak readings, rounded to two decimals as on the exercise axes.
+  const examplePeaks = [[0.5, 2.19], [0.75, 2.24], [1, 2.25], [1.25, 2.22],
+    [1.5, 2.18], [1.75, 2.14], [2, 2.11]];
+  function valueText(key, value, kind) {
+    if (kind === 'peak-test' && key === 'q') return value.toFixed(2);
     if (key === 'time') return (value/4).toFixed(2)+' T';
     if (key === 'order') return String(value);
     if (key === 'interval') return value+' < u < '+(value+1);
@@ -60,6 +64,12 @@
       }
       if (weight === 0) summary += en ? '　·　Absent at this a' : '　·　当前 a 下该阶权重为零';
       return summary+'　·　P'+subscript+' = '+percent;
+    }
+    if (kind === 'peak-test') {
+      const peak = examplePeaks.find(([q]) => q === s.q);
+      const theory = M.modeRoot(2, M.residues(s.q));
+      return (en ? 'Peak u ≈ ' : '谱峰 u ≈ ') + peak[1].toFixed(2)
+        + (en ? ' · Theory u ≈ ' : ' · 理论 u ≈ ') + theory.toFixed(3);
     }
     if (kind === 'weights') return 'Γ₀ = '+M.gyroWeight(0,s.q).toFixed(3)+'　·　Γ₁ = '+M.gyroWeight(1,s.q).toFixed(3);
     const weights = M.residues(kind === 'zero' ? 1 : s.q);
@@ -253,6 +263,30 @@
         const x=n+(j+.5)/321;return [x,M.dielectric(x,weights)];
       }),X,Y,mint);
       dot(X(u),Y(0),gold);
+    } else if (kind === 'peak-test') {
+      const step = Number(canvas.closest('#lesson').dataset.build);
+      if (step === 3) {
+        const {X,Y} = axes(-0.08,4.12,0.75,2.22,[0,1,2,3,4],[1,1.5,2],'t / T','|Eₖ(t)| / |Eₖ(0)|');
+        const growing = Array.from({length:81}, (_, j) => [j/20, 2 ** (j/80)]);
+        curve([[0,1],[4,1]],X,Y,mint,[7,5]);
+        curve(growing,X,Y,gold);
+        dot(X(4),Y(1),mint); dot(X(4),Y(2),gold);
+        return;
+      }
+      const {X,Y} = axes(0.4,2.1,1.94,2.32,[0.5,1,1.5,2],[2,2.1,2.2,2.25,2.3],'q','u = ω / Ωₑ');
+      if (step === 1) {
+        line(X(1),b,X(1),Y(2.25),gold,[3,5]);
+        line(l,Y(2.25),X(1),Y(2.25),gold,[3,5]);
+        dot(X(1),Y(2.25),gold,6);
+        return;
+      }
+      line(l,Y(2),r,Y(2),'#bdc9c6',[7,5],2.5);
+      curve(branches.map(row => [row.q,row.u[1]]),X,Y,mint);
+      const [,u] = examplePeaks.find(([q]) => q === s.q);
+      line(X(s.q),b,X(s.q),Y(u),ink,[3,5]);
+      for (const [q,peak] of examplePeaks) dot(X(q),Y(peak),gold);
+      ctx.beginPath(); ctx.strokeStyle=ink; ctx.lineWidth=2;
+      ctx.arc(X(s.q),Y(u),9,0,2*Math.PI); ctx.stroke();
     } else if(kind==='branches') {
       const {X,Y}=axes(0,3,.90,4.10,[0,1,2,3],[1,2,3,4],'q','u');
       for(let j=0;j<3;j++) curve(branches.map(row=>[row.q,row.u[j]]),X,Y,mint);
@@ -269,4 +303,5 @@
  * 2026-12-08 10:16 +08:00 | Yinjian Zhao | edit (Codex-assisted)
  * 2026-12-08 10:46 +08:00 | Yinjian Zhao | edit (Codex-assisted)
  * 2026-12-08 18:30 +08:00 | Yinjian Zhao | edit (Codex-assisted)
+ * 2026-12-09 09:44 +08:00 | Yinjian Zhao | edit (Codex-assisted)
  */
