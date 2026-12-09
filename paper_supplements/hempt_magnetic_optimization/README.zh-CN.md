@@ -2,7 +2,9 @@
 
 [English](README.md)
 
-**补充材料贡献者**　田兆彦（Zhaoyan Tian）、赵隐剑（Yinjian Zhao）
+**原始算法与脚本** 田兆彦（Zhaoyan Tian）
+
+**AlgoPlasma 入库整理与文档** 赵隐剑（Yinjian Zhao）
 
 修削末级永磁环，能否使出口磁分界线更平坦，同时让末级主体区保持以轴向为主的磁场？本例用二维轴对称 FEMM 静磁场模型评价不同磁环形状，并在离散的几何参数网格上搜索可行解。
 
@@ -77,3 +79,5 @@ HEMPT 实现和示例数值来自所提供的 `hempt-source.zip`。引用 AlgoPl
 <!-- Contributor: Codex (supplement credits), 2026-12-07 12:44 +0800 -->
 
 <!-- 2026-12-09 13:33 +08:00 | Yinjian Zhao (Codex-assisted) -->
+
+<!-- 2026-12-09 15:24 +08:00 | Yinjian Zhao | record original authorship (Codex-assisted) -->

@@ -1,3 +1,4 @@
+# Original HEMPT algorithm and scripts by Zhaoyan Tian.
 """01 — Two-parameter geometry, dimensions and axisymmetric partition.
 
 All dimensions are in millimeters. The ceramic exit is flush with the
@@ -262,3 +263,4 @@ def preflight_geometry_space():
 # Contributor: Codex (supplement packaging), 2026-12-07 12:20 +0800
 # 2026-12-07 12:20 +08:00 | Yinjian Zhao | supplement packaging (Codex-assisted)
 # 2026-12-09 15:09 +08:00 | Yinjian Zhao | contribution record update (Codex-assisted)
+# 2026-12-09 15:24 +08:00 | Yinjian Zhao | record original authorship (Codex-assisted)

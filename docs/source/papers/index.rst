@@ -63,7 +63,8 @@ Papers & Supplementary Materials
       | 哈尔滨工业大学能源科学与工程学院，中国哈尔滨 150001
       | arXiv 预印本 · 2026 年 12 月 8 日
       | `arXiv:2612.12410 <https://arxiv.org/abs/2612.12410>`__ · `DOI 10.48550/arXiv.2612.12410 <https://doi.org/10.48550/arXiv.2612.12410>`__
-      | 补充材料贡献者 · 田兆彦（Zhaoyan Tian）、赵隐剑（Yinjian Zhao）
+      | 原始算法与脚本 · 田兆彦（Zhaoyan Tian）
+      | AlgoPlasma 入库整理与文档 · 赵隐剑（Yinjian Zhao）
 
       .. rst-class:: ap-paper-resources
 
@@ -78,7 +79,8 @@ Papers & Supplementary Materials
       | School of Energy Science and Engineering, Harbin Institute of Technology, Harbin 150001, China
       | arXiv preprint · 8 December 2026
       | `arXiv:2612.12410 <https://arxiv.org/abs/2612.12410>`__ · `DOI 10.48550/arXiv.2612.12410 <https://doi.org/10.48550/arXiv.2612.12410>`__
-      | Supplement contributors · Zhaoyan Tian and Yinjian Zhao
+      | Original algorithm and scripts · Zhaoyan Tian
+      | AlgoPlasma integration and documentation · Yinjian Zhao
 
       .. rst-class:: ap-paper-resources
 
@@ -122,3 +124,5 @@ Papers & Supplementary Materials
 .. 2026-12-09 13:33 +08:00 | Yinjian Zhao (Codex-assisted)
 
 .. 2026-12-09 13:52 +08:00 | Yinjian Zhao (Codex-assisted)
+
+.. 2026-12-09 15:24 +08:00 | Yinjian Zhao | record original authorship (Codex-assisted)

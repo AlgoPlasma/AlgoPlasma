@@ -1,3 +1,4 @@
+# Original HEMPT algorithm and scripts by Zhaoyan Tian.
 """06 — Consolidated SQLite/CSV diagnostics, best model, plots and logs."""
 import csv
 from importlib.util import find_spec
@@ -211,3 +212,4 @@ def save_de_convergence(path, history):
 # Contributor: Codex (supplement packaging), 2026-12-07 12:20 +0800
 # 2026-12-07 12:20 +08:00 | Yinjian Zhao | supplement packaging (Codex-assisted)
 # 2026-12-09 15:09 +08:00 | Yinjian Zhao | contribution record update (Codex-assisted)
+# 2026-12-09 15:24 +08:00 | Yinjian Zhao | record original authorship (Codex-assisted)

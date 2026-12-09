@@ -1,3 +1,4 @@
+# Original HEMPT algorithm and scripts by Zhaoyan Tian.
 """03 — Field samples, exit separatrix, wall samples and mirror diagnostics.
 
 Coordinates are in millimetres and magnetic fields in tesla. The original
@@ -553,3 +554,4 @@ def analyze_solution(femm_instance, design, output_dir, *, axis_zero_z_mm,
 # Contributor: Codex (supplement packaging), 2026-12-07 12:20 +0800
 # 2026-12-07 12:20 +08:00 | Yinjian Zhao | supplement packaging (Codex-assisted)
 # 2026-12-09 15:09 +08:00 | Yinjian Zhao | contribution record update (Codex-assisted)
+# 2026-12-09 15:24 +08:00 | Yinjian Zhao | record original authorship (Codex-assisted)

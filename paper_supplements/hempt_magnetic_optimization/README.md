@@ -2,7 +2,9 @@
 
 [中文说明](README.zh-CN.md)
 
-**Supplement contributors**  Zhaoyan Tian and Yinjian Zhao
+**Original algorithm and scripts** Zhaoyan Tian
+
+**AlgoPlasma integration and documentation** Yinjian Zhao
 
 How much can a cut in the final permanent-magnet ring flatten the exit separatrix while preserving a predominantly axial field in the body of the stage? This example couples a two-dimensional axisymmetric FEMM magnetostatic solve to a discrete search over ring profiles.
 
@@ -77,3 +79,5 @@ The HEMPT implementation and example values come from the supplied `hempt-source
 <!-- Contributor: Codex (supplement credits), 2026-12-07 12:44 +0800 -->
 
 <!-- 2026-12-09 13:33 +08:00 | Yinjian Zhao (Codex-assisted) -->
+
+<!-- 2026-12-09 15:24 +08:00 | Yinjian Zhao | record original authorship (Codex-assisted) -->

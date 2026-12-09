@@ -13,7 +13,9 @@ Magnetic design with Python and FEMM
 
    **对应论文**　Zhaoyan Tian, Yinjian Zhao, Tongyu Li, and Daren Yu. *An Automated Framework for Magnetic-Circuit Optimization of HEMPT Based on Magnetic Separatrix Metrics and Differential Evolution* (2026). `arXiv:2612.12410 <https://arxiv.org/abs/2612.12410>`__
 
-   **补充材料贡献者**　田兆彦（Zhaoyan Tian）、赵隐剑（Yinjian Zhao）
+   **原始算法与脚本** 田兆彦（Zhaoyan Tian）
+
+   **AlgoPlasma 入库整理与文档** 赵隐剑（Yinjian Zhao）
 
    .. rubric:: 从一次磁场计算到自动寻优
 
@@ -25,7 +27,9 @@ Magnetic design with Python and FEMM
 
    **Paper**　Zhaoyan Tian, Yinjian Zhao, Tongyu Li, and Daren Yu. *An Automated Framework for Magnetic-Circuit Optimization of HEMPT Based on Magnetic Separatrix Metrics and Differential Evolution* (2026). `arXiv:2612.12410 <https://arxiv.org/abs/2612.12410>`__
 
-   **Supplement contributors**　Zhaoyan Tian and Yinjian Zhao
+   **Original algorithm and scripts** Zhaoyan Tian
+
+   **AlgoPlasma integration and documentation** Yinjian Zhao
 
    .. rubric:: From a field calculation to an automated design search
 
@@ -131,3 +135,5 @@ Magnetic design with Python and FEMM
 .. 2026-12-09 13:33 +08:00 | Yinjian Zhao (Codex-assisted)
 
 .. 2026-12-09 13:52 +08:00 | Yinjian Zhao (Codex-assisted)
+
+.. 2026-12-09 15:24 +08:00 | Yinjian Zhao | record original authorship (Codex-assisted)
