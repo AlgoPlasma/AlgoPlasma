@@ -4,8 +4,8 @@
    2026-11-25 15:14 +08:00 | Yingjie Chen | git 8652258184b5
    2026-11-25 15:59 +08:00 | Yingjie Chen | edit (Codex-assisted)
 
-J03 Continuity
-==========================================================================================
+J03_Continuity
+==============
 
 .. toctree::
    :maxdepth: 1
@@ -192,3 +192,5 @@ J03 Continuity
    geometry or reactions that substantially alter particle velocities. Evolving density alone cannot
    capture all kinetic changes. This module has no energy or momentum equation, wall adsorption or
    nonlinear reaction solver.
+
+.. 2026-12-07 17:34 +08:00 | Zhongping Zhao | edit (Codex-assisted)

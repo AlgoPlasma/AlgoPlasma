@@ -69,7 +69,7 @@ class ContributorWorkListTests(unittest.TestCase):
                 "J01_continuity_freeflow K04"
             ),
             "赵中平": "A01 A02 B03 C01 C02 I02",
-            "刘哲": "E01 E02 E03 F01 F02 F03 F04 G02",
+            "刘哲": "E01 E02 E03 F01 F02 F03 F04 G02 M01",
             "王佰胜": "C03 D01 D02 D03 D04",
             "彭子龙": "A03 B01 D05 D06 H03 K01 K02 K03",
             "罗鑫": "C02",
@@ -130,7 +130,7 @@ class ContributorWorkListTests(unittest.TestCase):
             visible.feed(page)
             text = " ".join(visible.parts)
             self.assertEqual([part for part in visible.parts if part in expected], expected)
-            self.assertIsNone(re.search(r"\b[A-K][0-9]{2}\b", text))
+            self.assertIsNone(re.search(r"\b[A-M][0-9]{2}\b", text))
             self.assertNotIn(contributors.WORK_PENDING[lang], text)
             self.assertNotIn('class="ap-work-items', page)
             self.assertNotIn("Bocong Zheng", page)
@@ -143,7 +143,7 @@ class ContributorWorkListTests(unittest.TestCase):
                 [part for part in docs_visible.parts if part in expected], expected
             )
             self.assertIsNone(
-                re.search(r"\b[A-K][0-9]{2}\b", " ".join(docs_visible.parts))
+                re.search(r"\b[A-M][0-9]{2}\b", " ".join(docs_visible.parts))
             )
             self.assertNotIn('class="ap-contributor-intro"', docs_block)
             for rendered in (page, docs_block):

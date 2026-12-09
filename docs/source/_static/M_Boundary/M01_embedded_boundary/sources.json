@@ -1,0 +1,256 @@
+{
+  "module": "M01_embedded_boundary",
+  "adapted_on": "2026-10-26",
+  "source_chat": "codex://threads/01a12de4-c6b4-76a0-ba8a-e22b2bf83dbe",
+  "source_title": "制作 EB 边界互动教学页",
+  "source_edition": "10_EB边界方法讲义, 2026-10-26",
+  "editable_source_sha256": {
+    "lecture.template.html": "0898b89f74a323efeba2ff52169d6dec4970efa8b096a99dbbf5a9b1193361a0",
+    "lesson-02.template.html": "22f5f67883eed5b72289fb2afc3ad945484c37cc4243cb0501c275b0576776b5"
+  },
+  "adaptations": [
+    "Native Sphinx chapters, equations and navigation",
+    "M01 module overview and implementation scope",
+    "Local figure and STL paths; native download link",
+    "Retained source references, normal-distance clarification and main-text multigrid",
+    "Complete paired Chinese and English text, captions, supplements and exercises",
+    "Shared chapter anchors, English navigation and localized body headings",
+    "Centered, individually bounded figure widths and seven editable English SVG variants",
+    "Independent vector schematics in place of the eight reproduced paper figures",
+    "Shared English-labeled figures in the two language views, with localized captions."
+  ],
+  "resources_sha256": {
+    "ATTRIBUTION.txt": "6587cd6c872b8a2fe601deec069639bc37032980adcefc7564eee08c9ae03b98",
+    "figures/core-cell.svg": "b6f522f832efa0d65bc4ef8f21ef2a53afe570f6d93aba532567904b31fa9a92",
+    "figures/en/covered-cell-centre.svg": "bbc316e95a02576bd0676bc1236e617690ad4099f059202fe8bb70ff45edee7f",
+    "figures/en/geometry-inputs.svg": "66163754b6d60252866f3367945fecb571938c58a03ba9e1baac067f08860a7d",
+    "figures/en/lesson-02/assembly.svg": "a9c2e40a26eb11ca97c27336ff721b8adcf06bb435387e2b4ffddb946bc2609f",
+    "figures/en/lesson-02/materials.svg": "2319bc20868d4bd439a98aca5c23be4ca8411b20bfe4e2c0a4d55e2b2ee7e71f",
+    "figures/en/lesson-02/v-cycle.svg": "c8349e8fa5b3baf3088a1c6edcf1ffec5ea764cfb529f11dfbd51c0848d997c2",
+    "figures/en/slanted-wall.svg": "d0d36df1aefe789b3990f0d5363a2591511ba120410be85ac76812910f559352",
+    "figures/en/worked-cell.svg": "8953ddcafd2d097cfe9e30e83fc62ca5c432c4407b4ae6bcea9b786c22ff1968",
+    "figures/lesson-02/balance.svg": "c8cde21f8bf3096bbd622fd96c86a43321333cddec7ee74fd30498b5daeba023",
+    "figures/lesson-02/coarsening.svg": "147d571fb5d1699ff73a3336dd71b3c81ec12be5953066aec60925d7382cc596",
+    "figures/lesson-02/eb-graph.svg": "88408045dcd14ab7635228db8caa3de77386b189954419b3135d8a46a8b253ee",
+    "figures/lesson-02/face-centroid.svg": "6faf1746df1645ef2b958e8ea075b478a7d497720bbae02718cbd7fc6be12bf1",
+    "figures/lesson-02/face-interpolation-plan-python.svg": "0c270daac697fee0621f78f05318e7bbd697d185df096b9f5b8557600a6189e2",
+    "figures/lesson-02/known-field-example.svg": "87773fb153878b1806f6dcb7654619043cd6e28664f1d4bb068f26d811505626",
+    "figures/lesson-02/moments.svg": "5ebe341d169a64e62c1d38172458faade05815dd780420be5ab9f67fdf20bcd1",
+    "figures/lesson-02/normal-gradient-example.svg": "fb1a0a9cbdb08a7c967c6ac34f5fa4c4ead92e3dada23c2e25ee67c0b09589a4",
+    "figures/lesson-02/normal-gradient.svg": "a13c28d17d739d22cce2c0f16c8a0a8858c6855e237d61269b743c1de0a22b2d",
+    "figures/lesson-02/reconstruction.svg": "3baff1f1e1031fdbe13987151db2782b3b9b65215df94e9ea95ce1789846ff3b",
+    "figures/program/axis-five-point.svg": "10e9f8245f7815353abca35b90a7af728d1032059354ff9d140bd489f53acb92",
+    "figures/program/ceb-extrusion.svg": "7ba0dae7a4f3a0e6e7e8b1828c57ae8339e7c56f5fb4ee1fd599562236a0097f",
+    "figures/program/ceb-polygon-integral.svg": "b6ea13b0412aff8607589376373b87b3ead7d3319c4b1e77c98fc2c372670dca",
+    "figures/program/ceb-shared-face.svg": "09b5d7f4f217d839788e546ecc1d4fe03022443288551feb4e9087c36beeb0e2",
+    "figures/program/host-node-recovery.svg": "0b329c695a3b43642c217e94fe3930d07426cbf851419070bb50476523d24762",
+    "figures/program/m01-program-flow.svg": "88ce169c7df1f9f015a66b174c83f31db19e1324a3fe1a162b698cb6713cf418",
+    "figures/program/matched-mms.svg": "46f6ba298d67d3c3c9c3e4fd42b0da7a6f73fe9448dc6b539bfe8e478a0d777b",
+    "figures/program/normal-and-virtual.svg": "18ad99e7e850cdb70f40c525ca54bb61f619dd0bb0957a441a397c1bdd7d762c",
+    "figures/program/uniform-cut-cell.svg": "ab82137b8ec1bbbe3deea99143dd8f1de3ef1dea6e79ed71eb5f00793dd7eb86",
+    "figures/program/wall-fit-and-integral.svg": "020b9d6f9e45fb48b1a952ce094cde5697fc4f3c4949c8c40ffddb4c07dd5988",
+    "lecture.css": "80f5542a0c7cf7e85fee1ac960c29b5ebbb0b963ee2c5eaf3451e217f786adc8",
+    "lecture.js": "b9d47540ac7c8b74881ee5dc909b4f37ca0facd689640393a1402e90884ba5c5",
+    "sphere-mm.stl": "311a285ef2121b151ea0bffae3fe999a75193ba7dd077b504022f7296ff4dc64",
+    "titles.js": "e28951f97a50e506a6f9084d24a804986c31b2aeb176295e6bbe29bdc4146c91",
+    "vendor/LICENSE-katex.txt": "766ccc1f306c885aa45542a9846bbd0a505b27a0374f146778171c2254ce18e3",
+    "vendor/fonts/KaTeX_AMS-Regular.woff2": "0cdd387c9590a1a9f9794560022dbb59654a7d86f187aa0c81495ad42d3a7308",
+    "vendor/fonts/KaTeX_Caligraphic-Bold.woff2": "de7701e42cf1f4cf0b766c03fb27977207eee2f4fd5d76fa82188406da43ea4c",
+    "vendor/fonts/KaTeX_Caligraphic-Regular.woff2": "5d53e70ad607c2352162dec9e0923fb54ecdafaccbf604cd8dcf7d00facb989b",
+    "vendor/fonts/KaTeX_Fraktur-Bold.woff2": "74444efd593c005e3f4573b44524704c0af0a937fe911cca9e94068d0d140d3f",
+    "vendor/fonts/KaTeX_Fraktur-Regular.woff2": "51814d270d06ff0255dba0799994fa4d8c84d11f09951d47595f4abb1f3602dc",
+    "vendor/fonts/KaTeX_Main-Bold.woff2": "0f60d1b897938ec918c8ce073092411baf9438f6739465693ff18b0f9d20b021",
+    "vendor/fonts/KaTeX_Main-BoldItalic.woff2": "99cd42a3c072d918f2f44984a807cf7aa16e13545fd0875fc07c6c65f99e715b",
+    "vendor/fonts/KaTeX_Main-Italic.woff2": "97479ca6cce906abc961ecac96faa5f9ca2e61b8e7670d475826bcdee9a7c267",
+    "vendor/fonts/KaTeX_Main-Regular.woff2": "c2342cd8b869e01752a9321dc17213fc40d4d04c79688c1d43f2cf316abd7866",
+    "vendor/fonts/KaTeX_Math-BoldItalic.woff2": "dc47344dbb6cb5b655c8460d561f4df5f501b90c804ad3c6cec65fe322351ab1",
+    "vendor/fonts/KaTeX_Math-Italic.woff2": "7af58c5ec8f132a2ddde9027c6d7814decce4d3b822a11192a42a20e2e973264",
+    "vendor/fonts/KaTeX_SansSerif-Bold.woff2": "e99ae51144bf1232efcc1bfe5add36262c6866b0faab24fa75740e1b98577a62",
+    "vendor/fonts/KaTeX_SansSerif-Italic.woff2": "00b26ac825e2095056396e0553b8ac26d3f8ad158c3826e28b4c45b385c4714a",
+    "vendor/fonts/KaTeX_SansSerif-Regular.woff2": "68e8c73ef42afd3ccec58bf0fba302cce448938e7fc020a5e31f8a952eee1342",
+    "vendor/fonts/KaTeX_Script-Regular.woff2": "036d4e95149b69ff9bcc0cd55771efeb25ffa3947293e69acd78d5ac328c684b",
+    "vendor/fonts/KaTeX_Size1-Regular.woff2": "6b47c40166b6dbe21a5dfca7718413f2147fd2399be1ba605d8ad39cedf25dfe",
+    "vendor/fonts/KaTeX_Size2-Regular.woff2": "d04c54219f9eaec6d4d4fd42dfb28785975a4794d6b2fc71e566b9cd6db842dd",
+    "vendor/fonts/KaTeX_Size3-Regular.woff2": "73d591271b1604960cb10bb90fee021670af7297017e0e98480b332d11f51995",
+    "vendor/fonts/KaTeX_Size4-Regular.woff2": "a4af7d414440a1c1790825cfb700cf9cf43b0f2c4b04f0ebc523011ad9853ec0",
+    "vendor/fonts/KaTeX_Typewriter-Regular.woff2": "71d517d67827787cfabdf186914cc3358eda539e37931941f2b2fd4a21f68c0b",
+    "vendor/katex.min.css": "b075123b50e51a0a7819b49efa2a62bb05bc7dac04b0d65a9a3799c2211ea48f"
+  },
+  "figure_generators_sha256": {
+    "docs/scripts/generate_m01_face_plan.py": "e10379be8d6e40ba24b8daca711d5a92cbd0054e4d9072df5c04879bb6fab055",
+    "docs/scripts/generate_m01_known_field.py": "59e538a7ad6d7204a22648d2e3bdb862e264f32688dc62655489836cd9bd195f",
+    "docs/scripts/generate_m01_normal_example.py": "563e7b7ee692ad62be710d063ab841c35f2401301dd91d660a76ba1a71142e33"
+  },
+  "languages": [
+    "zh",
+    "en"
+  ],
+  "english_figure_variants": [
+    "figures/en/covered-cell-centre.svg",
+    "figures/en/geometry-inputs.svg",
+    "figures/en/lesson-02/assembly.svg",
+    "figures/en/lesson-02/materials.svg",
+    "figures/en/lesson-02/v-cycle.svg",
+    "figures/en/slanted-wall.svg",
+    "figures/en/worked-cell.svg"
+  ],
+  "generated_figures": {
+    "face_interpolation_plan": {
+      "file": "figures/lesson-02/face-interpolation-plan-python.svg",
+      "generator": "docs/scripts/generate_m01_face_plan.py",
+      "generation": "Python 3 + Matplotlib, deterministic SVG",
+      "version": "python-v4-arial-smaller",
+      "languages": "shared mathematical notation, with separate Chinese and English captions",
+      "font": "Arial",
+      "text_scale": 2.1,
+      "text_scale_from_previous": 0.75,
+      "archived_draft": {
+        "generation": "built-in image generation and targeted image edit",
+        "reference": "prior generated perspective figure based on Day et al. (1998) figure 3"
+      }
+    }
+  },
+  "independent_schematics": {
+    "figures/core-cell.svg": {
+      "reference": "Schwartz et al. (2015)",
+      "source_figure": "1",
+      "asset_type": "original vector teaching schematic"
+    },
+    "figures/lesson-02/balance.svg": {
+      "reference": "Devendran et al. (2017)",
+      "source_figure": "1",
+      "asset_type": "original vector teaching schematic"
+    },
+    "figures/lesson-02/face-centroid.svg": {
+      "reference": "Day et al. (1998)",
+      "source_figure": "3",
+      "asset_type": "original vector teaching schematic"
+    },
+    "figures/lesson-02/normal-gradient.svg": {
+      "reference": "Day et al. (1998)",
+      "source_figure": "9(b)",
+      "asset_type": "original vector teaching schematic"
+    },
+    "figures/lesson-02/moments.svg": {
+      "reference": "Schwartz et al. (2015)",
+      "source_figure": "3",
+      "asset_type": "original vector teaching schematic"
+    },
+    "figures/lesson-02/reconstruction.svg": {
+      "reference": "Devendran et al. (2017)",
+      "source_figure": "3",
+      "asset_type": "original vector teaching schematic"
+    },
+    "figures/lesson-02/eb-graph.svg": {
+      "reference": "Day et al. (1998)",
+      "source_figure": "7",
+      "asset_type": "original vector teaching schematic"
+    },
+    "figures/lesson-02/coarsening.svg": {
+      "reference": "Day et al. (1998)",
+      "source_figure": "10",
+      "asset_type": "original vector teaching schematic"
+    }
+  },
+  "noncomment_asset_contribution_history": {
+    "sources.json": [
+      "2026-10-26 12:19 +08:00 | Zhe Liu | git abf2349",
+      "2026-11-02 12:19 +08:00 | Zhe Liu | git 89c20eb",
+      "2026-11-02 13:08 +08:00 | Zhe Liu | git ddf84ee",
+      "2026-11-12 13:53 +08:00 | Zhe Liu | git b11c615",
+      "2026-11-29 14:20 +08:00 | Zhe Liu | edit (Codex-assisted)"
+    ],
+    "sphere-mm.stl": [
+      "2026-10-26 12:19 +08:00 | Zhe Liu | git abf2349",
+      "2026-11-29 14:20 +08:00 | Zhe Liu | edit (Codex-assisted)"
+    ],
+    "vendor/LICENSE-katex.txt": [
+      "2026-10-26 12:19 +08:00 | Zhe Liu | git abf2349",
+      "2026-11-29 14:20 +08:00 | Zhe Liu | edit (Codex-assisted)"
+    ],
+    "vendor/fonts/KaTeX_AMS-Regular.woff2": [
+      "2026-10-26 12:19 +08:00 | Zhe Liu | git abf2349",
+      "2026-11-29 14:20 +08:00 | Zhe Liu | edit (Codex-assisted)"
+    ],
+    "vendor/fonts/KaTeX_Caligraphic-Bold.woff2": [
+      "2026-10-26 12:19 +08:00 | Zhe Liu | git abf2349",
+      "2026-11-29 14:20 +08:00 | Zhe Liu | edit (Codex-assisted)"
+    ],
+    "vendor/fonts/KaTeX_Caligraphic-Regular.woff2": [
+      "2026-10-26 12:19 +08:00 | Zhe Liu | git abf2349",
+      "2026-11-29 14:20 +08:00 | Zhe Liu | edit (Codex-assisted)"
+    ],
+    "vendor/fonts/KaTeX_Fraktur-Bold.woff2": [
+      "2026-10-26 12:19 +08:00 | Zhe Liu | git abf2349",
+      "2026-11-29 14:20 +08:00 | Zhe Liu | edit (Codex-assisted)"
+    ],
+    "vendor/fonts/KaTeX_Fraktur-Regular.woff2": [
+      "2026-10-26 12:19 +08:00 | Zhe Liu | git abf2349",
+      "2026-11-29 14:20 +08:00 | Zhe Liu | edit (Codex-assisted)"
+    ],
+    "vendor/fonts/KaTeX_Main-Bold.woff2": [
+      "2026-10-26 12:19 +08:00 | Zhe Liu | git abf2349",
+      "2026-11-29 14:20 +08:00 | Zhe Liu | edit (Codex-assisted)"
+    ],
+    "vendor/fonts/KaTeX_Main-BoldItalic.woff2": [
+      "2026-10-26 12:19 +08:00 | Zhe Liu | git abf2349",
+      "2026-11-29 14:20 +08:00 | Zhe Liu | edit (Codex-assisted)"
+    ],
+    "vendor/fonts/KaTeX_Main-Italic.woff2": [
+      "2026-10-26 12:19 +08:00 | Zhe Liu | git abf2349",
+      "2026-11-29 14:20 +08:00 | Zhe Liu | edit (Codex-assisted)"
+    ],
+    "vendor/fonts/KaTeX_Main-Regular.woff2": [
+      "2026-10-26 12:19 +08:00 | Zhe Liu | git abf2349",
+      "2026-11-29 14:20 +08:00 | Zhe Liu | edit (Codex-assisted)"
+    ],
+    "vendor/fonts/KaTeX_Math-BoldItalic.woff2": [
+      "2026-10-26 12:19 +08:00 | Zhe Liu | git abf2349",
+      "2026-11-29 14:20 +08:00 | Zhe Liu | edit (Codex-assisted)"
+    ],
+    "vendor/fonts/KaTeX_Math-Italic.woff2": [
+      "2026-10-26 12:19 +08:00 | Zhe Liu | git abf2349",
+      "2026-11-29 14:20 +08:00 | Zhe Liu | edit (Codex-assisted)"
+    ],
+    "vendor/fonts/KaTeX_SansSerif-Bold.woff2": [
+      "2026-10-26 12:19 +08:00 | Zhe Liu | git abf2349",
+      "2026-11-29 14:20 +08:00 | Zhe Liu | edit (Codex-assisted)"
+    ],
+    "vendor/fonts/KaTeX_SansSerif-Italic.woff2": [
+      "2026-10-26 12:19 +08:00 | Zhe Liu | git abf2349",
+      "2026-11-29 14:20 +08:00 | Zhe Liu | edit (Codex-assisted)"
+    ],
+    "vendor/fonts/KaTeX_SansSerif-Regular.woff2": [
+      "2026-10-26 12:19 +08:00 | Zhe Liu | git abf2349",
+      "2026-11-29 14:20 +08:00 | Zhe Liu | edit (Codex-assisted)"
+    ],
+    "vendor/fonts/KaTeX_Script-Regular.woff2": [
+      "2026-10-26 12:19 +08:00 | Zhe Liu | git abf2349",
+      "2026-11-29 14:20 +08:00 | Zhe Liu | edit (Codex-assisted)"
+    ],
+    "vendor/fonts/KaTeX_Size1-Regular.woff2": [
+      "2026-10-26 12:19 +08:00 | Zhe Liu | git abf2349",
+      "2026-11-29 14:20 +08:00 | Zhe Liu | edit (Codex-assisted)"
+    ],
+    "vendor/fonts/KaTeX_Size2-Regular.woff2": [
+      "2026-10-26 12:19 +08:00 | Zhe Liu | git abf2349",
+      "2026-11-29 14:20 +08:00 | Zhe Liu | edit (Codex-assisted)"
+    ],
+    "vendor/fonts/KaTeX_Size3-Regular.woff2": [
+      "2026-10-26 12:19 +08:00 | Zhe Liu | git abf2349",
+      "2026-11-29 14:20 +08:00 | Zhe Liu | edit (Codex-assisted)"
+    ],
+    "vendor/fonts/KaTeX_Size4-Regular.woff2": [
+      "2026-10-26 12:19 +08:00 | Zhe Liu | git abf2349",
+      "2026-11-29 14:20 +08:00 | Zhe Liu | edit (Codex-assisted)"
+    ],
+    "vendor/fonts/KaTeX_Typewriter-Regular.woff2": [
+      "2026-10-26 12:19 +08:00 | Zhe Liu | git abf2349",
+      "2026-11-29 14:20 +08:00 | Zhe Liu | edit (Codex-assisted)"
+    ],
+    "vendor/katex.min.css": [
+      "2026-10-26 12:19 +08:00 | Zhe Liu | git abf2349",
+      "2026-11-29 14:20 +08:00 | Zhe Liu | edit (Codex-assisted)"
+    ]
+  }
+}
