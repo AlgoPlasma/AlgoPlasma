@@ -400,12 +400,24 @@
             </div>
             <div class="build-block" hidden>
               <p><span class="zh" lang="zh-CN">现在固定 q = 1，看振幅随时间怎样变化。绿虚线始终为 1，金实线在 4T 内从 1 增至 2。两者都可以在同一频率产生谱峰。只有金线显示指数增长，这段记录的增长率为 γ = ln(2)/(4T)。</span><span class="en" lang="en">Now hold q = 1 and follow the amplitude in time. The dashed green trace stays at 1. The solid gold trace doubles in four gyroperiods. Both signals can have a peak at the same frequency. The gold trace grows exponentially with growth rate γ = ln(2)/(4T).</span></p>
-              <p><span class="zh" lang="zh-CN">下一步把电子放进交叉电场与磁场中。设电子相对离子沿 x 漂移，速度为 Uₑ（m/s）。在电子参考系 x′ = x − Uₑt 中，同一波的角频率变成 ω − kUₑ。于是电子回旋响应可以移到离子声波所在的频段。判断电子回旋漂移不稳定性（ECDI）还需把离子响应也放回色散方程，并检验是否出现正增长率。 <a class="source-ref" href="https://doi.org/10.1088/1361-6404/aea041" target="_blank" rel="noopener noreferrer">[2]</a></span><span class="en" lang="en">Next, place the electrons in crossed electric and magnetic fields. Suppose they drift along x relative to the ions at Uₑ in m/s. In the electron frame x′ = x − Uₑt the same wave has frequency ω − kUₑ. The electron cyclotron response can then enter the ion-acoustic frequency range. To test for electron cyclotron drift instability (ECDI), restore the ion response in the dispersion equation and check for positive growth. <a class="source-ref" href="https://doi.org/10.1088/1361-6404/aea041" target="_blank" rel="noopener noreferrer">[2]</a></span></p>
-              <div class="math"><span class="eq-row" id="eq-13-21" tabindex="-1" data-title-zh="电子漂移参考系中的波相位" data-title-en="Wave phase in the electron drift frame"><span class="eq-body">kx − ωt = kx′ − (ω − kUₑ)t</span><span class="eq-tag">(13.21)</span></span></div>
             </div>
           </div>
         </div>
-        <aside class="slide-sources" data-source-steps="3">
+      </section>
+      <section class="lab-slide" hidden>
+        <h1 tabindex="-1"><span class="zh" lang="zh-CN">下集预告 · 跟着波峰走，还会测到振荡吗？</span><span class="en" lang="en">Coming next · Does a probe riding a crest still see oscillations?</span></h1>
+        <p class="narration"><span class="zh" lang="zh-CN">本讲假设电子没有整体漂移。下一讲加上交叉的电场和磁场，让电子群相对离子沿 x 方向漂移。想象两支探针从同一个波峰出发，一支留在离子静止系中，另一支跟着电子群漂移。</span><span class="en" lang="en">In this lesson the electrons had no mean drift. Next, crossed electric and magnetic fields make the electrons drift along x relative to the ions. Imagine two probes starting at the same crest. One stays at rest with the ions and the other moves with the mean electron drift.</span></p>
+        <div class="slide-layout" data-visual="none">
+          <div class="slide-content">
+            <div class="build-block">
+              <p><span class="zh" lang="zh-CN">设电子漂移速度为 Uₑ（m/s）。随动探针的坐标 x′ = x − Uₑt 保持不变。把 x = x′ + Uₑt 代入同一列波的相位，就能读出它测到的频率。</span><span class="en" lang="en">Let Uₑ be the electron drift velocity in m/s. The moving probe stays at a fixed coordinate x′ = x − Uₑt. Substitute x = x′ + Uₑt into the phase of the same wave to find the frequency in that frame.</span></p>
+              <div class="math"><span class="eq-row" id="eq-13-21" tabindex="-1" data-title-zh="电子漂移参考系中的波相位" data-title-en="Wave phase in the electron drift frame"><span class="eq-body">kx − ωt = kx′ − (ω − kUₑ)t</span><span class="eq-tag">(13.21)</span></span></div>
+              <p><span class="zh" lang="zh-CN">在离子静止系中，波的角频率为 ω。在随动系中，带符号的角频率为 ω − kUₑ。探针恰好跟上波峰时，这个值是多少？</span><span class="en" lang="en">The angular frequency in the ion frame is ω. In the moving frame the signed angular frequency is ω − kUₑ. What value does it take when the probe keeps pace with the crest?</span></p>
+              <p><span class="zh" lang="zh-CN">第 14 讲会用两支探针检验这个预测，再看漂移怎样使电子回旋分支靠近离子声波的频段。要判断是否出现电子回旋漂移不稳定性（ECDI），还要把离子响应纳入色散方程，求出增长率。 <a class="source-ref" href="https://doi.org/10.1088/1361-6404/aea041" target="_blank" rel="noopener noreferrer">[2]</a></span><span class="en" lang="en">Lesson 14 tests this prediction with the two probes and shows how drift can bring an electron cyclotron branch into the ion-acoustic frequency range. Testing for the electron cyclotron drift instability (ECDI) also requires including the ion response in the dispersion relation and checking for a positive growth rate. <a class="source-ref" href="https://doi.org/10.1088/1361-6404/aea041" target="_blank" rel="noopener noreferrer">[2]</a></span></p>
+            </div>
+          </div>
+        </div>
+        <aside class="slide-sources" data-source-steps="1">
           <h2><span class="zh" lang="zh-CN">本页参考文献</span><span class="en" lang="en">References on this slide</span></h2>
           <ul>
             <li><span class="source-number">[2]</span> <span lang="en">Yinjian Zhao (2026). <cite>Unperturbed-orbit integration of the linearized Vlasov equation: a crossed-field plasma example</cite>. European Journal of Physics 47, 055202. <a href="https://doi.org/10.1088/1361-6404/aea041" target="_blank" rel="noopener noreferrer">DOI 10.1088/1361-6404/aea041</a></span></li>
@@ -455,4 +467,5 @@
 2026-12-08 19:31 +08:00 | Yinjian Zhao | edit (Codex-assisted)
 2026-12-09 09:34 +08:00 | Yinjian Zhao | edit (Codex-assisted)
 2026-12-09 09:44 +08:00 | Yinjian Zhao | edit (Codex-assisted)
+2026-12-09 09:58 +08:00 | Yinjian Zhao | edit (Codex-assisted)
 -->
