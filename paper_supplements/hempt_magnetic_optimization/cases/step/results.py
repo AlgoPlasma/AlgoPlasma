@@ -173,3 +173,5 @@ def save_convergence(path, history):
     ax.grid(alpha=.3); fig.tight_layout(); fig.savefig(path,dpi=160); plt.close(fig)
 
 # Contributor: Codex (supplement packaging), 2026-12-07 12:20 +0800
+# 2026-12-07 12:20 +08:00 | Yinjian Zhao | supplement packaging (Codex-assisted)
+# 2026-12-09 15:09 +08:00 | Yinjian Zhao | contribution record update (Codex-assisted)

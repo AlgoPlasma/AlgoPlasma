@@ -27,3 +27,5 @@ def setup(app):
 
 
 # Contributor: Codex (supplement preparation), 2026-12-07 12:22 +0800
+# 2026-12-07 12:22 +08:00 | Yinjian Zhao | supplement preparation (Codex-assisted)
+# 2026-12-09 15:09 +08:00 | Yinjian Zhao | contribution record update (Codex-assisted)
