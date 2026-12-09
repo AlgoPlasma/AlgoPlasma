@@ -59,7 +59,10 @@ Papers & Supplementary Materials
 
       .. rst-class:: ap-paper-citation
 
-      | 论文稿配套脚本 · 补充材料整理于 2026 年 12 月
+      | Zhaoyan Tian、Yinjian Zhao（通讯作者）、Tongyu Li、Daren Yu
+      | 哈尔滨工业大学能源科学与工程学院，中国哈尔滨 150001
+      | arXiv 预印本 · 2026 年 12 月 8 日
+      | `arXiv:2612.12410 <https://arxiv.org/abs/2612.12410>`__ · `DOI 10.48550/arXiv.2612.12410 <https://doi.org/10.48550/arXiv.2612.12410>`__
       | 补充材料贡献者 · 田兆彦（Zhaoyan Tian）、赵隐剑（Yinjian Zhao）
 
       .. rst-class:: ap-paper-resources
@@ -71,7 +74,10 @@ Papers & Supplementary Materials
 
       .. rst-class:: ap-paper-citation
 
-      | Manuscript supplement · Prepared December 2026
+      | Zhaoyan Tian, Yinjian Zhao (corresponding author), Tongyu Li, and Daren Yu
+      | School of Energy Science and Engineering, Harbin Institute of Technology, Harbin 150001, China
+      | arXiv preprint · 8 December 2026
+      | `arXiv:2612.12410 <https://arxiv.org/abs/2612.12410>`__ · `DOI 10.48550/arXiv.2612.12410 <https://doi.org/10.48550/arXiv.2612.12410>`__
       | Supplement contributors · Zhaoyan Tian and Yinjian Zhao
 
       .. rst-class:: ap-paper-resources
@@ -112,3 +118,5 @@ Papers & Supplementary Materials
 .. Contributor: Codex (HEMPT supplement entry), 2026-12-07 12:22 +0800
 .. Contributor: Codex (HEMPT supplement credits), 2026-12-07 12:44 +0800
 .. Contributor: Codex (paper navigation), 2026-12-07 12:52 +0800
+
+.. 2026-12-09 13:33 +08:00 | Yinjian Zhao (Codex-assisted)

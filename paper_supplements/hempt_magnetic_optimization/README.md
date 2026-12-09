@@ -68,8 +68,12 @@ A single solve writes `separatrix_metrics.json` (span field `sampled_span_includ
 
 ## Source and citation
 
+Zhaoyan Tian, Yinjian Zhao, Tongyu Li, and Daren Yu. *An Automated Framework for Magnetic-Circuit Optimization of HEMPT Based on Magnetic Separatrix Metrics and Differential Evolution* (2026). [arXiv:2612.12410](https://arxiv.org/abs/2612.12410)
+
 The HEMPT implementation and example values come from the supplied `hempt-source.zip`. For the AlgoPlasma collection, cite Yinjian Zhao et al., *AlgoPlasma: Open algorithms for plasma modeling*, SoftwareX 36 (2026), 103176. [DOI](https://doi.org/10.1016/j.softx.2026.103176)
 
 <!-- Contributor: Codex (supplement preparation), 2026-12-07 12:20 +0800 -->
 <!-- Contributor: Codex (verified preview environment), 2026-12-07 12:25 +0800 -->
 <!-- Contributor: Codex (supplement credits), 2026-12-07 12:44 +0800 -->
+
+<!-- 2026-12-09 13:33 +08:00 | Yinjian Zhao (Codex-assisted) -->

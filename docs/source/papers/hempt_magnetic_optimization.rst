@@ -7,6 +7,8 @@ Magnetic design with Python and FEMM · 用 Python 和 FEMM 自动优化磁路
 
 .. container:: ap-lang ap-lang-zh
 
+   **对应论文**　Zhaoyan Tian, Yinjian Zhao, Tongyu Li, and Daren Yu. *An Automated Framework for Magnetic-Circuit Optimization of HEMPT Based on Magnetic Separatrix Metrics and Differential Evolution* (2026). `arXiv:2612.12410 <https://arxiv.org/abs/2612.12410>`__
+
    **补充材料贡献者**　田兆彦（Zhaoyan Tian）、赵隐剑（Yinjian Zhao）
 
    .. rubric:: 从一次磁场计算到自动寻优
@@ -16,6 +18,8 @@ Magnetic design with Python and FEMM · 用 Python 和 FEMM 自动优化磁路
    这里以高效率多级等离子体推力器（High-Efficiency Multistage Plasma Thruster，HEMPT）为例。这类电推力器在放电通道外布置磁化方向交替的永磁环，形成多级尖点磁场，帮助约束电子、促进推进剂电离。本例保留三级磁路，只改变最靠近出口的磁环轮廓，研究怎样使出口磁分界线更平坦，同时让末级通道主体区的磁场保持以轴向为主。 `HEMPT 磁路与工作原理 <https://doi.org/10.1002/ctpp.201900199>`__
 
 .. container:: ap-lang ap-lang-en
+
+   **Paper**　Zhaoyan Tian, Yinjian Zhao, Tongyu Li, and Daren Yu. *An Automated Framework for Magnetic-Circuit Optimization of HEMPT Based on Magnetic Separatrix Metrics and Differential Evolution* (2026). `arXiv:2612.12410 <https://arxiv.org/abs/2612.12410>`__
 
    **Supplement contributors**　Zhaoyan Tian and Yinjian Zhao
 
@@ -31,7 +35,7 @@ Magnetic design with Python and FEMM · 用 Python 和 FEMM 自动优化磁路
 
 .. container:: ap-lang ap-lang-zh
 
-   图 1（取自早期论文稿图 4）。左图用台阶长度和剩余厚度描述出口端切口，右图用斜面两端的厚度和轴向位置描述梯形轮廓。虚线为未切削磁环的外缘。
+   图 1（对应预印本图 4）。左图用台阶长度和剩余厚度描述出口端切口，右图用斜面两端的厚度和轴向位置描述梯形轮廓。虚线为未切削磁环的外缘。
 
    .. rubric:: 自动寻优的四个步骤
 
@@ -44,7 +48,7 @@ Magnetic design with Python and FEMM · 用 Python 和 FEMM 自动优化磁路
 
 .. container:: ap-lang ap-lang-en
 
-   Figure 1 (Fig. 4 in the earlier manuscript). The step is specified by its length and remaining thickness. The trapezoid is specified by the thicknesses and axial positions at the two ends of the slope. Dashed lines mark the outer edge of the uncut magnet.
+   Figure 1 (see Fig. 4 of the preprint). The step is specified by its length and remaining thickness. The trapezoid is specified by the thicknesses and axial positions at the two ends of the slope. Dashed lines mark the outer edge of the uncut magnet.
 
    .. rubric:: Four steps in the optimization
 
@@ -71,13 +75,13 @@ Magnetic design with Python and FEMM · 用 Python 和 FEMM 自动优化磁路
 
 .. container:: ap-lang ap-lang-zh
 
-   **图 2** （取自早期论文稿图 12）。上排对比未切削磁环 (a) 和优化梯形磁环 (b) 的磁场强度与磁力线。下图 (c) 放大出口附近的分界线，竖虚线标出通道出口（:math:`z=46` mm）。沿横轴看每条曲线所跨的宽度，就是分界线的轴向跨度 :math:`H`。
+   **图 2** （对应预印本图 12）。上排对比未切削磁环 (a) 和优化梯形磁环 (b) 的磁场强度与磁力线。下图 (c) 放大出口附近的分界线，竖虚线标出通道出口（:math:`z=46` mm）。沿横轴看每条曲线所跨的宽度，就是分界线的轴向跨度 :math:`H`。
 
    灰色虚线是未切削基准（:math:`H=1.057365` mm）。蓝色实线对应台阶型（11、3.5 mm），跨度减至 0.607997 mm；红色点划线对应梯形（4、2、2、30 mm），跨度进一步减至 0.449941 mm。原稿中两个优化构型均满足 :math:`J_{\rm body}<0.01`，相对基准的跨度分别减少 42.50% 和 57.45%。
 
 .. container:: ap-lang ap-lang-en
 
-   **Figure 2** (Fig. 12 in the earlier manuscript). Panels (a) and (b) compare the field magnitude and field lines for the uncut and optimized trapezoidal magnets. Panel (c) enlarges the exit region. The vertical dashed line marks the channel exit at :math:`z=46` mm. The horizontal extent of each curve is its axial span :math:`H`.
+   **Figure 2** (see Fig. 12 of the preprint). Panels (a) and (b) compare the field magnitude and field lines for the uncut and optimized trapezoidal magnets. Panel (c) enlarges the exit region. The vertical dashed line marks the channel exit at :math:`z=46` mm. The horizontal extent of each curve is its axial span :math:`H`.
 
    The uncut baseline (gray dashed) spans 1.057365 mm. The stepped design (blue solid, 11 and 3.5 mm) spans 0.607997 mm, and the trapezoidal design (red dash-dot, 4, 2, 2 and 30 mm) spans 0.449941 mm. Both optimized designs satisfied :math:`J_{\rm body}<0.01` in the manuscript calculations, reducing the span by 42.50% and 57.45% relative to the baseline, respectively.
 
@@ -119,3 +123,5 @@ Magnetic design with Python and FEMM · 用 Python 和 FEMM 自动优化磁路
 .. Contributor: Codex (method overview and supplement credits), 2026-12-07 12:44 +0800
 .. Contributor: Codex (FEMM software citation), 2026-12-07 12:52 +0800
 .. Contributor: Codex (manuscript separatrix comparison), 2026-12-07 13:02 +0800
+
+.. 2026-12-09 13:33 +08:00 | Yinjian Zhao (Codex-assisted)

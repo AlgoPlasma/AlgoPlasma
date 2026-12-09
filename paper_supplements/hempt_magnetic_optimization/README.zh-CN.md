@@ -68,8 +68,12 @@ python run.py step optimize --seed 42 --searches 1 --population 5 --max-generati
 
 ## 来源与引用
 
+Zhaoyan Tian, Yinjian Zhao, Tongyu Li, and Daren Yu. *An Automated Framework for Magnetic-Circuit Optimization of HEMPT Based on Magnetic Separatrix Metrics and Differential Evolution* (2026). [arXiv:2612.12410](https://arxiv.org/abs/2612.12410)
+
 HEMPT 实现和示例数值来自所提供的 `hempt-source.zip`。引用 AlgoPlasma 算法库时使用 Yinjian Zhao 等，*AlgoPlasma: Open algorithms for plasma modeling*，SoftwareX 36（2026），103176。[DOI](https://doi.org/10.1016/j.softx.2026.103176)
 
 <!-- Contributor: Codex (supplement preparation), 2026-12-07 12:20 +0800 -->
 <!-- Contributor: Codex (verified preview environment), 2026-12-07 12:25 +0800 -->
 <!-- Contributor: Codex (supplement credits), 2026-12-07 12:44 +0800 -->
+
+<!-- 2026-12-09 13:33 +08:00 | Yinjian Zhao (Codex-assisted) -->
