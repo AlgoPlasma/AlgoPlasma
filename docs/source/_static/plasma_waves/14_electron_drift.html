@@ -46,8 +46,8 @@
     <main>
       <p class="slide-label" id="slide-label"><span class="zh" lang="zh-CN">第二部分 · 第 4 讲 · 电子漂移怎样改变波的频率？</span><span class="en" lang="en">Part 2 · Lesson 4 · How does electron drift shift a wave frequency?</span></p>
       <section class="lab-slide">
-        <h1 tabindex="-1"><span class="zh" lang="zh-CN">相差四百多倍的频率，怎么会接近？</span><span class="en" lang="en">How can frequencies more than 400 times apart approach each other?</span></h1>
-        <p class="narration"><span class="zh" lang="zh-CN">回到上一讲的竖线 kρ<sub>T</sub> = 1。电子伯恩斯坦波最低分支的频率约为 1.286 Ωₑ，而氩离子声波的参考频率只有 0.0031 Ωₑ。先想一想：如果观察者追着波峰走，数到的波峰会变多还是变少？</span><span class="en" lang="en">Return to the guide at kρ<sub>T</sub> = 1. The lowest electron Bernstein frequency was about 1.286 Ωₑ, while the argon ion-acoustic reference was only 0.0031 Ωₑ. If you follow a crest, will more crests pass you each second, or fewer?</span></p>
+        <h1 tabindex="-1"><span class="zh" lang="zh-CN">电子漂移怎样把伯恩斯坦波移到离子声波的频段？</span><span class="en" lang="en">How can electron drift bring a Bernstein wave into the ion-acoustic range?</span></h1>
+        <p class="narration"><span class="zh" lang="zh-CN">在<a href="13_electron_bernstein.html?lang=zh#slide-14-step-1">第 13 讲的色散总结图</a>上，沿 kρ<sub>T</sub> = 1 的竖线读数。零漂移时，最低伯恩斯坦分支的正频率约为 1.286 Ωₑ，氩离子声波的参考频率约为 0.0031 Ωₑ。怎样让离子系中的电子波接近这个低频量级？</span><span class="en" lang="en">On <a href="13_electron_bernstein.html?lang=en#slide-14-step-1">the dispersion plot at the end of lesson 13</a>, read the line at kρ<sub>T</sub> = 1. Without drift, the lowest positive Bernstein frequency is about 1.286 Ωₑ and the argon ion-acoustic reference is about 0.0031 Ωₑ. How could an electron wave approach that low frequency in the ion frame?</span></p>
         <div class="slide-layout" data-visual="none">
           <div class="slide-content" data-sequence="true">
             <div class="build-block">
@@ -60,8 +60,8 @@
         </div>
       </section>
       <section class="lab-slide" hidden>
-        <h1 tabindex="-1"><span class="zh" lang="zh-CN">什么把回旋中心推向右边？</span><span class="en" lang="en">What moves the gyrocentre to the right?</span></h1>
-        <p class="narration"><span class="zh" lang="zh-CN">取均匀背景磁场 B₀ 沿 +z（出屏幕），均匀背景电场 E₀ 沿 +y（向上）。先只看背景场中的一个电子，暂时把波动电场取为零。</span><span class="en" lang="en">Take a uniform background magnetic field B₀ along +z (out of the screen) and an electric field E₀ along +y (up). Start with one electron in these background fields, with the wave electric field set to zero.</span></p>
+        <h1 tabindex="-1"><span class="zh" lang="zh-CN">从洛伦兹力求出交叉电场与磁场中的漂移速度</span><span class="en" lang="en">Deriving the drift velocity in crossed electric and magnetic fields</span></h1>
+        <p class="narration"><span class="zh" lang="zh-CN">取均匀背景磁场 B₀ 沿 +z（出屏幕），均匀背景电场 E₀ 沿 +y（向上）。先只看背景场中的一个电子，暂时把波动电场取为零。下文把电子相对离子的平均漂移速度记为 U<sub>d</sub>，即上一讲预告中的 Uₑ。</span><span class="en" lang="en">Take a uniform magnetic field B₀ along +z (out of the screen) and an electric field E₀ along +y (up). Set the wave field to zero. We use U<sub>d</sub> for the mean electron drift relative to the ions, called Uₑ in the lesson 13 preview.</span></p>
         <div class="slide-layout" data-visual="none">
           <div class="slide-content" data-sequence="true">
             <div class="build-block">
@@ -82,13 +82,13 @@
         </aside>
       </section>
       <section class="lab-slide" hidden>
-        <h1 tabindex="-1"><span class="zh" lang="zh-CN">一圈以后，电子回到哪里？</span><span class="en" lang="en">Where is the electron after one turn?</span></h1>
-        <p class="narration"><span class="zh" lang="zh-CN">先看金点，再看绿点。金点是回旋中心，绿点是电子。把漂移调到零，播放一次；再设为 0.50，比较一个周期后的水平位移。</span><span class="en" lang="en">Follow the gold centre, then the green electron. Play once with zero drift, then set the drift to 0.50 and compare the horizontal displacements after one period.</span></p>
+        <h1 tabindex="-1"><span class="zh" lang="zh-CN">轨道动画 · 电子绕着移动的回旋中心转动</span><span class="en" lang="en">Orbit in motion · An electron circles a drifting centre</span></h1>
+        <p class="narration"><span class="zh" lang="zh-CN">滑块调的是漂移速度 U<sub>d</sub> 与单方向电子热速 v<sub>T</sub> 的比值。先取 0，再取 0.50，各播放一个回旋周期 T。电子相对金色圆心回到原位时，圆心相对离子又在哪里？</span><span class="en" lang="en">The slider sets the drift speed U<sub>d</sub> in units of the one-component electron thermal speed v<sub>T</sub>. Play one gyroperiod T with the ratio at 0, then at 0.50. When the electron returns to its position relative to the gold centre, where is that centre in the ion frame?</span></p>
         <div class="slide-layout">
           <div class="visuals">
             <figure class="scene" data-kind="driftOrbit"><canvas role="img" aria-labelledby="cap-driftOrbit"></canvas>
               <p class="canvas-fallback" hidden><span class="zh" lang="zh-CN">图中变化和数值见本页正文。</span><span class="en" lang="en">The text gives the trends and numerical readings.</span></p>
-              <figcaption id="cap-driftOrbit"><span class="zh" lang="zh-CN">灰色虚圆随金色中心移动；绿色轨迹记录离子系看到的电子位置。横坐标以热回旋半径为单位。</span><span class="en" lang="en">The dashed circle moves with the gold centre. The green trail traces the electron in the ion frame. Horizontal distance is in thermal gyroradii.</span></figcaption>
+              <figcaption id="cap-driftOrbit"><span class="zh" lang="zh-CN">灰虚圆随金色回旋中心移动。绿线按式 <a class="eq-ref" href="#eq-14-4">(14.4)</a> 画出电子在离子系中的位置。图中轨道半径 ρ 取为热回旋半径 ρ<sub>T</sub>。</span><span class="en" lang="en">The dashed circle moves with the gold centre. The green trail plots the electron position in the ion frame from Eq. <a class="eq-ref" href="#eq-14-4">(14.4)</a>. The orbit radius ρ is set to the thermal gyroradius ρ<sub>T</sub>.</span></figcaption>
             </figure>
             <div class="lab-settings"><button class="motion" type="button" aria-pressed="false"><span class="zh" lang="zh-CN">播放</span><span class="en" lang="en">Play</span></button><label class="lab-control"><span class="zh" lang="zh-CN">时间</span><span class="en" lang="en">Time</span><output data-value="time"></output><input type="range" data-param="time" min="0" max="4" step="0.02" value="0"></label><label class="lab-control"><span class="zh" lang="zh-CN">相对漂移 U<sub>d</sub>/v<sub>T</sub></span><span class="en" lang="en">Relative drift U<sub>d</sub>/v<sub>T</sub></span><output data-value="drift"></output><input type="range" data-param="drift" min="0" max="1.3" step="0.05" value="0.5"></label><p class="reading"></p></div>
           </div>
@@ -106,7 +106,7 @@
         </div>
       </section>
       <section class="lab-slide" hidden>
-        <h1 tabindex="-1"><span class="zh" lang="zh-CN">同一个波峰，为什么有两个频率？</span><span class="en" lang="en">Why does one crest give two frequencies?</span></h1>
+        <h1 tabindex="-1"><span class="zh" lang="zh-CN">从同一列波的相位推导两个参考系的频率差</span><span class="en" lang="en">Deriving the frequency shift from the phase of one wave</span></h1>
         <p class="narration"><span class="zh" lang="zh-CN">离子系用 x；随电子平均漂移的系用 x′。两个原点在 t = 0 重合，随后第二个原点以 U<sub>d</sub> 向右走。两系用同一时钟，采用非相对论近似。</span><span class="en" lang="en">Use x in the ion frame and x′ in the electron drift frame. The origins coincide at t = 0, then the second origin travels right at U<sub>d</sub>. The frames share the same clock in this nonrelativistic treatment.</span></p>
         <div class="slide-layout" data-visual="none">
           <div class="slide-content" data-sequence="true">
@@ -125,13 +125,13 @@
         </aside>
       </section>
       <section class="lab-slide" hidden>
-        <h1 tabindex="-1"><span class="zh" lang="zh-CN">把两个探针放进同一列波</span><span class="en" lang="en">Put two probes in the same wave</span></h1>
+        <h1 tabindex="-1"><span class="zh" lang="zh-CN">探针实验 · 追上波峰前后，电场记录怎样变？</span><span class="en" lang="en">Two probes · What changes when a probe overtakes the crest?</span></h1>
         <p class="narration"><span class="zh" lang="zh-CN">给定一列向右传播的试验波，取 kρ<sub>T</sub> = 1、ω = Ωₑ，初始波峰在 x = 0。蓝色探针固定在那里，金色探针从同一点以 U<sub>d</sub> 出发。</span><span class="en" lang="en">Prescribe a right-going test wave with kρ<sub>T</sub> = 1 and ω = Ωₑ, initially with a crest at x = 0. The blue probe stays there and the gold probe leaves that point at U<sub>d</sub>.</span></p>
         <div class="slide-layout">
           <div class="visuals">
             <figure class="scene" data-kind="probes"><canvas role="img" aria-labelledby="cap-probes"></canvas>
               <p class="canvas-fallback" hidden><span class="zh" lang="zh-CN">图中变化和数值见本页正文。</span><span class="en" lang="en">The text gives the trends and numerical readings.</span></p>
-              <figcaption id="cap-probes"><span class="zh" lang="zh-CN">上图是同一时刻的空间波形；下图是两个探针已经记录的时间信号。蓝色实线和空心点对应固定探针，金色虚线和实心点对应随动探针。</span><span class="en" lang="en">The upper panel is the instantaneous spatial wave. The lower panel shows the two time records so far. The solid blue trace and open marker belong to the fixed probe, the dashed gold trace and filled marker to the moving probe.</span></figcaption>
+              <figcaption id="cap-probes"><span class="zh" lang="zh-CN">上图的空心蓝点和实心金点在同一条空间波形上取样。按式 <a class="eq-ref" href="#eq-14-8">(14.8)</a> 把两个读数分别画在下图的同一时刻，便得到固定探针的蓝实线和随动探针的金虚线。</span><span class="en" lang="en">The open blue and filled gold markers sample the same spatial wave above. Plot both readings at the same time below using Eq. <a class="eq-ref" href="#eq-14-8">(14.8)</a>. This gives the solid blue trace for the fixed probe and the dashed gold trace for the moving probe.</span></figcaption>
             </figure>
             <div class="lab-settings"><button class="motion" type="button" aria-pressed="false"><span class="zh" lang="zh-CN">播放</span><span class="en" lang="en">Play</span></button><label class="lab-control"><span class="zh" lang="zh-CN">时间</span><span class="en" lang="en">Time</span><output data-value="time"></output><input type="range" data-param="time" min="0" max="4" step="0.02" value="0"></label><label class="lab-control"><span class="zh" lang="zh-CN">随动探针速度 U<sub>d</sub>/v<sub>T</sub></span><span class="en" lang="en">Moving probe speed U<sub>d</sub>/v<sub>T</sub></span><output data-value="probeSpeed"></output><input type="range" data-param="probeSpeed" min="0" max="1.5" step="0.05" value="0.5"></label><p class="reading"></p></div>
           </div>
@@ -140,7 +140,7 @@
               <p><span class="zh" lang="zh-CN">把两个探针的位置 x = 0 和 x = U<sub>d</sub>t 分别代入同一个电场 A cos(kx − ωt)。利用余弦的偶对称性，得到下方的两条记录。归一化前 A 的单位是 V/m。</span><span class="en" lang="en">Substitute x = 0 and x = U<sub>d</sub>t into the same field A cos(kx − ωt). The cosine is even, giving the two records below. Before normalization, A is in V/m.</span></p><div class="math"><span class="eq-row" id="eq-14-8" tabindex="-1" data-title-zh="两支探针的时间记录" data-title-en="Time records at the two probes"><span class="eq-body">E<sub>1</sub>(0,t) / A = cos(ωt)<br>E<sub>1</sub>(U<sub>d</sub>t,t) / A = cos[(ω − kU<sub>d</sub>)t]</span><span class="eq-tag">(14.8)</span></span></div>
             </div>
             <div class="build-block" hidden>
-              <p><span class="zh" lang="zh-CN">在默认的 0.50 下播到 2T：蓝线完成两次振荡，金线只完成一次。调到 1.00 再播放，金点跟着波峰走，金线恒等于 1。两次实验中给定波的振幅都相同。</span><span class="en" lang="en">Play to 2T at the default 0.50. The blue signal completes two cycles and the gold signal one. At 1.00 the gold probe follows the crest and its reading stays at 1. The prescribed wave has the same amplitude in both experiments.</span></p>
+              <p><span class="zh" lang="zh-CN">默认速度比为 0.50。拖到 t = T，蓝点回到波峰（+1），金点只走了半个波长，读到波谷（−1）。再拖到 2T，蓝线完成两次振荡，金线只完成一次。调到 1.00 再播放，金点跟着波峰走，金线恒等于 1。这里 ω/k = v<sub>T</sub>，所以 U<sub>d</sub>/v<sub>T</sub> = 1 正好是探针跟上波峰的条件。</span><span class="en" lang="en">With the default speed ratio 0.50, drag to t = T. The fixed probe is back at a crest (+1). The moving probe has covered half a wavelength and reads a trough (−1). Continue to 2T. The blue signal completes two cycles and the gold signal one. At 1.00 the gold probe follows the crest and its reading stays at 1. Here ω/k = v<sub>T</sub>, so U<sub>d</sub>/v<sub>T</sub> = 1 is exactly the setting at which the probe keeps up with the crest.</span></p>
             </div>
             <div class="build-block" hidden>
               <p><span class="zh" lang="zh-CN">把速度调到 1.50。金点超过波峰，波峰相对它向左走，<a class="eq-ref" href="#eq-14-7">(14.7)</a> 给出 ω′ = −0.5 Ωₑ。对照 0.50 的结果：单个探针记录的实余弦形状相同；传播方向要结合空间图或第二个位置的相位来判断。</span><span class="en" lang="en">Set the speed to 1.50. The gold probe overtakes the crest, which now moves left relative to it. Equation <a class="eq-ref" href="#eq-14-7">(14.7)</a> gives ω′ = −0.5 Ωₑ. Compare with 0.50: the single real cosine trace has the same shape. Direction requires spatial information or a phase measurement at another position.</span></p>
@@ -149,12 +149,19 @@
         </div>
       </section>
       <section class="lab-slide" hidden>
-        <h1 tabindex="-1"><span class="zh" lang="zh-CN">把第 13 讲没画的那半支补回来</span><span class="en" lang="en">Recover the branch below zero frequency</span></h1>
+        <h1 tabindex="-1"><span class="zh" lang="zh-CN">在电子漂移系中找出向右和向左传播的伯恩斯坦波</span><span class="en" lang="en">Finding the right- and left-going Bernstein waves in the electron drift frame</span></h1>
         <p class="narration"><span class="zh" lang="zh-CN">回到电子漂移系。在这一系中背景电子平均静止，第 13 讲的垂直静电色散关系仍给出电子分支。固定 k > 0，沿用等离子体频率与回旋频率之比 ω<sub>pe</sub>/Ωₑ = 1.5。现在把频率轴也画到零以下。</span><span class="en" lang="en">Return to the electron drift frame, where the background electrons are stationary on average. The perpendicular electrostatic dispersion relation of lesson 13 gives the electron branches. Keep k > 0 and ω<sub>pe</sub>/Ωₑ = 1.5, and extend the frequency axis below zero.</span></p>
-        <div class="slide-layout" data-visual="none">
+        <div class="slide-layout">
+          <div class="visuals">
+            <figure class="scene" data-kind="restPair"><canvas role="img" aria-labelledby="cap-restPair"></canvas>
+              <p class="canvas-fallback" hidden><span class="zh" lang="zh-CN">本页正文给出图中的计算方法和读数。</span><span class="en" lang="en">The text gives the calculation and the plotted values.</span></p>
+              <figcaption id="cap-restPair"><span class="zh" lang="zh-CN">固定正波数，沿白色竖线读两个点。按式 <a class="eq-ref" href="#eq-14-9">(14.9)</a>，绿虚线和金实线关于零频线对称。两点的纵坐标是电子漂移系的带符号频率。</span><span class="en" lang="en">At a fixed positive wavenumber, read the two points on the white guide. The dashed green and solid gold branches mirror each other about zero by Eq. <a class="eq-ref" href="#eq-14-9">(14.9)</a>. The points give signed frequencies in the electron drift frame.</span></figcaption>
+            </figure>
+            <div class="lab-settings"><label class="lab-control"><span class="zh" lang="zh-CN">波数 q = kρ<sub>T</sub></span><span class="en" lang="en">Wavenumber q = kρ<sub>T</sub></span><output data-value="restQ"></output><input type="range" data-param="restQ" min="0.3" max="2" step="0.1" value="1"></label><p class="reading"></p></div>
+          </div>
           <div class="slide-content" data-sequence="true">
             <div class="build-block">
-              <p><span class="zh" lang="zh-CN">第 13 讲的<a href="13_electron_bernstein.html?lang=zh#eq-13-17">色散方程</a>的分母含频率的平方。若最低正根为 ω<sub>B</sub>(k)，代入它的相反数仍然满足同一方程。图中固定正波数，跟随等相位点可得速度 ω′/k：正根向右，负根向左。<a class="source-ref" href="https://doi.org/10.1063/5.0316617" target="_blank" rel="noopener noreferrer">[2]</a></span><span class="en" lang="en">The denominators in <a href="13_electron_bernstein.html?lang=en#eq-13-17">the dispersion equation from lesson 13</a>, contain the frequency squared. If the lowest positive root is ω<sub>B</sub>(k), its negative solves the same equation. At fixed positive k a point of constant phase moves at ω′/k: the positive root travels right, the negative root left. <a class="source-ref" href="https://doi.org/10.1063/5.0316617" target="_blank" rel="noopener noreferrer">[2]</a></span></p><div class="math"><span class="eq-row" id="eq-14-9" tabindex="-1" data-title-zh="静止电子模型的两个传播方向" data-title-en="Two propagation directions in the electron rest frame"><span class="eq-body">D(−ω′, k) = D(ω′, k)<br>ω′<sub>±</sub>(k) = ±ω<sub>B</sub>(k)</span><span class="eq-tag">(14.9)</span></span></div>
+              <p><span class="zh" lang="zh-CN">第 13 讲的<a href="13_electron_bernstein.html?lang=zh#eq-13-17">色散方程</a>的分母含频率的平方。若最低正根为 ω<sub>B</sub>(k)，代入它的相反数仍然满足同一方程。图中固定正波数，跟随等相位点可得速度 ω′/k：正根向右，负根向左。<a class="source-ref" href="https://doi.org/10.1063/5.0316617" target="_blank" rel="noopener noreferrer">[2]</a></span><span class="en" lang="en">The denominators in <a href="13_electron_bernstein.html?lang=en#eq-13-17">the dispersion equation from lesson 13</a> contain the frequency squared. If the lowest positive root is ω<sub>B</sub>(k), its negative solves the same equation. At fixed positive k a point of constant phase moves at ω′/k: the positive root travels right, the negative root left. <a class="source-ref" href="https://doi.org/10.1063/5.0316617" target="_blank" rel="noopener noreferrer">[2]</a></span></p><div class="math"><span class="eq-row" id="eq-14-9" tabindex="-1" data-title-zh="静止电子模型的两个传播方向" data-title-en="Two propagation directions in the electron rest frame"><span class="eq-body">D(−ω′, k) = D(ω′, k)<br>ω′<sub>±</sub>(k) = ±ω<sub>B</sub>(k)</span><span class="eq-tag">(14.9)</span></span></div>
             </div>
             <div class="build-block" hidden>
               <p><span class="zh" lang="zh-CN">将 <a class="eq-ref" href="#eq-14-9">(14.9)</a> 的两个电子系频率分别代入 <a class="eq-ref" href="#eq-14-7">(14.7)</a>。两支在每一个 k 处都增加 kU<sub>d</sub>。因为增加量正比于 k，整条曲线发生倾斜；对于原先向左走的波，离子系的观察者可以看到波峰先静止，再向右走。</span><span class="en" lang="en">Insert each electron-frame frequency from <a class="eq-ref" href="#eq-14-9">(14.9)</a> into <a class="eq-ref" href="#eq-14-7">(14.7)</a>. Both gain kU<sub>d</sub> at each k. The change grows with k, tilting the curves. A wave travelling left in the electron frame can appear stationary, then right-going, to an observer in the ion frame.</span></p><div class="math"><span class="eq-row" id="eq-14-10" tabindex="-1" data-title-zh="离子系中的两条电子分支" data-title-en="Two electron branches in the ion frame"><span class="eq-body">ω₊(k) = kU<sub>d</sub> + ω<sub>B</sub>(k)<br>ω₋(k) = kU<sub>d</sub> − ω<sub>B</sub>(k)</span><span class="eq-tag">(14.10)</span></span></div>
@@ -168,15 +175,15 @@
         </aside>
       </section>
       <section class="lab-slide" hidden>
-        <h1 tabindex="-1"><span class="zh" lang="zh-CN">把一条电子分支移进低频区</span><span class="en" lang="en">Move an electron branch into the low-frequency range</span></h1>
+        <h1 tabindex="-1"><span class="zh" lang="zh-CN">换回离子系，负频分支怎样移入低频区？</span><span class="en" lang="en">How does the negative-frequency branch reach low frequencies in the ion frame?</span></h1>
         <p class="narration"><span class="zh" lang="zh-CN">这次固定观察者在离子系，改变电子群的相对漂移。先把滑块从零向右拖，观察 q = 1 处的金点。再点“查看低频示例”，把零频附近放大。</span><span class="en" lang="en">This time keep the observer in the ion frame and vary the relative electron drift. Drag the slider from zero and watch the gold point at q = 1. Then select the low-frequency example to magnify the region around zero.</span></p>
         <div class="slide-layout">
           <div class="visuals">
             <figure class="scene" data-kind="shifted"><canvas role="img" aria-labelledby="cap-shifted"></canvas>
               <p class="canvas-fallback" hidden><span class="zh" lang="zh-CN">图中变化和数值见本页正文。</span><span class="en" lang="en">The text gives the trends and numerical readings.</span></p>
-              <figcaption id="cap-shifted"><span class="zh" lang="zh-CN">绿虚线来自电子系正频根，金实线来自负频根。两条曲线都是离子系频率。蓝圈只在 q = 1 处给出离子参考值。</span><span class="en" lang="en">The dashed green curve comes from the positive electron-frame root, the solid gold curve from the negative root. Both are plotted in the ion frame. The blue ring is a single ion reference value at q = 1.</span></figcaption>
+              <figcaption id="cap-shifted"><span class="zh" lang="zh-CN">按式 <a class="eq-ref" href="#eq-14-11">(14.11)</a> 给两条分支的每一点加上频移。纵轴是离子系频率。绿虚线来自电子系正频根，金实线来自负频根。蓝圈标出 q = 1 处的离子声波参考值。</span><span class="en" lang="en">Equation <a class="eq-ref" href="#eq-14-11">(14.11)</a> shifts each point on both branches. The vertical axis is the ion-frame frequency. The dashed green curve comes from the positive root, the solid gold curve from the negative root. The blue ring marks the ion-acoustic reference at q = 1.</span></figcaption>
             </figure>
-            <div class="lab-settings"><label class="lab-control"><span class="zh" lang="zh-CN">相对漂移 d</span><span class="en" lang="en">Relative drift d</span><output data-value="shift"></output><input type="range" data-param="shift" min="0" max="1.6" step="0.001" value="0"></label><button type="button" class="drift-example"><span class="zh" lang="zh-CN">查看低频示例</span><span class="en" lang="en">Show low-frequency example</span></button><label class="lab-control"><input type="checkbox" data-param="zoom"><span class="zh" lang="zh-CN">放大 q = 1、ω = 0 附近</span><span class="en" lang="en">Zoom around q = 1 and ω = 0</span></label><p class="reading"></p></div>
+            <div class="lab-settings"><label class="lab-control"><span class="zh" lang="zh-CN">相对漂移 d = U<sub>d</sub>/v<sub>T</sub></span><span class="en" lang="en">Relative drift d = U<sub>d</sub>/v<sub>T</sub></span><output data-value="shift"></output><input type="range" data-param="shift" min="0" max="1.6" step="0.001" value="0"></label><button type="button" class="drift-example"><span class="zh" lang="zh-CN">查看低频示例</span><span class="en" lang="en">Show low-frequency example</span></button><label class="lab-control"><input type="checkbox" data-param="zoom"><span class="zh" lang="zh-CN">放大 q = 1、ω = 0 附近</span><span class="en" lang="en">Zoom around q = 1 and ω = 0</span></label><p class="reading"></p></div>
           </div>
           <div class="slide-content" data-sequence="true">
             <div class="build-block">
@@ -197,12 +204,19 @@
         </aside>
       </section>
       <section class="lab-slide" hidden>
-        <h1 tabindex="-1"><span class="zh" lang="zh-CN">谐波移到零，波模也恰好到零吗？</span><span class="en" lang="en">Do a harmonic and a mode reach zero together?</span></h1>
-        <p class="narration"><span class="zh" lang="zh-CN">给自己一个检验：在 q = 1 把 d 设为 1。负的一次回旋谐波移到了哪里？同一波数的金色分支又在哪里？</span><span class="en" lang="en">Try a check: set d to 1 at q = 1. Where does the negative first cyclotron harmonic move? Where is the gold branch at that same wavenumber?</span></p>
-        <div class="slide-layout" data-visual="none">
+        <h1 tabindex="-1"><span class="zh" lang="zh-CN">读图练习 · 回旋谐波和伯恩斯坦波模何时过零？</span><span class="en" lang="en">Reading the plot · When do the harmonic and the Bernstein mode cross zero?</span></h1>
+        <p class="narration"><span class="zh" lang="zh-CN">固定波数 q = 1，这次横轴改为相对漂移 d。先看 d = 1 的白色竖线。两条线中哪一条碰到零频线？再移动滑块，找出另一条线何时过零。</span><span class="en" lang="en">Keep q = 1 and change the horizontal axis to the relative drift d. Start at the white guide at d = 1. Which line meets zero there? Move the slider to find where the other line crosses zero.</span></p>
+        <div class="slide-layout">
+          <div class="visuals">
+            <figure class="scene" data-kind="zeroTest"><canvas role="img" aria-labelledby="cap-zeroTest"></canvas>
+              <p class="canvas-fallback" hidden><span class="zh" lang="zh-CN">本页正文给出图中的计算方法和读数。</span><span class="en" lang="en">The text gives the calculation and the plotted values.</span></p>
+              <figcaption id="cap-zeroTest"><span class="zh" lang="zh-CN">蓝虚线是负一次回旋谐波，金实线是最低伯恩斯坦分支的负频根换算到离子系后的频率。白线标出所选漂移速度。两条线分别按式 <a class="eq-ref" href="#eq-14-12">(14.12)</a> 和 <a class="eq-ref" href="#eq-14-11">(14.11)</a> 计算。</span><span class="en" lang="en">The dashed blue line marks the negative first cyclotron harmonic. The solid gold line tracks the negative root of the lowest Bernstein branch. The white guide selects the drift speed. The lines are calculated from Eqs. <a class="eq-ref" href="#eq-14-12">(14.12)</a> and <a class="eq-ref" href="#eq-14-11">(14.11)</a>, respectively.</span></figcaption>
+            </figure>
+            <div class="lab-settings"><label class="lab-control"><span class="zh" lang="zh-CN">相对漂移 d = U<sub>d</sub>/v<sub>T</sub></span><span class="en" lang="en">Relative drift d = U<sub>d</sub>/v<sub>T</sub></span><output data-value="testDrift"></output><input type="range" data-param="testDrift" min="0" max="1.5" step="0.001" value="1"></label><p class="reading"></p></div>
+          </div>
           <div class="slide-content" data-sequence="true">
             <div class="build-block">
-              <p><span class="zh" lang="zh-CN">电子系的负一次谐波为 −Ωₑ，负频波模却在 −1.285565 Ωₑ。分别用 <a class="eq-ref" href="#eq-14-7">(14.7)</a> 换算，在 qd = 1 时，离子系的谐波频率为零，波模频率仍约为 −0.286 Ωₑ。</span><span class="en" lang="en">The negative first harmonic is at −Ωₑ in the electron frame, while the negative-frequency mode is at −1.285565 Ωₑ. Apply <a class="eq-ref" href="#eq-14-7">(14.7)</a> to each. For qd = 1 the harmonic has zero frequency in the ion frame, but the mode is still at about −0.286 Ωₑ.</span></p>
+              <p><span class="zh" lang="zh-CN">电子系的负一次谐波为 −Ωₑ，负频波模却在 −1.285565 Ωₑ。分别用 <a class="eq-ref" href="#eq-14-7">(14.7)</a> 换算，在 qd = 1 时，离子系的谐波频率为零，波模频率仍约为 −0.286 Ωₑ。金线要到 d ≈ 1.286 才过零。两线都增加了同一个频移，所以间距保持不变。</span><span class="en" lang="en">The negative first harmonic is at −Ωₑ in the electron frame, while the negative-frequency mode is at −1.285565 Ωₑ. Apply <a class="eq-ref" href="#eq-14-7">(14.7)</a> to each. For qd = 1 the harmonic has zero frequency in the ion frame, but the mode is still at about −0.286 Ωₑ. The gold line crosses zero only at d ≈ 1.286. The two frequencies gain the same shift, so their separation stays constant.</span></p>
             </div>
             <div class="build-block" hidden>
               <p><span class="zh" lang="zh-CN">一般地，带符号的整数 n 标记回旋谐波。在离子系写共振条件时，要先减去 kU<sub>d</sub>，用电子系的频率和 nΩₑ 比较。伯恩斯坦波模则要由第 13 讲的色散方程求根。<a class="source-ref" href="https://doi.org/10.1088/1361-6404/aea041" target="_blank" rel="noopener noreferrer">[1]</a></span><span class="en" lang="en">In general a signed integer n labels a cyclotron harmonic. To locate cyclotron resonance using an ion-frame frequency, subtract kU<sub>d</sub> and compare the electron-frame frequency with nΩₑ. A Bernstein mode frequency is a root of the dispersion equation from lesson 13. <a class="source-ref" href="https://doi.org/10.1088/1361-6404/aea041" target="_blank" rel="noopener noreferrer">[1]</a></span></p><div class="math"><span class="eq-row" id="eq-14-12" tabindex="-1" data-title-zh="垂直传播的电子回旋共振位置" data-title-en="Electron cyclotron resonance for perpendicular propagation"><span class="eq-body">ω − kU<sub>d</sub> = nΩₑ,　n = ±1, ±2, …</span><span class="eq-tag">(14.12)</span></span></div>
@@ -216,23 +230,55 @@
         </aside>
       </section>
       <section class="lab-slide" hidden>
-        <h1 tabindex="-1"><span class="zh" lang="zh-CN">波峰慢下来了，振幅会增长吗？</span><span class="en" lang="en">A slower crest: does its amplitude grow?</span></h1>
+        <h1 tabindex="-1"><span class="zh" lang="zh-CN">换个参考系，同一列波的增长率会变吗？</span><span class="en" lang="en">Does the growth rate of a given wave change between frames?</span></h1>
         <p class="narration"><span class="zh" lang="zh-CN">回想两个探针的记录。一个探针能跟着波峰走，甚至读到恒定的电场。单靠这一点，能否判定波从等离子体获得了能量？</span><span class="en" lang="en">Recall the two probe records. One probe can follow a crest and even read a constant field. Does that observation establish that the wave gained energy from the plasma?</span></p>
-        <div class="slide-layout" data-visual="none">
+        <div class="slide-layout">
+          <div class="visuals">
+            <figure class="scene" data-kind="growthCheck"><canvas role="img" aria-labelledby="cap-growthCheck"></canvas>
+              <p class="canvas-fallback" hidden><span class="zh" lang="zh-CN">本页正文给出图中的计算方法和读数。</span><span class="en" lang="en">The text gives the calculation and the plotted values.</span></p>
+              <figcaption id="cap-growthCheck"><span class="zh" lang="zh-CN">蓝实线是固定探针，金虚线是始终跟着波峰的探针。两支探针测同一列给定波。勾选后，模型设定其振幅在 2T 内按指数翻倍。</span><span class="en" lang="en">The solid blue trace is the fixed probe and the dashed gold trace follows a crest. Both sample the same prescribed wave. Selecting the box sets its amplitude to double exponentially in 2T.</span></figcaption>
+            </figure>
+            <div class="lab-settings"><label class="lab-control"><input type="checkbox" data-param="growing"><span class="zh" lang="zh-CN">给定一列振幅增长的波</span><span class="en" lang="en">Use a wave with a growing amplitude</span></label><p class="reading"></p></div>
+          </div>
           <div class="slide-content" data-sequence="true">
             <div class="build-block">
               <p><span class="zh" lang="zh-CN">按第 9 讲的符号写 ω = ωᵣ + iγ，场的时间因子含 exp(γt)，γ 的单位是 s⁻¹。对一个给定的波，在实波数 k 和实速度 U<sub>d</sub> 下，<a class="eq-ref" href="#eq-14-7">(14.7)</a> 只改变实部。两个探针看到的相位不同，振幅的指数因子相同。</span><span class="en" lang="en">Write ω = ωᵣ + iγ as in lesson 9. The time factor contains exp(γt), with γ in s⁻¹. For a given wave, k and U<sub>d</sub> are real, so <a class="eq-ref" href="#eq-14-7">(14.7)</a> changes only the real part. The two probes see different phases and the same exponential amplitude factor.</span></p><div class="math"><span class="eq-row" id="eq-14-13" tabindex="-1" data-title-zh="同一波在两系的增长率" data-title-en="Growth rate of one wave in the two frames"><span class="eq-body">ω′ = (ωᵣ − kU<sub>d</sub>) + iγ<br>γ′ = γ</span><span class="eq-tag">(14.13)</span></span></div>
             </div>
             <div class="build-block" hidden>
-              <p><span class="zh" lang="zh-CN">本讲的金线给出了电子响应可以进入的频段。下一讲固定 k 沿漂移方向且垂直 B₀，在同一方程里同时计算电子与离子响应。若某个复根有 γ > 0，小扰动就会随时间放大；相对漂移提供可供扰动汲取的能量。<a class="source-ref" href="https://doi.org/10.1063/5.0134457" target="_blank" rel="noopener noreferrer">[3]</a></span><span class="en" lang="en">The gold curve shows the frequency range the electron response can reach. Next, keep k along the drift and perpendicular to B₀ and include electrons and ions in the same dispersion equation. A complex root with γ > 0 gives temporal growth of a small perturbation. Relative drift supplies the free energy available to it. <a class="source-ref" href="https://doi.org/10.1063/5.0134457" target="_blank" rel="noopener noreferrer">[3]</a></span></p><details class="lesson-references"><summary><span class="zh" lang="zh-CN">本讲参考文献</span><span class="en" lang="en">References for this lesson</span></summary><ol><li><span lang="en">Yinjian Zhao (2026). <cite>Unperturbed-orbit integration of the linearized Vlasov equation: a crossed-field plasma example</cite>. European Journal of Physics 47, 055202. <a href="https://doi.org/10.1088/1361-6404/aea041" target="_blank" rel="noopener noreferrer">DOI 10.1088/1361-6404/aea041</a></span></li><li><span lang="en">J. K. de Wit, M. G. Senstius &amp; S. K. Nielsen (2026). <cite>An introduction to perpendicularly propagating Bernstein waves</cite>. Physics of Plasmas 33, 050901. <a href="https://doi.org/10.1063/5.0316617" target="_blank" rel="noopener noreferrer">DOI 10.1063/5.0316617</a></span></li><li><span lang="en">A. Tavassoli et al. (2023). <cite>The electron cyclotron drift instability: A comparison of particle-in-cell and continuum Vlasov simulations</cite>. Physics of Plasmas 30, 033905. <a href="https://doi.org/10.1063/5.0134457" target="_blank" rel="noopener noreferrer">DOI 10.1063/5.0134457</a></span></li></ol></details>
+              <p><span class="zh" lang="zh-CN">在 t = 0、T 和 2T 这三个时刻，固定探针和随动探针都读到相同的波峰值。勾选增长示例，比较首尾读数。两支探针的读数都翻倍，因此从这两个时刻得到相同的增长率 ln(2)/(2T)。</span><span class="en" lang="en">At t = 0, T and 2T the fixed and moving probes both read the crest value. Select the growing example and compare the first and last readings. Both double, giving the same growth rate ln(2)/(2T).</span></p>
             </div>
           </div>
         </div>
-        <aside class="slide-sources" data-source-steps="2"><h2><span class="zh" lang="zh-CN">本页参考文献</span><span class="en" lang="en">References on this slide</span></h2>
+      </section>
+      <section class="lab-slide" hidden>
+        <h1 tabindex="-1"><span class="zh" lang="zh-CN">下集预告 · 电子漂移能激发离子密度波动吗？</span><span class="en" lang="en">Coming next · Can drifting electrons drive an ion density wave?</span></h1>
+        <p class="narration"><span class="zh" lang="zh-CN">本讲把离子声波频率画成一个蓝圈。如果允许离子也随波电场运动，它们的密度扰动会怎样改变原来的波？</span><span class="en" lang="en">Here the ion-acoustic frequency was marked by a blue ring. If the ions can also move in the wave field, how will their density perturbation change the wave?</span></p>
+        <div class="slide-layout" data-visual="none">
+          <div class="slide-content">
+            <div class="build-block">
+              <p><span class="zh" lang="zh-CN">下一讲固定 k 沿漂移方向且垂直 B₀，在同一方程里同时计算电子与离子响应。若某个复根有 γ > 0，小扰动就会随时间放大；这就是接下来要检验的电子回旋漂移不稳定性（ECDI）。相对漂移提供可供扰动汲取的能量。<a class="source-ref" href="https://doi.org/10.1063/5.0134457" target="_blank" rel="noopener noreferrer">[3]</a></span><span class="en" lang="en">Next, keep k along the drift and perpendicular to B₀ and include electrons and ions in the same dispersion equation. A complex root with γ > 0 gives temporal growth of a small perturbation. This is the test for the electron cyclotron drift instability (ECDI). Relative drift supplies the free energy available to it. <a class="source-ref" href="https://doi.org/10.1063/5.0134457" target="_blank" rel="noopener noreferrer">[3]</a></span></p>
+            </div>
+          </div>
+        </div>
+        <aside class="slide-sources" data-source-steps="1"><h2><span class="zh" lang="zh-CN">本页参考文献</span><span class="en" lang="en">References on this slide</span></h2>
           <ul>
             <li><span class="source-number">[3]</span> <span lang="en">A. Tavassoli et al. (2023). <cite>The electron cyclotron drift instability: A comparison of particle-in-cell and continuum Vlasov simulations</cite>. Physics of Plasmas 30, 033905. <a href="https://doi.org/10.1063/5.0134457" target="_blank" rel="noopener noreferrer">DOI 10.1063/5.0134457</a></span></li>
           </ul>
         </aside>
+      </section>
+      <section class="lab-slide" hidden>
+        <h1 tabindex="-1"><span class="zh" lang="zh-CN">本讲总结 · 探针频移、色散分支与增长率</span><span class="en" lang="en">Lesson review · Probe frequency, dispersion branches and growth</span></h1>
+        <p class="narration"><span class="zh" lang="zh-CN">频率换算时，先确定已知频率属于哪个参考系。测量给定的波和寻找等离子体的自洽波模，是两个不同的问题。</span><span class="en" lang="en">To transform a frequency, first identify the frame in which it is given. Measuring a prescribed wave and finding a self-consistent plasma mode answer different questions.</span></p>
+        <div class="slide-layout" data-visual="none">
+          <div class="slide-content">
+            <div class="build-block">
+              <p><span class="zh" lang="zh-CN"><strong>测同一列波。</strong> 给定离子系的频率 ω，让探针随电子漂移。它遇到波峰的速率改变，带符号的角频率变为 ω′ = ω − kU<sub>d</sub>，见式 <a class="eq-ref" href="#eq-14-7">(14.7)</a>。</span><span class="en" lang="en"><strong>Measure the same wave.</strong> Start with the ion-frame frequency ω and move the probe with the electrons. Its signed angular frequency becomes ω′ = ω − kU<sub>d</sub> by Eq. <a class="eq-ref" href="#eq-14-7">(14.7)</a>.</span></p>
+              <p><span class="zh" lang="zh-CN"><strong>追踪电子分支。</strong> 从电子系的负频根出发，换回离子系要加上 kU<sub>d</sub>。在 q = 1、d = 1.289 时，式 <a class="eq-ref" href="#eq-14-11">(14.11)</a> 给出 ω₋/Ωₑ ≈ 0.00344，已接近氩离子声波的参考值 0.00308。</span><span class="en" lang="en"><strong>Track the electron branch.</strong> Start with its negative root in the electron frame and add kU<sub>d</sub> to return to the ion frame. At q = 1 and d = 1.289, Eq. <a class="eq-ref" href="#eq-14-11">(14.11)</a> gives ω₋/Ωₑ ≈ 0.00344, close to the argon ion-acoustic reference of 0.00308.</span></p>
+              <p><span class="zh" lang="zh-CN"><strong>判断增长。</strong> 对同一列波，式 <a class="eq-ref" href="#eq-14-13">(14.13)</a> 给出两系相同的 γ。要判断漂移等离子体自身支持的波是否增长，需要在包含电子和离子响应的色散方程中找到 γ &gt; 0 的根。</span><span class="en" lang="en"><strong>Test for growth.</strong> Equation <a class="eq-ref" href="#eq-14-13">(14.13)</a> gives the same γ in both frames for a given wave. To establish growth of a mode in the drifting plasma, seek a root with γ &gt; 0 in the dispersion relation including both electrons and ions.</span></p>
+              <details class="lesson-references"><summary><span class="zh" lang="zh-CN">本讲参考文献</span><span class="en" lang="en">References for this lesson</span></summary><ol><li><span lang="en">Yinjian Zhao (2026). <cite>Unperturbed-orbit integration of the linearized Vlasov equation: a crossed-field plasma example</cite>. European Journal of Physics 47, 055202. <a href="https://doi.org/10.1088/1361-6404/aea041" target="_blank" rel="noopener noreferrer">DOI 10.1088/1361-6404/aea041</a></span></li><li><span lang="en">J. K. de Wit, M. G. Senstius &amp; S. K. Nielsen (2026). <cite>An introduction to perpendicularly propagating Bernstein waves</cite>. Physics of Plasmas 33, 050901. <a href="https://doi.org/10.1063/5.0316617" target="_blank" rel="noopener noreferrer">DOI 10.1063/5.0316617</a></span></li><li><span lang="en">A. Tavassoli et al. (2023). <cite>The electron cyclotron drift instability: A comparison of particle-in-cell and continuum Vlasov simulations</cite>. Physics of Plasmas 30, 033905. <a href="https://doi.org/10.1063/5.0134457" target="_blank" rel="noopener noreferrer">DOI 10.1063/5.0134457</a></span></li></ol></details>
+            </div>
+          </div>
+        </div>
       </section>
     </main>
     <footer class="controls">
@@ -247,4 +293,5 @@
 
 <!-- Plasma-wave contribution history.
 2026-12-08 19:31 +08:00 | Yinjian Zhao | edit (Codex-assisted)
+2026-12-09 10:15 +08:00 | Yinjian Zhao | edit (Codex-assisted)
 -->

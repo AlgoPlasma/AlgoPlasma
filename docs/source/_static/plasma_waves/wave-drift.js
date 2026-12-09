@@ -10,12 +10,23 @@
   const u1=M.restFrequency(1);
   function valueText(key, value, kind) {
     if (key==='time') return (value / (kind==='probes'?2:4)).toFixed(2)+' T';
-    return value.toFixed(key==='shift'?3:2);
+    return value.toFixed(key==='shift' || key==='testDrift' ? 3 : 2);
   }
   function reading(kind,s,en) {
+    if (kind === 'restPair') {
+      const frequency = M.restFrequency(s.restQ).toFixed(3);
+      return 'ω′ / Ωₑ = +' + frequency + ' / −' + frequency;
+    }
+    if (kind === 'zeroTest') {
+      const harmonic = M.shifted(1, s.testDrift, -1);
+      const mode = M.shifted(1, s.testDrift, -u1);
+      return (en ? 'Harmonic ' : '谐波 ') + harmonic.toFixed(3)
+        + (en ? ' · Mode ' : ' · 波模 ') + mode.toFixed(3) + (en ? ' (in units of Ωₑ)' : '（以 Ωₑ 为单位）');
+    }
+    if (kind === 'growthCheck') return s.growing ? 'γ′ = γ = ln(2)/(2T)' : 'γ′ = γ = 0';
     if(kind==='driftOrbit'){
       const pos=M.orbit(s.time/4,s.drift);
-      return (en?'Centre displacement: ':'回旋中心位移：')+pos.center.toFixed(2)+' ρₜ';
+      return (en?'Centre displacement: ':'回旋中心位移：')+pos.center.toFixed(2)+' ρ';
     }
     if(kind==='probes') return (en?'Ion probe: ':'离子系探针：')+'ω/Ωₑ = 1.00　·　'+
       (en?'Moving probe: ':'随动探针：')+'ω′/Ωₑ = '+(1-s.probeSpeed).toFixed(2);
@@ -56,8 +67,8 @@
       path(samples(0,turns,170,t=>{const a=M.orbit(t,s.drift);return [X(a.x),Y(a.y)];}),mint);
       line(X(pos.center),Y(0),X(pos.x),Y(pos.y),gold,[3,4]);
       dot(X(pos.center),Y(0),4.5,gold);dot(X(pos.x),Y(pos.y),6,mint);
-      for(const x of [0,2,4,6,8]){line(X(x),h-38,X(x),h-31,grid);label(x,X(x),h-13,'center');}
-      label('x / ρₜ',w-12,h-13,'right');return;
+      for(const x of [0,2,4,6,8]){line(X(x),h-45,X(x),h-39,grid);label(x,X(x),h-21,'center');}
+      label('x / ρ',(X(0)+X(8))/2,h-2,'center');return;
     }
     const left=s.zoom && kind==='shifted'?61:36,right=w-19;
     function axes(top,bottom,xmin,xmax,ymin,ymax,xt,yt,xtitle,ytitle){
@@ -82,16 +93,42 @@
       }
       return;
     }
-    const zoom=s.zoom;
-    const a=zoom?axes(34,h-46,.98,1.02,-.012,.012,[.98,1,1.02],[-.01,0,.01],'q = kρₜ','ω / Ωₑ'):
-      axes(34,h-46,.3,2,-2,4.6,[.3,.5,1,1.5,2],[-2,-1,0,1,2,3,4],'q = kρₜ','ω / Ωₑ');
-    a.clip();
-    line(a.X(1),0,a.X(1),h,ink,[3,5]);
-    for(const [sign,color,dash] of [[1,mint,[7,5]],[-1,gold,[]]]){
-      path(branch.map(b=>[a.X(b.q),a.Y(M.shifted(b.q,s.shift,sign*b.u))]),color,dash);
-      dot(a.X(1),a.Y(M.shifted(1,s.shift,sign*u1)),4.4,color);
+    if (kind === 'zeroTest') {
+      const a = axes(34,h-46,0,1.5,-1.4,0.6,[0,0.5,1,1.5],[-1,-0.5,0,0.5],'d','ω / Ωₑ');
+      line(a.X(s.testDrift),34,a.X(s.testDrift),h-46,ink,[3,5]);
+      for (const [root,color,dash] of [[-1,blue,[7,5]],[-u1,gold,[]]]) {
+        line(a.X(0),a.Y(root),a.X(1.5),a.Y(M.shifted(1,1.5,root)),color,dash,2.6);
+        dot(a.X(s.testDrift),a.Y(M.shifted(1,s.testDrift,root)),5,color);
+      }
+      return;
     }
-    dot(a.X(1),a.Y(M.ionScale),6.4,blue,true);ctx.restore();
+    if (kind === 'growthCheck') {
+      const a = axes(34,h-46,-0.04,2.04,-2.15,2.15,[0,0.5,1,1.5,2],[-2,-1,0,1,2],'t / T','E₁ / A₀');
+      const amplitude = turns => s.growing ? 2 ** (turns/2) : 1;
+      for (const [speed,color,dash] of [[0,blue,[]],[1,gold,[7,5]]]) {
+        path(samples(0,2,200,t => [a.X(t),a.Y(amplitude(t) * M.signal(t,speed))]),color,dash);
+      }
+      for (const t of [0,1,2]) {
+        dot(a.X(t),a.Y(amplitude(t)),6,blue,true);
+        dot(a.X(t),a.Y(amplitude(t)),3.3,gold);
+      }
+      return;
+    }
+    const rest = kind === 'restPair';
+    const selectedQ = rest ? s.restQ : 1;
+    const drift = rest ? 0 : s.shift;
+    const root = rest ? M.restFrequency(selectedQ) : u1;
+    const a = s.zoom && !rest
+      ? axes(34,h-46,.98,1.02,-.012,.012,[.98,1,1.02],[-.01,0,.01],'q','ω / Ωₑ')
+      : axes(34,h-46,rest?0.25:0.3,rest?2.05:2,-2,rest?2:4.6,[.3,.5,1,1.5,2],rest?[-2,-1,0,1,2]:[-2,-1,0,1,2,3,4],'q',rest?'ω′ / Ωₑ':'ω / Ωₑ');
+    a.clip();
+    line(a.X(selectedQ),0,a.X(selectedQ),h,ink,[3,5]);
+    for (const [sign,color,dash] of [[1,mint,[7,5]],[-1,gold,[]]]) {
+      path(branch.map(b=>[a.X(b.q),a.Y(M.shifted(b.q,drift,sign*b.u))]),color,dash);
+      dot(a.X(selectedQ),a.Y(M.shifted(selectedQ,drift,sign*root)),4.4,color);
+    }
+    if (!rest) dot(a.X(1),a.Y(M.ionScale),6.4,blue,true);
+    ctx.restore();
   }
   const example=document.querySelector('.drift-example');
   example.addEventListener('click', () => {
@@ -103,9 +140,10 @@
     zoom.checked=true;
     zoom.dispatchEvent(new Event('input',{bubbles:true}));
   });
-  globalThis.WaveLessonFigure={defaults:{drift:.5,probeSpeed:.5,shift:0,zoom:false},valueText,reading,draw};
+  globalThis.WaveLessonFigure={defaults:{drift:.5,probeSpeed:.5,shift:0,zoom:false,restQ:1,testDrift:1,growing:false},valueText,reading,draw};
 })();
 
 /* Plasma-wave contribution history.
  * 2026-12-08 19:31 +08:00 | Yinjian Zhao | edit (Codex-assisted)
+ * 2026-12-09 10:15 +08:00 | Yinjian Zhao | edit (Codex-assisted)
  */
