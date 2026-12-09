@@ -162,12 +162,12 @@
       </section>
       <section class="lab-slide harmonic-lesson" hidden>
         <h1 tabindex="-1"><span class="zh" lang="zh-CN">一次回旋怎样产生多个谐波？</span><span class="en" lang="en">How can one orbit contain several harmonics?</span></h1>
-        <p class="narration"><span class="zh" lang="zh-CN">如果某个分量在电子转一圈时恰好振荡两次，它的角频率就是 2Ωₑ。每圈振荡 n 次的分量称为第 n 次回旋谐波。</span><span class="en" lang="en">A component that oscillates twice per turn has angular frequency 2Ωₑ. A component that completes n cycles per turn is called the nth cyclotron harmonic.</span></p>
+        <p class="narration"><span class="zh" lang="zh-CN">上一页的电场条纹只有一个波长，电子沿轨道读到的曲线却可以有多次起伏，而且每转一圈就重复。把这段周期记录分解成平均值和一组正弦或余弦分量，其中频率为基频正整数倍的分量称为<strong>谐波</strong>。</span><span class="en" lang="en">The frozen field on the previous slide has a single wavelength. The field sampled along the orbit can rise and fall several times, and the trace repeats each turn. We can split this periodic trace into its mean and a sum of sines and cosines. A component at a positive integer multiple of the fundamental frequency is a <strong>harmonic</strong>.</span></p>
         <div class="slide-layout">
           <div class="visuals">
             <figure class="scene" data-kind="harmonics"><canvas role="img" aria-labelledby="cap-harmonics"></canvas>
               <p class="canvas-fallback" hidden><span class="zh" lang="zh-CN">本页正文给出了图中的读数和变化。</span><span class="en" lang="en">The text gives the readings and changes shown in the figure.</span></p>
-              <figcaption id="cap-harmonics"><span class="zh" lang="zh-CN">横轴 0 到 1 是一个回旋周期。灰虚线是基频，金线是所选阶次。两条曲线用单位振幅来数周期，选 n = 1 时重合。对应的金柱给出这一阶在复相位展开中的平方权重。</span><span class="en" lang="en">From 0 to 1 the electron makes one turn. The dashed fundamental and the gold harmonic have unit amplitude for counting cycles. They coincide for n = 1. Its gold bar gives the squared weight in the complex phase expansion.</span></figcaption></figure>
+              <figcaption id="cap-harmonics"><span class="zh" lang="zh-CN">横轴从 0 到 1 是一圈。灰虚线每圈振荡一次，是基波（Ωₑ）。金线每圈振荡 n 次，是第 n 次回旋谐波（nΩₑ）。曲线取单位振幅，便于数周期。选 n = 0 时，水平线表示常量分量。金柱给出所选阶次在复相位展开中的平方权重。</span><span class="en" lang="en">From 0 to 1 the electron makes one turn. The dashed fundamental completes one cycle per turn (Ωₑ). The gold curve completes n cycles per turn for the nth cyclotron harmonic (nΩₑ). Both use unit amplitude so you can count cycles. At n = 0 the flat line represents the constant component. The gold bar gives the selected order’s squared weight in the complex phase expansion.</span></figcaption></figure>
             <div class="lab-settings"><label class="lab-control"><span class="zh" lang="zh-CN">谐波阶次 n</span><span class="en" lang="en">Harmonic order n</span><select data-param="order"><option value="0">0</option><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select></label><button class="motion" type="button" aria-pressed="false"><span class="zh" lang="zh-CN">播放</span><span class="en" lang="en">Play</span></button><label class="lab-control"><span class="zh" lang="zh-CN">回旋进度 t/T</span><span class="en" lang="en">Gyroperiod fraction t/T</span><output data-value="time"></output><input type="range" data-param="time" min="0" max="4" step="0.04" value="0"></label><label class="lab-control"><span class="zh" lang="zh-CN">条纹疏密 a = kρ</span><span class="en" lang="en">Stripe spacing control a = kρ</span><output data-value="a"></output><input type="range" data-param="a" min="0" max="4" step="0.1" value="1"></label><p class="reading"></p></div>
           </div>
           <div class="slide-content" data-sequence="true">
@@ -220,7 +220,7 @@
           <div class="visuals">
             <figure class="scene" data-kind="weights"><canvas role="img" aria-labelledby="cap-weights"></canvas>
               <p class="canvas-fallback" hidden><span class="zh" lang="zh-CN">本页正文给出了图中的读数和变化。</span><span class="en" lang="en">The text gives the readings and changes shown in the figure.</span></p>
-              <figcaption id="cap-weights"><span class="zh" lang="zh-CN">每根柱给出一个阶次的热权重 Γₙ，图中显示 n = 0 到 5。负阶与相应正阶等高，这里每柱只计一次。</span><span class="en" lang="en">Each bar gives the thermal weight Γₙ for one order. Orders 0 through 5 are shown. Each negative order has the same weight as its positive partner and is counted separately.</span></figcaption></figure>
+              <figcaption id="cap-weights"><span class="zh" lang="zh-CN">取滑块读数 q，令 b = q²。由式 <a class="eq-ref" href="#eq-13-11">(13.11)</a> 算出柱高 Γₙ(b) = e<sup>−b</sup> Iₙ(b)。例如 q = 1 时，n = 2 的柱高约为 0.050。图中显示 n = 0 到 5，每根柱只计一个阶次，负阶与对应正阶等高。</span><span class="en" lang="en">Take q from the slider and set b = q². The bar height is Γₙ(b) = e<sup>−b</sup> Iₙ(b) from Eq. <a class="eq-ref" href="#eq-13-11">(13.11)</a>. For example, at q = 1 the n = 2 bar is about 0.050. The plot shows orders 0 to 5. Each bar counts one order, and each negative order has the same weight as its positive partner.</span></figcaption></figure>
           </div>
           <div class="slide-content" data-sequence="true">
             <div class="build-block">
@@ -444,4 +444,5 @@
 2026-12-08 18:30 +08:00 | Yinjian Zhao | edit (Codex-assisted)
 2026-12-08 19:09 +08:00 | Yinjian Zhao | edit (Codex-assisted)
 2026-12-08 19:31 +08:00 | Yinjian Zhao | edit (Codex-assisted)
+2026-12-09 09:34 +08:00 | Yinjian Zhao | edit (Codex-assisted)
 -->
