@@ -104,14 +104,14 @@
         '横轴是波数，纵轴是角频率。一个点，对应一组 k 和 ω。',
         '曲线给出这个模型允许的配对。拖动 k，或点击图中的曲线。',
         '选中一个点，就能读出波长和周期。比较不同的 k，会怎样变化？',
-        '把原点连到选中的点：纵坐标除以横坐标，就是相速度。',
+        '连接原点和所选点。由式 <a class="formula-ref" href="#slide-4-step-1">(5.4)</a> 和 <a class="formula-ref" href="#slide-4-step-1">(5.5)</a> 得 λ/T = ω/k，正好是这条直线的斜率。<a href="https://bpb-us-e1.wpmucdn.com/sites.harvard.edu/dist/0/550/files/2023/11/waves_dispersion.pdf" target="_blank" rel="noopener" title="Dispersion">[2]</a>',
         '从曲线上取三个点。各自的密度扰动相加，共同决定同一组电子的疏密。'
       ],
       actions: ['画出参数坐标', '哪些配对被允许？', '读出波长和周期', '从图上读相速度', '选三个点叠加', '重新读一遍'],
-      equations: ['', 'k [rad/m]　↔　ω [rad/s]', 'ω = ω(k) <small>给定模型的一条自由波分支；曲线不是粒子的运动轨迹</small>',
-        'λ = 2π / k　　T = 2π / ω <small>波长 λ [m]；周期 T [s]；ω 是角频率</small>',
-        'v<sub>ph</sub> = ω / k = λ / T <small>相速度 [m/s]：原点连线的斜率，不是该点切线的斜率</small>',
-        'δn = δn₁ + δn₂ + δn₃ <small>δnⱼ = Aⱼ cos(kⱼx − ωⱼt + φⱼ)，ωⱼ = ω(kⱼ)</small><small>选中分量：Aⱼ = 0.06 n₀，φⱼ = 0 rad；δnⱼ、Aⱼ、n₀ [m⁻³]</small>'],
+      equations: ['', 'k [rad/m]　↔　ω [rad/s]', 'ω = ω(k) <span class="formula-number" data-eq="5.1">(5.1)</span> <small>给定模型的一条自由波分支；曲线不是粒子的运动轨迹</small>',
+        'λ = 2π / k <span class="formula-number" data-eq="5.4">(5.4)</span>　 T = 2π / ω <span class="formula-number" data-eq="5.5">(5.5)</span> <small>波长 λ [m]；周期 T [s]；ω 是角频率</small>',
+        'v<sub>ph</sub> = ω / k = λ / T <span class="formula-number" data-eq="5.6">(5.6)</span> <small>相速度 [m/s]：原点连线的斜率，不是该点切线的斜率</small>',
+        'δn = δn₁ + δn₂ + δn₃ <span class="formula-number" data-eq="5.7">(5.7)</span> <small>δnⱼ = Aⱼ cos(kⱼx − ωⱼt + φⱼ)，ωⱼ = ω(kⱼ)</small><small>选中分量：Aⱼ = 0.06 n₀，φⱼ = 0 rad；δnⱼ、Aⱼ、n₀ [m⁻³]</small>'],
       descriptions: [
         '绿色点阵表示一列向右传播的电子密度波。波长和振荡频率由同一个给定的温电子流体波模型决定，不是两个独立的自由调节量。',
         '色散图横轴是k，单位rad/m；纵轴是ω，单位rad/s，不是位置和时间。金色点P的两条虚线投影给出它的波数和角频率。右侧仍是这个波的电子密度图样。',
@@ -127,7 +127,7 @@
       sumTitle: '同一位置，把扰动相加', sumDots: '同一组电子：合成密度', uniformDots: '没有激发：密度均匀',
       superpositionDetails: [
         "<p>连续曲线并不表示所有分量都已激发。这里以均匀、无限延展介质的平面波为例，k 可以连续取值；有限系统的边界条件可能只允许离散的 k；直线色散关系同样可以对应连续的 k。曲线上不同点是同一分支的不同波分量，不等于不同种类的波。</p>",
-        "<p>在线性近似下，各分量的密度扰动直接相加。</p><p class=\"model-equation\">δn(x,t) = ∑ⱼ Aⱼ cos[kⱼx − ω(kⱼ)t + φⱼ]</p><p>j 是分量编号；δn、Aⱼ 和背景密度 n₀ 的单位为 m⁻³，kⱼ [rad/m]，ωⱼ [rad/s]，x [m]，t [s]，φⱼ [rad]。本例取三个分量，选中时 Aⱼ/n₀ = 0.06，初相位 φⱼ = 0 rad；取消勾选时 Aⱼ = 0，其余分量保持原幅值。因此每个时空点 n/n₀ ≥ 0.82。</p>",
+        "<p>按式 <a class=\"formula-ref\" href=\"#slide-5-step-1\">(5.7)</a> 叠加。每个分量的频率由式 <a class=\"formula-ref\" href=\"#slide-3-step-1\">(5.2)</a> 确定。</p><p class=\"model-equation\">δn(x,t) = ∑ⱼ Aⱼ cos[kⱼx − ω(kⱼ)t + φⱼ] <span class=\"formula-number\" data-eq=\"5.8\">(5.8)</span></p><p>j 是分量编号；δn、Aⱼ 和背景密度 n₀ 的单位为 m⁻³，kⱼ [rad/m]，ωⱼ [rad/s]，x [m]，t [s]，φⱼ [rad]。本例取三个分量，选中时 Aⱼ/n₀ = 0.06，初相位 φⱼ = 0 rad；取消勾选时 Aⱼ = 0，其余分量保持原幅值。因此每个时空点 n/n₀ ≥ 0.82。</p>",
         "<p>点阵代表同一组电子对合成密度的响应。叠加的是密度扰动，不是三组电子的位置；它是给定密度波的运动学示意，没有求解粒子受力或随机热运动。色散关系给出 ω(k)，各分量是否激发、幅值与初相位则由初始条件或驱动补充。</p>"
       ],
       chartTitle: '色散图 · 参数之间的关系', chartDescription: '色散图：横轴k [rad/m]，纵轴ω [rad/s]。金色点是当前所选的波。',
@@ -137,9 +137,9 @@
       compare: '拖动是在比较不同的波；它不是一个波随时间改变 k。',
       detailsTitle: '这条示例曲线采用什么模型？',
       details: [
-        "<p>均匀、无磁场的等离子体中，离子固定。取正波数、正角频率，曲线满足</p><p class=\"model-equation\">ω² = ω₀² + u²k²</p><p>ω₀ = 10⁸ rad/s，是 k 趋近零时的电子振荡角频率。</p>",
-        "<p>电子温度通过压强进入模型。这里取速度参数 u = 10⁶ m/s，采用一维压强关系</p><p class=\"model-equation\">u² = 3k<sub>B</sub>Tₑ / mₑ</p><p>k<sub>B</sub> 是玻尔兹曼常量 [J/K]，Tₑ 是电子温度 [K]，mₑ 是电子质量 [kg]。</p>",
-        "<p>点阵显示集体疏密，省略随机热运动。相对密度扰动 |δn/n₀| ≤ 0.18，动画每秒对应 3 × 10⁻⁸ s。不同波数都用这个时间比例。</p><p>模型参考：<a href=\"https://silas.psfc.mit.edu/introplasma/master.pdf\" target=\"_blank\" rel=\"noopener\">MIT · Introduction to Plasma Physics</a>。相速度读图：<a href=\"https://bpb-us-e1.wpmucdn.com/sites.harvard.edu/dist/0/550/files/2023/11/waves_dispersion.pdf\" target=\"_blank\" rel=\"noopener\">Harvard · Dispersion</a>。</p>"
+        "<p>均匀、无磁场的等离子体中，离子固定。取正波数，正频率分支满足下式。<a href=\"https://ocw.mit.edu/courses/22-611j-introduction-to-plasma-physics-i-fall-2003/75c75c5df51f8fba1b2a903fde937ddc_chap5.pdf#page=18\" target=\"_blank\" rel=\"noopener\" title=\"Electromagnetic Waves in Plasmas\">[1]</a></p><p class=\"model-equation\">ω² = ω₀² + u²k² <span class=\"formula-number\" data-eq=\"5.2\">(5.2)</span></p><p>ω₀ = 10⁸ rad/s，是 k 趋近零时的电子振荡角频率。</p>",
+        "<p>电子温度通过压强进入模型。这里取速度参数 u = 10⁶ m/s，采用一维压强关系</p><p class=\"model-equation\">u² = 3k<sub>B</sub>Tₑ / mₑ <span class=\"formula-number\" data-eq=\"5.3\">(5.3)</span></p><p>k<sub>B</sub> 是玻尔兹曼常量 [J/K]，Tₑ 是电子温度 [K]，mₑ 是电子质量 [kg]。</p>",
+        "<p>点阵显示集体疏密，省略随机热运动。相对密度扰动 |δn/n₀| ≤ 0.18，动画每秒对应 3 × 10⁻⁸ s。不同波数都用这个时间比例。</p>"
       ]
     },
     en: {
@@ -151,13 +151,13 @@
         'Wavenumber on the horizontal axis; angular frequency on the vertical. One point is one pair.',
         'The curve gives the pairs allowed by this model. Slide k, or click the curve.',
         'Read wavelength and period from the selected point. What changes as k increases?',
-        'Join the origin to the selected point. Its rise divided by its run is the phase speed.',
+        'Join the origin to the selected point. Equations <a class="formula-ref" href="#slide-4-step-1">(5.4)</a> and <a class="formula-ref" href="#slide-4-step-1">(5.5)</a> give λ/T = ω/k, the slope of that line. <a href="https://bpb-us-e1.wpmucdn.com/sites.harvard.edu/dist/0/550/files/2023/11/waves_dispersion.pdf" target="_blank" rel="noopener" title="Dispersion">[2]</a>',
         'Choose three points on the branch. Add their density perturbations to describe one shared electron population.'],
       actions: ['Draw the parameter axes', 'Which pairs are allowed?', 'Read wavelength and period', 'Read the phase speed', 'Combine three points', 'Read it again'],
-      equations: ['', 'k [rad/m]　↔　ω [rad/s]', 'ω = ω(k) <small>One free-wave branch of the chosen model; not a particle trajectory</small>',
-        'λ = 2π / k　　T = 2π / ω <small>Wavelength λ [m]; period T [s]; ω is angular frequency</small>',
-        'v<sub>ph</sub> = ω / k = λ / T <small>Phase speed [m/s]: the origin-to-point slope, not the tangent slope</small>',
-        'δn = δn₁ + δn₂ + δn₃ <small>δnⱼ = Aⱼ cos(kⱼx − ωⱼt + φⱼ), ωⱼ = ω(kⱼ)</small><small>Selected terms: Aⱼ = 0.06 n₀, φⱼ = 0 rad; δnⱼ, Aⱼ, n₀ [m⁻³]</small>'],
+      equations: ['', 'k [rad/m]　↔　ω [rad/s]', 'ω = ω(k) <span class="formula-number" data-eq="5.1">(5.1)</span> <small>One free-wave branch of the chosen model; not a particle trajectory</small>',
+        'λ = 2π / k <span class="formula-number" data-eq="5.4">(5.4)</span>　 T = 2π / ω <span class="formula-number" data-eq="5.5">(5.5)</span> <small>Wavelength λ [m]; period T [s]; ω is angular frequency</small>',
+        'v<sub>ph</sub> = ω / k = λ / T <span class="formula-number" data-eq="5.6">(5.6)</span> <small>Phase speed [m/s]: the origin-to-point slope, not the tangent slope</small>',
+        'δn = δn₁ + δn₂ + δn₃ <span class="formula-number" data-eq="5.7">(5.7)</span> <small>δnⱼ = Aⱼ cos(kⱼx − ωⱼt + φⱼ), ωⱼ = ω(kⱼ)</small><small>Selected terms: Aⱼ = 0.06 n₀, φⱼ = 0 rad; δnⱼ, Aⱼ, n₀ [m⁻³]</small>'],
       descriptions: [
         'Green dots represent a rightward electron-density wave. Wavelength and oscillation frequency follow one specified warm-electron fluid model, rather than two independent controls.',
         'The horizontal axis is k in rad/m; the vertical axis is ω in rad/s, not position and time. Dashed projections of the gold point P mark its wavenumber and angular frequency. The right panel still shows the density pattern of this wave.',
@@ -173,7 +173,7 @@
       sumTitle: 'Add at the same position', sumDots: 'Same electrons: total density', uniformDots: 'No excitation: uniform density',
       superpositionDetails: [
         "<p>A continuous curve does not mean that all its components are excited. In this uniform, infinite-medium plane-wave model, k is continuous. Boundary conditions in a finite system can restrict k to discrete values; a straight dispersion branch can also have continuous k. Different points on this branch are different wave components, not different types of wave.</p>",
-        "<p>In the linear approximation, add the density perturbations of the selected components.</p><p class=\"model-equation\">δn(x,t) = ∑ⱼ Aⱼ cos[kⱼx − ω(kⱼ)t + φⱼ]</p><p>Here j labels a component; δn, Aⱼ and background density n₀ are in m⁻³, kⱼ in rad/m, ωⱼ in rad/s, x in m, t in s, and φⱼ in rad. Each of the three selected components has Aⱼ/n₀ = 0.06 and initial phase φⱼ = 0 rad. Unchecking sets Aⱼ = 0 and leaves other amplitudes unchanged, so n/n₀ ≥ 0.82 everywhere.</p>",
+        "<p>Add the components as in Eq. <a class=\"formula-ref\" href=\"#slide-5-step-1\">(5.7)</a>, using Eq. <a class=\"formula-ref\" href=\"#slide-3-step-1\">(5.2)</a> for each frequency.</p><p class=\"model-equation\">δn(x,t) = ∑ⱼ Aⱼ cos[kⱼx − ω(kⱼ)t + φⱼ] <span class=\"formula-number\" data-eq=\"5.8\">(5.8)</span></p><p>Here j labels a component; δn, Aⱼ and background density n₀ are in m⁻³, kⱼ in rad/m, ωⱼ in rad/s, x in m, t in s, and φⱼ in rad. Each of the three selected components has Aⱼ/n₀ = 0.06 and initial phase φⱼ = 0 rad. Unchecking sets Aⱼ = 0 and leaves other amplitudes unchanged, so n/n₀ ≥ 0.82 everywhere.</p>",
         "<p>The dots represent one electron population with the combined density. We sum density perturbations, not the positions of three separate electron populations. This is a kinematic depiction of prescribed density waves; particle forces and random thermal motion are not solved. The dispersion relation supplies ω(k), while initial conditions or driving supply the excited amplitudes and phases.</p>"
       ],
       chartTitle: 'Dispersion · parameter space', chartDescription: 'Dispersion plot: horizontal k [rad/m], vertical ω [rad/s]. The gold point is the selected wave.',
@@ -183,9 +183,9 @@
       compare: 'Sliding compares different waves; it does not show one wave changing k over time.',
       detailsTitle: 'Which model supplies this example curve?',
       details: [
-        "<p>In a uniform, unmagnetized plasma with fixed ions, the branch at positive wavenumber and positive angular frequency satisfies</p><p class=\"model-equation\">ω² = ω₀² + u²k²</p><p>As k approaches zero, the electron oscillation approaches ω₀ = 10⁸ rad/s.</p>",
-        "<p>Electron temperature enters through pressure. Here the speed parameter is u = 10⁶ m/s. The one-dimensional pressure relation gives</p><p class=\"model-equation\">u² = 3k<sub>B</sub>Tₑ / mₑ</p><p>k<sub>B</sub> is the Boltzmann constant [J/K], Tₑ is electron temperature [K], and mₑ is electron mass [kg].</p>",
-        "<p>The dots show collective motion, with random thermal motion omitted. The relative density perturbation satisfies |δn/n₀| ≤ 0.18. Each display second represents 3 × 10⁻⁸ s at every wavenumber.</p><p>Model reference: <a href=\"https://silas.psfc.mit.edu/introplasma/master.pdf\" target=\"_blank\" rel=\"noopener\">MIT · Introduction to Plasma Physics</a>. Phase-speed geometry: <a href=\"https://bpb-us-e1.wpmucdn.com/sites.harvard.edu/dist/0/550/files/2023/11/waves_dispersion.pdf\" target=\"_blank\" rel=\"noopener\">Harvard · Dispersion</a>.</p>"
+        "<p>In a uniform, unmagnetized plasma with fixed ions, the positive-frequency branch at positive wavenumber satisfies the following relation. <a href=\"https://ocw.mit.edu/courses/22-611j-introduction-to-plasma-physics-i-fall-2003/75c75c5df51f8fba1b2a903fde937ddc_chap5.pdf#page=18\" target=\"_blank\" rel=\"noopener\" title=\"Electromagnetic Waves in Plasmas\">[1]</a></p><p class=\"model-equation\">ω² = ω₀² + u²k² <span class=\"formula-number\" data-eq=\"5.2\">(5.2)</span></p><p>As k approaches zero, the electron oscillation approaches ω₀ = 10⁸ rad/s.</p>",
+        "<p>Electron temperature enters through pressure. Here the speed parameter is u = 10⁶ m/s. The one-dimensional pressure relation gives</p><p class=\"model-equation\">u² = 3k<sub>B</sub>Tₑ / mₑ <span class=\"formula-number\" data-eq=\"5.3\">(5.3)</span></p><p>k<sub>B</sub> is the Boltzmann constant [J/K], Tₑ is electron temperature [K], and mₑ is electron mass [kg].</p>",
+        "<p>The dots show collective motion, with random thermal motion omitted. The relative density perturbation satisfies |δn/n₀| ≤ 0.18. Each display second represents 3 × 10⁻⁸ s at every wavenumber.</p>"
       ]
     }
   };
@@ -230,8 +230,8 @@
       $('comparison-note').textContent = t.compare;
       $('comparison-note').hidden = s.stage !== 2;
       if (s.stage === 1) $('equation').innerHTML = `k = ${v.k} rad/m　 ω = ${(v.omega / W0).toFixed(3)} × 10⁸ rad/s`;
-      if (s.stage === 3) $('equation').innerHTML = `<span class="reading-formula">λ = 2π/k = ${v.wavelength.toFixed(3)} m</span> <span class="reading-formula">T = 2π/ω = ${(v.period * 1e8).toFixed(2)} × 10⁻⁸ s</span>`;
-      if (s.stage === 4) $('equation').innerHTML = `v<sub>ph</sub> = ω/k = ${(v.phaseSpeed / 1e6).toFixed(3)} × 10⁶ m/s <small>${t.slopeNote}</small>`;
+      if (s.stage === 3) $('equation').innerHTML = `<span class="reading-formula">λ = 2π/k = ${v.wavelength.toFixed(3)} m <span class="formula-number" data-eq="5.4">(5.4)</span></span> <span class="reading-formula">T = 2π/ω = ${(v.period * 1e8).toFixed(2)} × 10⁻⁸ s <span class="formula-number" data-eq="5.5">(5.5)</span></span>`;
+      if (s.stage === 4) $('equation').innerHTML = `v<sub>ph</sub> = ω/k = ${(v.phaseSpeed / 1e6).toFixed(3)} × 10⁶ m/s <span class="formula-number" data-eq="5.6">(5.6)</span> <small>${t.slopeNote}</small>`;
       const reading = a.reading, panel = $('model-description');
       $('lesson').classList.toggle('is-deriving', !!reading);
       $('scene').hidden = !!reading;
@@ -292,4 +292,5 @@
  * 2026-11-19 15:22 +08:00 | Yinjian Zhao | git b32e8af2bb2b
  * 2026-11-19 16:01 +08:00 | Yinjian Zhao | git 2113cbc05ed4
  * 2026-11-19 16:28 +08:00 | Yinjian Zhao | edit (Codex-assisted)
+ * 2026-12-04 14:21 +08:00 | Yinjian Zhao | edit (Codex-assisted)
  */
