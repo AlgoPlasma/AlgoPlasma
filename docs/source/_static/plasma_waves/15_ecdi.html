@@ -14,6 +14,15 @@
   <script defer src="wave-ecdi.js"></script>
   <script defer src="wave-lab-deck.js"></script>
   <style>
+    .band-figure { margin: 0; min-width: 0; }
+    .band-image { overflow-x: auto; }
+    .band-image img { display: block; width: 100%; height: auto; }
+    .band-zoom, .band-figure figcaption { font-size: var(--annotation-size); line-height: 1.4; }
+    .band-zoom { display: inline-flex; align-items: center; gap: .35em; margin: .35em 0; cursor: pointer; }
+    @media screen {
+      .band-figure:has(.band-zoom input:checked) img { min-width: 940px; }
+    }
+    @media print { .band-zoom { display: none; } }
     .lab-lesson .visuals { min-width: 0; }
     .lesson.lab-lesson .scene canvas { height: clamp(350px, 34vw, 430px); }
     .lab-lesson .eq-body { overflow-wrap: anywhere; }
@@ -134,22 +143,28 @@
       </section>
       <section class="lab-slide" hidden>
         <h1 tabindex="-1"><span class="zh" lang="zh-CN">沿波数轴读图，哪些扰动会增长？</span><span class="en" lang="en">Scan the wavenumber axis to find the growing disturbances</span></h1>
-        <p class="narration"><span class="zh" lang="zh-CN">上下两图共用波数轴。先在 q = 1 处读上图的振荡频率，再沿白线读下图的增长率。把滑块移到 q = 1.06，哪一个读数回到了零？</span><span class="en" lang="en">Both plots use the same wavenumber axis. At q = 1 read the oscillation frequency above, then follow the white guide to the growth rate below. Move to q = 1.06. Which reading goes to zero?</span></p>
+        <p class="narration"><span data-source-steps="1 2 3"><span class="zh" lang="zh-CN">上下两图共用波数轴。先在 q = 1 处读上图的振荡频率，再沿白线读下图的增长率。把滑块移到 q = 1.06，哪一个读数回到了零？</span><span class="en" lang="en">Both plots use the same wavenumber axis. At q = 1 read the oscillation frequency above, then follow the white guide to the growth rate below. Move to q = 1.06. Which reading goes to zero?</span></span><span data-source-steps="4"><span class="zh" lang="zh-CN">补充读图 · 保持第 14 讲的氩等离子体和漂移速度不变，把波数范围扩大到 0.50 ≤ q ≤ 3.50。沿下图从左到右数一数，哪些波数范围的增长率大于零？</span><span class="en" lang="en">Further reading · Keep the same argon plasma and drift speed as in lesson 14, and extend the scan to 0.50 ≤ q ≤ 3.50. Read the lower panel from left to right. In which bands is the growth rate positive?</span></span></p>
         <div class="slide-layout">
           <div class="visuals">
-            <figure class="scene" data-kind="spectrum"><canvas role="img" aria-labelledby="cap-spectrum"></canvas>
+            <figure class="scene" data-kind="spectrum" data-source-steps="1 2 3"><canvas role="img" aria-labelledby="cap-spectrum"></canvas>
               <p class="canvas-fallback" hidden><span class="zh" lang="zh-CN">图上的关系和数值也列在正文中。</span><span class="en" lang="en">The text gives the plotted relationships and readings.</span></p>
               <figcaption id="cap-spectrum"><span class="zh" lang="zh-CN">蓝线是 ωᵣ/Ωₑ，金线是 γ/Ωₑ。拖动白线，两图同时选中式 <a class="eq-ref" href="#eq-15-9">(15.9)</a> 的一个波数。</span><span class="en" lang="en">Blue gives ωᵣ/Ωₑ and gold gives γ/Ωₑ. Move the white guide to select the same wavenumber from Eq. <a class="eq-ref" href="#eq-15-9">(15.9)</a> on both panels.</span></figcaption>
-            </figure><div class="lab-settings"><label class="lab-control"><span class="zh" lang="zh-CN">波数 q = kρ<sub>T</sub></span><span class="en" lang="en">Wavenumber q = kρ<sub>T</sub></span><output data-value="waveNumber"></output><input type="range" data-param="waveNumber" min="0.7" max="1.08" step="0.002" value="1"></label><p class="reading"></p></div>
+            </figure><div class="lab-settings" data-source-steps="1 2 3"><label class="lab-control"><span class="zh" lang="zh-CN">波数 q = kρ<sub>T</sub></span><span class="en" lang="en">Wavenumber q = kρ<sub>T</sub></span><output data-value="waveNumber"></output><input type="range" data-param="waveNumber" min="0.7" max="1.08" step="0.002" value="1"></label><p class="reading"></p></div>
+            <figure class="band-figure" data-source-steps="4">
+              <div class="band-image" tabindex="0"><img src="15_ecdi_harmonic_bands.png" width="1422" height="1008" lang="en" alt="Low-frequency dispersion and growth versus normalized wavenumber. Four distinct positive growth bands peak at q = 0.998, 1.672, 2.393 and 3.144."></div>
+              <label class="band-zoom"><input type="checkbox"><span class="zh" lang="zh-CN">放大图，横向查看</span><span class="en" lang="en">Enlarge and scroll across the plot</span></label>
+              <figcaption><span class="zh" lang="zh-CN">上图是低频根的实频率，下图是同一根的增长率，两图的纵轴均以 Ωₑ 归一化。区间内取增长根，稳定区取最低正频实根。金点标出每个增长带内采样到的最大值。</span><span class="en" lang="en">Top: real frequency of the low-frequency root. Bottom: its growth rate. Both are normalized to Ωₑ. The growing root is selected in unstable bands and the lowest positive real root elsewhere. Gold dots mark the sampled growth maxima.</span></figcaption>
+            </figure>
           </div>
           <div class="slide-content" data-sequence="true">
             <div class="build-block"><p><span class="zh" lang="zh-CN">每个 q 都重新求解式 <a class="eq-ref" href="#eq-15-9">(15.9)</a>。出现增长时画增长根；其余位置画最低正频实根。线段连接间距 Δq = 0.002 的离散解。上、下两点分别取自同一个根的实部和虚部。</span><span class="en" lang="en">Solve Eq. <a class="eq-ref" href="#eq-15-9">(15.9)</a> again at each q. Plot the growing root when present and otherwise the lowest positive real root. Lines join samples spaced by Δq = 0.002. The two selected points give the real and imaginary parts of the same root.</span></p></div>
             <div class="build-block" hidden><p><span class="zh" lang="zh-CN">从 q = 0.75 向右拖。在本次采样中，增长从 q = 0.776 出现，到 q = 1.016 仍可见，q = 1.018 处已回到实根。取 q = 1.000，下图读数约 0.01458。取 q = 1.060，上图还有振荡频率，下图读数已为零。这里给出的边缘是网格读数。</span><span class="en" lang="en">Drag right from q = 0.75. On this grid growth appears at q = 0.776, is still present at q = 1.016 and has returned to zero by q = 1.018. At q = 1.000 the lower reading is about 0.01458. At q = 1.060 the frequency remains finite while growth is zero. These edge values are grid samples.</span></p></div>
             <div class="build-block" hidden><p><span class="zh" lang="zh-CN">为什么先看这段波数？在低频区，ω − kU<sub>d</sub> 接近 −Ωₑ 时，电子可接近负一次回旋共振，对应 qd ≈ 1。这个估计指出值得扫描的区域。增长带的宽度、峰值和是否增长，都由含离子响应的复根决定。 <a class="source-ref" href="https://doi.org/10.1063/5.0134457" target="_blank" rel="noopener noreferrer">[2]</a></span><span class="en" lang="en">Why scan this region first? At low frequency, ω − kU<sub>d</sub> near −Ωₑ places the electrons near the negative first cyclotron resonance, or qd ≈ 1. This estimate suggests where to look. The coupled roots determine the band width, its peak and whether growth occurs. <a class="source-ref" href="https://doi.org/10.1063/5.0134457" target="_blank" rel="noopener noreferrer">[2]</a></span></p></div>
+            <div class="build-block" hidden><p><span class="zh" lang="zh-CN">电子漂移系中的频率是 ωᵣ − kU<sub>d</sub>。在离子系的低频区，若它接近 −mΩₑ，就有 qd ≈ m。四条竖虚线标出 q = m/d，对应 m = |n| = 1、2、3、4。</span><span class="en" lang="en">The electron drift frame sees ωᵣ − kU<sub>d</sub>. When the ion-frame frequency is small, approaching −mΩₑ gives qd ≈ m. The four dashed guides mark q = m/d for m = |n| = 1, 2, 3 and 4.</span></p><p><span class="zh" lang="zh-CN">以第二带为例，虚线在 q ≈ 1.552，金点在 q ≈ 1.672，峰值 γ/Ωₑ ≈ 0.01333。虚线估计回旋共振的位置。要知道波是否增长、在哪个波数增长最快，需要求耦合方程 <a class="eq-ref" href="#eq-15-9">(15.9)</a> 的复根。<a class="source-ref" href="https://doi.org/10.1063/5.0134457" target="_blank" rel="noopener noreferrer">[2]</a></span><span class="en" lang="en">For the second band the guide is at q ≈ 1.552 and the gold peak is at q ≈ 1.672, with γ/Ωₑ ≈ 0.01333. The guide estimates the cyclotron resonance location. The complex roots of Eq. <a class="eq-ref" href="#eq-15-9">(15.9)</a> determine where growth occurs and where it is fastest. <a class="source-ref" href="https://doi.org/10.1063/5.0134457" target="_blank" rel="noopener noreferrer">[2]</a></span></p><p><span class="zh" lang="zh-CN">本图用本讲参数独立计算，d = 1.289，ω<sub>pe</sub>/Ωₑ = 1.5，Δq = 0.001。</span><span class="en" lang="en">Calculated for this lesson with d = 1.289, ω<sub>pe</sub>/Ωₑ = 1.5 and Δq = 0.001.</span></p></div>
           </div>
         </div>
-        <aside class="slide-sources" data-source-steps="3"><h2><span class="zh" lang="zh-CN">本页参考文献</span><span class="en" lang="en">References on this slide</span></h2><ul>
-            <li data-source-steps="3"><span class="source-number">[2]</span> <span lang="en">A. Tavassoli et al. (2023). <cite>The electron cyclotron drift instability: A comparison of particle-in-cell and continuum Vlasov simulations</cite>. Physics of Plasmas 30, 033905. <a href="https://doi.org/10.1063/5.0134457" target="_blank" rel="noopener noreferrer">DOI 10.1063/5.0134457</a></span></li>
+        <aside class="slide-sources" data-source-steps="3 4"><h2><span class="zh" lang="zh-CN">本页参考文献</span><span class="en" lang="en">References on this slide</span></h2><ul>
+            <li data-source-steps="3 4"><span class="source-number">[2]</span> <span lang="en">A. Tavassoli et al. (2023). <cite>The electron cyclotron drift instability: A comparison of particle-in-cell and continuum Vlasov simulations</cite>. Physics of Plasmas 30, 033905. <a href="https://doi.org/10.1063/5.0134457" target="_blank" rel="noopener noreferrer">DOI 10.1063/5.0134457</a></span></li>
           </ul></aside>
       </section>
       <section class="lab-slide" hidden>
@@ -203,4 +218,5 @@
 <!-- Plasma-wave contribution history.
 2026-12-10 12:04 +08:00 | Yinjian Zhao | edit (Codex-assisted)
 2026-12-10 12:44 +08:00 | Yinjian Zhao | edit (Codex-assisted)
+2026-12-10 13:00 +08:00 | Yinjian Zhao | edit (Codex-assisted)
 -->
