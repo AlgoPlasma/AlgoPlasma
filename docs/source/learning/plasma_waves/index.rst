@@ -88,7 +88,7 @@ Plasma Waves
 
       * `15 · 电子回旋漂移不稳定性怎样产生？ → <../../_static/plasma_waves/15_ecdi.html?lang=zh>`_
 
-        推导冷离子响应，求电子与离子的耦合复根，用色散图和波形动画检验增长率。
+        推导冷离子响应，求电子与离子的耦合复根，用波形检验增长率，最后在一张图上回顾全课程的色散关系。
 
 .. container:: ap-lang ap-lang-en
 
@@ -168,7 +168,7 @@ Plasma Waves
 
       * `15 · How does the electron cyclotron drift instability arise? → <../../_static/plasma_waves/15_ecdi.html?lang=en>`_
 
-        Derive the cold-ion response, solve for coupled roots, and compare growth rates with animated wave envelopes.
+        Derive the cold-ion response, solve for coupled roots, test growth with wave envelopes, and review the course’s dispersion relations on one diagram.
 
 .. Plasma-wave contribution history (Git author dates; edit time includes timezone).
    2026-11-17 19:33 +08:00 | Yinjian Zhao | git fb1cc989ad32
@@ -195,3 +195,4 @@ Plasma Waves
    2026-12-08 09:40 +08:00 | Yinjian Zhao | edit (Codex-assisted)
    2026-12-08 19:31 +08:00 | Yinjian Zhao | edit (Codex-assisted)
    2026-12-10 12:04 +08:00 | Yinjian Zhao | edit (Codex-assisted)
+   2026-12-10 13:11 +08:00 | Yinjian Zhao | edit (Codex-assisted)

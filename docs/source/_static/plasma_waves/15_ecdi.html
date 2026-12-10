@@ -22,6 +22,12 @@
     @media screen {
       .band-figure:has(.band-zoom input:checked) img { min-width: 940px; }
     }
+    @media screen and (min-width:1101px) {
+      .lab-lesson .review-layout { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); }
+    }
+    @media screen {
+      .review-figure:has(.band-zoom input:checked) img { min-width: max(1200px, 145%); }
+    }
     @media print { .band-zoom { display: none; } }
     .lab-lesson .visuals { min-width: 0; }
     .lesson.lab-lesson .scene canvas { height: clamp(350px, 34vw, 430px); }
@@ -184,7 +190,7 @@
         </div>
       </section>
       <section class="lab-slide" hidden>
-        <h1 tabindex="-1"><span class="zh" lang="zh-CN">下集预告 · 怎样在模拟数据里认出这支增长模？</span><span class="en" lang="en">Coming next · How could we identify the growing mode in simulation data?</span></h1>
+        <h1 tabindex="-1"><span class="zh" lang="zh-CN">用模拟检验理论 · 怎样认出这支增长模？</span><span class="en" lang="en">Testing theory · How can we identify the growing mode in simulation data?</span></h1>
         <p class="narration"><span class="zh" lang="zh-CN">若给出一段电场 E(x,t)，一张全时段的频谱会显示哪些频率成分较强。要检验本讲的增长率，还需保留时间信息。</span><span class="en" lang="en">Given an electric field E(x,t), a spectrum over the full interval shows strong frequencies. Testing the growth rate also requires time information.</span></p>
         <div class="slide-layout" data-visual="none">
           <div class="slide-content" data-sequence="true">
@@ -200,7 +206,34 @@
         <p class="narration"><span class="zh" lang="zh-CN">回到开头的问题。频率接近指明了值得检查的波数。把离子的电荷计入同一个泊松方程后，才能用复频率定量检验增长。</span><span class="en" lang="en">Return to the opening question. Nearby frequencies point to wavenumbers worth checking. Including the ion charge in the same Poisson equation gives a quantitative test through the complex frequency.</span></p>
         <div class="slide-layout" data-visual="none">
           <div class="slide-content" data-sequence="true">
-            <div class="build-block"><p><span class="zh" lang="zh-CN"><strong>建立模型。</strong> 离子的惯性和压缩给出 χᵢ，漂移电子的回旋谐波给出 χₑ。两者响应同一个电势，因而在式 <a class="eq-ref" href="#eq-15-8">(15.8)</a> 中相加。</span><span class="en" lang="en"><strong>Build the model.</strong> Ion inertia and compression give χᵢ. The drifting electron cyclotron harmonics give χₑ. Both respond to one potential and enter Eq. <a class="eq-ref" href="#eq-15-8">(15.8)</a> together.</span></p><p><span class="zh" lang="zh-CN"><strong>识别增长。</strong> 对这组参数，q = 1 的耦合根有正虚部。其 γ/Ωₑ ≈ 0.01458。把该根代回式 <a class="eq-ref" href="#eq-15-10">(15.10)</a>，振幅在 Ωₑt = 100 时增至初值的约 4.30 倍。</span><span class="en" lang="en"><strong>Identify growth.</strong> For these parameters a coupled root at q = 1 has positive imaginary part, γ/Ωₑ ≈ 0.01458. In Eq. <a class="eq-ref" href="#eq-15-10">(15.10)</a> this increases the amplitude by about 4.30 at Ωₑt = 100.</span></p><details class="lesson-references"><summary><span class="zh" lang="zh-CN">本讲参考文献</span><span class="en" lang="en">References for this lesson</span></summary><ol><li><span lang="en">Yinjian Zhao (2026). <cite>Unperturbed-orbit integration of the linearized Vlasov equation: a crossed-field plasma example</cite>. European Journal of Physics 47, 055202. <a href="https://doi.org/10.1088/1361-6404/aea041" target="_blank" rel="noopener noreferrer">DOI 10.1088/1361-6404/aea041</a></span></li><li><span lang="en">A. Tavassoli et al. (2023). <cite>The electron cyclotron drift instability: A comparison of particle-in-cell and continuum Vlasov simulations</cite>. Physics of Plasmas 30, 033905. <a href="https://doi.org/10.1063/5.0134457" target="_blank" rel="noopener noreferrer">DOI 10.1063/5.0134457</a></span></li></ol></details></div>
+            <div class="build-block"><p><span class="zh" lang="zh-CN"><strong>建立模型。</strong> 离子的惯性和压缩给出 χᵢ，漂移电子的回旋谐波给出 χₑ。两者响应同一个电势，因而在式 <a class="eq-ref" href="#eq-15-8">(15.8)</a> 中相加。</span><span class="en" lang="en"><strong>Build the model.</strong> Ion inertia and compression give χᵢ. The drifting electron cyclotron harmonics give χₑ. Both respond to one potential and enter Eq. <a class="eq-ref" href="#eq-15-8">(15.8)</a> together.</span></p><p><span class="zh" lang="zh-CN"><strong>识别增长。</strong> 对这组参数，q = 1 的耦合根有正虚部。其 γ/Ωₑ ≈ 0.01458。把该根代回式 <a class="eq-ref" href="#eq-15-10">(15.10)</a>，振幅在 Ωₑt = 100 时增至初值的约 4.30 倍。</span><span class="en" lang="en"><strong>Identify growth.</strong> For these parameters a coupled root at q = 1 has positive imaginary part, γ/Ωₑ ≈ 0.01458. In Eq. <a class="eq-ref" href="#eq-15-10">(15.10)</a> this increases the amplitude by about 4.30 at Ωₑt = 100.</span></p></div>
+          </div>
+        </div>
+      </section>
+      <section class="lab-slide" hidden>
+        <h1 tabindex="-1"><span class="zh" lang="zh-CN">全课程色散关系回顾 · 从朗缪尔波到 ECDI</span><span class="en" lang="en">Course review · Dispersion from Langmuir waves to ECDI</span></h1>
+        <p class="narration"><span class="zh" lang="zh-CN">沿 q = kρ<sub>T</sub> = 1 的白色竖线往下读。电子漂移把哪一支波带进了离子频段？把离子响应也算进去，这支波会怎样演化？</span><span class="en" lang="en">Follow the white line at q = kρ<sub>T</sub> = 1. Which electron branch enters the ion frequency range when electrons drift? What happens when the ions respond to the same field?</span></p>
+        <div class="slide-layout review-layout">
+          <figure class="band-figure review-figure">
+            <div class="band-image" tabindex="0"><img src="15_dispersion_review.png" width="1998" height="1609" lang="en" alt="Three panels share wavenumber. Doppler-shifted Bernstein branches enter the ion-acoustic frequency range. The coupled root has four separate bands of positive growth. At q = 1 its normalized frequency and growth rate are 0.00995 and 0.01458."></div>
+            <label class="band-zoom"><input type="checkbox"><span class="zh" lang="zh-CN">放大图，横向查看</span><span class="en" lang="en">Enlarge and scroll across the plot</span></label>
+            <figcaption><span class="zh" lang="zh-CN">各图共用波数轴，纵轴以电子回旋角频率 Ωₑ 归一化。取 ωₚₑ/Ωₑ = 1.5，冷氩离子质量为 40 u。</span><span class="en" lang="en">All panels share a wavenumber axis. Vertical scales use the electron gyrofrequency Ωₑ. Here ωₚₑ/Ωₑ = 1.5 and the cold argon ion mass is 40 u.</span></figcaption>
+          </figure>
+          <div class="slide-content" data-sequence="true">
+            <div class="build-block">
+              <p><span class="zh" lang="zh-CN"><strong>先读零漂移的参考曲线。</strong>上图橙虚线是冷电子朗缪尔波，橙实线是计入电子压强的结果。中图蓝线是向右、向左的离子声波。长波近似给出直虚线，保留有限德拜长度后，频率的绝对值低于长波近似。</span><span class="en" lang="en"><strong>Start with the zero-drift curves.</strong> In the top panel the dashed orange line is the cold Langmuir wave. Electron pressure bends the solid line upward. In the middle panel the two blue branches are ion sound travelling in opposite directions. Debye screening lowers the frequency magnitude below the dashed long-wave lines.</span></p>
+              <p><span class="zh" lang="zh-CN">橙、蓝线取沿磁场传播。绿线取垂直磁场传播，画出前四条正频伯恩斯坦分支。灰色水平点线标出回旋谐波。<a href="13_electron_bernstein.html?lang=zh#slide-14-step-1">回看第 13 讲的零漂移图</a>。</span><span class="en" lang="en">Orange and blue describe propagation along the field. Green shows the first four positive Bernstein branches across the field. Horizontal dotted levels mark the cyclotron harmonics. <a href="13_electron_bernstein.html?lang=en#slide-14-step-1">Revisit the zero-drift plot in lesson 13</a>.</span></p>
+              <details><summary><span class="zh" lang="zh-CN">第 5、6 讲的波包用的是哪条曲线？</span><span class="en" lang="en">Where do the wave packets in lessons 5 and 6 fit?</span></summary><p><span class="zh" lang="zh-CN">波包由同一条色散曲线上的多个波数组成。取 ω₀ = ωₚₑ、u = √3 v<sub>T</sub>，当时用的 ω² = ω₀² + u²k² 就是上图橙色温电子流体曲线。无色散对照 ω = Vk 是一条过原点的直线，中图长声波取 V = ±cₛ，正是这种情形。</span><span class="en" lang="en">A wave packet combines several wavenumbers on one dispersion curve. With ω₀ = ωₚₑ and u = √3 v<sub>T</sub>, the example ω² = ω₀² + u²k² gives the orange warm-fluid curve. The nondispersive comparison ω = Vk is a straight line through the origin, as for long sound waves with V = ±cₛ in the middle panel.</span></p></details>
+            </div>
+            <div class="build-block" hidden>
+              <p><span class="zh" lang="zh-CN"><strong>两种漂移有不同的读法。</strong>中图灰点线沿用第 11 讲的例子。若电子和离子一起以 U₀ = cₛ 流动，两列长声波在实验室的速度为 0 和 2cₛ。</span><span class="en" lang="en"><strong>Distinguish two kinds of drift.</strong> The dotted lines in the middle panel revisit lesson 11. When ions and electrons both flow at U₀ = cₛ, the two long sound waves travel at 0 and 2cₛ in the laboratory.</span></p>
+              <p><span class="zh" lang="zh-CN">紫线取离子静止、电子以 d = Uₑ/v<sub>T</sub> = 1.289 漂移。每条绿线的正、负频率解都加上 kUₑ，分别得到紫虚线、紫实线。沿白线看，第一条伯恩斯坦分支的负频解从 −1.2856 Ωₑ 移到约 +0.0034 Ωₑ，已接近蓝色声波的 +0.0031 Ωₑ。<a href="14_electron_drift.html?lang=zh#eq-14-11">回看移频公式 (14.11)</a>。</span><span class="en" lang="en">For purple the ions are at rest and electrons drift at d = Uₑ/v<sub>T</sub> = 1.289. Add kUₑ to the positive and negative partners of each green branch to obtain the dashed and solid purple curves. At the white line the negative partner of the first branch shifts from −1.2856 Ωₑ to about +0.0034 Ωₑ, close to the blue sound wave at +0.0031 Ωₑ. <a href="14_electron_drift.html?lang=en#eq-14-11">See the frequency shift in (14.11)</a>.</span></p>
+            </div>
+            <div class="build-block" hidden>
+              <p><span class="zh" lang="zh-CN"><strong>最后判断这支波会不会增长。</strong>在 0.5 ≤ q ≤ 3.5 内，由电子和离子共同响应的式 <a class="eq-ref" href="#eq-15-9">(15.9)</a> 求根。粉线画实频率，金线画同一根的增长率。稳定区取最低正频实根，增长区取虚部为正的根。</span><span class="en" lang="en"><strong>Read the growth of the coupled mode.</strong> Solve Eq. <a class="eq-ref" href="#eq-15-9">(15.9)</a> with both species responding, over 0.5 ≤ q ≤ 3.5. Pink gives the real frequency and gold the growth rate of the same root. The plot selects the lowest positive real root in stable intervals and the growing root in unstable intervals.</span></p>
+              <p><span class="zh" lang="zh-CN">在白线处读到 ωᵣ/Ωₑ ≈ 0.00995、γ/Ωₑ ≈ 0.01458，波一边振荡一边增长。沿金线向右数，四个波数区间都有 γ &gt; 0。第 12 讲的湍流谱则用颜色记录不同波数、频率处的涨落强度，可与线性曲线对照。</span><span class="en" lang="en">At the white line, ωᵣ/Ωₑ ≈ 0.00995 and γ/Ωₑ ≈ 0.01458. The wave oscillates as its amplitude grows. Four distinct wavenumber bands have positive growth. In the turbulence spectrum in lesson 12, colour measures fluctuation power at each frequency and wavenumber for comparison with linear theory.</span></p>
+              <details class="lesson-references"><summary><span class="zh" lang="zh-CN">本讲参考文献</span><span class="en" lang="en">References for this lesson</span></summary><ol><li><span lang="en">Yinjian Zhao (2026). <cite>Unperturbed-orbit integration of the linearized Vlasov equation: a crossed-field plasma example</cite>. European Journal of Physics 47, 055202. <a href="https://doi.org/10.1088/1361-6404/aea041" target="_blank" rel="noopener noreferrer">DOI 10.1088/1361-6404/aea041</a></span></li><li><span lang="en">A. Tavassoli et al. (2023). <cite>The electron cyclotron drift instability: A comparison of particle-in-cell and continuum Vlasov simulations</cite>. Physics of Plasmas 30, 033905. <a href="https://doi.org/10.1063/5.0134457" target="_blank" rel="noopener noreferrer">DOI 10.1063/5.0134457</a></span></li></ol></details>
+            </div>
           </div>
         </div>
       </section>
@@ -219,4 +252,5 @@
 2026-12-10 12:04 +08:00 | Yinjian Zhao | edit (Codex-assisted)
 2026-12-10 12:44 +08:00 | Yinjian Zhao | edit (Codex-assisted)
 2026-12-10 13:00 +08:00 | Yinjian Zhao | edit (Codex-assisted)
+2026-12-10 13:11 +08:00 | Yinjian Zhao | edit (Codex-assisted)
 -->
