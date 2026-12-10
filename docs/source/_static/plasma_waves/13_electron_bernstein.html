@@ -31,18 +31,11 @@
     .harmonic-lesson .lab-settings .lab-control { margin: 0; }
     .harmonic-lesson .lab-control:has(input), .harmonic-lesson .reading { flex: 1 0 100%; }
     .lesson.lab-lesson .scene[data-kind="travelling"] canvas { height: clamp(350px, 31vw, 435px); }
-    .dispersion-figure { min-width: 0; margin: 0; }
-    .dispersion-viewport { overflow-x: auto; }
-    .dispersion-viewport img { display: block; width: 100%; height: auto; }
-    .dispersion-zoom { display: inline-flex; align-items: center; gap: .4em; margin-top: .4em; font-size: var(--annotation-size); cursor: pointer; }
-    @media screen {
-      .dispersion-figure:has(.dispersion-zoom input:checked) img { min-width: 1280px; }
-    }
+    .dispersion-figure { --plot-zoom-width: 1280px; min-width: 0; margin: 0; }
     @media screen and (min-width: 1101px) {
       .dispersion-review .slide-layout { grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr); }
     }
     @media print {
-      .dispersion-zoom { display: none; }
       .dispersion-review .slide-layout { display: block; }
     }
     .trace-lesson .samples { border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: var(--annotation-size); margin: .5em 0; }
@@ -429,8 +422,8 @@
         <p class="narration"><span class="zh" lang="zh-CN">沿着 kρ<sub>T</sub> = 1 的竖线读图。第 11 张动画的波峰对应最低的绿点，第 12 张练习中的谱峰靠近第二个绿点，离子声波则贴近上图的零线。下图沿用同一波数轴，放大了低频区。</span><span class="en" lang="en">Follow the vertical line at kρ<sub>T</sub> = 1. The crest on slide 11 belongs to the lowest green dot. The example peak on slide 12 lies near the second green dot. The ion-acoustic wave lies near zero in the upper plot. The lower plot magnifies this frequency range at the same wavenumbers.</span></p>
         <div class="slide-layout">
           <figure class="dispersion-figure">
-            <div class="dispersion-viewport" tabindex="0"><img src="13_dispersion_review.png" width="2100" height="1434" lang="en" alt="Frequency versus wavenumber at zero drift. At kρT = 1 the lowest electron Bernstein branch is at 1.286 electron gyrofrequencies and the ion-acoustic branch is at 0.0031."></div>
-            <label class="dispersion-zoom"><input type="checkbox"><span class="zh" lang="zh-CN">放大图，横向查看</span><span class="en" lang="en">Enlarge and scroll across the plot</span></label>
+            <div class="plot-viewport" tabindex="0"><img src="13_dispersion_review.png" width="2100" height="1434" lang="en" alt="Frequency versus wavenumber at zero drift. At kρT = 1 the lowest electron Bernstein branch is at 1.286 electron gyrofrequencies and the ion-acoustic branch is at 0.0031."></div>
+            <label class="plot-zoom"><input type="checkbox"><span class="zh" lang="zh-CN">放大图片（可拖动）</span><span class="en" lang="en">Enlarge image (drag to pan)</span></label>
           </figure>
           <div class="slide-content">
             <div class="build-block">
@@ -469,4 +462,5 @@
 2026-12-09 09:44 +08:00 | Yinjian Zhao | edit (Codex-assisted)
 2026-12-09 09:58 +08:00 | Yinjian Zhao | edit (Codex-assisted)
 2026-12-09 10:05 +08:00 | Yinjian Zhao | edit (Codex-assisted)
+2026-12-10 13:33 +08:00 | Yinjian Zhao | edit (Codex-assisted)
 -->

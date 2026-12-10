@@ -117,6 +117,33 @@ html[lang="zh-CN"] .en, html[lang="en"] .zh { display:none; }
   line-height: 1.35;
 }
 .equation-preview .preview-number { color: var(--mint); white-space: nowrap; }
+.plot-viewport { min-width: 0; overflow: auto; }
+.plot-viewport > img { display: block; width: 100%; height: auto; }
+.plot-zoom {
+  display: inline-flex;
+  align-items: center;
+  gap: .4em;
+  margin: .35em 0;
+  font-size: var(--annotation-size);
+  line-height: 1.4;
+  cursor: pointer;
+}
+@media screen {
+  figure:has(> .plot-zoom input:checked) > .plot-viewport {
+    max-height: 65vh;
+    cursor: var(--plot-cursor, grab);
+    user-select: none;
+  }
+  figure:has(> .plot-zoom input:checked) > .plot-viewport > :first-child {
+    width: max(150%, var(--plot-zoom-width, 940px));
+    max-width: none;
+  }
+  .plot-viewport.is-dragging { --plot-cursor: grabbing; }
+}
+@media print {
+  .plot-zoom { display: none; }
+}
+
 .lab-lesson .equation-preview .math { margin: 10px 0 0; font-size: clamp(24px, 2vw, 30px); }
 
 /* Plasma-wave contribution history (Git author dates; edit time includes timezone).
@@ -129,4 +156,5 @@ html[lang="zh-CN"] .en, html[lang="en"] .zh { display:none; }
  * 2026-12-07 09:20 +08:00 | Yinjian Zhao | edit (Codex-assisted)
  * 2026-12-08 12:29 +08:00 | Yinjian Zhao | edit (Codex-assisted)
  * 2026-12-08 12:45 +08:00 | Yinjian Zhao | edit (Codex-assisted)
+ * 2026-12-10 13:33 +08:00 | Yinjian Zhao | edit (Codex-assisted)
  */

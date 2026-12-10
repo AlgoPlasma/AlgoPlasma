@@ -195,6 +195,39 @@
     window.addEventListener('resize', position);
     return close;
   }
+  for (const viewport of document.querySelectorAll('.plot-viewport')) {
+    const toggle = viewport.closest('figure').querySelector('.plot-zoom input');
+    let drag;
+
+    function releaseDrag() {
+      if (drag && viewport.hasPointerCapture(drag.id)) viewport.releasePointerCapture(drag.id);
+      drag = null;
+      viewport.classList.remove('is-dragging');
+    }
+    viewport.addEventListener('pointerdown', event => {
+      if (!toggle.checked || event.pointerType !== 'mouse' || event.button !== 0 ||
+          !event.target.closest('img')) return;
+      event.preventDefault();
+      viewport.focus({preventScroll: true});
+      viewport.setPointerCapture(event.pointerId);
+      drag = {id: event.pointerId, x: event.clientX, y: event.clientY,
+              left: viewport.scrollLeft, top: viewport.scrollTop};
+      viewport.classList.add('is-dragging');
+    });
+    viewport.addEventListener('pointermove', event => {
+      if (!drag || event.pointerId !== drag.id) return;
+      viewport.scrollLeft = drag.left + drag.x - event.clientX;
+      viewport.scrollTop = drag.top + drag.y - event.clientY;
+    });
+    viewport.addEventListener('lostpointercapture', releaseDrag);
+    window.addEventListener('blur', releaseDrag);
+    toggle.addEventListener('change', () => {
+      if (!toggle.checked) {
+        releaseDrag();
+        viewport.scrollTo(0, 0);
+      }
+    });
+  }
   const closePreview = bindPreviews();
   function fitSlideSources() {
     const sources = section().querySelector('.slide-sources');
@@ -341,4 +374,5 @@
  * 2026-12-07 09:20 +08:00 | Yinjian Zhao | edit (Codex-assisted)
  * 2026-12-08 09:19 +08:00 | Yinjian Zhao | edit (Codex-assisted)
  * 2026-12-08 12:45 +08:00 | Yinjian Zhao | edit (Codex-assisted)
+ * 2026-12-10 13:33 +08:00 | Yinjian Zhao | edit (Codex-assisted)
  */
