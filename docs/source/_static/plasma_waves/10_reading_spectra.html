@@ -23,7 +23,7 @@
       <nav class="page-navigation" id="page-navigation" aria-label="课程导航">
         <a id="previous-lesson" rel="prev" href="09_complex_frequency.html?lang=zh"><span class="zh" lang="zh-CN">上一课</span><span class="en" lang="en">Previous lesson</span></a>
         <a id="lesson-index" href="../../learning/plasma_waves/index.html?lang=zh">课程目录</a>
-        <a id="next-lesson" rel="next" aria-disabled="true" tabindex="-1"><span class="zh" lang="zh-CN">下一课</span><span class="en" lang="en">Next lesson</span></a>
+        <a id="next-lesson" rel="next" href="11_ion_acoustic.html?lang=zh"><span class="zh" lang="zh-CN">下一课</span><span class="en" lang="en">Next lesson</span></a>
       </nav>
       <div class="header-actions"><div class="language-switch" id="language-switch" role="group" aria-label="选择语言"><button type="button" data-language="zh" lang="zh-CN" aria-pressed="true">中文</button><button type="button" data-language="en" lang="en" aria-pressed="false">EN</button></div></div>
     </header>
@@ -48,7 +48,7 @@
             <p class="reading" hidden></p></div>
             <div class="build-block" hidden>
               <p><span class="zh" lang="zh-CN">输入振幅 A = 1 V/m，波数 k₁ = 12 rad/m，角频率 ω₁ = 1.015 × 10⁸ rad/s。能从记录中找回这对数吗？</span><span class="en" lang="en">The input has amplitude A = 1 V/m, wavenumber k₁ = 12 rad/m and angular frequency ω₁ = 1.015 × 10⁸ rad/s. Can the record recover that pair?</span></p>
-              <p class="math">E(x,t) = A cos(k₁x − ω₁t)</p>
+              <p class="math"><span class="eq-row" id="eq-10-1" tabindex="-1"><span class="eq-body">E(x,t) = A cos(k₁x − ω₁t)</span><span class="eq-tag">(10.1)</span></span></p>
             </div>
           </div>
         </div>
@@ -61,10 +61,10 @@
           <div class="slide-content">
             <div class="build-block">
               <p><span class="zh" lang="zh-CN">x<sub>j</sub> 与 t<sub>l</sub> 分别是第 j 个位置 [m] 和第 l 个时刻 [s]，N 是时空采样点总数。C [V/m] 是这一对坐标对应的复系数。</span><span class="en" lang="en">x<sub>j</sub> and t<sub>l</sub> are the j-th position [m] and l-th time [s]. N counts all space–time samples. C [V/m] is the complex coefficient at this coordinate pair.</span></p>
-              <p class="math">C(k,ω) = (1/N) Σ<sub>j</sub> Σ<sub>l</sub> E(x<sub>j</sub>,t<sub>l</sub>) exp[−i(kx<sub>j</sub> − ωt<sub>l</sub>)]</p>
+              <p class="math"><span class="eq-row" id="eq-10-2" tabindex="-1"><span class="eq-body">C(k,ω) = (1/N) Σ<sub>j</sub> Σ<sub>l</sub> E(x<sub>j</sub>,t<sub>l</sub>) exp[−i(kx<sub>j</sub> − ωt<sub>l</sub>)]</span><span class="eq-tag">(10.2)</span></span></p>
             </div>
             <div class="build-block" hidden>
-              <p><span class="zh" lang="zh-CN">匹配的分量相位抵消后会同向相加；不匹配时，不同采样点的贡献大多相消。对整张坐标网格做这件事，就是二维离散傅里叶变换。</span><span class="en" lang="en">For a matching component the phase cancels and contributions add coherently. For a mismatch, contributions largely cancel. Repeating this across the coordinate grid gives the two-dimensional discrete Fourier transform.</span></p>
+              <p><span class="zh" lang="zh-CN">匹配的分量相位抵消后会同向相加；不匹配时，不同采样点的贡献大多相消。对整张坐标网格做这件事，就是二维离散傅里叶变换。<a href="https://numpy.org/doc/stable/reference/routines.fft.html" target="_blank" rel="noopener" title="Discrete Fourier Transform">[1]</a> 式 <a class="formula-ref" href="#eq-10-2">(10.2)</a> 的核在空间取负号、在时间取正号，与式 <a class="formula-ref" href="#eq-10-1">(10.1)</a> 的相位约定相配。</span><span class="en" lang="en">For a matching component the phase cancels and contributions add coherently. For a mismatch, contributions largely cancel. Repeating this across the coordinate grid gives the two-dimensional discrete Fourier transform. <a href="https://numpy.org/doc/stable/reference/routines.fft.html" target="_blank" rel="noopener" title="Discrete Fourier Transform">[1]</a> The kernel in Eq. <a class="formula-ref" href="#eq-10-2">(10.2)</a> has a negative spatial sign and a positive temporal sign to match Eq. <a class="formula-ref" href="#eq-10-1">(10.1)</a>.</span></p>
             </div>
           </div>
         </div>
@@ -82,7 +82,7 @@
           <div class="slide-content">
             <div class="build-block">
               <p><span class="zh" lang="zh-CN">格子亮度来自谱功率 P = |C|²。颜色按相对最强格子的分贝数 dB 着色：0 dB 最强，−20 dB 表示功率为其百分之一。</span><span class="en" lang="en">Cell color encodes spectral power P = |C|² relative to the strongest cell. Zero dB is the maximum and −20 dB means one hundredth of its power.</span></p>
-              <p class="math">dB = 10 log₁₀(P / P<sub>max</sub>)</p>
+              <p class="math"><span class="eq-row" id="eq-10-3" tabindex="-1"><span class="eq-body">dB = 10 log₁₀(P / P<sub>max</sub>)</span><span class="eq-tag">(10.3)</span></span></p>
             </div>
             <div class="lab-settings"><p class="reading" hidden></p></div>
             <div class="build-block" hidden>
@@ -108,7 +108,7 @@
             <div class="lab-settings"><label class="lab-control"><span class="zh" lang="zh-CN">第二列波的振幅</span><span class="en" lang="en">Second wave amplitude</span><output data-value="amplitude"></output><input type="range" data-param="amplitude" min="0" max="1" step="0.25" value="0.5"></label>
             <p class="reading"></p></div>
             <div class="build-block" hidden>
-              <p><span class="zh" lang="zh-CN">振幅减半时，该分量功率变为四分之一，约 −6.0 dB。坐标仍是输入的 k₂ 和 ω₂。振幅调到零时，该处分量消失。</span><span class="en" lang="en">Half the amplitude gives one quarter of the power, about −6.0 dB. Its coordinates remain k₂ and ω₂. With zero amplitude that component disappears.</span></p>
+              <p><span class="zh" lang="zh-CN">振幅减半时，功率变为四分之一。代入式 <a class="formula-ref" href="#eq-10-3">(10.3)</a> 得 10 log₁₀(1/4) ≈ −6.0 dB。坐标仍是输入的 k₂ 和 ω₂。振幅调到零时，该处分量消失。</span><span class="en" lang="en">Half the amplitude gives one quarter of the power. Equation <a class="formula-ref" href="#eq-10-3">(10.3)</a> then gives 10 log₁₀(1/4) ≈ −6.0 dB. Its coordinates remain k₂ and ω₂. With zero amplitude that component disappears.</span></p>
             </div>
           </div>
         </div>
@@ -130,7 +130,7 @@
             <div class="lab-settings"><p class="reading" hidden></p></div>
             <div class="build-block" hidden>
               <p><span class="zh" lang="zh-CN">空间记录长 L = 2π m，时间记录长 Tᵣ ≈ 25.13 μs。格距决定可直接读出的精细程度。延长记录时间会缩小频率格距。</span><span class="en" lang="en">The spatial record spans L = 2π m and the time record spans Tᵣ ≈ 25.13 μs. Their lengths set the grid spacing. A longer time record reduces the frequency spacing.</span></p>
-              <p class="math">Δk = 2π/L = 1 rad/m<br>Δω = 2π/Tᵣ = 2.5 × 10⁵ rad/s</p>
+              <p class="math"><span class="eq-row" id="eq-10-4" tabindex="-1"><span class="eq-body">Δk = 2π/L = 1 rad/m</span><span class="eq-tag">(10.4)</span></span><span class="eq-row" id="eq-10-5" tabindex="-1"><span class="eq-body">Δω = 2π/Tᵣ = 2.5 × 10⁵ rad/s</span><span class="eq-tag">(10.5)</span></span></p>
             </div>
           </div>
         </div>
@@ -147,8 +147,8 @@
           </figure>
           <div class="slide-content">
             <div class="build-block">
-              <p><span class="zh" lang="zh-CN">曲线由给定的背景密度和电子温度算出。颜色来自采样电场的变换。比较某个 k 处的峰值频率和曲线，读数精度受频率格距限制。</span><span class="en" lang="en">Density and electron temperature determine the theoretical line. The sampled field determines the colors. Compare the peak and the curve at one k, accounting for the frequency-bin spacing.</span></p>
-              <p class="math">ω(k) ≈ √(ω<sub>pe</sub>² + 3k²v<sub>Te</sub>²)</p>
+              <p><span class="zh" lang="zh-CN">将给定的背景密度和电子温度代入 Bohm–Gross 关系，取正频率解画出理论曲线。<a href="https://doi.org/10.1103/PhysRev.75.1851" target="_blank" rel="noopener" title="Theory of Plasma Oscillations. A. Origin of Medium-Like Behavior">[2]</a>颜色来自采样电场的变换。比较某个 k 处的峰值频率和曲线，用式 <a class="formula-ref" href="#eq-10-5">(10.5)</a> 的频率格距估计读数精度。</span><span class="en" lang="en">The theoretical line is the positive-frequency Bohm–Gross solution at the specified density and electron temperature. <a href="https://doi.org/10.1103/PhysRev.75.1851" target="_blank" rel="noopener" title="Theory of Plasma Oscillations. A. Origin of Medium-Like Behavior">[2]</a> The sampled field determines the colors. Compare the peak and the curve at one k, using the frequency-bin spacing in Eq. <a class="formula-ref" href="#eq-10-5">(10.5)</a> to judge the readout precision.</span></p>
+              <p class="math"><span class="eq-row" id="eq-10-6" tabindex="-1"><span class="eq-body">ω(k) ≈ √(ω<sub>pe</sub>² + 3k²v<sub>Te</sub>²)</span><span class="eq-tag">(10.6)</span></span></p>
             </div>
             <div class="lab-settings"><label class="lab-control"><span class="zh">读取波数 k</span><span class="en">Inspect wavenumber k</span><output data-value="probeK"></output><input type="range" data-param="probeK" min="0" max="26" step="1" value="16"></label><label class="lab-control"><input type="checkbox" data-param="overlay"><span class="zh" lang="zh-CN">叠加温电子理论线</span><span class="en" lang="en">Overlay warm-electron theory</span></label>
             <p class="reading"></p></div>
@@ -157,6 +157,7 @@
             </div>
             <div class="build-block" hidden>
               <p><span class="zh" lang="zh-CN">应用到模拟时，先核对输出量、轴的单位、傅里叶符号和记录长度，再叠加与模拟参数相符的理论线。本例用理论频率生成输入，可用来校验读谱方法。</span><span class="en" lang="en">For a simulation, check the recorded quantity, axis units, Fourier signs and record length before overlaying a prediction for its parameters. Here the input frequencies came from theory, providing a check of the analysis.</span></p>
+              <details class="course-references"><summary><span class="zh" lang="zh-CN">参考文献</span><span class="en" lang="en">References</span></summary><ul><li>[1] NumPy developers. <a href="https://numpy.org/doc/stable/reference/routines.fft.html" target="_blank" rel="noopener">Discrete Fourier Transform</a>. NumPy Reference, numpy.fft.</li><li>[2] D. Bohm &amp; E. P. Gross. <a href="https://doi.org/10.1103/PhysRev.75.1851" target="_blank" rel="noopener">Theory of Plasma Oscillations. A. Origin of Medium-Like Behavior</a>. Physical Review 75, 1851 (1949).</li></ul></details>
             </div>
           </div>
         </div>
@@ -176,4 +177,6 @@
 2026-11-19 15:26 +08:00 | Yinjian Zhao | git b9e33596c00f
 2026-11-19 16:01 +08:00 | Yinjian Zhao | git 2113cbc05ed4
 2026-11-19 16:28 +08:00 | Yinjian Zhao | edit (Codex-assisted)
+2026-12-04 10:13 +08:00 | Yinjian Zhao | edit (Codex-assisted)
+2026-12-04 14:21 +08:00 | Yinjian Zhao | edit (Codex-assisted)
 -->

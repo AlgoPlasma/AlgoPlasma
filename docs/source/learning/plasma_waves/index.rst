@@ -18,6 +18,8 @@ Plasma Waves
 
       接下来，从电子运动方程推导色散关系，看看温度如何改变 Langmuir 波的频率，复频率如何描述振幅的增长与衰减。最后，把模拟中的时空电场转换为 ω–k 谱，比较谱峰与理论曲线。
 
+      第二部分从离子声波的传播出发，考察相对漂移怎样驱动波，再用模拟中的电场谱和粒子速度分布认识离子声波湍流。随后引入磁场，从电子回旋轨道解释伯恩斯坦波的多条色散分支，再看相对漂移怎样改变观测频率，以及耦合的电子和离子扰动怎样增长。
+
       贡献者：赵隐剑（哈尔滨工业大学）
 
    .. rubric:: 第一部分 · 波的基础
@@ -64,6 +66,30 @@ Plasma Waves
 
         从已知电场记录计算二维谱，读出亮点与亮带，再叠加理论色散曲线。
 
+   .. rubric:: 第二部分 · 从离子声波到电子回旋漂移不稳定性
+
+   .. container:: wave-directory
+
+      * `11 · 离子声波怎样传播？ → <../../_static/plasma_waves/11_ion_acoustic.html?lang=zh>`_
+
+        释放一团压密的等离子体，从电子压强和离子惯性推出声速，用氩、氙的探针记录检验预测。
+
+      * `12 · 从离子声波到离子声波湍流 → <../../_static/plasma_waves/12_ion_acoustic_turbulence.html?lang=zh>`_
+
+        从探针的无规则起伏出发，对照场能、速度分布与时空谱，识别离子声涨落的增长和衰减。
+
+      * `13 · 电子伯恩斯坦波 → <../../_static/plasma_waves/13_electron_bernstein.html?lang=zh>`_
+
+        追踪一个回旋电子，分解它遇到的电场，再由电子密度响应求出谐波之间的色散分支。
+
+      * `14 · 电子漂移怎样改变波的频率？ → <../../_static/plasma_waves/14_electron_drift.html?lang=zh>`_
+
+        观察交叉场中的电子轨道，比较两个探针的读数，再把伯恩斯坦分支移入离子频段。
+
+      * `15 · 电子回旋漂移不稳定性怎样产生？ → <../../_static/plasma_waves/15_ecdi.html?lang=zh>`_
+
+        推导冷离子响应，求电子与离子的耦合复根，用波形检验增长率，最后在一张图上回顾全课程的色散关系。
+
 .. container:: ap-lang ap-lang-en
 
    .. container:: wave-overview
@@ -71,6 +97,8 @@ Plasma Waves
       How can a density crest travel while each electron oscillates near its starting point? Use wavelength, period and phase to describe a wave, superpose waves to explain beats and standing waves, then follow a wave packet to distinguish phase velocity from group velocity.
 
       Next, derive a dispersion relation from the electron equations of motion, explore how temperature shifts the Langmuir-wave frequency, and use complex frequency to describe growth and damping. Finally, turn a space–time field record into an ω–k spectrum and compare its peaks with the predicted curve.
+
+      Part 2 follows ion-acoustic waves from propagation to growth driven by relative drift. Compare simulated field spectra and particle velocity distributions to diagnose ion-acoustic turbulence. Then introduce a magnetic field and connect electron gyromotion to the dispersion branches of electron Bernstein waves. Follow the drift-induced frequency shift and find growing modes of the coupled electron–ion system.
 
       Contributor: Yinjian Zhao (Harbin Institute of Technology)
 
@@ -118,6 +146,30 @@ Plasma Waves
 
         Transform a known field record, read its spectral peaks and band, and overlay the theoretical dispersion curve.
 
+   .. rubric:: Part 2 · From ion-acoustic waves to electron cyclotron drift instability
+
+   .. container:: wave-directory
+
+      * `11 · How do ion-acoustic waves propagate? → <../../_static/plasma_waves/11_ion_acoustic.html?lang=en>`_
+
+        Release a compression, derive the sound speed from electron pressure and ion inertia, and test it using argon and xenon probe traces.
+
+      * `12 · From ion-acoustic waves to ion-acoustic turbulence → <../../_static/plasma_waves/12_ion_acoustic_turbulence.html?lang=en>`_
+
+        Compare probe signals, field energy, particle distributions and space–time spectra to diagnose growing and decaying ion-acoustic fluctuations.
+
+      * `13 · Electron Bernstein waves → <../../_static/plasma_waves/13_electron_bernstein.html?lang=en>`_
+
+        Follow a gyrating electron, resolve the harmonics it samples, and use the electron density response to find the dispersion branches between them.
+
+      * `14 · How does electron drift shift a wave frequency? → <../../_static/plasma_waves/14_electron_drift.html?lang=en>`_
+
+        Follow the drifting gyrocentre, compare two probe signals, and shift a Bernstein branch into the ion frequency range.
+
+      * `15 · How does the electron cyclotron drift instability arise? → <../../_static/plasma_waves/15_ecdi.html?lang=en>`_
+
+        Derive the cold-ion response, solve for coupled roots, test growth with wave envelopes, and review the course’s dispersion relations on one diagram.
+
 .. Plasma-wave contribution history (Git author dates; edit time includes timezone).
    2026-11-17 19:33 +08:00 | Yinjian Zhao | git fb1cc989ad32
    2026-11-17 19:41 +08:00 | Yinjian Zhao | git 7667d669c7ec
@@ -138,3 +190,9 @@ Plasma Waves
    2026-11-19 16:12 +08:00 | Yinjian Zhao | git cf0e315a57e8
    2026-11-19 16:16 +08:00 | Yinjian Zhao | git a23fd84e77e6
    2026-11-19 16:28 +08:00 | Yinjian Zhao | edit (Codex-assisted)
+   2026-12-04 10:13 +08:00 | Yinjian Zhao | edit (Codex-assisted)
+   2026-12-07 10:22 +08:00 | Yinjian Zhao | edit (Codex-assisted)
+   2026-12-08 09:40 +08:00 | Yinjian Zhao | edit (Codex-assisted)
+   2026-12-08 19:31 +08:00 | Yinjian Zhao | edit (Codex-assisted)
+   2026-12-10 12:04 +08:00 | Yinjian Zhao | edit (Codex-assisted)
+   2026-12-10 13:11 +08:00 | Yinjian Zhao | edit (Codex-assisted)

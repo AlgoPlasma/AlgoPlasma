@@ -59,11 +59,11 @@
           <div class="slide-content">
             <div class="build-block">
               <p><span class="zh" lang="zh-CN">电子质量为 mₑ [kg]，电荷为 −e [C]。电场扰动 E₁ [V/m] 原先单独决定平均速度扰动 v₁ [m/s] 的变化。</span><span class="en" lang="en">An electron of mass mₑ [kg] and charge −e [C] feels the perturbed field E₁ [V/m]. In the cold model this force alone changes the mean velocity perturbation v₁ [m/s].</span></p>
-              <p class="math">mₑ ∂ₜv₁ = −eE₁</p>
+              <p class="math"><span class="eq-row" id="eq-8-1" tabindex="-1"><span class="eq-body">mₑ ∂ₜv₁ = −eE₁</span><span class="eq-tag">(8.1)</span></span></p>
             </div>
             <div class="build-block" hidden>
-              <p><span class="zh" lang="zh-CN">每单位体积的压力是 −∂ₓp₁ [N/m³]。除以背景数密度 n₀ [m⁻³] 就得到每个电子分到的力。</span><span class="en" lang="en">The pressure force per volume is −∂ₓp₁ [N/m³]. Divide by the background number density n₀ [m⁻³] to get the force per electron.</span></p>
-              <p class="math">mₑ ∂ₜv₁ = −eE₁ − (1/n₀) ∂ₓp₁</p>
+              <p><span class="zh" lang="zh-CN">每单位体积的压力是 −∂ₓp₁ [N/m³]。除以背景数密度 n₀ [m⁻³] 就得到每个电子分到的力，把这一项加到式 <a class="formula-ref" href="#eq-8-1">(8.1)</a> 的右边。<a href="https://ocw.mit.edu/courses/22-611j-introduction-to-plasma-physics-i-fall-2003/75c75c5df51f8fba1b2a903fde937ddc_chap5.pdf#page=18" target="_blank" rel="noopener" title="Electromagnetic Waves in Plasmas">[2]</a></span><span class="en" lang="en">The pressure force per volume is −∂ₓp₁ [N/m³]. Divide by the background number density n₀ [m⁻³] to get the force per electron. Add it to the right side of Eq. <a class="formula-ref" href="#eq-8-1">(8.1)</a>. <a href="https://ocw.mit.edu/courses/22-611j-introduction-to-plasma-physics-i-fall-2003/75c75c5df51f8fba1b2a903fde937ddc_chap5.pdf#page=18" target="_blank" rel="noopener" title="Electromagnetic Waves in Plasmas">[2]</a></span></p>
+              <p class="math"><span class="eq-row" id="eq-8-2" tabindex="-1"><span class="eq-body">mₑ ∂ₜv₁ = −eE₁ − (1/n₀) ∂ₓp₁</span><span class="eq-tag">(8.2)</span></span></p>
             </div>
           </div>
         </div>
@@ -76,11 +76,11 @@
           <div class="slide-content">
             <div class="build-block">
               <p><span class="zh" lang="zh-CN">压缩沿传播方向发生。若一个振荡周期内沿该方向的热量交换可以忽略，采用一维绝热关系，纵向压强随密度的三次方变化。</span><span class="en" lang="en">Compression acts along the wave. When heat exchange along that direction can be neglected during an oscillation, the one-dimensional adiabatic law gives the longitudinal pressure.</span></p>
-              <p class="math">p / p₀ = (n / n₀)³</p>
+              <p class="math"><span class="eq-row" id="eq-8-3" tabindex="-1"><span class="eq-body">p / p₀ = (n / n₀)³</span><span class="eq-tag">(8.3)</span></span></p>
             </div>
             <div class="build-block" hidden>
-              <p><span class="zh" lang="zh-CN">写 n = n₀ + n₁，只保留 n₁/n₀ 的一次项。令 p₁ = p − p₀，温度就进了动量方程。</span><span class="en" lang="en">Write n = n₀ + n₁ and keep only the term linear in n₁/n₀. Subtract p₀ to obtain the pressure perturbation that enters the momentum equation.</span></p>
-              <p class="math">p / p₀ ≈ 1 + 3n₁/n₀<br>p₁ = 3k<sub>B</sub>Tₑ n₁</p>
+              <p><span class="zh" lang="zh-CN">在式 <a class="formula-ref" href="#eq-8-3">(8.3)</a> 中写 n = n₀ + n₁，只保留 n₁/n₀ 的一次项。令 p₁ = p − p₀，温度就进了动量方程。</span><span class="en" lang="en">In Eq. <a class="formula-ref" href="#eq-8-3">(8.3)</a>, write n = n₀ + n₁ and keep only the term linear in n₁/n₀. Subtract p₀ to obtain the pressure perturbation that enters the momentum equation.</span></p>
+              <p class="math"><span class="eq-row" id="eq-8-4" tabindex="-1"><span class="eq-body">p / p₀ ≈ 1 + 3n₁/n₀</span><span class="eq-tag">(8.4)</span></span><span class="eq-row" id="eq-8-5" tabindex="-1"><span class="eq-body">p₁ = 3k<sub>B</sub>Tₑ n₁</span><span class="eq-tag">(8.5)</span></span></p>
             </div>
           </div>
         </div>
@@ -92,12 +92,12 @@
 
           <div class="slide-content">
             <div class="build-block">
-              <p><span class="zh" lang="zh-CN">比较两个压强表达式。定义单方向电子热速 v<sub>Te</sub> [m/s]，即该方向随机速度的均方根。</span><span class="en" lang="en">Match the two pressure expressions. Define the one-direction thermal speed v<sub>Te</sub> [m/s] as the root-mean-square random velocity along the wave.</span></p>
-              <p class="math">v<sub>Te</sub>² = k<sub>B</sub>Tₑ / mₑ<br>u² = 3v<sub>Te</sub>²</p>
+              <p><span class="zh" lang="zh-CN">将式 <a class="formula-ref" href="#eq-8-5">(8.5)</a> 与上面的 p₁ = mₑu²n₁ 比较。定义单方向电子热速 v<sub>Te</sub> [m/s]，即该方向随机速度的均方根。</span><span class="en" lang="en">Match Eq. <a class="formula-ref" href="#eq-8-5">(8.5)</a> to p₁ = mₑu²n₁ above. Define the one-direction thermal speed v<sub>Te</sub> [m/s] as the root-mean-square random velocity along the wave.</span></p>
+              <p class="math"><span class="eq-row" id="eq-8-6" tabindex="-1"><span class="eq-body">v<sub>Te</sub>² = k<sub>B</sub>Tₑ / mₑ</span><span class="eq-tag">(8.6)</span></span><span class="eq-row" id="eq-8-7" tabindex="-1"><span class="eq-body">u² = 3v<sub>Te</sub>²</span><span class="eq-tag">(8.7)</span></span></p>
             </div>
             <div class="build-block" hidden>
-              <p><span class="zh" lang="zh-CN">将 u² 代入上一课的结果。ω<sub>pe</sub> 是同一密度下的冷电子等离子体角频率 [rad/s]，k 是波数 [rad/m]。这一长波热修正称为 Bohm–Gross 关系。</span><span class="en" lang="en">Insert u² into the result of lesson 7. Here ω<sub>pe</sub> is the cold plasma angular frequency [rad/s] at the same density and k is the wavenumber [rad/m]. This long-wavelength thermal correction is the Bohm–Gross relation.</span></p>
-              <p class="math">ω² = ω<sub>pe</sub>² + u²k²<br>ω² ≈ ω<sub>pe</sub>² + 3k²v<sub>Te</sub>²</p>
+              <p><span class="zh" lang="zh-CN">将式 <a class="formula-ref" href="#eq-8-7">(8.7)</a> 的 u² 代入上一课的色散关系。ω<sub>pe</sub> 是同一密度下的冷电子等离子体角频率 [rad/s]，k 是波数 [rad/m]。这一长波热修正称为 Bohm–Gross 关系。<a href="https://doi.org/10.1103/PhysRev.75.1851" target="_blank" rel="noopener" title="Theory of Plasma Oscillations. A. Origin of Medium-Like Behavior">[1]</a></span><span class="en" lang="en">Insert u² from Eq. <a class="formula-ref" href="#eq-8-7">(8.7)</a> into the dispersion relation from lesson 7. Here ω<sub>pe</sub> is the cold plasma angular frequency [rad/s] at the same density and k is the wavenumber [rad/m]. This long-wavelength thermal correction is the Bohm–Gross relation. <a href="https://doi.org/10.1103/PhysRev.75.1851" target="_blank" rel="noopener" title="Theory of Plasma Oscillations. A. Origin of Medium-Like Behavior">[1]</a></span></p>
+              <p class="math"><span class="eq-row" id="eq-8-8" tabindex="-1"><span class="eq-body">ω² = ω<sub>pe</sub>² + u²k²</span><span class="eq-tag">(8.8)</span></span><span class="eq-row" id="eq-8-9" tabindex="-1"><span class="eq-body">ω² ≈ ω<sub>pe</sub>² + 3k²v<sub>Te</sub>²</span><span class="eq-tag">(8.9)</span></span></p>
             </div>
           </div>
         </div>
@@ -114,7 +114,7 @@
           </figure>
           <div class="slide-content">
             <div class="build-block">
-              <p><span class="zh" lang="zh-CN">两点取同一波数。金色虚线是冷模型，绿色实线是温模型。横移读数点，可比较不同波长的热修正。</span><span class="en" lang="en">The two markers share a wavenumber. Gold dashes show the cold model and the solid green line shows the warm model. Move the markers to compare wavelengths.</span></p>
+              <p><span class="zh" lang="zh-CN">两点取同一波数。金色虚线是冷模型，绿色实线取式 <a class="formula-ref" href="#eq-8-9">(8.9)</a> 的正频率解。横移读数点，可比较不同波长的热修正。</span><span class="en" lang="en">The two markers share a wavenumber. Gold dashes show the cold model and the green line shows the positive-frequency solution of Eq. <a class="formula-ref" href="#eq-8-9">(8.9)</a>. Move the markers to compare wavelengths.</span></p>
             </div>
             <div class="lab-settings"><label class="lab-control"><span class="zh" lang="zh-CN">电子热能 k<sub>B</sub>Tₑ</span><span class="en" lang="en">Electron thermal energy k<sub>B</sub>Tₑ</span><output data-value="energy"></output><input type="range" data-param="energy" min="0" max="4" step="0.25" value="2"></label><label class="lab-control"><span class="zh" lang="zh-CN">读数波数 k</span><span class="en" lang="en">Read at wavenumber k</span><output data-value="k"></output><input type="range" data-param="k" min="0" max="24" step="1" value="10"></label>
             <p class="reading"></p></div>
@@ -137,13 +137,14 @@
           <div class="slide-content">
             <div class="build-block">
               <p><span class="zh" lang="zh-CN">可比较 ω 本身，也可以比较频率平方相对于冷模型的增量。</span><span class="en" lang="en">Compare the angular frequency itself with the excess of its square over the cold value.</span></p>
-              <p class="math">Δ = ω² − ω<sub>pe</sub>²</p>
+              <p class="math"><span class="eq-row" id="eq-8-10" tabindex="-1"><span class="eq-body">Δ = ω² − ω<sub>pe</sub>²</span><span class="eq-tag">(8.10)</span></span></p>
             </div>
             <div class="lab-settings"><label class="lab-control"><span class="zh" lang="zh-CN">电子热能 k<sub>B</sub>Tₑ</span><span class="en" lang="en">Electron thermal energy k<sub>B</sub>Tₑ</span><output data-value="energy"></output><input type="range" data-param="energy" min="0" max="4" step="0.25" value="2"></label><label class="lab-control"><span class="zh" lang="zh-CN">读数波数 k</span><span class="en" lang="en">Read at wavenumber k</span><output data-value="k"></output><input type="range" data-param="k" min="0" max="24" step="1" value="10"></label>
             <p class="reading"></p></div>
             <div class="build-block" hidden>
-              <p><span class="zh" lang="zh-CN">四倍的是 Δ。ω 还包含冷模型的贡献，并且要开平方。使用长波近似时要求 kv<sub>Te</sub>/ω<sub>pe</sub> 远小于 1；图中这一比值最大约 0.20。</span><span class="en" lang="en">It is Δ that quadruples. To find ω one must add the cold contribution and take a square root. The long-wave approximation requires kv<sub>Te</sub>/ω<sub>pe</sub> well below one. This ratio reaches about 0.20 in the plot.</span></p>
-              <p class="math">Δ ≈ 3k²v<sub>Te</sub>²</p>
+              <p><span class="zh" lang="zh-CN">把式 <a class="formula-ref" href="#eq-8-9">(8.9)</a> 代入式 <a class="formula-ref" href="#eq-8-10">(8.10)</a>，可以看出 k 加倍时 Δ 变为四倍。ω 还包含冷模型的贡献，并且要开平方。使用长波近似时要求 kv<sub>Te</sub>/ω<sub>pe</sub> 远小于 1；图中这一比值最大约 0.20。</span><span class="en" lang="en">Substitute Eq. <a class="formula-ref" href="#eq-8-9">(8.9)</a> into Eq. <a class="formula-ref" href="#eq-8-10">(8.10)</a>: doubling k quadruples Δ. To find ω one must add the cold contribution and take a square root. The long-wave approximation requires kv<sub>Te</sub>/ω<sub>pe</sub> well below one. This ratio reaches about 0.20 in the plot.</span></p>
+              <p class="math"><span class="eq-row" id="eq-8-11" tabindex="-1"><span class="eq-body">Δ ≈ 3k²v<sub>Te</sub>²</span><span class="eq-tag">(8.11)</span></span></p>
+              <details class="course-references"><summary><span class="zh" lang="zh-CN">参考文献</span><span class="en" lang="en">References</span></summary><ul><li>[1] D. Bohm &amp; E. P. Gross. <a href="https://doi.org/10.1103/PhysRev.75.1851" target="_blank" rel="noopener">Theory of Plasma Oscillations. A. Origin of Medium-Like Behavior</a>. Physical Review 75, 1851 (1949).</li><li>[2] I. H. Hutchinson. <a href="https://ocw.mit.edu/courses/22-611j-introduction-to-plasma-physics-i-fall-2003/75c75c5df51f8fba1b2a903fde937ddc_chap5.pdf#page=18" target="_blank" rel="noopener">Electromagnetic Waves in Plasmas</a>. MIT 22.611J, Introduction to Plasma Physics I, ch. 5 (2003).</li></ul></details>
             </div>
           </div>
         </div>
@@ -163,4 +164,5 @@
 2026-11-19 15:26 +08:00 | Yinjian Zhao | git b9e33596c00f
 2026-11-19 16:01 +08:00 | Yinjian Zhao | git 2113cbc05ed4
 2026-11-19 16:28 +08:00 | Yinjian Zhao | edit (Codex-assisted)
+2026-12-04 14:21 +08:00 | Yinjian Zhao | edit (Codex-assisted)
 -->

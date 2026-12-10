@@ -39,8 +39,122 @@ html[lang="zh-CN"] .en, html[lang="en"] .zh { display:none; }
 .lab-lesson .lab-settings .motion { margin:0; }
 .lab-lesson .lab-settings .lab-control input[type=range] { margin:0; }
 
+.lab-lesson .lab-control select { font: inherit; color: inherit; background: #172a30; padding: .15em .4em; border: 1px solid #708981; border-radius: 4px; }
+
+.lab-lesson .math:has(.eq-row) { container-type: inline-size; }
+.lab-lesson .eq-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0 .5em;
+  scroll-margin-block: 5rem;
+}
+.lab-lesson .eq-body { min-width: 0; }
+.lab-lesson .eq-tag {
+  font-size: max(20px, .8em);
+  font-variant-numeric: tabular-nums;
+  color: var(--mint);
+  justify-self: end;
+  white-space: nowrap;
+}
+.lab-lesson .eq-row:target { outline: 2px solid var(--gold); outline-offset: 2px; }
+.lab-lesson .eq-ref, .lab-lesson .source-ref { white-space: nowrap; }
+.lab-lesson .lesson-references { margin-top: 1em; }
+.lab-lesson .lesson-references summary { cursor: pointer; }
+
+.slide-sources { margin-top: 1.25rem; padding-top: .65rem; border-top: 1px solid var(--line); font-size: max(18px, calc(var(--annotation-size) * .84)); line-height: 1.4; }
+.slide-sources h2 { margin: 0 0 .25em; font: inherit; font-weight: 700; }
+.slide-sources ul { margin: 0; padding: 0; list-style: none; }
+.slide-sources li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .45em; overflow-wrap: anywhere; }
+.slide-sources li + li { margin-top: .3em; }
+.slide-sources .source-number { color: var(--mint); font-variant-numeric: tabular-nums; }
+@media screen {
+  .slide-sources.is-compact { display: none; }
+  #lesson[data-build="1"] [data-source-steps]:not([data-source-steps~="1"]),
+  #lesson[data-build="2"] [data-source-steps]:not([data-source-steps~="2"]),
+  #lesson[data-build="3"] [data-source-steps]:not([data-source-steps~="3"]),
+  #lesson[data-build="4"] [data-source-steps]:not([data-source-steps~="4"]) { display: none; }
+}
+
+@container (max-width: 420px) {
+  .lab-lesson .eq-row { grid-template-columns: minmax(0, 1fr); }
+  .lab-lesson .eq-tag { line-height: 1.15; }
+}
+
+.lab-lesson .equation-preview {
+  position: fixed;
+  z-index: 8;
+  box-sizing: border-box;
+  width: max-content;
+  max-width: min(36rem, calc(100% - 24px));
+  padding: 12px 18px 14px;
+  border: 1px solid #60877a;
+  border-radius: 8px;
+  background: #19292b;
+  box-shadow: 0 6px 20px #0006;
+}
+.lab-lesson .equation-preview:has(.citation-text) {
+  max-height: calc(100dvh - 24px);
+  overflow: auto;
+}
+.equation-preview .citation-text {
+  margin-top: .35em;
+  font-size: max(18px, calc(var(--annotation-size) * .84));
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.equation-preview .preview-hint { margin-top: .5em; color: var(--mint); font-size: 16px; }
+@media print {
+  .lab-lesson .equation-preview { display: none !important; }
+}
+.equation-preview .preview-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  color: #e0ebe6;
+  font-size: 18px;
+  line-height: 1.35;
+}
+.equation-preview .preview-number { color: var(--mint); white-space: nowrap; }
+.plot-viewport { min-width: 0; overflow: auto; }
+.plot-viewport > img { display: block; width: 100%; height: auto; }
+.plot-zoom {
+  display: inline-flex;
+  align-items: center;
+  gap: .4em;
+  margin: .35em 0;
+  font-size: var(--annotation-size);
+  line-height: 1.4;
+  cursor: pointer;
+}
+@media screen {
+  figure:has(> .plot-zoom input:checked) > .plot-viewport {
+    max-height: 65vh;
+    cursor: var(--plot-cursor, grab);
+    user-select: none;
+  }
+  figure:has(> .plot-zoom input:checked) > .plot-viewport > :first-child {
+    width: max(150%, var(--plot-zoom-width, 940px));
+    max-width: none;
+  }
+  .plot-viewport.is-dragging { --plot-cursor: grabbing; }
+}
+@media print {
+  .plot-zoom { display: none; }
+}
+
+.lab-lesson .equation-preview .math { margin: 10px 0 0; font-size: clamp(24px, 2vw, 30px); }
+
 /* Plasma-wave contribution history (Git author dates; edit time includes timezone).
  * 2026-11-19 15:26 +08:00 | Yinjian Zhao | git b9e33596c00f
  * 2026-11-19 16:01 +08:00 | Yinjian Zhao | git 2113cbc05ed4
  * 2026-11-19 16:28 +08:00 | Yinjian Zhao | edit (Codex-assisted)
+ * 2026-12-04 10:18 +08:00 | Yinjian Zhao | edit (Codex-assisted)
+ * 2026-12-04 13:53 +08:00 | Yinjian Zhao | edit (Codex-assisted)
+ * 2026-12-07 09:09 +08:00 | Yinjian Zhao | edit (Codex-assisted)
+ * 2026-12-07 09:20 +08:00 | Yinjian Zhao | edit (Codex-assisted)
+ * 2026-12-08 12:29 +08:00 | Yinjian Zhao | edit (Codex-assisted)
+ * 2026-12-08 12:45 +08:00 | Yinjian Zhao | edit (Codex-assisted)
+ * 2026-12-10 13:33 +08:00 | Yinjian Zhao | edit (Codex-assisted)
  */

@@ -59,11 +59,11 @@
           <div class="slide-content">
             <div class="build-block">
               <p><span class="zh" lang="zh-CN">取一个实的初始振幅 A₀ [V/m]。复数表达式的实部给出实际电场，其中 i² = −1。</span><span class="en" lang="en">Use a real initial amplitude A₀ [V/m]. The physical field is the real part of the complex expression, with i² = −1.</span></p>
-              <p class="math">E(x,t) = Re{A₀ exp[i(kx − ωt)]}</p>
+              <p class="math"><span class="eq-row" id="eq-9-1" tabindex="-1"><span class="eq-body">E(x,t) = Re{A₀ exp[i(kx − ωt)]}</span><span class="eq-tag">(9.1)</span></span></p>
             </div>
             <div class="build-block" hidden>
-              <p><span class="zh" lang="zh-CN">写成复频率。实部 ωᵣ 是振荡角频率 [rad/s]；虚部 γ 是振幅的增长率 [s⁻¹]。二者乘以时间后都能进入无量纲指数。</span><span class="en" lang="en">Write the complex frequency in terms of the oscillation angular frequency ωᵣ [rad/s] and amplitude growth rate γ [s⁻¹]. Multiplication by time makes each exponent dimensionless.</span></p>
-              <p class="math">ω = ωᵣ + iγ</p>
+              <p><span class="zh" lang="zh-CN">写成复频率。实部 ωᵣ 是振荡角频率 [rad/s]；虚部 γ 是振幅的增长率 [s⁻¹]。二者乘以时间后都能进入无量纲指数。<a href="https://farside.ph.utexas.edu/teaching/plasma/Plasma/node109.html" target="_blank" rel="noopener" title="Landau Damping">[1]</a></span><span class="en" lang="en">Write the complex frequency in terms of the oscillation angular frequency ωᵣ [rad/s] and amplitude growth rate γ [s⁻¹]. Multiplication by time makes each exponent dimensionless. <a href="https://farside.ph.utexas.edu/teaching/plasma/Plasma/node109.html" target="_blank" rel="noopener" title="Landau Damping">[1]</a></span></p>
+              <p class="math"><span class="eq-row" id="eq-9-2" tabindex="-1"><span class="eq-body">ω = ωᵣ + iγ</span><span class="eq-tag">(9.2)</span></span></p>
             </div>
           </div>
         </div>
@@ -75,16 +75,16 @@
 
           <div class="slide-content">
             <div class="build-block">
-              <p><span class="zh" lang="zh-CN">先展开 −ωt。</span><span class="en" lang="en">Expand −ωt first.</span></p>
-              <p class="math">i[kx − (ωᵣ + iγ)t]<br>= i[kx − ωᵣt − iγt]</p>
+              <p><span class="zh" lang="zh-CN">将式 <a class="formula-ref" href="#eq-9-2">(9.2)</a> 代入式 <a class="formula-ref" href="#eq-9-1">(9.1)</a> 的指数，先展开 −ωt。</span><span class="en" lang="en">Insert Eq. <a class="formula-ref" href="#eq-9-2">(9.2)</a> into the exponent of Eq. <a class="formula-ref" href="#eq-9-1">(9.1)</a> and expand −ωt.</span></p>
+              <p class="math"><span class="eq-row" id="eq-9-3" tabindex="-1"><span class="eq-body">i[kx − (ωᵣ + iγ)t]<br>= i[kx − ωᵣt − iγt]</span><span class="eq-tag">(9.3)</span></span></p>
             </div>
             <div class="build-block" hidden>
               <p><span class="zh" lang="zh-CN">因为 −i² = +1，含 γ 的项变成实数。指数相加对应指数函数相乘。</span><span class="en" lang="en">Because −i² = +1, the term containing γ is real. A sum in the exponent becomes a product of exponentials.</span></p>
-              <p class="math">i(kx − ωᵣt) + γt<br>exp[i(kx − ωt)] = e<sup>γt</sup> exp[i(kx − ωᵣt)]</p>
+              <p class="math"><span class="eq-row" id="eq-9-4" tabindex="-1"><span class="eq-body">i(kx − ωᵣt) + γt<br>exp[i(kx − ωt)] = e<sup>γt</sup> exp[i(kx − ωᵣt)]</span><span class="eq-tag">(9.4)</span></span></p>
             </div>
             <div class="build-block" hidden>
-              <p><span class="zh" lang="zh-CN">取实部。括号外的实因子给出随时间变化的振幅。</span><span class="en" lang="en">Take the real part. The real factor multiplying the cosine sets the amplitude.</span></p>
-              <p class="math">E = A₀ e<sup>γt</sup> cos(kx − ωᵣt)</p>
+              <p><span class="zh" lang="zh-CN">在式 <a class="formula-ref" href="#eq-9-4">(9.4)</a> 中取实部。括号外的实因子给出随时间变化的振幅。</span><span class="en" lang="en">Take the real part in Eq. <a class="formula-ref" href="#eq-9-4">(9.4)</a>. The real factor multiplying the cosine sets the amplitude.</span></p>
+              <p class="math"><span class="eq-row" id="eq-9-5" tabindex="-1"><span class="eq-body">E = A₀ e<sup>γt</sup> cos(kx − ωᵣt)</span><span class="eq-tag">(9.5)</span></span></p>
             </div>
           </div>
         </div>
@@ -102,12 +102,12 @@
           <div class="slide-content">
             <div class="build-block">
               <p><span class="zh" lang="zh-CN">拖动观察时间或播放记录，数一数同一段时间内有多少个周期。</span><span class="en" lang="en">Scrub or play the trace and count cycles in the same time interval.</span></p>
-              <p class="math">T = 2π / ωᵣ</p>
+              <p class="math"><span class="eq-row" id="eq-9-6" tabindex="-1"><span class="eq-body">T = 2π / ωᵣ</span><span class="eq-tag">(9.6)</span></span></p>
             </div>
             <div class="lab-settings"><label class="lab-control"><span class="zh" lang="zh-CN">振荡角频率 ωᵣ</span><span class="en" lang="en">Oscillation rate ωᵣ</span><output data-value="omega"></output><input type="range" data-param="omega" min="4" max="12" step="1" value="4"></label><button type="button" class="motion" aria-pressed="false"><span class="zh" lang="zh-CN">播放</span><span class="en" lang="en">Play</span></button><label class="lab-control"><span class="zh" lang="zh-CN">观察时间 t</span><span class="en" lang="en">Probe time t</span><output data-value="time"></output><input type="range" data-param="time" min="0" max="4" step="0.01" value="0"></label>
             <p class="reading"></p></div>
             <div class="build-block" hidden>
-              <p><span class="zh" lang="zh-CN">角频率加倍，周期从约 1.57 s 缩短到 0.79 s。两个设置下，电场都在 ±1 V/m 之间振荡。</span><span class="en" lang="en">Doubling angular frequency shortens the period from about 1.57 s to 0.79 s. Both traces oscillate between ±1 V/m.</span></p>
+              <p><span class="zh" lang="zh-CN">由式 <a class="formula-ref" href="#eq-9-6">(9.6)</a> 可知，角频率加倍，周期从约 1.57 s 缩短到 0.79 s。两个设置下，电场都在 ±1 V/m 之间振荡。</span><span class="en" lang="en">By Eq. <a class="formula-ref" href="#eq-9-6">(9.6)</a>, doubling angular frequency shortens the period from about 1.57 s to 0.79 s. Both traces oscillate between ±1 V/m.</span></p>
             </div>
           </div>
         </div>
@@ -125,13 +125,13 @@
           <div class="slide-content">
             <div class="build-block">
               <p><span class="zh" lang="zh-CN">γ > 0 时包络张开，γ = 0 时保持水平，γ < 0 时收拢。任意相同时间间隔 Δt [s] 内，振幅都会乘上同一个因子。</span><span class="en" lang="en">For positive γ the envelope opens, at zero it stays level, and for negative γ it narrows. Every equal interval Δt [s] multiplies the amplitude by the same factor.</span></p>
-              <p class="math">A(t + Δt) / A(t) = e<sup>γΔt</sup></p>
+              <p class="math"><span class="eq-row" id="eq-9-7" tabindex="-1"><span class="eq-body">A(t + Δt) / A(t) = e<sup>γΔt</sup></span><span class="eq-tag">(9.7)</span></span></p>
             </div>
             <div class="lab-settings"><label class="lab-control"><span class="zh" lang="zh-CN">增长率 γ</span><span class="en" lang="en">Growth rate γ</span><output data-value="gamma"></output><input type="range" data-param="gamma" min="-0.3" max="0.3" step="0.05" value="-0.3"></label><button type="button" class="motion" aria-pressed="false"><span class="zh" lang="zh-CN">播放</span><span class="en" lang="en">Play</span></button><label class="lab-control"><span class="zh" lang="zh-CN">观察时间 t</span><span class="en" lang="en">Probe time t</span><output data-value="time"></output><input type="range" data-param="time" min="0" max="4" step="0.01" value="0"></label>
             <p class="reading"></p></div>
             <div class="build-block" hidden>
               <p><span class="zh" lang="zh-CN">若 γ = −0.30 s⁻¹，约 3.33 s 后振幅降至原来的 1/e。余弦的过零时刻仍由相位决定。</span><span class="en" lang="en">At γ = −0.30 s⁻¹ the amplitude falls to 1/e of its starting value in about 3.33 s. The phase still determines the zero crossings.</span></p>
-              <p class="math">τ = 1 / |γ|</p>
+              <p class="math"><span class="eq-row" id="eq-9-8" tabindex="-1"><span class="eq-body">τ = 1 / |γ|</span><span class="eq-tag">(9.8)</span></span></p>
             </div>
           </div>
         </div>
@@ -149,8 +149,9 @@
               <p><span class="zh" lang="zh-CN">试读一条记录：同向过零的间隔仍为 1 s，而包络每过 2 s 减半。ωᵣ 和 γ 各是多少？</span><span class="en" lang="en">Read a trace whose same-direction zero crossings are 1 s apart and whose envelope halves every 2 s. What are ωᵣ and γ?</span></p>
             </div>
             <div class="build-block" hidden>
-              <p><span class="zh" lang="zh-CN">用周期求实部，用振幅比求虚部。负号同我们采用的相位约定一致。</span><span class="en" lang="en">Use the period for the real part and the amplitude ratio for the imaginary part. The negative sign is consistent with our phase convention.</span></p>
-              <p class="math">ωᵣ = 2π / (1 s) ≈ 6.28 rad/s<br>γ = ln(1/2) / (2 s) ≈ −0.347 s⁻¹</p>
+              <p><span class="zh" lang="zh-CN">用式 <a class="formula-ref" href="#eq-9-6">(9.6)</a> 从周期求 ωᵣ，再用式 <a class="formula-ref" href="#eq-9-7">(9.7)</a> 从振幅比求 γ。负号同我们采用的相位约定一致。</span><span class="en" lang="en">Use Eq. <a class="formula-ref" href="#eq-9-6">(9.6)</a> for ωᵣ from the period, then Eq. <a class="formula-ref" href="#eq-9-7">(9.7)</a> for γ from the amplitude ratio. The negative sign is consistent with our phase convention.</span></p>
+              <p class="math"><span class="eq-row" id="eq-9-9" tabindex="-1"><span class="eq-body">ωᵣ = 2π / (1 s) ≈ 6.28 rad/s</span><span class="eq-tag">(9.9)</span></span><span class="eq-row" id="eq-9-10" tabindex="-1"><span class="eq-body">γ = ln(1/2) / (2 s) ≈ −0.347 s⁻¹</span><span class="eq-tag">(9.10)</span></span></p>
+              <details class="course-references"><summary><span class="zh" lang="zh-CN">参考文献</span><span class="en" lang="en">References</span></summary><ul><li>[1] R. Fitzpatrick. <a href="https://farside.ph.utexas.edu/teaching/plasma/Plasma/node109.html" target="_blank" rel="noopener">Landau Damping</a>. University of Texas at Austin, Plasma Physics, ch. 8.</li></ul></details>
             </div>
           </div>
         </div>
@@ -170,4 +171,5 @@
 2026-11-19 15:26 +08:00 | Yinjian Zhao | git b9e33596c00f
 2026-11-19 16:01 +08:00 | Yinjian Zhao | git 2113cbc05ed4
 2026-11-19 16:28 +08:00 | Yinjian Zhao | edit (Codex-assisted)
+2026-12-04 14:21 +08:00 | Yinjian Zhao | edit (Codex-assisted)
 -->
