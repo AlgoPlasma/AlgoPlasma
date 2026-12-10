@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="dark">
+  <title>电子回旋漂移不稳定性怎样产生？ | AlgoPlasma</title>
+  <link rel="stylesheet" href="wave-intro.css">
+  <link rel="stylesheet" href="wave-course.css">
+  <link rel="stylesheet" href="wave-presentation.css">
+  <link rel="stylesheet" href="wave-packet.css">
+  <link rel="stylesheet" href="wave-derivation.css">
+  <link rel="stylesheet" href="wave-lab.css">
+  <script defer src="wave-navigation.js"></script>
+  <script defer src="wave-ecdi-roots.js"></script>
+  <script defer src="wave-ecdi.js"></script>
+  <script defer src="wave-lab-deck.js"></script>
+  <style>
+    .lab-lesson .visuals { min-width: 0; }
+    .lesson.lab-lesson .scene canvas { height: clamp(350px, 34vw, 430px); }
+    .lab-lesson .eq-body { overflow-wrap: anywhere; }
+    .sigma { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; }
+    .sigma sub { font-size: .57em; line-height: 1; }
+    @media screen {
+      .lab-lesson[data-build] .slide-content .build-block:has(~ .build-block:not([hidden])) { display: none; }
+    }
+    @media print {
+      .lab-slide[hidden], .build-block[hidden] { display:block !important; }
+      .lab-lesson .lab-settings, .lab-lesson .controls, .lab-lesson canvas { display:none; }
+      .lab-lesson .lab-slide { break-before:page; }
+    }
+  </style>
+  <noscript><style>.lesson .lab-slide[hidden], .lesson .build-block[hidden],html[lang] .en { display:block !important; } .lab-slide{margin-bottom:3em} .lesson .scene,.lesson .controls,.lesson .lab-settings,.language-switch {display:none!important} .lab-lesson .slide-layout{display:block}</style></noscript>
+</head>
+<body>
+  <div id="lesson" class="lesson course-lesson packet-lesson derivation-lesson lab-lesson" data-page="15">
+    <header class="masthead">
+      <a class="brand" href="../../learning/plasma_waves/index.html" id="return-link">Algo<span>Plasma</span></a>
+      <nav class="page-navigation" id="page-navigation" aria-label="课程导航">
+        <a id="previous-lesson" rel="prev" href="14_electron_drift.html?lang=zh"><span class="zh" lang="zh-CN">上一课</span><span class="en" lang="en">Previous lesson</span></a>
+        <a id="lesson-index" href="../../learning/plasma_waves/index.html?lang=zh">课程目录</a>
+        <a id="next-lesson" rel="next" aria-disabled="true" tabindex="-1"><span class="zh" lang="zh-CN">下一课</span><span class="en" lang="en">Next lesson</span></a>
+      </nav>
+      <div class="header-actions"><div class="language-switch" id="language-switch" role="group" aria-label="选择语言"><button type="button" data-language="zh" lang="zh-CN" aria-pressed="true">中文</button><button type="button" data-language="en" lang="en" aria-pressed="false">EN</button></div></div>
+    </header>
+    <main>
+      <p class="slide-label" id="slide-label"><span class="zh" lang="zh-CN">第二部分 · 第 5 讲 · 电子回旋漂移不稳定性怎样产生？</span><span class="en" lang="en">Part 2 · Lesson 5 · How does the electron cyclotron drift instability arise?</span></p>
+      <section class="lab-slide">
+        <h1 tabindex="-1"><span class="zh" lang="zh-CN">从两个接近的频率，到一列会增长的波</span><span class="en" lang="en">From two nearby frequencies to a growing wave</span></h1>
+        <p class="narration"><span class="zh" lang="zh-CN">在<a href="14_electron_drift.html?lang=zh#slide-7-step-3">第 14 讲的低频图</a>点“查看低频示例”。金点是只算电子响应得到的频率，蓝圈是氩离子声波的参考值。如果同一电场也能推动离子，原来的金点还会是波模吗？</span><span class="en" lang="en">Select “Show low-frequency example” on the <a href="14_electron_drift.html?lang=en#slide-7-step-3">low-frequency plot in lesson 14</a>. The gold point was an electron-only mode and the blue ring was an argon ion-acoustic reference. Will the gold point still be a mode when the same field can move the ions?</span></p>
+        <div class="slide-layout" data-visual="none">
+          <div class="slide-content" data-sequence="true">
+            <div class="build-block"><p><span class="zh" lang="zh-CN">沿用离子静止系。电子在交叉场中沿 +x 漂移，速度为 U<sub>d</sub>。取波数 k &gt; 0 沿 x，垂直于均匀背景磁场。上一讲的离子声波参考值来自沿磁场传播的算例；本讲将用眼前这一个垂直传播模型同时计算两种粒子的响应。</span><span class="en" lang="en">Work in the ion rest frame. Electrons drift at U<sub>d</sub> along +x in crossed fields. Take k &gt; 0 along x, perpendicular to the uniform magnetic field. The previous ion-acoustic reference came from a parallel-propagation example. Here both species respond in the same perpendicular geometry.</span></p></div>
+            <div class="build-block" hidden><p><span class="zh" lang="zh-CN">从一个很小的电势起伏开始。它推动离子和电子，两种粒子产生的电荷又改变电场。我们要找的是能由这些电荷共同维持的扰动，并检验它的振幅是否随时间增长。</span><span class="en" lang="en">Start with a small potential perturbation. It moves both species, and their charges in turn change the field. Seek a perturbation sustained by their combined charge, then test whether its amplitude grows in time.</span></p></div>
+          </div>
+        </div>
+      </section>
+      <section class="lab-slide" hidden>
+        <h1 tabindex="-1"><span class="zh" lang="zh-CN">电势的斜率决定冷离子向哪里加速</span><span class="en" lang="en">The potential gradient sets the ion acceleration</span></h1>
+        <p class="narration"><span class="zh" lang="zh-CN">先把波形定格。设电势为 Φ cos(kx)，Φ 是小振幅（V），λ = 2π/k 是波长（m）。在四分之一个波长处，电势正在下降，正离子会向哪边加速？</span><span class="en" lang="en">Freeze a potential profile Φ cos(kx), with small amplitude Φ in volts and wavelength λ = 2π/k in metres. A quarter wavelength from the crest the potential slopes down. Which way does a positive ion accelerate?</span></p>
+        <div class="slide-layout">
+          <div class="visuals">
+            <figure class="scene" data-kind="force"><canvas role="img" aria-labelledby="cap-force"></canvas>
+              <p class="canvas-fallback" hidden><span class="zh" lang="zh-CN">图上的关系和数值也列在正文中。</span><span class="en" lang="en">The text gives the plotted relationships and readings.</span></p>
+              <figcaption id="cap-force"><span class="zh" lang="zh-CN">同一位置上下对齐。绿线是电势，金线是式 <a class="eq-ref" href="#eq-15-1">(15.1)</a> 给出的电场。离子在两枚金点处加速度方向相反。</span><span class="en" lang="en">The panels share position. Green is potential and gold is the field from Eq. <a class="eq-ref" href="#eq-15-1">(15.1)</a>. The two gold dots mark opposite ion accelerations.</span></figcaption>
+            </figure><div class="lab-settings"><p class="reading" hidden></p></div>
+          </div>
+          <div class="slide-content" data-sequence="true">
+            <div class="build-block"><p><span class="zh" lang="zh-CN">电场是电势的负梯度。在 x = λ/4 处，电势为零而电场沿 +x 最强。在 x = 3λ/4 处，斜率换号，离子沿 −x 加速。对单电荷离子，e 是正的元电荷，mᵢ 是离子质量，vᵢ₁ 是沿 x 的扰动速度。</span><span class="en" lang="en">The field is minus the potential gradient. At x = λ/4 the potential is zero but the field points most strongly along +x. At x = 3λ/4 the slope reverses. For singly charged ions, e is the positive elementary charge, mᵢ the ion mass and vᵢ₁ the perturbed velocity along x.</span></p><div class="math"><span class="eq-row" id="eq-15-1" tabindex="-1" data-title-zh="电场与冷离子的加速度" data-title-en="Field and cold-ion acceleration"><span class="eq-body">E₁ = −∂ₓφ₁,　mᵢ ∂ₜvᵢ₁ = eE₁</span><span class="eq-tag">(15.1)</span></span></div></div>
+            <div class="build-block" hidden><p><span class="zh" lang="zh-CN">取局部均匀、无碰撞等离子体。考察的时间短于离子回旋时间，离子温度足够低，忽略离子磁力对扰动轨道的弯曲和离子压强。采用 exp[i(kx − ωt)]，空间和时间导数分别变成 ik 和 −iω。代入上式，再约去两边的 −i。 <a class="source-ref" href="https://doi.org/10.1088/1361-6404/aea041" target="_blank" rel="noopener noreferrer">[1]</a></span><span class="en" lang="en">Use a locally uniform, collisionless plasma. The response is fast compared with ion gyration and ion pressure is negligible. For exp[i(kx − ωt)], replace the space and time derivatives by ik and −iω. Substitute into the ion equation and cancel −i. <a class="source-ref" href="https://doi.org/10.1088/1361-6404/aea041" target="_blank" rel="noopener noreferrer">[1]</a></span></p><div class="math"><span class="eq-row" id="eq-15-2" tabindex="-1" data-title-zh="电势驱动的离子速度" data-title-en="Ion velocity driven by the potential"><span class="eq-body">−iωmᵢvᵢ₁ = −ikeφ₁<br>vᵢ₁ = <span class="eq-frac"><span>ekφ₁</span><span class="sr-only"> / </span><span class="eq-den">mᵢω</span></span></span><span class="eq-tag">(15.2)</span></span></div></div>
+          </div>
+        </div>
+        <aside class="slide-sources" data-source-steps="2"><h2><span class="zh" lang="zh-CN">本页参考文献</span><span class="en" lang="en">References on this slide</span></h2><ul>
+            <li data-source-steps="2"><span class="source-number">[1]</span> <span lang="en">Yinjian Zhao (2026). <cite>Unperturbed-orbit integration of the linearized Vlasov equation: a crossed-field plasma example</cite>. European Journal of Physics 47, 055202. <a href="https://doi.org/10.1088/1361-6404/aea041" target="_blank" rel="noopener noreferrer">DOI 10.1088/1361-6404/aea041</a></span></li>
+          </ul></aside>
+      </section>
+      <section class="lab-slide" hidden>
+        <h1 tabindex="-1"><span class="zh" lang="zh-CN">离子速度不均匀，怎样产生电荷扰动？</span><span class="en" lang="en">How does a varying ion velocity produce a charge perturbation?</span></h1>
+        <p class="narration"><span class="zh" lang="zh-CN">相邻离子若以不同速度运动，有的地方会被压缩。用粒子数守恒把上一页的速度换算成数密度起伏。</span><span class="en" lang="en">Neighbouring ions moving at different speeds can bunch together. Use particle conservation to turn the velocity response into a density perturbation.</span></p>
+        <div class="slide-layout" data-visual="none">
+          <div class="slide-content" data-sequence="true">
+            <div class="build-block"><p><span class="zh" lang="zh-CN">平衡离子静止，均匀数密度为 n₀（m⁻³）。把 nᵢ = n₀ + nᵢ₁ 代入连续性方程，略去两个扰动量的乘积 nᵢ₁vᵢ₁。对同一列平面波，再代入式 <a class="eq-ref" href="#eq-15-2">(15.2)</a>。</span><span class="en" lang="en">The equilibrium ions are at rest with uniform density n₀ in m⁻³. Insert nᵢ = n₀ + nᵢ₁ into continuity and drop the product nᵢ₁vᵢ₁. For the same plane wave substitute Eq. <a class="eq-ref" href="#eq-15-2">(15.2)</a>.</span></p><div class="math"><span class="eq-row" id="eq-15-3" tabindex="-1" data-title-zh="速度扰动引起离子压缩" data-title-en="Ion compression from the velocity perturbation"><span class="eq-body">∂ₜnᵢ₁ + n₀∂ₓvᵢ₁ = 0<br>ωnᵢ₁ = kn₀vᵢ₁<br>nᵢ₁ = <span class="eq-frac"><span>n₀ek²φ₁</span><span class="sr-only"> / </span><span class="eq-den">mᵢω²</span></span></span><span class="eq-tag">(15.3)</span></span></div></div>
+            <div class="build-block" hidden><p><span class="zh" lang="zh-CN">为了把不同粒子的响应相加，用无量纲的电极化率 χₛ 表示粒子种类 s 对同一电势产生的电荷密度 ρₛ₁（C/m³）。离子带正电，ρᵢ₁ = enᵢ₁。比较下列两式的系数，可见 χᵢ 中的负号来自极化率的定义。</span><span class="en" lang="en">Use a dimensionless susceptibility χₛ to express the charge density ρₛ₁ (C/m³) produced by species s in the same potential. For positive ions ρᵢ₁ = enᵢ₁. Comparing coefficients shows where the minus sign in χᵢ comes from.</span></p><div class="math"><span class="eq-row" id="eq-15-4" tabindex="-1" data-title-zh="极化率与离子等离子体频率" data-title-en="Susceptibility and ion plasma frequency"><span class="eq-body">ρₛ₁ = −ε₀k²χₛφ₁<br>χᵢ = −<span class="eq-frac"><span>ω<sub>pi</sub>²</span><span class="sr-only"> / </span><span class="eq-den">ω²</span></span>,　ω<sub>pi</sub>² = <span class="eq-frac"><span>n₀e²</span><span class="sr-only"> / </span><span class="eq-den">ε₀mᵢ</span></span></span><span class="eq-tag">(15.4)</span></span></div></div>
+          </div>
+        </div>
+      </section>
+      <section class="lab-slide" hidden>
+        <h1 tabindex="-1"><span class="zh" lang="zh-CN">电子沿回旋轨道响应同一个电势</span><span class="en" lang="en">Gyrating electrons respond to the same potential</span></h1>
+        <p class="narration"><span class="zh" lang="zh-CN">离子系的频率为 ω，电子平均漂移系的频率为 ω − kU<sub>d</sub>。我们沿用第 13 讲的麦克斯韦电子响应，并按第 14 讲的频率换算移到离子系。</span><span class="en" lang="en">The ion frame assigns frequency ω and the mean electron frame assigns ω − kU<sub>d</sub>. Use the Maxwellian electron response from lesson 13 with the frequency transformation from lesson 14.</span></p>
+        <div class="slide-layout" data-visual="none">
+          <div class="slide-content" data-sequence="true">
+            <div class="build-block"><p><span class="zh" lang="zh-CN">电子沿轨道反复经过电场条纹。把作用按回旋谐波分解，在接近第 n 次回旋谐波时，相邻各圈积累的相位差很小。对不同回旋半径的电子取热平均，得到权重 Γₙ。沿未扰动轨道积分的完整推导见 <a class="source-ref" href="https://doi.org/10.1088/1361-6404/aea041" target="_blank" rel="noopener noreferrer">[1]</a>。</span><span class="en" lang="en">The electron repeatedly samples the field along its orbit. Near a cyclotron harmonic, successive turns accumulate little relative phase. Averaging over thermal gyroradii gives a weight Γₙ. The full unperturbed-orbit integration is given in <a class="source-ref" href="https://doi.org/10.1088/1361-6404/aea041" target="_blank" rel="noopener noreferrer">[1]</a>.</span></p><div class="math"><span class="eq-row" id="eq-15-5" tabindex="-1" data-title-zh="电子的回旋尺度与热权重" data-title-en="Electron gyro scales and thermal weights"><span class="eq-body">Ωₑ = eB₀/mₑ,　v<sub>T</sub> = √(k<sub>B</sub>Tₑ/mₑ)<br>ρ<sub>T</sub> = v<sub>T</sub>/Ωₑ,　q = kρ<sub>T</sub><br>Γₙ(q²) = e<sup>−q²</sup> Iₙ(q²)</span><span class="eq-tag">(15.5)</span></span></div></div>
+            <div class="build-block" hidden><p><span class="zh" lang="zh-CN">Ωₑ 是正的回旋角频率（rad/s），q 是无量纲波数，Iₙ 是第一类修正贝塞尔函数。合并正负阶后，只对 n ≥ 1 求和。把<a href="13_electron_bernstein.html?lang=zh#eq-13-17">第 13 讲的电子项</a>中的频率换成 ω − kU<sub>d</sub>。ω<sub>pe</sub>² = n₀e²/(ε₀mₑ)。 <a class="source-ref" href="https://doi.org/10.1088/1361-6404/aea041" target="_blank" rel="noopener noreferrer">[1]</a></span><span class="en" lang="en">Ωₑ is the positive gyrofrequency in rad/s, q is dimensionless and Iₙ is a modified Bessel function. Pair positive and negative orders and sum over n ≥ 1. Evaluate the <a href="13_electron_bernstein.html?lang=en#eq-13-17">electron term from lesson 13</a> at ω − kU<sub>d</sub>, with ω<sub>pe</sub>² = n₀e²/(ε₀mₑ). <a class="source-ref" href="https://doi.org/10.1088/1361-6404/aea041" target="_blank" rel="noopener noreferrer">[1]</a></span></p><div class="math"><span class="eq-row" id="eq-15-6" tabindex="-1" data-title-zh="移频后的电子极化率" data-title-en="Doppler-shifted electron susceptibility"><span class="eq-body">χₑ = −<span class="eq-frac"><span>2ω<sub>pe</sub>²</span><span class="sr-only"> / </span><span class="eq-den">q²</span></span> <span class="sigma">∑<sub>n≥1</sub></span> <span class="eq-frac"><span>n²Γₙ(q²)</span><span class="sr-only"> / </span><span class="eq-den">(ω − kU<sub>d</sub>)² − n²Ωₑ²</span></span></span><span class="eq-tag">(15.6)</span></span></div></div>
+          </div>
+        </div>
+        <aside class="slide-sources" data-source-steps="1 2"><h2><span class="zh" lang="zh-CN">本页参考文献</span><span class="en" lang="en">References on this slide</span></h2><ul>
+            <li data-source-steps="1 2"><span class="source-number">[1]</span> <span lang="en">Yinjian Zhao (2026). <cite>Unperturbed-orbit integration of the linearized Vlasov equation: a crossed-field plasma example</cite>. European Journal of Physics 47, 055202. <a href="https://doi.org/10.1088/1361-6404/aea041" target="_blank" rel="noopener noreferrer">DOI 10.1088/1361-6404/aea041</a></span></li>
+          </ul></aside>
+      </section>
+      <section class="lab-slide" hidden>
+        <h1 tabindex="-1"><span class="zh" lang="zh-CN">把两种粒子的电荷一起代入泊松方程</span><span class="en" lang="en">Put both species’ charges into Poisson’s equation</span></h1>
+        <p class="narration"><span class="zh" lang="zh-CN">同一电势驱动了两种响应。现在反过来问，这些电荷产生的电势能否重建最初的扰动？</span><span class="en" lang="en">One potential drove both responses. Can the charge they produce recreate the original potential?</span></p>
+        <div class="slide-layout" data-visual="none">
+          <div class="slide-content" data-sequence="true">
+            <div class="build-block"><p><span class="zh" lang="zh-CN">在一维平面波中，∂ₓ²φ₁ = −k²φ₁。用式 <a class="eq-ref" href="#eq-15-4">(15.4)</a> 分别写出离子和电子的电荷，再移到同一边。</span><span class="en" lang="en">For a plane wave ∂ₓ²φ₁ = −k²φ₁. Use Eq. <a class="eq-ref" href="#eq-15-4">(15.4)</a> for the charge of each species and bring all terms to one side.</span></p><div class="math"><span class="eq-row" id="eq-15-7" tabindex="-1" data-title-zh="由总电荷闭合电势" data-title-en="Closing the potential with the total charge"><span class="eq-body">ε₀k²φ₁ = ρᵢ₁ + ρₑ₁<br>= −ε₀k²(χᵢ + χₑ)φ₁</span><span class="eq-tag">(15.7)</span></span></div></div>
+            <div class="build-block" hidden><p><span class="zh" lang="zh-CN">要有 φ₁ ≠ 0 的自由波，可以约去 ε₀k²φ₁。只让电子运动时，金点满足 1 + χₑ = 0。加入离子后，要重新求下面方程的根。相对漂移为扰动提供可汲取的能量，能否增长取决于两种响应形成的自洽电场。 <a class="source-ref" href="https://doi.org/10.1063/5.0134457" target="_blank" rel="noopener noreferrer">[2]</a></span><span class="en" lang="en">For a free wave φ₁ ≠ 0, divide by ε₀k²φ₁. With mobile electrons alone the gold point solved 1 + χₑ = 0. Mobile ions change the root condition. Relative drift supplies free energy. Whether the perturbation grows depends on the self-consistent field produced by both species. <a class="source-ref" href="https://doi.org/10.1063/5.0134457" target="_blank" rel="noopener noreferrer">[2]</a></span></p><div class="math"><span class="eq-row" id="eq-15-8" tabindex="-1" data-title-zh="电子与离子的耦合色散方程" data-title-en="Coupled electron–ion dispersion relation"><span class="eq-body">D(ω,k) = 1 + χₑ(ω,k) + χᵢ(ω,k) = 0</span><span class="eq-tag">(15.8)</span></span></div></div>
+          </div>
+        </div>
+        <aside class="slide-sources" data-source-steps="2"><h2><span class="zh" lang="zh-CN">本页参考文献</span><span class="en" lang="en">References on this slide</span></h2><ul>
+            <li data-source-steps="2"><span class="source-number">[2]</span> <span lang="en">A. Tavassoli et al. (2023). <cite>The electron cyclotron drift instability: A comparison of particle-in-cell and continuum Vlasov simulations</cite>. Physics of Plasmas 30, 033905. <a href="https://doi.org/10.1063/5.0134457" target="_blank" rel="noopener noreferrer">DOI 10.1063/5.0134457</a></span></li>
+          </ul></aside>
+      </section>
+      <section class="lab-slide" hidden>
+        <h1 tabindex="-1"><span class="zh" lang="zh-CN">给定一个波数，怎样实际求出复频率？</span><span class="en" lang="en">At a chosen wavenumber, how do we find a complex frequency?</span></h1>
+        <p class="narration"><span class="zh" lang="zh-CN">沿用第 14 讲的参数。单电荷氩离子的质量 mᵢ = 40 u（u 在这里是原子质量单位），R = ω<sub>pe</sub>/Ωₑ = 1.5，d = U<sub>d</sub>/v<sub>T</sub> = 1.289。以下用 z 表示无量纲复频率。</span><span class="en" lang="en">Keep the lesson 14 parameters. The singly charged argon ion has mass mᵢ = 40 atomic mass units, R = ω<sub>pe</sub>/Ωₑ = 1.5, and d = U<sub>d</sub>/v<sub>T</sub> = 1.289. Denote the dimensionless complex frequency by z.</span></p>
+        <div class="slide-layout" data-visual="none">
+          <div class="slide-content" data-sequence="true">
+            <div class="build-block"><p><span class="zh" lang="zh-CN">令 z = ω/Ωₑ。因为 kU<sub>d</sub>/Ωₑ = qd，且 ω<sub>pi</sub>²/ω<sub>pe</sub>² = mₑ/mᵢ，式 <a class="eq-ref" href="#eq-15-4">(15.4)</a> 和 <a class="eq-ref" href="#eq-15-6">(15.6)</a> 代入 <a class="eq-ref" href="#eq-15-8">(15.8)</a> 后只含无量纲量。μ 表示归一化离子频率的平方，Aₙ 给出第 n 阶电子项的系数。</span><span class="en" lang="en">Set z = ω/Ωₑ. Since kU<sub>d</sub>/Ωₑ = qd and ω<sub>pi</sub>²/ω<sub>pe</sub>² = mₑ/mᵢ, substituting Eqs. <a class="eq-ref" href="#eq-15-4">(15.4)</a> and <a class="eq-ref" href="#eq-15-6">(15.6)</a> into <a class="eq-ref" href="#eq-15-8">(15.8)</a> gives a dimensionless equation. Here μ is the squared normalized ion frequency and Aₙ is the electron coefficient at order n.</span></p><div class="math"><span class="eq-row" id="eq-15-9" tabindex="-1" data-title-zh="用于求根的无量纲方程" data-title-en="Dimensionless equation used for the roots"><span class="eq-body">μ = R²mₑ/mᵢ,　Aₙ = <span class="eq-frac"><span>2R²n²Γₙ(q²)</span><span class="sr-only"> / </span><span class="eq-den">q²</span></span><br>D = 1 − <span class="eq-frac"><span>μ</span><span class="sr-only"> / </span><span class="eq-den">z²</span></span> − <span class="sigma">∑<sub>n≥1</sub></span> <span class="eq-frac"><span>Aₙ</span><span class="sr-only"> / </span><span class="eq-den">(z − qd)² − n²</span></span> = 0</span><span class="eq-tag">(15.9)</span></span></div></div>
+            <div class="build-block" hidden><p><span class="zh" lang="zh-CN">固定 q 后，各项系数都是已知实数。数值计算保留前 12 个谐波，把有理方程转成等价的特征值问题，一次求出实根和复根。每个展示的根都代回式 <a class="eq-ref" href="#eq-15-9">(15.9)</a> 检查，同时把截断增至 24 阶复算。分母为零的位置是极点，不能当作解。</span><span class="en" lang="en">At fixed q all coefficients are known real numbers. Retain 12 harmonics and rewrite the rational equation as an eigenvalue problem to find both real and complex roots. Each plotted root is checked in Eq. <a class="eq-ref" href="#eq-15-9">(15.9)</a> and recomputed with 24 harmonics. A zero denominator is a pole and must be excluded.</span></p><details><summary><span class="zh" lang="zh-CN">展开看求根方法</span><span class="en" lang="en">Show the numerical method</span></summary><p><span class="zh" lang="zh-CN">把离子也列作一项 j = 0，其系数为 μ，频移 h₀ = 0。对电子 j ≥ 1，取系数 Aⱼ、频移 hⱼ = qd。把各系数的正平方根记为 cⱼ。引入辅助变量 xⱼ、yⱼ，写成 zxⱼ = hⱼxⱼ + yⱼ 和 zyⱼ = hⱼyⱼ + j²xⱼ + cⱼ∑ₗcₗxₗ。消去 yⱼ 后，每个 xⱼ 都含原来的分母 (z − hⱼ)² − j²。这个线性系统的特征值给出候选 z。</span><span class="en" lang="en">Treat the ion term as j = 0 with coefficient μ and shift h₀ = 0. Each electron term has coefficient Aⱼ and shift hⱼ = qd. Let cⱼ be the positive square root of each coefficient. Introduce xⱼ and yⱼ satisfying zxⱼ = hⱼxⱼ + yⱼ and zyⱼ = hⱼyⱼ + j²xⱼ + cⱼ∑ₗcₗxₗ. Eliminating yⱼ recovers the denominator (z − hⱼ)² − j². The eigenvalues of this linear system supply candidate z.</span></p></details></div>
+          </div>
+        </div>
+      </section>
+      <section class="lab-slide" hidden>
+        <h1 tabindex="-1"><span class="zh" lang="zh-CN">在同一个波数上识别增长根</span><span class="en" lang="en">Recognize a growing root at one wavenumber</span></h1>
+        <p class="narration"><span class="zh" lang="zh-CN">回到 q = 1。上一讲金点的离子系频率约为 0.00344 Ωₑ。现在求电子、离子共同支持的波，在低频区找到一对复共轭根。</span><span class="en" lang="en">Return to q = 1. The electron-only gold point had ion-frame frequency about 0.00344 Ωₑ. Solving for both species now gives a complex-conjugate pair in the low-frequency region.</span></p>
+        <div class="slide-layout" data-visual="none">
+          <div class="slide-content" data-sequence="true">
+            <div class="build-block"><p><span class="zh" lang="zh-CN">将 z 写成 (ωᵣ + iγ)/Ωₑ。由式 <a class="eq-ref" href="#eq-15-9">(15.9)</a>，这对根有相同的实部，虚部符号相反。取 γ &gt; 0 的那个根，代入平面波。取实部便可把传播相位和振幅包络分开。</span><span class="en" lang="en">Write z = (ωᵣ + iγ)/Ωₑ. This pair from Eq. <a class="eq-ref" href="#eq-15-9">(15.9)</a> has the same real part and opposite imaginary parts. Insert the root with γ &gt; 0 into the plane wave and take the real part to separate phase and envelope.</span></p><div class="math"><span class="eq-row" id="eq-15-10" tabindex="-1" data-title-zh="复根对应的电场波形" data-title-en="Electric field of a complex root"><span class="eq-body">q = 1:　z ≈ 0.00995 ± 0.01458i<br>E₁(x,t) = A₀ e<sup>γt</sup> cos(kx − ωᵣt)</span><span class="eq-tag">(15.10)</span></span></div></div>
+            <div class="build-block" hidden><p><span class="zh" lang="zh-CN">ωᵣ 决定波峰的传播，γ 的单位是 s⁻¹。正虚部的根使振幅增长 e 倍所需的时间为 1/γ ≈ 68.6/Ωₑ。负虚部对应衰减。在相同参数下，q = 1.06 处选出的低频实根为 z ≈ 0.00808，γ = 0。下面把这两个波数标在同一对坐标图上。</span><span class="en" lang="en">The real part sets the crest motion, and γ is measured in s⁻¹. For the growing root the amplitude gains a factor e in 1/γ ≈ 68.6/Ωₑ. Its conjugate decays. At q = 1.06 the selected low-frequency root is real, z ≈ 0.00808 with γ = 0. Locate these two cases on the next pair of plots.</span></p></div>
+            <div class="build-block" hidden><p><span class="zh" lang="zh-CN">这支增长模从哪里获得能量？在一个波长上取平均，扰动电场对粒子做功的速率为 ⟨J₁E₁⟩，其中 J₁ 是两种粒子的总扰动电流。当场能增长时，这个平均值为负，粒子净能量转入波场。在这个模型中，电子相对离子的定向漂移提供自由能。 <a class="source-ref" href="https://doi.org/10.1063/5.0134457" target="_blank" rel="noopener noreferrer">[2]</a></span><span class="en" lang="en">Where does this growing mode get its energy? Averaged over a wavelength, the rate at which the perturbed field does work on particles is ⟨J₁E₁⟩, where J₁ is the total perturbed current. When field energy increases this average is negative: the particles supply net energy to the wave. Their relative drift is the free-energy source in this model. <a class="source-ref" href="https://doi.org/10.1063/5.0134457" target="_blank" rel="noopener noreferrer">[2]</a></span></p></div>
+          </div>
+        </div>
+        <aside class="slide-sources" data-source-steps="3"><h2><span class="zh" lang="zh-CN">本页参考文献</span><span class="en" lang="en">References on this slide</span></h2><ul>
+            <li data-source-steps="3"><span class="source-number">[2]</span> <span lang="en">A. Tavassoli et al. (2023). <cite>The electron cyclotron drift instability: A comparison of particle-in-cell and continuum Vlasov simulations</cite>. Physics of Plasmas 30, 033905. <a href="https://doi.org/10.1063/5.0134457" target="_blank" rel="noopener noreferrer">DOI 10.1063/5.0134457</a></span></li>
+          </ul></aside>
+      </section>
+      <section class="lab-slide" hidden>
+        <h1 tabindex="-1"><span class="zh" lang="zh-CN">沿波数轴读图，哪些扰动会增长？</span><span class="en" lang="en">Scan the wavenumber axis to find the growing disturbances</span></h1>
+        <p class="narration"><span class="zh" lang="zh-CN">上下两图共用波数轴。先在 q = 1 处读上图的振荡频率，再沿白线读下图的增长率。把滑块移到 q = 1.06，哪一个读数回到了零？</span><span class="en" lang="en">Both plots use the same wavenumber axis. At q = 1 read the oscillation frequency above, then follow the white guide to the growth rate below. Move to q = 1.06. Which reading goes to zero?</span></p>
+        <div class="slide-layout">
+          <div class="visuals">
+            <figure class="scene" data-kind="spectrum"><canvas role="img" aria-labelledby="cap-spectrum"></canvas>
+              <p class="canvas-fallback" hidden><span class="zh" lang="zh-CN">图上的关系和数值也列在正文中。</span><span class="en" lang="en">The text gives the plotted relationships and readings.</span></p>
+              <figcaption id="cap-spectrum"><span class="zh" lang="zh-CN">蓝线是 ωᵣ/Ωₑ，金线是 γ/Ωₑ。拖动白线，两图同时选中式 <a class="eq-ref" href="#eq-15-9">(15.9)</a> 的一个波数。</span><span class="en" lang="en">Blue gives ωᵣ/Ωₑ and gold gives γ/Ωₑ. Move the white guide to select the same wavenumber from Eq. <a class="eq-ref" href="#eq-15-9">(15.9)</a> on both panels.</span></figcaption>
+            </figure><div class="lab-settings"><label class="lab-control"><span class="zh" lang="zh-CN">波数 q = kρ<sub>T</sub></span><span class="en" lang="en">Wavenumber q = kρ<sub>T</sub></span><output data-value="waveNumber"></output><input type="range" data-param="waveNumber" min="0.7" max="1.08" step="0.002" value="1"></label><p class="reading"></p></div>
+          </div>
+          <div class="slide-content" data-sequence="true">
+            <div class="build-block"><p><span class="zh" lang="zh-CN">每个 q 都重新求解式 <a class="eq-ref" href="#eq-15-9">(15.9)</a>。出现增长时画增长根；其余位置画最低正频实根。线段连接间距 Δq = 0.002 的离散解。上、下两点分别取自同一个根的实部和虚部。</span><span class="en" lang="en">Solve Eq. <a class="eq-ref" href="#eq-15-9">(15.9)</a> again at each q. Plot the growing root when present and otherwise the lowest positive real root. Lines join samples spaced by Δq = 0.002. The two selected points give the real and imaginary parts of the same root.</span></p></div>
+            <div class="build-block" hidden><p><span class="zh" lang="zh-CN">从 q = 0.75 向右拖。在本次采样中，增长从 q = 0.776 出现，到 q = 1.016 仍可见，q = 1.018 处已回到实根。取 q = 1.000，下图读数约 0.01458。取 q = 1.060，上图还有振荡频率，下图读数已为零。这里给出的边缘是网格读数。</span><span class="en" lang="en">Drag right from q = 0.75. On this grid growth appears at q = 0.776, is still present at q = 1.016 and has returned to zero by q = 1.018. At q = 1.000 the lower reading is about 0.01458. At q = 1.060 the frequency remains finite while growth is zero. These edge values are grid samples.</span></p></div>
+            <div class="build-block" hidden><p><span class="zh" lang="zh-CN">为什么先看这段波数？在低频区，ω − kU<sub>d</sub> 接近 −Ωₑ 时，电子可接近负一次回旋共振，对应 qd ≈ 1。这个估计指出值得扫描的区域。增长带的宽度、峰值和是否增长，都由含离子响应的复根决定。 <a class="source-ref" href="https://doi.org/10.1063/5.0134457" target="_blank" rel="noopener noreferrer">[2]</a></span><span class="en" lang="en">Why scan this region first? At low frequency, ω − kU<sub>d</sub> near −Ωₑ places the electrons near the negative first cyclotron resonance, or qd ≈ 1. This estimate suggests where to look. The coupled roots determine the band width, its peak and whether growth occurs. <a class="source-ref" href="https://doi.org/10.1063/5.0134457" target="_blank" rel="noopener noreferrer">[2]</a></span></p></div>
+          </div>
+        </div>
+        <aside class="slide-sources" data-source-steps="3"><h2><span class="zh" lang="zh-CN">本页参考文献</span><span class="en" lang="en">References on this slide</span></h2><ul>
+            <li data-source-steps="3"><span class="source-number">[2]</span> <span lang="en">A. Tavassoli et al. (2023). <cite>The electron cyclotron drift instability: A comparison of particle-in-cell and continuum Vlasov simulations</cite>. Physics of Plasmas 30, 033905. <a href="https://doi.org/10.1063/5.0134457" target="_blank" rel="noopener noreferrer">DOI 10.1063/5.0134457</a></span></li>
+          </ul></aside>
+      </section>
+      <section class="lab-slide" hidden>
+        <h1 tabindex="-1"><span class="zh" lang="zh-CN">播放两个波模，看振幅是否按计算的增长率变化</span><span class="en" lang="en">Play two modes and compare their amplitude envelopes</span></h1>
+        <p class="narration"><span class="zh" lang="zh-CN">给两列波相同的小初始振幅 A₀。上图选 q = 1.06 的实根，下图选 q = 1 的增长根。播放前先预测，哪一对包络线会分开？</span><span class="en" lang="en">Start both waves at the same small amplitude A₀. The upper wave uses the real root at q = 1.06, the lower wave the growing root at q = 1. Predict which pair of envelope lines will move apart.</span></p>
+        <div class="slide-layout">
+          <div class="visuals">
+            <figure class="scene" data-kind="waves"><canvas role="img" aria-labelledby="cap-waves"></canvas>
+              <p class="canvas-fallback" hidden><span class="zh" lang="zh-CN">图上的关系和数值也列在正文中。</span><span class="en" lang="en">The text gives the plotted relationships and readings.</span></p>
+              <figcaption id="cap-waves"><span class="zh" lang="zh-CN">线性本征模示意。实线为式 <a class="eq-ref" href="#eq-15-10">(15.10)</a> 的电场，虚线为 ±A(t)/A₀。蓝、金两图在同一物理时刻取样。</span><span class="en" lang="en">Linear eigenmode illustration. Solid curves show the field in Eq. <a class="eq-ref" href="#eq-15-10">(15.10)</a> and dashes show ±A(t)/A₀. Both panels sample the same physical time.</span></figcaption>
+            </figure><div class="lab-settings"><button class="motion" type="button" aria-pressed="false"><span class="zh" lang="zh-CN">播放</span><span class="en" lang="en">Play</span></button><label class="lab-control"><span class="zh" lang="zh-CN">时间 τ = Ωₑt</span><span class="en" lang="en">Time τ = Ωₑt</span><output data-value="time"></output><input type="range" data-param="time" min="0" max="4" step="0.02" value="0"></label><p class="reading"></p></div>
+          </div>
+          <div class="slide-content" data-sequence="true">
+            <div class="build-block"><p><span class="zh" lang="zh-CN">动画直接把所选根代入式 <a class="eq-ref" href="#eq-15-10">(15.10)</a>。时间滑块取 τ = Ωₑt。两图共用纵轴刻度和空间坐标 ξ = x/ρ<sub>T</sub>。观察实线波峰的位置，再读两侧虚线的高度。</span><span class="en" lang="en">The animation evaluates Eq. <a class="eq-ref" href="#eq-15-10">(15.10)</a> with the selected roots. The slider gives τ = Ωₑt. Both plots share the vertical scale and spatial coordinate ξ = x/ρ<sub>T</sub>. Follow a crest and then read the heights of the dashed envelopes.</span></p></div>
+            <div class="build-block" hidden><p><span class="zh" lang="zh-CN">拖到 τ = 100。上图振幅仍为 A₀，下图已达到约 4.30 A₀。反过来，只从振幅读数求增长率，用自然对数除以经过的时间。这样可以在第 12 讲的模拟信号中检验线性增长。这里的动画演示线性解，适用于扰动仍然很小的阶段。</span><span class="en" lang="en">Drag to τ = 100. The upper amplitude remains A₀ and the lower reaches about 4.30 A₀. Recover the growth rate by taking the natural log of the amplitude ratio and dividing by elapsed time. The same measurement applies to simulation signals as in lesson 12. This animation evaluates a linear solution while the perturbation remains small.</span></p><div class="math"><span class="eq-row" id="eq-15-11" tabindex="-1" data-title-zh="从同一波数的振幅读出增长率" data-title-en="Measuring growth from the amplitude of one mode"><span class="eq-body">γ = <span class="eq-frac"><span>ln[A(t₂)/A(t₁)]</span><span class="sr-only"> / </span><span class="eq-den">t₂ − t₁</span></span><br>γ/Ωₑ ≈ ln(4.30)/100 ≈ 0.0146</span><span class="eq-tag">(15.11)</span></span></div></div>
+          </div>
+        </div>
+      </section>
+      <section class="lab-slide" hidden>
+        <h1 tabindex="-1"><span class="zh" lang="zh-CN">下集预告 · 怎样在模拟数据里认出这支增长模？</span><span class="en" lang="en">Coming next · How could we identify the growing mode in simulation data?</span></h1>
+        <p class="narration"><span class="zh" lang="zh-CN">若给出一段电场 E(x,t)，一张全时段的频谱会显示哪些频率成分较强。要检验本讲的增长率，还需保留时间信息。</span><span class="en" lang="en">Given an electric field E(x,t), a spectrum over the full interval shows strong frequencies. Testing the growth rate also requires time information.</span></p>
+        <div class="slide-layout" data-visual="none">
+          <div class="slide-content" data-sequence="true">
+            <div class="build-block"><p><span class="zh" lang="zh-CN">可以先在频率–波数图上找到候选谱峰，再固定这个波数，提取电场傅里叶分量 |Eₖ(t)|。在线性阶段画 ln|Eₖ| 随时间的曲线，与理论 γ 比较。如果测的是 |Eₖ|²，它的对数斜率应是 2γ。 <a class="source-ref" href="https://doi.org/10.1063/5.0134457" target="_blank" rel="noopener noreferrer">[2]</a></span><span class="en" lang="en">Locate a candidate peak in the frequency–wavenumber spectrum, then extract |Eₖ(t)| at that wavenumber. Compare the slope of ln|Eₖ| during the linear interval with the predicted γ. For |Eₖ|² the logarithmic slope is 2γ. <a class="source-ref" href="https://doi.org/10.1063/5.0134457" target="_blank" rel="noopener noreferrer">[2]</a></span></p></div>
+          </div>
+        </div>
+        <aside class="slide-sources" data-source-steps="1"><h2><span class="zh" lang="zh-CN">本页参考文献</span><span class="en" lang="en">References on this slide</span></h2><ul>
+            <li data-source-steps="1"><span class="source-number">[2]</span> <span lang="en">A. Tavassoli et al. (2023). <cite>The electron cyclotron drift instability: A comparison of particle-in-cell and continuum Vlasov simulations</cite>. Physics of Plasmas 30, 033905. <a href="https://doi.org/10.1063/5.0134457" target="_blank" rel="noopener noreferrer">DOI 10.1063/5.0134457</a></span></li>
+          </ul></aside>
+      </section>
+      <section class="lab-slide" hidden>
+        <h1 tabindex="-1"><span class="zh" lang="zh-CN">本讲总结 · 从电子与离子的响应到 ECDI 增长率</span><span class="en" lang="en">Lesson review · From electron and ion responses to the ECDI growth rate</span></h1>
+        <p class="narration"><span class="zh" lang="zh-CN">回到开头的问题。频率接近指明了值得检查的波数。把离子的电荷计入同一个泊松方程后，才能用复频率定量检验增长。</span><span class="en" lang="en">Return to the opening question. Nearby frequencies point to wavenumbers worth checking. Including the ion charge in the same Poisson equation gives a quantitative test through the complex frequency.</span></p>
+        <div class="slide-layout" data-visual="none">
+          <div class="slide-content" data-sequence="true">
+            <div class="build-block"><p><span class="zh" lang="zh-CN"><strong>建立模型。</strong> 离子的惯性和压缩给出 χᵢ，漂移电子的回旋谐波给出 χₑ。两者响应同一个电势，因而在式 <a class="eq-ref" href="#eq-15-8">(15.8)</a> 中相加。</span><span class="en" lang="en"><strong>Build the model.</strong> Ion inertia and compression give χᵢ. The drifting electron cyclotron harmonics give χₑ. Both respond to one potential and enter Eq. <a class="eq-ref" href="#eq-15-8">(15.8)</a> together.</span></p><p><span class="zh" lang="zh-CN"><strong>识别增长。</strong> 对这组参数，q = 1 的耦合根有正虚部。其 γ/Ωₑ ≈ 0.01458。把该根代回式 <a class="eq-ref" href="#eq-15-10">(15.10)</a>，振幅在 Ωₑt = 100 时增至初值的约 4.30 倍。</span><span class="en" lang="en"><strong>Identify growth.</strong> For these parameters a coupled root at q = 1 has positive imaginary part, γ/Ωₑ ≈ 0.01458. In Eq. <a class="eq-ref" href="#eq-15-10">(15.10)</a> this increases the amplitude by about 4.30 at Ωₑt = 100.</span></p><details class="lesson-references"><summary><span class="zh" lang="zh-CN">本讲参考文献</span><span class="en" lang="en">References for this lesson</span></summary><ol><li><span lang="en">Yinjian Zhao (2026). <cite>Unperturbed-orbit integration of the linearized Vlasov equation: a crossed-field plasma example</cite>. European Journal of Physics 47, 055202. <a href="https://doi.org/10.1088/1361-6404/aea041" target="_blank" rel="noopener noreferrer">DOI 10.1088/1361-6404/aea041</a></span></li><li><span lang="en">A. Tavassoli et al. (2023). <cite>The electron cyclotron drift instability: A comparison of particle-in-cell and continuum Vlasov simulations</cite>. Physics of Plasmas 30, 033905. <a href="https://doi.org/10.1063/5.0134457" target="_blank" rel="noopener noreferrer">DOI 10.1063/5.0134457</a></span></li></ol></details></div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="controls">
+      <div class="progress-group"><span class="stage-count" id="stage-count"></span><div class="build-progress"><span id="build-count"></span><div class="progress" id="progress" aria-hidden="true"></div></div><button type="button" id="restart-lesson" class="restart-lesson"><span class="zh" lang="zh-CN">本课起始</span><span class="en" lang="en">Restart lesson</span></button></div>
+      <p class="keyboard-note" id="keyboard-note"><span class="zh" lang="zh-CN">F 全屏</span><span class="en" lang="en">F fullscreen</span></p>
+      <div class="actions"><button type="button" id="back" class="back"><span class="zh" lang="zh-CN">上一步</span><span class="en" lang="en">Back</span></button><button type="button" id="restart-slide" class="restart-slide"><span class="zh" lang="zh-CN">本页起始</span><span class="en" lang="en">Restart slide</span></button><button class="advance" id="advance" type="button"><span id="advance-kind"></span><span id="advance-text"></span></button></div>
+    </footer>
+  </div>
+  <p id="status" role="status" class="sr-only" aria-live="polite"></p>
+</body>
+</html>
+
+<!-- Plasma-wave contribution history.
+2026-12-10 12:04 +08:00 | Yinjian Zhao | edit (Codex-assisted)
+-->

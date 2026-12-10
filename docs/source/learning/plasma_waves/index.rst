@@ -18,7 +18,7 @@ Plasma Waves
 
       接下来，从电子运动方程推导色散关系，看看温度如何改变 Langmuir 波的频率，复频率如何描述振幅的增长与衰减。最后，把模拟中的时空电场转换为 ω–k 谱，比较谱峰与理论曲线。
 
-      第二部分从离子声波的传播出发，考察相对漂移怎样驱动波，再用模拟中的电场谱和粒子速度分布认识离子声波湍流。随后引入磁场，从电子回旋轨道解释伯恩斯坦波的多条色散分支，再看相对漂移怎样改变观测频率。
+      第二部分从离子声波的传播出发，考察相对漂移怎样驱动波，再用模拟中的电场谱和粒子速度分布认识离子声波湍流。随后引入磁场，从电子回旋轨道解释伯恩斯坦波的多条色散分支，再看相对漂移怎样改变观测频率，以及耦合的电子和离子扰动怎样增长。
 
       贡献者：赵隐剑（哈尔滨工业大学）
 
@@ -86,6 +86,10 @@ Plasma Waves
 
         观察交叉场中的电子轨道，比较两个探针的读数，再把伯恩斯坦分支移入离子频段。
 
+      * `15 · 电子回旋漂移不稳定性怎样产生？ → <../../_static/plasma_waves/15_ecdi.html?lang=zh>`_
+
+        推导冷离子响应，求电子与离子的耦合复根，用色散图和波形动画检验增长率。
+
 .. container:: ap-lang ap-lang-en
 
    .. container:: wave-overview
@@ -94,7 +98,7 @@ Plasma Waves
 
       Next, derive a dispersion relation from the electron equations of motion, explore how temperature shifts the Langmuir-wave frequency, and use complex frequency to describe growth and damping. Finally, turn a space–time field record into an ω–k spectrum and compare its peaks with the predicted curve.
 
-      Part 2 follows ion-acoustic waves from propagation to growth driven by relative drift. Compare simulated field spectra and particle velocity distributions to diagnose ion-acoustic turbulence. Then introduce a magnetic field and connect electron gyromotion to the dispersion branches of electron Bernstein waves. Finally, explore how relative drift changes their observed frequencies.
+      Part 2 follows ion-acoustic waves from propagation to growth driven by relative drift. Compare simulated field spectra and particle velocity distributions to diagnose ion-acoustic turbulence. Then introduce a magnetic field and connect electron gyromotion to the dispersion branches of electron Bernstein waves. Follow the drift-induced frequency shift and find growing modes of the coupled electron–ion system.
 
       Contributor: Yinjian Zhao (Harbin Institute of Technology)
 
@@ -162,6 +166,10 @@ Plasma Waves
 
         Follow the drifting gyrocentre, compare two probe signals, and shift a Bernstein branch into the ion frequency range.
 
+      * `15 · How does the electron cyclotron drift instability arise? → <../../_static/plasma_waves/15_ecdi.html?lang=en>`_
+
+        Derive the cold-ion response, solve for coupled roots, and compare growth rates with animated wave envelopes.
+
 .. Plasma-wave contribution history (Git author dates; edit time includes timezone).
    2026-11-17 19:33 +08:00 | Yinjian Zhao | git fb1cc989ad32
    2026-11-17 19:41 +08:00 | Yinjian Zhao | git 7667d669c7ec
@@ -186,3 +194,4 @@ Plasma Waves
    2026-12-07 10:22 +08:00 | Yinjian Zhao | edit (Codex-assisted)
    2026-12-08 09:40 +08:00 | Yinjian Zhao | edit (Codex-assisted)
    2026-12-08 19:31 +08:00 | Yinjian Zhao | edit (Codex-assisted)
+   2026-12-10 12:04 +08:00 | Yinjian Zhao | edit (Codex-assisted)

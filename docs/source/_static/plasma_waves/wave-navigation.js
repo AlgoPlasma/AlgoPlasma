@@ -15,7 +15,8 @@
     ['11_ion_acoustic.html', '离子声波怎样传播？', 'How do ion-acoustic waves propagate?'],
     ['12_ion_acoustic_turbulence.html', '从离子声波到离子声波湍流', 'From ion-acoustic waves to ion-acoustic turbulence'],
     ['13_electron_bernstein.html', '电子伯恩斯坦波', 'Electron Bernstein waves'],
-    ['14_electron_drift.html', '电子漂移怎样改变波的频率？', 'How does electron drift shift a wave frequency?']
+    ['14_electron_drift.html', '电子漂移怎样改变波的频率？', 'How does electron drift shift a wave frequency?'],
+    ['15_ecdi.html', '电子回旋漂移不稳定性怎样产生？', 'How does the electron cyclotron drift instability arise?']
   ];
   const $ = id => document.getElementById(id);
   const current = Number($('lesson').dataset.page) - 1;
@@ -78,4 +79,5 @@
  * 2026-12-07 10:22 +08:00 | Yinjian Zhao | edit (Codex-assisted)
  * 2026-12-08 09:40 +08:00 | Yinjian Zhao | edit (Codex-assisted)
  * 2026-12-08 19:31 +08:00 | Yinjian Zhao | edit (Codex-assisted)
+ * 2026-12-10 12:04 +08:00 | Yinjian Zhao | edit (Codex-assisted)
  */
