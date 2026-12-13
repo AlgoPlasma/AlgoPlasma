@@ -3,6 +3,7 @@
   const $ = id => document.getElementById(id);
   const slides = [...document.querySelectorAll('.lab-slide')];
   const parts = slides.map(slide => [...slide.querySelectorAll('.build-block')]);
+  const figure = window.WaveLessonFigure;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   let page = 0, step = 0, language, state, playing = false, frameId, previousTime;
   const section = () => slides[page];
@@ -17,7 +18,7 @@
     stop();
     const kind = scene()?.dataset.kind;
     state = {probeK:16, time:0, energy:2, k:10, omega:kind==='frequency'?4:8,
-      gamma:kind==='frequency'?0:-0.3, amplitude:0.5, overlay:false};
+      gamma:kind==='frequency'?0:-0.3, amplitude:0.5, overlay:false, ...figure?.defaults};
   }
   function syncFigure() {
     const fig = scene();
@@ -28,11 +29,12 @@
       const key = input.dataset.param;
       if (input.type==='checkbox') {input.checked=state[key];continue;}
       input.value=state[key];
-      let display=Number(state[key].toFixed(2))+' '+units[key];
+      let display=figure ? figure.valueText(key,state[key],kind) : Number(state[key].toFixed(2))+' '+units[key];
       if (kind==='pressure' && key==='time') display=Math.round(100*state.time/4)+'%';
       if (kind==='field' && key==='time') display=(Math.round(state.time*31/4)*WaveLabModel.dt*1e9).toFixed(1)+' ns';
       const output=section().querySelector('[data-value="'+key+'"]');
-      output.textContent=display;input.setAttribute('aria-valuetext',display);
+      if (output) output.textContent=display;
+      input.setAttribute('aria-valuetext',display);
     }
     const motion=section().querySelector('.motion');
     if (motion) {
@@ -40,7 +42,8 @@
       motion.setAttribute('aria-pressed',String(playing));
     }
     const readout=section().querySelector('.reading');
-    if (kind==='dispersion') {
+    if (figure) readout.textContent=figure.reading(kind,state,language==='en');
+    else if (kind==='dispersion') {
       const w=WaveLabModel.warmOmega(state.k,state.energy)/1e8;
       readout.textContent=words('冷模型 1.0000，温模型 ','Cold 1.0000, warm ')+w.toFixed(4)+'  (10⁸ rad/s)';
     } else if (kind==='pair') {
@@ -63,7 +66,7 @@
     const supported=!!canvas.getContext('2d');
     fig.querySelector('.canvas-fallback').hidden=supported;
     canvas.hidden=!supported;
-    if (supported) WaveLabPlots.draw(canvas,kind,state);
+    if (supported) (figure || WaveLabPlots).draw(canvas,kind,state);
   }
   function animate(now) {
     if (!playing) return;
@@ -83,7 +86,165 @@
     }
     syncFigure();
   }
-  function showPosition(reason) {
+  function bindPreviews() {
+    const lesson = $('lesson');
+    if (!(Number(lesson.dataset.page) >= 11)) return;
+    const links = lesson.querySelectorAll('a.eq-ref[href^="#eq-"], a.source-ref');
+    if (!links.length) return;
+
+    const box = document.createElement('div');
+    box.className = 'equation-preview';
+    box.id = 'equation-preview';
+    box.setAttribute('role', 'tooltip');
+    box.hidden = true;
+    box.innerHTML = '<div class="preview-heading"><span class="preview-title"></span><span class="preview-number"></span></div><div class="preview-body"></div><div class="preview-hint" hidden></div>';
+    lesson.append(box);
+    const title = box.querySelector('.preview-title');
+    const number = box.querySelector('.preview-number');
+    const body = box.querySelector('.preview-body');
+    const hint = box.querySelector('.preview-hint');
+    let anchor, hideTimer, touchLink;
+
+    function close() {
+      clearTimeout(hideTimer);
+      anchor?.removeAttribute('aria-describedby');
+      anchor = null;
+      hint.hidden = true;
+      box.hidden = true;
+    }
+    function position() {
+      if (!anchor) return;
+      const rect = anchor.getBoundingClientRect();
+      if (!rect.width || rect.bottom <= 0 || rect.top >= innerHeight) return close();
+      const gutter = 12, gap = 6;
+      if (body.className === 'citation-text') {
+        const room = Math.max(rect.top, innerHeight - rect.bottom) - gutter - gap;
+        box.style.maxHeight = Math.max(0, Math.floor(room)) + 'px';
+      } else {
+        box.style.removeProperty('max-height');
+      }
+      const left = rect.left + (rect.width - box.offsetWidth) / 2;
+      const above = rect.top - gap - box.offsetHeight;
+      const top = above >= gutter ? above : rect.bottom + gap;
+      box.style.left = Math.max(gutter, Math.min(left, document.documentElement.clientWidth - box.offsetWidth - gutter)) + 'px';
+      box.style.top = Math.max(gutter, Math.min(top, innerHeight - box.offsetHeight - gutter)) + 'px';
+    }
+    function open(link, fromTouch = false) {
+      close();
+      if (link.classList.contains('source-ref')) {
+        const sources = section().querySelector('.slide-sources.is-compact');
+        const row = sources && [...sources.querySelectorAll('li')].find(item => item.querySelector('a').href === link.href);
+        if (!row) return;
+        title.textContent = words('参考文献', 'Reference');
+        number.textContent = row.querySelector('.source-number').textContent;
+        body.className = 'citation-text';
+        body.lang = 'en';
+        body.textContent = row.lastElementChild.textContent;
+        hint.hidden = !fromTouch;
+        if (fromTouch) hint.textContent = words('再次轻点引用可打开原文。', 'Tap the citation again to open the source.');
+      } else {
+        const row = $(link.hash.slice(1));
+        const formula = row?.querySelector('.eq-body');
+        if (!formula || row.getClientRects().length) return;
+        const copies = section().querySelectorAll('.eq-row a.eq-tag');
+        if ([...copies].some(tag => tag.hash === link.hash && tag.getClientRects().length)) return;
+        const sourceHeading = row.closest('.lab-slide').querySelector('h1 .' + language);
+        title.textContent = words(row.dataset.titleZh, row.dataset.titleEn) || sourceHeading?.textContent || words('公式', 'Equation');
+        number.textContent = row.querySelector('.eq-tag').textContent;
+        body.className = 'math';
+        body.removeAttribute('lang');
+        body.replaceChildren(formula.cloneNode(true));
+      }
+      anchor = link;
+      box.hidden = false;
+      link.setAttribute('aria-describedby', box.id);
+      position();
+    }
+    function queueClose() {
+      clearTimeout(hideTimer);
+      hideTimer = setTimeout(() => {
+        if (hint.hidden && anchor !== document.activeElement && !anchor?.matches(':hover') && !box.matches(':hover')) close();
+      }, 150);
+    }
+    for (const link of links) {
+      link.addEventListener('pointerenter', event => { if (event.pointerType !== 'touch') open(link); });
+      link.addEventListener('pointerleave', queueClose);
+      link.addEventListener('focus', () => { if (anchor !== link) open(link); });
+      if (link.classList.contains('source-ref')) {
+        link.addEventListener('pointerdown', event => { touchLink = event.pointerType === 'touch' ? link : null; });
+        link.addEventListener('click', event => {
+          const tapped = touchLink === link && event.detail !== 0;
+          touchLink = null;
+          if (!tapped || (anchor === link && !hint.hidden)) return;
+          open(link, true);
+          if (anchor === link) event.preventDefault();
+        });
+      }
+      link.addEventListener('blur', queueClose);
+    }
+    document.addEventListener('pointerdown', event => {
+      if (anchor && !anchor.contains(event.target) && !box.contains(event.target)) close();
+    });
+    document.addEventListener('focusin', event => {
+      if (anchor && !hint.hidden && event.target !== anchor) close();
+    });
+    box.addEventListener('pointerenter', () => clearTimeout(hideTimer));
+    box.addEventListener('pointerleave', queueClose);
+    document.addEventListener('keydown', event => { if (event.key === 'Escape') close(); });
+    window.addEventListener('scroll', position, { passive: true });
+    window.addEventListener('resize', position);
+    return close;
+  }
+  for (const viewport of document.querySelectorAll('.plot-viewport')) {
+    const toggle = viewport.closest('figure').querySelector('.plot-zoom input');
+    let drag;
+
+    function releaseDrag() {
+      if (drag && viewport.hasPointerCapture(drag.id)) viewport.releasePointerCapture(drag.id);
+      drag = null;
+      viewport.classList.remove('is-dragging');
+    }
+    viewport.addEventListener('pointerdown', event => {
+      if (!toggle.checked || event.pointerType !== 'mouse' || event.button !== 0 ||
+          !event.target.closest('img')) return;
+      event.preventDefault();
+      viewport.focus({preventScroll: true});
+      viewport.setPointerCapture(event.pointerId);
+      drag = {id: event.pointerId, x: event.clientX, y: event.clientY,
+              left: viewport.scrollLeft, top: viewport.scrollTop};
+      viewport.classList.add('is-dragging');
+    });
+    viewport.addEventListener('pointermove', event => {
+      if (!drag || event.pointerId !== drag.id) return;
+      viewport.scrollLeft = drag.left + drag.x - event.clientX;
+      viewport.scrollTop = drag.top + drag.y - event.clientY;
+    });
+    viewport.addEventListener('lostpointercapture', releaseDrag);
+    window.addEventListener('blur', releaseDrag);
+    toggle.addEventListener('change', () => {
+      if (!toggle.checked) {
+        releaseDrag();
+        viewport.scrollTo(0, 0);
+      }
+    });
+  }
+  const closePreview = bindPreviews();
+  function fitSlideSources() {
+    const sources = section().querySelector('.slide-sources');
+    if (!sources) return;
+    const wasCompact = sources.classList.contains('is-compact');
+    sources.classList.remove('is-compact');
+    if (!sources.getClientRects().length) return;
+    // Compare the complete step at the top of the page, independently of the reader's scroll position.
+    const bottom = sources.getBoundingClientRect().bottom + window.scrollY;
+    const padding = parseFloat(getComputedStyle(sources.closest('main')).paddingBottom);
+    const controls = document.querySelector('footer.controls').offsetHeight;
+    const compact = bottom + padding + controls > document.documentElement.clientHeight + 1;
+    sources.classList.toggle('is-compact', compact);
+    if (wasCompact && !compact) closePreview?.();
+  }
+  function showPosition(reason,referenceHash) {
+    closePreview?.();
     const current=section(), blocks=parts[page];
     slides.forEach((node,i)=>{node.hidden=i!==page;});
     blocks.forEach((block,i)=>{block.hidden=i>step;});
@@ -101,7 +262,7 @@
     $('status').textContent=$('stage-count').textContent+' · '+$('build-count').textContent;
     const url=new URL(location.href);
     url.searchParams.set('lang',language);
-    url.hash='slide-'+(page+1)+'-step-'+(step+1);
+    url.hash=referenceHash || 'slide-'+(page+1)+'-step-'+(step+1);
     try {history.replaceState(null,'',url);} catch (_) {}
     if (reason==='reveal') {
       const block=blocks[step];
@@ -119,14 +280,26 @@
       }
     } else if (reason==='back' || reason==='reset') window.scrollTo(0,0);
     syncFigure();
+    fitSlideSources();
   }
-  function enter(p,s,reason) {
+  function enter(p,s,reason,referenceHash) {
     const changed=p!==page;
     page=p;step=s;
     if (changed || reason==='reset' || reason==='hash') resetState();
-    showPosition(changed?'page':reason);
+    showPosition(changed?'page':reason,referenceHash);
   }
   function readHash() {
+    const target=document.getElementById(location.hash.slice(1));
+    if (target?.classList.contains('eq-row')) {
+      const p=slides.indexOf(target.closest('.lab-slide'));
+      const s=parts[p]?.indexOf(target.closest('.build-block'));
+      if (p>=0 && s>=0) {
+        enter(p,s,'hash',location.hash);
+        target.focus({preventScroll:true});
+        target.scrollIntoView({block:'center'});
+        return;
+      }
+    }
     const m=/^#slide-(\d+)(?:-step-(\d+))?$/.exec(location.hash);
     const p=Math.max(0,Math.min(slides.length-1,Number(m?.[1]||1)-1));
     enter(p,Math.max(0,Math.min(parts[p].length-1,Number(m?.[2]||1)-1)),'hash');
@@ -151,7 +324,7 @@
   $('restart-slide').addEventListener('click',()=>enter(page,0,'reset'));
   $('restart-lesson').addEventListener('click',()=>enter(0,0,'reset'));
   for (const button of document.querySelectorAll('[data-language]')) button.addEventListener('click',()=>{
-    useLanguage(button.dataset.language,true);showPosition('language');
+    useLanguage(button.dataset.language,true);showPosition('language',location.hash);
   });
   for (const button of document.querySelectorAll('.motion')) button.addEventListener('click',togglePlay);
   document.addEventListener('input',event=>{
@@ -171,6 +344,16 @@
   });
   reduced.addEventListener('change',()=>{if(reduced.matches){stop();syncFigure();}});
   document.addEventListener('visibilitychange',()=>{if(document.hidden){stop();syncFigure();}});
+  const sourceLists = document.querySelectorAll('.slide-sources');
+  if (sourceLists.length) {
+    const resizeSources = new ResizeObserver(entries => {
+      if (entries.some(({target}) => !target.closest('.lab-slide') || section().contains(target))) fitSlideSources();
+    });
+    for (const list of sourceLists) resizeSources.observe(list.closest('.lab-slide').querySelector('.slide-layout'));
+    resizeSources.observe(document.querySelector('footer.controls'));
+    resizeSources.observe(document.querySelector('header.masthead'));
+    window.addEventListener('resize', fitSlideSources);
+  }
   window.addEventListener('hashchange',readHash);
   let initial=new URLSearchParams(location.search).get('lang');
   if (!['zh','en'].includes(initial)) {try {initial=localStorage.getItem('ap-doc-language');}catch(_){}}
@@ -185,4 +368,11 @@
 /* Plasma-wave contribution history (Git author dates; edit time includes timezone).
  * 2026-11-19 15:26 +08:00 | Yinjian Zhao | git b9e33596c00f
  * 2026-11-19 16:28 +08:00 | Yinjian Zhao | edit (Codex-assisted)
+ * 2026-12-04 10:13 +08:00 | Yinjian Zhao | edit (Codex-assisted)
+ * 2026-12-04 13:53 +08:00 | Yinjian Zhao | edit (Codex-assisted)
+ * 2026-12-07 09:09 +08:00 | Yinjian Zhao | edit (Codex-assisted)
+ * 2026-12-07 09:20 +08:00 | Yinjian Zhao | edit (Codex-assisted)
+ * 2026-12-08 09:19 +08:00 | Yinjian Zhao | edit (Codex-assisted)
+ * 2026-12-08 12:45 +08:00 | Yinjian Zhao | edit (Codex-assisted)
+ * 2026-12-10 13:33 +08:00 | Yinjian Zhao | edit (Codex-assisted)
  */

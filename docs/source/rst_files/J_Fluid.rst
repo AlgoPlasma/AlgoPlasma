@@ -14,9 +14,9 @@ J_Fluid
    :maxdepth: 1
    :titlesonly:
 
-   J01 Free Molecular <J_Fluid/J01_free_molecular>
-   J02 Discrete Ordinates <J_Fluid/J02_neutral_sn_transport_2Drz>
-   J03 Continuity <J_Fluid/J03_neutral_continuity_faceflux_2Drz>
+   J01_Free Molecular <J_Fluid/J01_free_molecular>
+   J02_Discrete Ordinates <J_Fluid/J02_neutral_sn_transport_2Drz>
+   J03_Continuity <J_Fluid/J03_neutral_continuity_faceflux_2Drz>
 
 .. raw:: html
 
@@ -143,3 +143,5 @@ J_Fluid
    This directory describes the models, equations, interfaces and assembly sequence.
    :doc:`Tests / 012_fluid </tests/012_fluid/index>` gives the commands, assertions, errors and result
    plots for the tests. The small examples in these chapters illustrate how the algorithms work.
+
+.. 2026-12-07 17:34 +08:00 | Zhongping Zhao | edit (Codex-assisted)

@@ -7,9 +7,9 @@
       pause: '暂停动画', play: '播放动画', back: '上一步', returnLabel: '返回等离子体波课堂', progress: '讲解步骤',
       fullscreenFailed: '当前预览不允许全屏，请在独立浏览器中打开。',
       model: '正弦密度波示意：固定离子，无热运动，动画减速。探针固定；图按 λ、T、n₀ 缩放，未设绝对数值。',
-      steps: ['看同一列电子疏密波，从时间和空间分别测量。', '固定一个位置：两次密度最高之间，隔了多久？', '冻结同一时刻：两个相邻密度峰之间，隔了多远？', '追踪同一密度峰：经过一个周期，前进一个波长。'],
+      steps: ['看同一列电子疏密波，从时间和空间分别测量。', '固定一个位置：两次密度最高之间，隔了多久？<a href="https://openstax.org/books/university-physics-volume-1/pages/16-2-mathematics-of-waves" target="_blank" rel="noopener" title="Mathematics of Waves">[1]</a>', '冻结同一时刻：两个相邻密度峰之间，隔了多远？', '同一个密度峰经过一个周期前进一个波长。用式 <a class="formula-ref" href="#slide-1-step-2">(2.1)</a> 把 λ/T 写成 λf。'],
       actions: ['固定一个位置', '冻结这一刻', '跟随一个密度峰', '重新测量'],
-      equations: ['', 'f = 1 / T <small>T：周期 [s]　f：频率 [Hz]</small>', 'λ <small>波长 [m]：同一时刻，相邻同相位点的间距</small>', 'v<sub>ph</sub> = λ / T = λf <small>相速度 [m/s]：密度图样的传播速度</small>'],
+      equations: ['', 'f = 1 / T <span class="formula-number" data-eq="2.1">(2.1)</span> <small>T：周期 [s]　f：频率 [Hz]</small>', 'λ <small>波长 [m]：同一时刻，相邻同相位点的间距</small>', 'v<sub>ph</sub> = λ / T = λf <span class="formula-number" data-eq="2.2">(2.2)</span> <small>相速度 [m/s]：密度图样的传播速度</small>'],
       descriptions: ['电子局部往复运动，密集区域向右移动。', '金色线是固定空间位置的虚拟探针；下方曲线是该处电子密度随时间的变化。相邻峰值间隔为 T，频率为 1/T。', '动画冻结；下方曲线改为这一时刻的电子密度空间分布。相邻密度峰间距为波长 λ。', '空心圆标记初始密度峰，实心圆追踪同一个峰。一个周期 T 后，它移动了 λ，故相速度为 λ/T。这不代表电子运动速度，也不自动等于能量传播速度。'],
       takeaway: '<span class="mint">周期：多久重复。</span> <span class="gold">波长：多远重复。</span>',
 
@@ -21,9 +21,9 @@
       pause: 'Pause', play: 'Play', back: 'Previous step', returnLabel: 'Return to the plasma waves course', progress: 'Explanation step',
       fullscreenFailed: 'Fullscreen is unavailable here. Open a separate browser tab.',
       model: 'Prescribed density wave; fixed ions, no thermal motion, slowed playback. Fixed probe. Plots scale with λ, T and n₀; no absolute values are assigned.',
-      steps: ['Measure the same electron-density wave in time and in space.', 'Fix a position: how long between two density maxima?', 'Freeze time: how far between adjacent density peaks?', 'Follow one density peak: it travels one wavelength in one period.'],
+      steps: ['Measure the same electron-density wave in time and in space.', 'Fix a position: how long between two density maxima? <a href="https://openstax.org/books/university-physics-volume-1/pages/16-2-mathematics-of-waves" target="_blank" rel="noopener" title="Mathematics of Waves">[1]</a>', 'Freeze time: how far between adjacent density peaks?', 'One crest travels one wavelength per period. Use Eq. <a class="formula-ref" href="#slide-1-step-2">(2.1)</a> to write λ/T as λf.'],
       actions: ['Fix a position', 'Freeze this instant', 'Follow a density peak', 'Measure again'],
-      equations: ['', 'f = 1 / T <small>T: period [s]　f: frequency [Hz]</small>', 'λ <small>Wavelength [m]: adjacent equal-phase points at one instant</small>', 'v<sub>ph</sub> = λ / T = λf <small>Phase speed [m/s]: motion of the density pattern</small>'],
+      equations: ['', 'f = 1 / T <span class="formula-number" data-eq="2.1">(2.1)</span> <small>T: period [s]　f: frequency [Hz]</small>', 'λ <small>Wavelength [m]: adjacent equal-phase points at one instant</small>', 'v<sub>ph</sub> = λ / T = λf <span class="formula-number" data-eq="2.2">(2.2)</span> <small>Phase speed [m/s]: motion of the density pattern</small>'],
       descriptions: ['Electrons oscillate locally while dense regions move right.', 'The gold line marks a probe at a fixed spatial position. The lower curve is electron density there versus time. Consecutive maxima are a period T apart; frequency is 1/T.', 'Time is frozen. The lower curve now shows electron density versus position at that instant. Adjacent density peaks are one wavelength apart.', 'An open circle marks the initial crest position and a filled circle follows that same crest. In one period T it advances λ, so phase speed is λ/T, not the speed of an electron or necessarily the speed of energy transport.'],
       takeaway: '<span class="mint">Period: repeat in time.</span> <span class="gold">Wavelength: repeat in space.</span>',
 
@@ -90,4 +90,5 @@
  * 2026-11-19 15:22 +08:00 | Yinjian Zhao | git b32e8af2bb2b
  * 2026-11-19 16:01 +08:00 | Yinjian Zhao | git 2113cbc05ed4
  * 2026-11-19 16:28 +08:00 | Yinjian Zhao | edit (Codex-assisted)
+ * 2026-12-04 14:21 +08:00 | Yinjian Zhao | edit (Codex-assisted)
  */

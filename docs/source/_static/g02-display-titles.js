@@ -152,6 +152,8 @@
       var key = pageKey(link.href);
       if (!key) return;
       if (link.closest(".wy-menu-vertical")) {
+        // Keep the explicit numbered Tests entry for the swarm benchmark.
+        if (key === "swarm_performance" && link.textContent.trim().startsWith("G02_")) return;
         replaceLabel(link, sidebarNames[key]);
         return;
       }
@@ -175,3 +177,5 @@
     });
   });
 })();
+
+// 2026-12-07 18:21 +08:00 | Zhongping Zhao | edit (Codex-assisted)

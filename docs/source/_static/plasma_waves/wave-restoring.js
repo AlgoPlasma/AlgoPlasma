@@ -13,9 +13,10 @@
         '先将整个电子层，向右移开一点。',
         '左侧留下正电，右侧多出负电。',
         '电场从正电指向负电：向右。',
-        '电子带负电，所以受力与电场相反：向左。',
-        '回到原位时仍有速度，电子会越过平衡位置。'
+        '电子带负电，所以受力与电场相反，指向左方。<a href="https://ocw.mit.edu/courses/22-611j-introduction-to-plasma-physics-i-fall-2003/75c75c5df51f8fba1b2a903fde937ddc_chap5.pdf#page=7" target="_blank" rel="noopener" title="Electromagnetic Waves in Plasmas">[1]</a>',
+        '回到原位时 Eₓ = 0，由式 <a class="formula-ref" href="#slide-4-step-2">(1.1)</a> 可知电场力也为零。电子仍有速度，会越过平衡位置。'
       ],
+      equations: ['', '', '', '', 'Fₓ = −eEₓ <span class="formula-number" data-eq="1.1">(1.1)</span> <small>e 是元电荷 [C]，Eₓ 是电场分量 [V/m]，Fₓ 是一个电子所受的力 [N]。</small>', ''],
       actions: ['把电子层向右移', '观察两侧电荷', '电场指向哪里？', '电子受到什么力？', '释放电子层', '重新看一遍'],
       field: '电场 E [V/m]', fieldZero: '电场 E = 0 V/m', force: '电子受力 F [N]', forceZero: '电子受力 F = 0 N',
       positive: '正电', negative: '负电', displaced: '电子层右移', equilibrium: '平衡位置',
@@ -42,9 +43,10 @@
         'Shift the entire electron layer slightly to the right.',
         'Positive charge is exposed on the left; negative charge on the right.',
         'The field points from positive to negative charge: to the right.',
-        'Electrons are negative. Their electric force points left.',
-        'At equilibrium they still have velocity, so they move past it.'
+        'Electrons are negative. Their electric force points left. <a href="https://ocw.mit.edu/courses/22-611j-introduction-to-plasma-physics-i-fall-2003/75c75c5df51f8fba1b2a903fde937ddc_chap5.pdf#page=7" target="_blank" rel="noopener" title="Electromagnetic Waves in Plasmas">[1]</a>',
+        'At equilibrium Eₓ = 0, so Eq. <a class="formula-ref" href="#slide-4-step-2">(1.1)</a> gives zero electric force. The electrons still have velocity and move past equilibrium.'
       ],
+      equations: ['', '', '', '', 'Fₓ = −eEₓ <span class="formula-number" data-eq="1.1">(1.1)</span> <small>e is the elementary charge [C], Eₓ the electric field [V/m], and Fₓ the force on one electron [N].</small>', ''],
       actions: ['Shift the electrons', 'Inspect the charges', 'Which way is the field?', 'Find the electron force', 'Release the electrons', 'Watch again'],
       field: 'Electric field E [V/m]', fieldZero: 'Electric field E = 0 V/m', force: 'Electron force F [N]', forceZero: 'Electron force F = 0 N',
       positive: 'Positive', negative: 'Negative', displaced: 'Electron displacement', equilibrium: 'Equilibrium',
@@ -142,4 +144,5 @@
  * 2026-11-19 15:22 +08:00 | Yinjian Zhao | git b32e8af2bb2b
  * 2026-11-19 16:01 +08:00 | Yinjian Zhao | git 2113cbc05ed4
  * 2026-11-19 16:28 +08:00 | Yinjian Zhao | edit (Codex-assisted)
+ * 2026-12-04 14:21 +08:00 | Yinjian Zhao | edit (Codex-assisted)
  */

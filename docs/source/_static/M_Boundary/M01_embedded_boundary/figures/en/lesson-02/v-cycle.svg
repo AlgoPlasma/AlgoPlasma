@@ -1,0 +1,245 @@
+<svg role="img" aria-labelledby="l2-vcycle-title l2-vcycle-desc" xmlns:xlink="http://www.w3.org/1999/xlink" width="849.6pt" height="403.2pt" viewBox="0 0 849.6 403.2" xmlns="http://www.w3.org/2000/svg" version="1.1"><title id="l2-vcycle-title">Three-level multigrid V-cycle</title><desc id="l2-vcycle-desc">Restrict residuals on the downward path, solve the coarsest correction, then prolong, add and smooth on the upward path. teaching diagram based on Day et al. (1998), section 3.1, Algorithm 1.</desc><metadata>{&quot;source&quot;: &quot;https://ccse.lbl.gov/Publications/day/dclrm98/dclrm_abs.html&quot;, &quot;source_algorithm&quot;: 1, &quot;original_figure&quot;: false, &quot;levels&quot;: [2, 1, 0]}</metadata>
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-10-26T10:56:08.592458</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.6.3, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 403.2
+L 849.6 403.2
+L 849.6 0
+L 0 0
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 27.85272 105.7728
+L 286.07448 105.7728
+Q 290.8818 105.7728 290.8818 101.44512
+L 290.8818 35.91168
+Q 290.8818 31.584 286.07448 31.584
+L 27.85272 31.584
+Q 23.0454 31.584 23.0454 35.91168
+L 23.0454 101.44512
+Q 23.0454 105.7728 27.85272 105.7728
+z
+" clip-path="url(#p04941e8618)" style="fill: #f2f7fa; stroke: #2980b9; stroke-width: 1.15; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 123.99912 229.4208
+L 382.22088 229.4208
+Q 387.0282 229.4208 387.0282 225.09312
+L 387.0282 159.55968
+Q 387.0282 155.232 382.22088 155.232
+L 123.99912 155.232
+Q 119.1918 155.232 119.1918 159.55968
+L 119.1918 225.09312
+Q 119.1918 229.4208 123.99912 229.4208
+z
+" clip-path="url(#p04941e8618)" style="fill: #f2f7fa; stroke: #2980b9; stroke-width: 1.15; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 288.82152 353.0688
+L 560.77848 353.0688
+Q 565.5858 353.0688 565.5858 348.74112
+L 565.5858 283.20768
+Q 565.5858 278.88 560.77848 278.88
+L 288.82152 278.88
+Q 284.0142 278.88 284.0142 283.20768
+L 284.0142 348.74112
+Q 284.0142 353.0688 288.82152 353.0688
+z
+" clip-path="url(#p04941e8618)" style="fill: #f3f7ef; stroke: #486e49; stroke-width: 1.15; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 467.37912 229.4208
+L 725.60088 229.4208
+Q 730.4082 229.4208 730.4082 225.09312
+L 730.4082 159.55968
+Q 730.4082 155.232 725.60088 155.232
+L 467.37912 155.232
+Q 462.5718 155.232 462.5718 159.55968
+L 462.5718 225.09312
+Q 462.5718 229.4208 467.37912 229.4208
+z
+" clip-path="url(#p04941e8618)" style="fill: #f3f7ef; stroke: #486e49; stroke-width: 1.15; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 563.52552 105.7728
+L 821.74728 105.7728
+Q 826.5546 105.7728 826.5546 101.44512
+L 826.5546 35.91168
+Q 826.5546 31.584 821.74728 31.584
+L 563.52552 31.584
+Q 558.7182 31.584 558.7182 35.91168
+L 558.7182 101.44512
+Q 558.7182 105.7728 563.52552 105.7728
+z
+" clip-path="url(#p04941e8618)" style="fill: #f3f7ef; stroke: #486e49; stroke-width: 1.15; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_1">
+    <text style="fill: #2980b9; font: 12px 'WenQuanYi Zen Hei'; text-anchor: middle" x="156.9636" y="53.772877" transform="rotate(-0 156.9636 53.772877)">Finest m = 2 · spacing h</text>
+   </g>
+   <g id="text_2">
+    <!-- $R^2=\rho^2-L^2\varphi^2$ -->
+    <g style="fill: #404040" transform="translate(107.0536 74.81488)">
+     <text>
+      <tspan style="font: oblique 14px 'DejaVu Sans'" x="0 34.51278 67.854427 83.253926" y="-0.3671875">RρLφ</tspan>
+      <tspan style="font: 9.8px 'DejaVu Sans'" x="10.709362 44.051009 76.636055 93.123288" y="-5.7265625">2222</tspan>
+      <tspan style="font: 14px 'DejaVu Sans'" x="20.054772 53.396419" y="-0.3671875">=−</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_3">
+    <text style="fill: #404040; font: 11px 'WenQuanYi Zen Hei'; text-anchor: middle" x="156.9636" y="93.232659" transform="rotate(-0 156.9636 93.232659)">Smooth potential; compute residual</text>
+   </g>
+   <g id="text_4">
+    <text style="fill: #2980b9; font: 12px 'WenQuanYi Zen Hei'; text-anchor: middle" x="253.11" y="177.420878" transform="rotate(-0 253.11 177.420878)">Coarse m = 1 · spacing 2h</text>
+   </g>
+   <g id="text_5">
+    <!-- $e^1\approx\mathrm{Smooth}(0,R^1)$ -->
+    <g style="fill: #404040" transform="translate(187.38 198.517568)">
+     <text>
+      <tspan style="font: oblique 14px 'DejaVu Sans'" x="0 108.632663" y="-0.4984375000000014">eR</tspan>
+      <tspan style="font: 9.8px 'DejaVu Sans'" x="9.264792 119.342025" y="-5.857812500000001">11</tspan>
+      <tspan style="font: 14px 'DejaVu Sans'" x="18.610202 33.06821 41.954928 55.592624 64.158053 72.723483 78.212741 87.085788 92.547702 101.454928 125.959896" y="-0.4984375000000014">≈Smooth(0,)</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_6">
+    <text style="fill: #404040; font: 11px 'WenQuanYi Zen Hei'; text-anchor: middle" x="253.11" y="216.880659" transform="rotate(-0 253.11 216.880659)">Start at zero; update residual</text>
+   </g>
+   <g id="text_7">
+    <text style="fill: #486e49; font: 12px 'WenQuanYi Zen Hei'; text-anchor: middle" x="424.8" y="301.068877" transform="rotate(-0 424.8 301.068877)">Coarsest m = 0 · spacing 4h</text>
+   </g>
+   <g id="text_8">
+    <!-- $L^0 e^0=R^0$ -->
+    <g style="fill: #404040" transform="translate(391.9 321.395567)">
+     <text>
+      <tspan style="font: oblique 14px 'DejaVu Sans'" x="0 15.399499 48.467708" y="-0.3671875">LeR</tspan>
+      <tspan style="font: 9.8px 'DejaVu Sans'" x="8.781628 24.66429 59.17707" y="-5.7265625">000</tspan>
+      <tspan style="font: 14px 'DejaVu Sans'" x="34.009701" y="-0.3671875">=</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_9">
+    <text style="fill: #404040; font: 11px 'WenQuanYi Zen Hei'; text-anchor: middle" x="424.8" y="340.448737" transform="rotate(-0 424.8 340.448737)">Solve the small correction system</text>
+   </g>
+   <g id="text_10">
+    <text style="fill: #486e49; font: 12px 'WenQuanYi Zen Hei'; text-anchor: middle" x="596.49" y="177.514628" transform="rotate(-0 596.49 177.514628)">Return to m = 1</text>
+   </g>
+   <g id="text_11">
+    <!-- $e^1\leftarrow e^1+\mathrm{Refine}(e^0)$ -->
+    <g style="fill: #404040" transform="translate(527.68 198.587568)">
+     <text>
+      <tspan style="font: oblique 14px 'DejaVu Sans'" x="0 33.06821 116.243841" y="-0.3671875">eee</tspan>
+      <tspan style="font: 9.8px 'DejaVu Sans'" x="9.264792 42.333001 125.508633" y="-5.7265625">110</tspan>
+      <tspan style="font: 14px 'DejaVu Sans'" x="18.610202 51.678411 66.136419 75.863958 84.47724 89.405951 93.295599 102.168646 110.781927 132.126504" y="-0.3671875">←+Refine()</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_12">
+    <text style="fill: #404040; font: 11px 'WenQuanYi Zen Hei'; text-anchor: middle" x="596.49" y="216.822222" transform="rotate(-0 596.49 216.822222)">Add correction; smooth</text>
+   </g>
+   <g id="text_13">
+    <text style="fill: #486e49; font: 12px 'WenQuanYi Zen Hei'; text-anchor: middle" x="692.6364" y="53.866627" transform="rotate(-0 692.6364 53.866627)">Return to finest m = 2</text>
+   </g>
+   <g id="text_14">
+    <!-- $\varphi^2\leftarrow\varphi^2+\mathrm{Refine}(e^1)$ -->
+    <g style="fill: #404040" transform="translate(623.1964 74.81488)">
+     <text>
+      <tspan style="font: oblique 14px 'DejaVu Sans'" x="0 33.67278 117.452982" y="-0.3671875">φφe</tspan>
+      <tspan style="font: 9.8px 'DejaVu Sans'" x="9.869362 43.542142 126.717773" y="-5.7265625">221</tspan>
+      <tspan style="font: 14px 'DejaVu Sans'" x="19.214772 52.887552 67.34556 77.073099 85.68638 90.615091 94.50474 103.377786 111.991068 133.335645" y="-0.3671875">←+Refine()</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_15">
+    <text style="fill: #404040; font: 11px 'WenQuanYi Zen Hei'; text-anchor: middle" x="692.6364" y="93.174222" transform="rotate(-0 692.6364 93.174222)">Smooth; check finest residual</text>
+   </g>
+   <g id="patch_7">
+    <path d="M 158.744632 106.688991
+Q 205.038897 130.503479 249.643019 153.448531
+" style="fill: none; stroke: #2980b9; stroke-width: 1.7; stroke-linecap: round"/>
+    <path d="M 245.944101 148.396997
+L 249.643019 153.448531
+L 243.382441 153.376746
+L 245.944101 148.396997
+z
+" style="fill: #2980b9; stroke: #2980b9; stroke-width: 1.7; stroke-linecap: round"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 254.911362 230.285672
+Q 304.617306 254.150547 352.609844 277.19278
+" style="fill: none; stroke: #2980b9; stroke-width: 1.7; stroke-linecap: round"/>
+    <path d="M 348.773449 272.244843
+L 352.609844 277.19278
+L 346.349658 277.293134
+L 348.773449 272.244843
+z
+" style="fill: #2980b9; stroke: #2980b9; stroke-width: 1.7; stroke-linecap: round"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 495.277362 278.015128
+Q 544.983306 254.150253 592.975844 231.10802
+" style="fill: none; stroke: #486e49; stroke-width: 1.7; stroke-linecap: round"/>
+    <path d="M 586.715658 231.007666
+L 592.975844 231.10802
+L 589.139449 236.055957
+L 586.715658 231.007666
+z
+" style="fill: #486e49; stroke: #486e49; stroke-width: 1.7; stroke-linecap: round"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 598.271032 154.315809
+Q 644.565297 130.501321 689.169419 107.556269
+" style="fill: none; stroke: #486e49; stroke-width: 1.7; stroke-linecap: round"/>
+    <path d="M 682.908841 107.628054
+L 689.169419 107.556269
+L 685.470501 112.607803
+L 682.908841 107.628054
+z
+" style="fill: #486e49; stroke: #486e49; stroke-width: 1.7; stroke-linecap: round"/>
+   </g>
+   <g id="text_16">
+    <text style="fill: #2980b9; font: 11px 'WenQuanYi Zen Hei'" transform="translate(92.445137 132.919701)">Coarsen</text>
+    <text style="fill: #2980b9; font: 11px 'WenQuanYi Zen Hei'" transform="translate(74.768653 144.928263)">restrict residual</text>
+   </g>
+   <g id="text_17">
+    <text style="fill: #2980b9; font: 11px 'WenQuanYi Zen Hei'" transform="translate(174.856337 256.567701)">Coarsen</text>
+    <text style="fill: #2980b9; font: 11px 'WenQuanYi Zen Hei'" transform="translate(157.179853 268.576263)">restrict residual</text>
+   </g>
+   <g id="text_18">
+    <text style="fill: #486e49; font: 11px 'WenQuanYi Zen Hei'" transform="translate(641.659802 256.423326)">Refine</text>
+    <text style="fill: #486e49; font: 11px 'WenQuanYi Zen Hei'" transform="translate(613.874489 268.431888)">prolong correction</text>
+   </g>
+   <g id="text_19">
+    <text style="fill: #486e49; font: 11px 'WenQuanYi Zen Hei'" transform="translate(722.010722 132.775326)">Refine</text>
+    <text style="fill: #486e49; font: 11px 'WenQuanYi Zen Hei'" transform="translate(694.225409 144.783888)">prolong correction</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p04941e8618">
+   <rect x="12.744" y="16.128" width="824.112" height="370.944"/>
+  </clipPath>
+ </defs>
+<!-- M01 contribution history (Git author dates; edit times include timezone).
+2026-10-26 12:19 +08:00 | Zhe Liu | git abf2349
+2026-11-29 14:20 +08:00 | Zhe Liu | edit (Codex-assisted)
+-->
+</svg>

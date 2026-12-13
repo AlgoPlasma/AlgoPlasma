@@ -1,5 +1,5 @@
-B04: Nonuniform Cylindrical Density Deposition
-==============================================
+B04_Nonuniform Cylindrical Density Deposition
+=============================================
 
 .. toctree::
    :maxdepth: 1
@@ -344,3 +344,5 @@ B04: Nonuniform Cylindrical Density Deposition
    Author: Xin Luo.
 
    Return to the :doc:`scatter learning path <scatter_learning_path>` · :doc:`usage guide <scatter_usage_cookbook>`.
+
+.. 2026-12-07 17:34 +08:00 | Zhongping Zhao | edit (Codex-assisted)

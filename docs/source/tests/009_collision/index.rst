@@ -5,7 +5,7 @@
    :maxdepth: 1
 
    G02_collision_box
-   G02 MCC verification and performance </rst_files/G_Collision/G02_MCC_network/swarm_performance>
+   G02_MCC verification and performance </rst_files/G_Collision/G02_MCC_network/swarm_performance>
    G03_DSMC Validation <G03_DSMC>
 
 .. raw:: html
@@ -189,3 +189,5 @@
    2026-11-25 11:54 +08:00 | Wushun Zhang | git 65cc283b8592
    2026-11-25 15:54 +08:00 | Wushun Zhang | edit (Codex-assisted)
    2026-11-25 20:26 +08:00 | Wushun Zhang | edit (Codex-assisted)
+
+.. 2026-12-07 18:21 +08:00 | Zhongping Zhao | edit (Codex-assisted)

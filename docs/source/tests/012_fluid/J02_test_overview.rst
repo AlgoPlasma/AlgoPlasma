@@ -1,5 +1,5 @@
-J02 Tests
-==========================================================================================
+J02_Tests
+=========
 
 .. toctree::
    :maxdepth: 1
@@ -107,3 +107,5 @@ J02 Tests
    The ordinary runner executes nine non-MPI programs in filename order.
    Run parallel scripts afterwards because the ordinary build recreates ``build``.
    All ordinary, OpenMP and 76 MPI/hybrid checks passed on 2026-10-06.
+
+.. 2026-12-07 18:21 +08:00 | Zhongping Zhao | edit (Codex-assisted)

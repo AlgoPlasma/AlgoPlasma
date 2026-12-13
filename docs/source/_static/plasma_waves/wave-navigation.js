@@ -11,7 +11,12 @@
     ['07_deriving_dispersion.html', '第一条色散关系怎样推出来？', 'Deriving the first dispersion relation'],
     ['08_warm_langmuir.html', '温度怎样改变波？', 'How does temperature change the wave?'],
     ['09_complex_frequency.html', '波为什么增长或衰减？', 'Why do waves grow or damp?'],
-    ['10_reading_spectra.html', '如何看模拟中的 ω–k 谱图？', 'How do we read an ω–k spectrum?']
+    ['10_reading_spectra.html', '如何看模拟中的 ω–k 谱图？', 'How do we read an ω–k spectrum?'],
+    ['11_ion_acoustic.html', '离子声波怎样传播？', 'How do ion-acoustic waves propagate?'],
+    ['12_ion_acoustic_turbulence.html', '从离子声波到离子声波湍流', 'From ion-acoustic waves to ion-acoustic turbulence'],
+    ['13_electron_bernstein.html', '电子伯恩斯坦波', 'Electron Bernstein waves'],
+    ['14_electron_drift.html', '电子漂移怎样改变波的频率？', 'How does electron drift shift a wave frequency?'],
+    ['15_ecdi.html', '电子回旋漂移不稳定性怎样产生？', 'How does the electron cyclotron drift instability arise?']
   ];
   const $ = id => document.getElementById(id);
   const current = Number($('lesson').dataset.page) - 1;
@@ -41,6 +46,21 @@
       }
     }
   }
+  document.addEventListener('click', event => {
+    const link = event.target.closest('a.formula-ref[href^="#slide-"]');
+    if (!link || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    const number = link.textContent.slice(1, -1);
+    function focusEquation() {
+      const tag = Array.from(document.querySelectorAll('.formula-number'))
+        .find(node => node.dataset.eq === number && node.getClientRects().length);
+      if (!tag) return;
+      tag.tabIndex = -1;
+      tag.focus({ preventScroll: true });
+      tag.scrollIntoView({ block: 'center' });
+    }
+    if (location.hash === link.hash) focusEquation();
+    else window.addEventListener('hashchange', () => requestAnimationFrame(focusEquation), { once: true });
+  });
   window.PlasmaNavigation = { setLanguage };
 })();
 
@@ -54,4 +74,10 @@
  * 2026-11-19 15:26 +08:00 | Yinjian Zhao | git b9e33596c00f
  * 2026-11-19 16:01 +08:00 | Yinjian Zhao | git 2113cbc05ed4
  * 2026-11-19 16:28 +08:00 | Yinjian Zhao | edit (Codex-assisted)
+ * 2026-12-04 10:13 +08:00 | Yinjian Zhao | edit (Codex-assisted)
+ * 2026-12-04 14:21 +08:00 | Yinjian Zhao | edit (Codex-assisted)
+ * 2026-12-07 10:22 +08:00 | Yinjian Zhao | edit (Codex-assisted)
+ * 2026-12-08 09:40 +08:00 | Yinjian Zhao | edit (Codex-assisted)
+ * 2026-12-08 19:31 +08:00 | Yinjian Zhao | edit (Codex-assisted)
+ * 2026-12-10 12:04 +08:00 | Yinjian Zhao | edit (Codex-assisted)
  */

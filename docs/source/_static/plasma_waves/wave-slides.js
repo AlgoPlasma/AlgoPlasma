@@ -118,11 +118,13 @@
         $('narration').replaceChildren();
         if (!initial) fade($('title'));
       }
+      const references = $('lesson-references');
+      if (references) references.hidden = page !== slides.length - 1 || step !== current.stages.length - 1;
       const stages = current.reading ? [] : [...new Set(current.stages.slice(0, step + 1))];
       while ($('narration').childElementCount > stages.length) $('narration').lastElementChild.remove();
       stages.slice($('narration').childElementCount).forEach(stage => {
         const line = document.createElement('p');
-        line.textContent = text.steps[stage];
+        line.innerHTML = text.steps[stage];
         $('narration').append(line);
         firstNewBlock ||= line;
         if (!initial) fade(line);
@@ -176,4 +178,5 @@
  * 2026-11-19 15:22 +08:00 | Yinjian Zhao | git b32e8af2bb2b
  * 2026-11-19 16:01 +08:00 | Yinjian Zhao | git 2113cbc05ed4
  * 2026-11-19 16:28 +08:00 | Yinjian Zhao | edit (Codex-assisted)
+ * 2026-12-04 14:21 +08:00 | Yinjian Zhao | edit (Codex-assisted)
  */

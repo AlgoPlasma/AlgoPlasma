@@ -15,8 +15,8 @@
    2026-11-18 16:11 +08:00 | Yinjian Zhao | edit (Codex-assisted)
    2026-11-24 13:41 +08:00 | Zhongping Zhao | edit (Codex-assisted)
 
-K05 · Bispectral transfer
-=========================
+K05_Bispectral transfer
+=======================
 
 .. raw:: html
 
@@ -188,3 +188,5 @@ K05 · Bispectral transfer
    K05_experimental_coefficients
    K05_growth_transfer
    K05_scripts
+
+.. 2026-12-07 17:34 +08:00 | Zhongping Zhao | edit (Codex-assisted)

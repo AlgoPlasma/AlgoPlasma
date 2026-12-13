@@ -57,10 +57,10 @@ RTD_TABLE_CLASS = "ap-contributors"
 README_AVATAR_PX = 80
 RTD_AVATAR_PX = 96
 WORK_AVATAR_PX = 80
-MODULE_PAGE_RE = re.compile(r"^([A-K][0-9]{2})_.+\.rst$")
+MODULE_PAGE_RE = re.compile(r"^([A-M][0-9]{2})_.+\.rst$")
 ARCHIVE_PAGE_RE = re.compile(
     r"https://gitee\.com/algoplasma/algoplasma/blob/[0-9a-f]{40}/"
-    r"docs/source/rst_files/[\w-]+/(?P<module>[A-K][0-9]{2}_[\w-]+)\.rst"
+    r"docs/source/rst_files/[\w-]+/(?P<module>[A-M][0-9]{2}_[\w-]+)\.rst"
 )
 WORK_TABLE_CLASS = "ap-work-list"
 WORK_HEADERS = {
@@ -369,7 +369,7 @@ def _normalise_work_catalog(raw) -> dict:
                 sys.exit(f"error: {module_id}: archive_url must link to its commit-pinned module page")
             target = {"archive_url": url}
         else:
-            if not isinstance(module_id, str) or not re.fullmatch(r"[A-K][0-9]{2}", module_id):
+            if not isinstance(module_id, str) or not re.fullmatch(r"[A-M][0-9]{2}", module_id):
                 sys.exit(f"error: invalid work module ID {module_id!r}")
             if module_id not in pages:
                 sys.exit(f"error: {module_id}: matching module document not found")
@@ -379,7 +379,7 @@ def _normalise_work_catalog(raw) -> dict:
             value = labels.get(lang)
             if not isinstance(value, str) or not value.strip():
                 sys.exit(f"error: {module_id}: missing {lang} work description")
-            if re.search(r"\b[A-K][0-9]{2}\b", value):
+            if re.search(r"\b[A-M][0-9]{2}\b", value):
                 sys.exit(f"error: {module_id}: {lang} description contains a module ID")
             descriptions[lang] = value.strip()
         catalog[module_id] = {"module_id": module_id, **descriptions, **target}

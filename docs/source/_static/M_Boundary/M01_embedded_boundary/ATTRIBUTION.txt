@@ -1,0 +1,17 @@
+M01 EB documentation
+
+Adapted from the two-lesson EB boundary methods reading edition dated 2026-10-26.
+The original teaching text and fixed examples have been reorganized for AlgoPlasma.
+See sources.json for source template and imported resource hashes.
+
+The eight diagrams referenced to paper figures in these lessons are independently
+drawn vector schematics. Captions retain the authors, publication references and
+source figure numbers. The independent_schematics entries in sources.json map each
+current asset to its conceptual reference. The supplementary teaching diagrams
+also retain their source credits.
+
+KaTeX styling and fonts retain their MIT license in vendor/LICENSE-katex.txt.
+
+M01 contribution history (Git author dates; edit times include timezone).
+2026-10-26 12:19 +08:00 | Zhe Liu | git abf2349
+2026-11-29 14:20 +08:00 | Zhe Liu | edit (Codex-assisted)
