@@ -60,8 +60,9 @@ sub_D08_ep_assemble
 
    .. doxygenfile:: sub_D08_ep_assemble.f90
 
-.. Contributor: OpenAI Codex, 2026-12-06 23:20 +08:00
+.. 2026-12-06 23:20 +08:00 | Zhijun Zhou | edit (Codex-assisted)
 
-.. Contributor: OpenAI Codex, 2026-12-06 23:51 +08:00
+.. 2026-12-06 23:51 +08:00 | Zhijun Zhou | edit (Codex-assisted)
 
-.. Contributor: OpenAI Codex, 2026-12-07 12:36 +08:00
+.. 2026-12-07 12:36 +08:00 | Zhijun Zhou | edit (Codex-assisted)
+.. 2026-12-13 19:35 +08:00 | Zhijun Zhou | edit (Codex-assisted)

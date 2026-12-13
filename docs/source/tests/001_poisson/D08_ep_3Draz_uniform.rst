@@ -25,6 +25,8 @@ D08 effective-potential tests
 
    4. **只改变电荷。** 在 16×16×32 网格上叠加电极势 :math:`1-3z` 和两个幅值随步数变化的正弦模。将系数从 :math:`2+0.25z` 改为 :math:`2+z` 时刷新边界缓存，之后对同一串电荷分别逐步重建和复用矩阵。双进程实测两条路径电势一致，复用解与离散精确解最大相差 :math:`6.94\times10^{-11}` V，两项限值均为 :math:`10^{-8}` V。
 
+   5. **未收敛求解。** 在 32×16×16 网格的一块区域设定 :math:`\kappa=1000`，其余区域设为 1。将 PFMG 限为一次迭代，验证最终残差高于 :math:`10^{-8}` 时返回未收敛状态，并保留调用方原来的电势。随后检查矩阵复用和重新装配仍能成功求解。
+
    .. figure:: /images/tests/001_poisson/D08_ep_3Draz_uniform/annular_potential.png
       :alt: 同轴圆筒的径向电势与三档网格的最大误差
 
@@ -60,6 +62,8 @@ D08 effective-potential tests
 
    4. **Charge-only updates.** Superpose electrode potential :math:`1-3z` and two sine modes of varying amplitude on a 16×16×32 mesh. Change the coefficient from :math:`2+0.25z` to :math:`2+z` and refresh the boundary cache. Apply the same subsequent charges with per-step rebuild and with matrix reuse. The two-rank paths gave identical potentials. The reuse solution differed from the discrete exact solution by at most :math:`6.94\times10^{-11}` V. Both limits are :math:`10^{-8}` V.
 
+   5. **Nonconverged solve.** Set :math:`\kappa=1000` in one block of a 32×16×16 grid and 1 elsewhere. Cap PFMG at one iteration. A final residual above :math:`10^{-8}` must return nonconvergence and leave the caller's potential intact. Verify that matrix reuse and a later rebuild still work.
+
    .. figure:: /images/tests/001_poisson/D08_ep_3Draz_uniform/annular_potential.png
       :alt: Annular cell-centre potential and maximum error on three meshes
 
@@ -78,12 +82,13 @@ D08 effective-potential tests
 
    ``run.sh`` uses GNU Fortran to check the cell response, vacuum limit, volume charge, connected faces and electrode terms. The two MPI scripts use MPI Fortran and double-precision HYPRE, default to two ranks and return nonzero on failure. Set ``HYPRE_INC`` and ``HYPRE_LIB`` for a custom installation. The last command uses NumPy and Matplotlib to regenerate the annular figure from the log.
 
-.. Contributor: OpenAI Codex, 2026-12-06 23:23 +08:00
+.. 2026-12-06 23:23 +08:00 | Zhijun Zhou | edit (Codex-assisted)
 
-.. Contributor: OpenAI Codex, 2026-12-06 23:51 +08:00
+.. 2026-12-06 23:51 +08:00 | Zhijun Zhou | edit (Codex-assisted)
 
-.. Contributor: OpenAI Codex, 2026-12-06 23:52 +08:00
+.. 2026-12-06 23:52 +08:00 | Zhijun Zhou | edit (Codex-assisted)
 
-.. Contributor: OpenAI Codex, 2026-12-07 00:14 +08:00
+.. 2026-12-07 00:14 +08:00 | Zhijun Zhou | edit (Codex-assisted)
 
-.. Contributor: OpenAI Codex, 2026-12-07 12:36 +08:00
+.. 2026-12-07 12:36 +08:00 | Zhijun Zhou | edit (Codex-assisted)
+.. 2026-12-13 19:35 +08:00 | Zhijun Zhou | edit (Codex-assisted)

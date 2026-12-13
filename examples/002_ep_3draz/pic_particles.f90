@@ -306,8 +306,9 @@ contains
         weight_total = sum(sp%weight)
     end subroutine ion_rotation
 end module pic_particles
-! Contributor: OpenAI Codex, 2026-12-07 00:13 +08:00
-! Contributor: OpenAI Codex, 2026-12-07 00:19 +08:00
-! Contributor: OpenAI Codex, 2026-12-07 10:38 +08:00
-! Contributor: OpenAI Codex, 2026-12-07 11:32 +08:00
-! Contributor: OpenAI Codex, 2026-12-07 12:36 +08:00
+! 2026-12-07 00:13 +08:00 | Zhijun Zhou | edit (Codex-assisted)
+! 2026-12-07 00:19 +08:00 | Zhijun Zhou | edit (Codex-assisted)
+! 2026-12-07 10:38 +08:00 | Zhijun Zhou | edit (Codex-assisted)
+! 2026-12-07 11:32 +08:00 | Zhijun Zhou | edit (Codex-assisted)
+! 2026-12-07 12:36 +08:00 | Zhijun Zhou | edit (Codex-assisted)
+! 2026-12-13 19:35 +08:00 | Zhijun Zhou | edit (Codex-assisted)

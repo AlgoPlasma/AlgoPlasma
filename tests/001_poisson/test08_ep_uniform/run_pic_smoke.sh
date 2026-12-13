@@ -72,4 +72,5 @@ run_case ep_small ep 3.5442e-11 128 1
 run_case explicit_large explicit 7.0884e-10 24 0
 run_case ep_large ep 7.0884e-10 48 1
 
-# Contributor: OpenAI Codex, 2026-12-07 00:14 +08:00
+# 2026-12-07 00:14 +08:00 | Zhijun Zhou | edit (Codex-assisted)
+# 2026-12-13 19:39 +08:00 | Zhijun Zhou | edit (Codex-assisted)

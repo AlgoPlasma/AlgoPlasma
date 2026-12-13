@@ -32,7 +32,8 @@ python3 run_archived_pair.py work/pic_3draz /path/to/input_fine work/archive_res
 
 [示例说明](../../docs/source/examples/002_ep_3draz.rst)给出探针、诊断时间窗和实测结果。[D08 测试目录](../../tests/001_poisson/test08_ep_uniform/README.zh-CN.md)提供用程序生成的初始粒子做的短程自动回归。
 
-贡献者：OpenAI Codex，2026-12-07 00:16 +08:00
-贡献者：OpenAI Codex，2026-12-07 10:01 +08:00
-贡献者：OpenAI Codex，2026-12-07 10:39 +08:00
-贡献者：OpenAI Codex，2026-12-07 11:33 +08:00
+<!-- 2026-12-07 00:16 +08:00 | Zhijun Zhou | edit (Codex-assisted) -->
+<!-- 2026-12-07 10:01 +08:00 | Zhijun Zhou | edit (Codex-assisted) -->
+<!-- 2026-12-07 10:39 +08:00 | Zhijun Zhou | edit (Codex-assisted) -->
+<!-- 2026-12-07 11:33 +08:00 | Zhijun Zhou | edit (Codex-assisted) -->
+<!-- 2026-12-13 19:35 +08:00 | Zhijun Zhou | edit (Codex-assisted) -->

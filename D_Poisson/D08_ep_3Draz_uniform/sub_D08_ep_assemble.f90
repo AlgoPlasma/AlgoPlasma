@@ -85,6 +85,7 @@ subroutine sub_D08_ep_assemble(il, iu, rface_lo, dr, da, dz, eps0, kappa_guard, 
         end do
     end do
 end subroutine sub_D08_ep_assemble
-! Contributor: OpenAI Codex, 2026-12-06 23:10 +08:00
-! Contributor: OpenAI Codex, 2026-12-06 23:25 +08:00
-! Contributor: OpenAI Codex, 2026-12-06 23:50 +08:00
+! 2026-12-06 23:10 +08:00 | Zhijun Zhou | edit (Codex-assisted)
+! 2026-12-06 23:25 +08:00 | Zhijun Zhou | edit (Codex-assisted)
+! 2026-12-06 23:50 +08:00 | Zhijun Zhou | edit (Codex-assisted)
+! 2026-12-13 19:39 +08:00 | Zhijun Zhou | edit (Codex-assisted)

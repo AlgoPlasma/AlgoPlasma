@@ -13,17 +13,18 @@ bash run_pic_smoke.sh
 | Script | What it checks |
 |---|---|
 | `run.sh` | Local plasma response, face and charge terms, periodic seams and fixed-electrode contributions. |
-| `run_hypre.sh` | Annular potential against `2/r-1` (observed orders 1.8792 and 1.9396), voltage at two uniform coefficients, 96-step linear cold oscillations (frequency ratios 0.982159 and 0.329477), and charge-only matrix reuse. |
+| `run_hypre.sh` | Annular potential against `2/r-1` (observed orders 1.8792 and 1.9396), voltage at two uniform coefficients, 96-step linear cold oscillations (frequency ratios 0.982159 and 0.329477), charge-only matrix reuse, and rejection of an unconverged solve on a 32×16×16 grid. |
 | `run_pic_smoke.sh` | Explicit and EP particle runs at two steps check charge deposition, field oscillation and large-step behaviour. Passed on 1, 2 and 4 ranks (`NPROC`). |
 
 [Case setups, acceptance limits, results and figure](../../../docs/source/tests/001_poisson/D08_ep_3Draz_uniform.rst) · [Algorithm and API](../../../D_Poisson/D08_ep_3Draz_uniform/README.md)
 
-Contributor: OpenAI Codex, 2026-12-06 23:24 +08:00
+<!-- 2026-12-06 23:24 +08:00 | Zhijun Zhou | edit (Codex-assisted) -->
 
-Contributor: OpenAI Codex, 2026-12-06 23:51 +08:00
+<!-- 2026-12-06 23:51 +08:00 | Zhijun Zhou | edit (Codex-assisted) -->
 
-Contributor: OpenAI Codex, 2026-12-06 23:52 +08:00
+<!-- 2026-12-06 23:52 +08:00 | Zhijun Zhou | edit (Codex-assisted) -->
 
-Contributor: OpenAI Codex, 2026-12-07 00:14 +08:00
+<!-- 2026-12-07 00:14 +08:00 | Zhijun Zhou | edit (Codex-assisted) -->
 
-Contributor: OpenAI Codex, 2026-12-07 12:36 +08:00
+<!-- 2026-12-07 12:36 +08:00 | Zhijun Zhou | edit (Codex-assisted) -->
+<!-- 2026-12-13 19:35 +08:00 | Zhijun Zhou | edit (Codex-assisted) -->

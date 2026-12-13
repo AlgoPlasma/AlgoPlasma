@@ -107,5 +107,6 @@ contains
         if (.not.ieee_is_finite(peak) .or. peak>1+1.e-6) error stop 'Growing displacement'
     end subroutine oscillate
 end program test_ep_oscillation
-! Contributor: OpenAI Codex, 2026-12-06 23:20 +08:00
-! Contributor: OpenAI Codex, 2026-12-06 23:51 +08:00
+! 2026-12-06 23:20 +08:00 | Zhijun Zhou | edit (Codex-assisted)
+! 2026-12-06 23:51 +08:00 | Zhijun Zhou | edit (Codex-assisted)
+! 2026-12-13 19:39 +08:00 | Zhijun Zhou | edit (Codex-assisted)

@@ -45,5 +45,6 @@ subroutine sub_D08_ep_kappa(ne, ni, qe, me, qi, mi, dt, eps0, c_ep, kappa, &
     end if
     if (.not. all(ieee_is_finite(kappa))) error stop 'D08: EP coefficient overflow'
 end subroutine sub_D08_ep_kappa
-! Contributor: OpenAI Codex, 2026-12-06 23:09 +08:00
-! Contributor: OpenAI Codex, 2026-12-06 23:25 +08:00
+! 2026-12-06 23:09 +08:00 | Zhijun Zhou | edit (Codex-assisted)
+! 2026-12-06 23:25 +08:00 | Zhijun Zhou | edit (Codex-assisted)
+! 2026-12-13 19:39 +08:00 | Zhijun Zhou | edit (Codex-assisted)

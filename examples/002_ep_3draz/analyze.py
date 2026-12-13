@@ -172,7 +172,10 @@ def cold_plot(rows, out):
     axes[0].legend(frameon=False)
     axes[0].set_title("Dashed: linear model. Open: weak fit.", size=9)
     axes[1].set_title("Dotted line: early-stop threshold", size=9)
-    fig.savefig(out, dpi=160, metadata={"Author": "OpenAI Codex, 2026-12-07 00:13 +08:00"})
+    fig.savefig(out, dpi=160, metadata={
+        "Author": "2026-12-07 00:13 +08:00 | Zhijun Zhou | edit (Codex-assisted)",
+        "Contributor": "2026-12-13 19:35 +08:00 | Zhijun Zhou | edit (Codex-assisted)",
+    })
     plt.close(fig)
 
 
@@ -204,8 +207,9 @@ def main():
 if __name__ == "__main__":
     main()
 
-# Contributor OpenAI Codex, 2026-12-07 00:13 +08:00
-# Contributor OpenAI Codex, 2026-12-07 00:15 +08:00
-# Contributor OpenAI Codex, 2026-12-07 00:17 +08:00
-# Contributor OpenAI Codex, 2026-12-07 00:22 +08:00
-# Contributor: OpenAI Codex, 2026-12-07 12:37 +08:00
+# 2026-12-07 00:13 +08:00 | Zhijun Zhou | edit (Codex-assisted)
+# 2026-12-07 00:15 +08:00 | Zhijun Zhou | edit (Codex-assisted)
+# 2026-12-07 00:17 +08:00 | Zhijun Zhou | edit (Codex-assisted)
+# 2026-12-07 00:22 +08:00 | Zhijun Zhou | edit (Codex-assisted)
+# 2026-12-07 12:37 +08:00 | Zhijun Zhou | edit (Codex-assisted)
+# 2026-12-13 19:35 +08:00 | Zhijun Zhou | edit (Codex-assisted)

@@ -76,9 +76,11 @@
 !> @param[in,out] A: integer(8), HYPRE structured matrix handle.
 !> @param[in,out] b: integer(8), HYPRE structured RHS vector handle.
 !> @param[in,out] x: integer(8), HYPRE structured solution vector handle.
+!> @param[out] hypre_status: optional collective raw HYPRE error flags.
+!> @param[in] max_iterations: optional PFMG iteration limit. Omit to keep the solver's current limit.
 subroutine sub_D03_hypre_3Draz_uniform(fcomm,il,iu,phi1d, &
     RHS,tolerance,A_values,periodic,do_init,do_updateA,do_finalize, &
-    solver,grid,stencil,A,b,x)
+    solver,grid,stencil,A,b,x,hypre_status,max_iterations)
 
     use mpi
     implicit none
@@ -93,7 +95,9 @@ subroutine sub_D03_hypre_3Draz_uniform(fcomm,il,iu,phi1d, &
     logical :: do_init,do_updateA,do_finalize
     integer(8) :: solver,grid,stencil,A,b,x
 
-    integer :: ndim,nentries,ierr
+    integer, optional, intent(out) :: hypre_status
+    integer, optional, intent(in) :: max_iterations
+    integer :: ndim,nentries,ierr,mpi_err
     integer,dimension(7) :: stencil_indices
     integer,dimension(3) :: offsets
     logical :: need_setup
@@ -105,6 +109,7 @@ subroutine sub_D03_hypre_3Draz_uniform(fcomm,il,iu,phi1d, &
         call HYPRE_StructGridDestroy(grid,ierr)
         call HYPRE_StructVectorDestroy(x,ierr)
         call HYPRE_StructVectorDestroy(b,ierr)
+        if (present(hypre_status)) call MPI_Allreduce(ierr,hypre_status,1,MPI_INTEGER,MPI_BOR,fcomm,mpi_err)
         return
     end if
 
@@ -181,12 +186,24 @@ subroutine sub_D03_hypre_3Draz_uniform(fcomm,il,iu,phi1d, &
 
     ! Update the tolerance and perform setup if required.
     call HYPRE_StructPFMGSetTol(solver,tolerance,ierr)
+    if (present(max_iterations)) call HYPRE_StructPFMGSetMaxIter(solver,max_iterations,ierr)
+    if (present(hypre_status)) then
+        ! HYPRE's flags are sticky. Propagate errors before entering the next collective phase.
+        call MPI_Allreduce(ierr,hypre_status,1,MPI_INTEGER,MPI_BOR,fcomm,mpi_err)
+        if (hypre_status/=0) return
+    end if
     if (need_setup) then
         call HYPRE_StructPFMGSetup(solver,A,b,x,ierr)
+        if (present(hypre_status)) then
+            call MPI_Allreduce(ierr,hypre_status,1,MPI_INTEGER,MPI_BOR,fcomm,mpi_err)
+            if (hypre_status/=0) return
+        end if
     end if
 
     ! Solve the linear system and copy the solution back to phi1d.
     call HYPRE_StructPFMGSolve(solver,A,b,x,ierr)
     call HYPRE_StructVectorGetBoxValues(x,il,iu,phi1d,ierr)
+    if (present(hypre_status)) call MPI_Allreduce(ierr,hypre_status,1,MPI_INTEGER,MPI_BOR,fcomm,mpi_err)
 
 end subroutine sub_D03_hypre_3Draz_uniform
+! Contributor: Zhijun Zhou (Codex-assisted), 2026-12-13 19:38 +08:00

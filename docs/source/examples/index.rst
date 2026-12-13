@@ -66,4 +66,5 @@ Examples
         - :doc:`Uniform cylindrical electrostatic PIC <002_ep_3draz>`
         - Uses macroparticles to test electron plasma oscillations and compare ECDI spectra and wall time for explicit and semi-implicit solves.
 
-.. Contributor: OpenAI Codex, 2026-12-07 00:18 +08:00
+.. 2026-12-07 00:18 +08:00 | Zhijun Zhou | edit (Codex-assisted)
+.. 2026-12-13 19:35 +08:00 | Zhijun Zhou | edit (Codex-assisted)

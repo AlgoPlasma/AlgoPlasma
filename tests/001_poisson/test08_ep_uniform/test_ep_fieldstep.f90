@@ -1,4 +1,4 @@
-! @author OpenAI Codex (2026-12-06 23:11 +08:00)
+! @author Zhijun Zhou (Codex-assisted), 2026-12-06 23:11 +08:00
 program test_ep_fieldstep
     use mpi
     use mod_D03_hypre_3Draz_uniform, only: sub_D03_hypre_3Draz_uniform_A_mpi
@@ -136,4 +136,5 @@ contains
         end do
     end subroutine check_annulus
 end program test_ep_fieldstep
-! Contributor: OpenAI Codex, 2026-12-06 23:21 +08:00
+! 2026-12-06 23:21 +08:00 | Zhijun Zhou | edit (Codex-assisted)
+! 2026-12-13 19:39 +08:00 | Zhijun Zhou | edit (Codex-assisted)

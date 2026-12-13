@@ -127,4 +127,5 @@
    variables before running ``make.sh``, ``run.sh``, or other build/run
    scripts.
 
-.. Contributor: OpenAI Codex, 2026-12-06 23:22 +08:00
+.. 2026-12-06 23:22 +08:00 | Zhijun Zhou | edit (Codex-assisted)
+.. 2026-12-13 19:35 +08:00 | Zhijun Zhou | edit (Codex-assisted)

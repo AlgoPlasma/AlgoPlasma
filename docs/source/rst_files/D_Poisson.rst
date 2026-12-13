@@ -482,4 +482,5 @@ D_Poisson
    solver or plotting script changes, rerun the relevant test page cases and
    refresh those images.
 
-.. Contributor: OpenAI Codex, 2026-12-06 23:20 +08:00
+.. 2026-12-06 23:20 +08:00 | Zhijun Zhou | edit (Codex-assisted)
+.. 2026-12-13 19:35 +08:00 | Zhijun Zhou | edit (Codex-assisted)

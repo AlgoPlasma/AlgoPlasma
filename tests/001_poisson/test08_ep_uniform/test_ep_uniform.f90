@@ -1,4 +1,4 @@
-! Contributor: OpenAI Codex, 2026-12-06 23:09 +08:00
+! 2026-12-06 23:09 +08:00 | Zhijun Zhou | edit (Codex-assisted)
 ! Exercise the production D03 matrix builder without linking the HYPRE solver.
 module d03_assembly
     implicit none
@@ -140,3 +140,4 @@ contains
         end if
     end subroutine check
 end program test_ep_uniform
+! 2026-12-13 19:39 +08:00 | Zhijun Zhou | edit (Codex-assisted)

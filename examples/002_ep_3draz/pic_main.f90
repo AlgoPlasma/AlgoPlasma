@@ -1,5 +1,6 @@
 !> Self-consistent electrostatic PIC on a uniform cylindrical sector.
 program pic_3draz
+    use, intrinsic :: iso_fortran_env, only: error_unit
     use mpi
     use, intrinsic :: ieee_arithmetic, only: ieee_is_finite, ieee_quiet_nan, ieee_value
     use pic_particles, only: pic_mesh, particle_species, load_cold_species, load_archived_species, &
@@ -135,7 +136,7 @@ program pic_3draz
     end if
     if (legacy_probes) call open_probe_files()
     charge_error=0.
-    call solve_field(.true.)
+    call solve_field(0)
     initial_rms=field_rms()
     if (initial_rms<=0. .or. .not.ieee_is_finite(initial_rms)) call fail('missing initial field')
     call diagnostics(0,initial_rms)
@@ -150,7 +151,7 @@ program pic_3draz
     do step=1,steps
         call push_species(mesh,electrons,field,bz,dt)
         call push_species(mesh,ions,field,bz,dt)
-        call solve_field(.false.)
+        call solve_field(step)
         complete=step
         if (mod(step,sample_every)==0 .or. step==steps .or. cold) then
             rms=field_rms()
@@ -175,14 +176,20 @@ contains
 
     subroutine fail(message)
         character(*), intent(in) :: message
-        if (rank==0) write(*,'(a)') message
+        if (rank==0) then
+            write(error_unit,'(a)') message
+            flush(error_unit)
+        end if
         call MPI_Abort(MPI_COMM_WORLD,1,ierr)
     end subroutine
 
-    subroutine solve_field(initial)
-        logical, intent(in) :: initial
-        integer :: i,j,k,z_index
-        real :: left,right,radius
+    subroutine solve_field(field_step)
+        integer, intent(in) :: field_step
+        logical :: initial
+        integer :: i,j,k,z_index,solve_status
+        real :: left,right,radius,relative_residual
+
+        initial=field_step==0
         call deposit_species(mesh,electrons,ne)
         call deposit_species(mesh,ions,ni)
         call MPI_Allreduce(MPI_IN_PLACE,ne,size(ne),MPI_DOUBLE_PRECISION,MPI_SUM,MPI_COMM_WORLD,ierr)
@@ -207,7 +214,18 @@ contains
         end if
         call sub_D08_ep_solve(MPI_COMM_WORLD,lo,hi,mesh%rlo,dr,da,dz,eps0,period,local_kappa,a_vac,rhs_bc,rho, &
             tolerance,solution,initial,.false.,solver,grid,stencil,matrix,vec_b,vec_x, &
-            reuse_matrix=(.not.effective .and. .not.initial),boundary_rhs=boundary)
+            reuse_matrix=(.not.effective .and. .not.initial),boundary_rhs=boundary, &
+            status=solve_status,residual=relative_residual)
+        if (solve_status/=0) then
+            if (rank==0) then
+                write(error_unit,'(a,i0,a,i0,a,es12.4,a,es12.4)') 'PIC field solve failed at step ',field_step, &
+                    ', status=',solve_status,', relative residual=',relative_residual,', tolerance=',tolerance
+                flush(error_unit)
+            end if
+            ! D08 reports a collective status. Let rank zero finish the diagnostic before aborting.
+            call MPI_Barrier(MPI_COMM_WORLD,ierr)
+            call MPI_Abort(MPI_COMM_WORLD,1,ierr)
+        end if
         call MPI_Allgatherv(solution,nlocal,MPI_DOUBLE_PRECISION,phi,counts,offsets,MPI_DOUBLE_PRECISION,MPI_COMM_WORLD,ierr)
         if (.not.all(ieee_is_finite(phi))) call fail('nonfinite solved potential')
 
@@ -379,7 +397,9 @@ contains
         flush(probe_trace)
     end subroutine sample_probes
 end program pic_3draz
-! Contributor: OpenAI Codex, 2026-12-07 00:14 +08:00
-! Contributor: OpenAI Codex, 2026-12-07 09:58 +08:00
-! Contributor: OpenAI Codex, 2026-12-07 10:38 +08:00
-! Contributor: OpenAI Codex, 2026-12-07 12:36 +08:00
+! 2026-12-07 00:14 +08:00 | Zhijun Zhou | edit (Codex-assisted)
+! 2026-12-07 09:58 +08:00 | Zhijun Zhou | edit (Codex-assisted)
+! 2026-12-07 10:38 +08:00 | Zhijun Zhou | edit (Codex-assisted)
+! 2026-12-07 12:36 +08:00 | Zhijun Zhou | edit (Codex-assisted)
+! Contributor: Zhijun Zhou (Codex-assisted), 2026-12-13 19:35 +08:00
+! 2026-12-13 19:39 +08:00 | Zhijun Zhou | edit (Codex-assisted)

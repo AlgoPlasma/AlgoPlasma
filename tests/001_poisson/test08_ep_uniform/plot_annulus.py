@@ -34,11 +34,15 @@ def main():
     refinement.set_xticks(counts, labels=[str(int(x)) for x in counts])
     refinement.minorticks_off()
     refinement.legend(frameon=False)
-    fig.savefig(args.output, dpi=160, metadata={"Author": "OpenAI Codex, 2026-12-06 23:22 +08:00"})
+    fig.savefig(args.output, dpi=160, metadata={
+        "Author": "2026-12-06 23:22 +08:00 | Zhijun Zhou | edit (Codex-assisted)",
+        "Contributor": "2026-12-13 19:35 +08:00 | Zhijun Zhou | edit (Codex-assisted)",
+    })
     plt.close(fig)
 
 
 if __name__ == "__main__":
     main()
 
-# Contributor: OpenAI Codex, 2026-12-06 23:22 +08:00
+# 2026-12-06 23:22 +08:00 | Zhijun Zhou | edit (Codex-assisted)
+# 2026-12-13 19:35 +08:00 | Zhijun Zhou | edit (Codex-assisted)

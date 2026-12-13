@@ -332,4 +332,5 @@ def setup(app):
 # 2026-12-01 10:34 +08:00 | Zhongping Zhao | edit (Codex-assisted)
 # Contributor: Yinjian Zhao (Codex-assisted) 2026-12-03 16:10 +0800
 
-# Contributor: OpenAI Codex, 2026-12-06 23:23 +08:00
+# 2026-12-06 23:23 +08:00 | Zhijun Zhou | edit (Codex-assisted)
+# 2026-12-13 19:35 +08:00 | Zhijun Zhou | edit (Codex-assisted)

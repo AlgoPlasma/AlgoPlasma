@@ -108,7 +108,7 @@ Uniform cylindrical electrostatic PIC
 
       python3 run_archived_pair.py work/pic_3draz /path/to/input_fine ./archive_results
 
-   脚本先检查锁定的清单 SHA-256，再逐个核对清单内的输入文件，然后顺序运行显式和 EP 两个算例，每组四个 MPI 进程。两组输出分别写入 ``archive_results/explicit`` 和 ``archive_results/ep``。各目录的 ``ecdi_modes.csv`` 保存探针的复模态时序，``ecdi_patches.csv`` 保存局部等离子体量。表中参考运行使用的输入清单 SHA-256 为 ``6e7e803836a25937f022648ab490f09a7c970e92fc5e379f190a32dccb2acf45``。
+   脚本先检查锁定的清单 SHA-256，再逐个核对清单内的输入文件，然后顺序运行显式和 EP 两个算例，每组四个 MPI 进程。两组输出分别写入 ``archive_results/explicit`` 和 ``archive_results/ep``。各目录的 ``ecdi_modes.csv`` 保存探针的复模态时序和局部等离子体量，``ecdi_patches.csv`` 保存探针几何和采样设置。表中参考运行使用的输入清单 SHA-256 为 ``6e7e803836a25937f022648ab490f09a7c970e92fc5e379f190a32dccb2acf45``。
 
 .. container:: ap-lang ap-lang-en
 
@@ -210,16 +210,17 @@ Uniform cylindrical electrostatic PIC
 
       python3 run_archived_pair.py work/pic_3draz /path/to/input_fine ./archive_results
 
-   The runner verifies the pinned manifest SHA-256 and checks the digest of each listed input. It then runs explicit and EP sequentially on four MPI ranks each. The respective output directories are ``archive_results/explicit`` and ``archive_results/ep``. Each contains the complex probe traces in ``ecdi_modes.csv`` and local plasma quantities in ``ecdi_patches.csv``. The input manifest SHA-256 for the reported runs is ``6e7e803836a25937f022648ab490f09a7c970e92fc5e379f190a32dccb2acf45``.
+   The runner verifies the pinned manifest SHA-256 and checks the digest of each listed input. It then runs explicit and EP sequentially on four MPI ranks each. The respective output directories are ``archive_results/explicit`` and ``archive_results/ep``. Each records the complex probe traces and local plasma quantities in ``ecdi_modes.csv``. The ``ecdi_patches.csv`` file records the probe geometry and sampling settings. The input manifest SHA-256 for the reported runs is ``6e7e803836a25937f022648ab490f09a7c970e92fc5e379f190a32dccb2acf45``.
 
-.. Contributor: OpenAI Codex, 2026-12-07 00:18 +08:00
+.. 2026-12-07 00:18 +08:00 | Zhijun Zhou | edit (Codex-assisted)
 
-.. Contributor: OpenAI Codex, 2026-12-07 00:21 +08:00
+.. 2026-12-07 00:21 +08:00 | Zhijun Zhou | edit (Codex-assisted)
 
-.. Contributor: OpenAI Codex, 2026-12-07 00:26 +08:00
+.. 2026-12-07 00:26 +08:00 | Zhijun Zhou | edit (Codex-assisted)
 
-.. Contributor: OpenAI Codex, 2026-12-07 10:06 +08:00
+.. 2026-12-07 10:06 +08:00 | Zhijun Zhou | edit (Codex-assisted)
 
-.. Contributor: OpenAI Codex, 2026-12-07 10:39 +08:00
+.. 2026-12-07 10:39 +08:00 | Zhijun Zhou | edit (Codex-assisted)
 
-.. Contributor: OpenAI Codex, 2026-12-07 11:31 +08:00
+.. 2026-12-07 11:31 +08:00 | Zhijun Zhou | edit (Codex-assisted)
+.. 2026-12-13 19:35 +08:00 | Zhijun Zhou | edit (Codex-assisted)

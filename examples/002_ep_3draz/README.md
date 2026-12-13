@@ -32,7 +32,8 @@ The runner verifies the input hashes and runs the two methods in sequence with f
 
 The [example guide](../../docs/source/examples/002_ep_3draz.rst) records the diagnostic window, probe and measured results. The [D08 test directory](../../tests/001_poisson/test08_ep_uniform/README.md) provides a short automated regression with generated particles.
 
-Contributor: OpenAI Codex, 2026-12-07 00:16 +08:00
-Contributor: OpenAI Codex, 2026-12-07 10:01 +08:00
-Contributor: OpenAI Codex, 2026-12-07 10:39 +08:00
-Contributor: OpenAI Codex, 2026-12-07 11:33 +08:00
+<!-- 2026-12-07 00:16 +08:00 | Zhijun Zhou | edit (Codex-assisted) -->
+<!-- 2026-12-07 10:01 +08:00 | Zhijun Zhou | edit (Codex-assisted) -->
+<!-- 2026-12-07 10:39 +08:00 | Zhijun Zhou | edit (Codex-assisted) -->
+<!-- 2026-12-07 11:33 +08:00 | Zhijun Zhou | edit (Codex-assisted) -->
+<!-- 2026-12-13 19:35 +08:00 | Zhijun Zhou | edit (Codex-assisted) -->
