@@ -32,6 +32,7 @@ These rules apply to AlgoPlasma algorithms, tests, examples, documentation, and 
 ## 5. Verification and Delivery
 
 - Run the most relevant checks first. Expand coverage to the affected modules and pages when changing public interfaces, shared code, or navigation.
+- **Keep files small.** Minimize file sizes while preserving readability, functionality, and reproducibility. Remove redundant text and keep the explanations readers need. Reuse existing images, videos, and data where possible. Generate intermediate artifacts as needed. If a change noticeably increases the repository size, state how much it adds and why in the PR.
 - Build the documentation when adding or editing RST or public web content. Check language switching, navigation, links, and affected controls on the rendered pages. If a Sphinx version incompatibility is confirmed, adjust the version to match the project's dependencies and rebuild.
 - Run these commands from the repository root as applicable. Use `git diff --cached --check` to check staged changes.
 
@@ -53,6 +54,7 @@ python3 tools/generate_contributors.py --check
 <!-- Contribution history
 2026-12-07 05:46 -08:00 | Zhongping Zhao | Codex-assisted
 2026-12-07 05:59 -08:00 | Zhongping Zhao | Codex-assisted
+2026-12-14 01:33 -08:00 | Zhongping Zhao | Codex-assisted
 -->
 
 <!-- Chinese translation for reference
@@ -90,6 +92,7 @@ python3 tools/generate_contributors.py --check
 ## 5. 验证与交付
 
 - 先运行与改动最相关的检查。涉及公共接口、共享代码或导航时，扩大到受影响的模块和页面。
+- **控制文件体积。** 在保证可读性、功能和结果可复现的前提下，尽量减小文件体积。文本删去冗余内容，保留阅读所需的说明。图片、视频和数据优先复用已有资源，中间产物按需生成。仓库体积明显增加时，在 PR 中说明增量和原因。
 - 新增或修改 RST 或公开网页内容时，构建文档并检查生成页面的双语切换、目录、链接和受影响的控件。确认构建失败由 Sphinx 版本不兼容引起时，按项目依赖要求调整版本并重新构建。
 - 常用命令从仓库根目录运行。已暂存的改动可用 `git diff --cached --check` 检查。
 
