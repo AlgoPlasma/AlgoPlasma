@@ -88,6 +88,7 @@
    ``tests/009_collision/G03_DSMC`` 按当前柱坐标接口执行八个核心检查组，
    并对三种模型与两种调度分别运行 200 微秒的弛豫回归，检查后期时间均值的相对平衡误差。
    :doc:`G03_DSMC Validation <G03_DSMC>` 展示代表性弛豫图，说明读图方法、通过条件与检查范围。
+   :ref:`无 PIC 耦合的完整流程验证 <g03-xenon-a1>` 在同页对照文献中的等密度线、中径密度和轴向速度。
    默认将六组时间序列、汇总表、图片和日志保存在测试目录的 ``results/`` 中。
 
    .. code-block:: bash
@@ -173,7 +174,9 @@
    interface and six 200-microsecond relaxation checks covering three models and two schedules.
    The relaxation checks compare late-time means with equilibrium targets using a 1% relative tolerance.
    :doc:`G03_DSMC Validation <G03_DSMC>` shows measured plots and explains analytic
-   references, statistical tolerances and CSV columns. Time series, a summary,
+   references, statistical tolerances and CSV columns.
+   :ref:`Full neutral-flow validation without PIC <g03-xenon-a1>` on the same validation page compares density contours and mid-radius profiles with published results.
+   Time series, a summary,
    figures and the run log are saved in the test directory's ``results/`` folder.
 
    .. code-block:: bash
@@ -191,3 +194,8 @@
    2026-11-25 20:26 +08:00 | Wushun Zhang | edit (Codex-assisted)
 
 .. 2026-12-07 18:21 +08:00 | Zhongping Zhao | edit (Codex-assisted)
+
+.. 2026-12-16 20:06 +08:00 | Yingjie Chen | Codex-assisted
+
+.. 2026-12-16 20:54 +08:00 | Yingjie Chen | Codex-assisted
+.. 2026-12-16 21:47 +08:00 | Yingjie Chen | Codex-assisted

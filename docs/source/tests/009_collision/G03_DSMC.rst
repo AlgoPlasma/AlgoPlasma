@@ -14,36 +14,76 @@ G03_DSMC Validation
      <button type="button" class="ap-lang-button" data-ap-set-lang="en">English</button>
    </div>
 
-.. container:: ap-lang ap-lang-zh
+.. raw:: html
 
-   本页先说明各项独立检查，再用均匀气体弛豫观察它们组合后的演化。
-   测试对象为单组分、等权重中性气体的弹性碰撞。
+   <style>
+     .g03-sections {display:flex; flex-wrap:wrap; gap:.25rem 1.3rem; margin:0 0 1.25rem; border-bottom:1px solid #cad7da}
+     .g03-sections a {padding:.55rem .1rem; border-bottom:3px solid transparent; text-decoration:none; font-weight:600}
+     .g03-sections a[aria-current] {color:#095b68; border-color:#14818e}
+     .ap-g03 details {margin:.65rem 0 1.15rem; border-left:3px solid #bfced5; padding:.2rem 0 .2rem .85rem}
+     .ap-g03 summary {cursor:pointer; color:#115e72; font-weight:600; line-height:1.55}
+     .ap-g03 summary {display:flex; align-items:baseline; gap:.45rem; list-style:none}
+     .ap-g03 summary::before {content:"▸"; flex:none}
+     .ap-g03 details[open] > summary::before {content:"▾"}
+     .ap-g03 > section > h3 + p:has(.download), .ap-g03 p:has(> .download:only-child) {margin:0; font-size:.85em}
+     .ap-g03 > section, .ap-g03 > section > span:first-child {scroll-margin-top:14rem}
+     .ap-g03 details[open] > summary {margin-bottom:.85rem}
+     @media screen {
+       .ap-g03.g03-linked > section:not(.g03-current), .ap-g03.g03-linked > section > h2 {display:none}
+     }
+     @media print {.g03-sections {display:none}}
+   </style>
+   <nav class="g03-sections" aria-label="G03 validation">
+     <a href="#modular-validation"><span class="ap-lang ap-lang-zh">模块化验证</span><span class="ap-lang ap-lang-en">Modular validation</span></a>
+     <a href="#full-neutral-flow-validation-without-pic"><span class="ap-lang ap-lang-zh">无 PIC 完整流程验证</span><span class="ap-lang ap-lang-en">Full flow without PIC</span></a>
+   </nav>
+   <script>
+     document.addEventListener("DOMContentLoaded", function () {
+       const nav = document.querySelector(".g03-sections");
+       const root = nav.closest(".ap-g03");
+       const links = Array.from(nav.querySelectorAll("a"));
+       const sections = links.map(link => document.getElementById(link.hash.slice(1)));
+       if (!root || sections.includes(null)) return;
+       function select() {
+         const target = document.getElementById(location.hash.slice(1));
+         const index = Math.max(0, sections.findIndex(section => section.contains(target)));
+         sections.forEach((section, i) => {
+           section.classList.toggle("g03-current", i === index);
+           if (i === index) links[i].setAttribute("aria-current", "location");
+           else links[i].removeAttribute("aria-current");
+         });
+         root.classList.add("g03-linked");
+         if (!target || !sections[index].contains(target)) return;
+         const details = target.closest("details");
+         if (details) details.open = true;
+         if (target === sections[index] || (target.parentElement === sections[index] && target.tagName === "SPAN")) {
+           root.scrollIntoView();
+         } else {
+           target.scrollIntoView();
+         }
+       }
+       window.addEventListener("hashchange", select);
+       window.addEventListener("load", () => {
+         if (location.hash) requestAnimationFrame(select);
+       });
+       select();
+     });
+   </script>
 
-.. container:: ap-lang ap-lang-en
+.. _g03-modular:
 
-   This page checks individual components, then examines their combined evolution through homogeneous relaxation.
-   The model is single-species, equal-weight neutral elastic collisions.
-
-.. container:: ap-lang ap-lang-zh
-
-   相关理论与实现见 :doc:`Theory & Algorithm </rst_files/G_Collision/G03_DSMC/fundamentals>` 和 :doc:`Source Guide </rst_files/G_Collision/G03_DSMC/implementation>`。
-
-.. container:: ap-lang ap-lang-en
-
-   For the derivation and implementation, see :doc:`Theory & Algorithm </rst_files/G_Collision/G03_DSMC/fundamentals>` and :doc:`Source Guide </rst_files/G_Collision/G03_DSMC/implementation>`.
+Modular validation
+--------------------------------------------------------------
 
 .. _g03-custom-runs:
 
-Run and Output
-------------------------------------------------------------
-
 .. container:: ap-lang ap-lang-zh
 
-   从仓库根目录执行：
+   **8 组独立检查，6 组弛豫回归。** 在仓库根目录运行默认的模块化验证，或在命令末尾加组名（如 ``models``）单独检查。
 
 .. container:: ap-lang ap-lang-en
 
-   Run from the repository root:
+   **Eight component checks and six relaxation regressions.** Run the default modular checks from the repository root or append a group name such as ``models``.
 
 .. code-block:: bash
 
@@ -51,36 +91,29 @@ Run and Output
 
 .. container:: ap-lang ap-lang-zh
 
-   需要 Bash、C++20 编译器、Python 3 和 Matplotlib 3.6 或以上。
-   成功时逐组输出 ``PASS``；失败时报告原因并返回非零状态。
-   六组时间序列、``summary.csv``、``relaxation.png`` 和 ``run.log``
-   保存在本测试目录的 ``results/`` 中。
-   命令后加 ``models`` 等组名可单独检查，加 ``plots`` 可重画已有数据；
-   命令前加 ``G03_DSMC_SANITIZERS=1`` 可检查内存错误和未定义行为。
+   依赖 Bash、C++20、Python 3、NumPy 和 Matplotlib 3.6+。输出见测试目录 ``results/``。
+   模型推导见 :doc:`碰撞理论 </rst_files/G_Collision/G03_DSMC/fundamentals>`，接口见 :doc:`源码指南 </rst_files/G_Collision/G03_DSMC/implementation>`。
 
 .. container:: ap-lang ap-lang-en
 
-   Requirements: Bash, a C++20 compiler, Python 3 and Matplotlib 3.6 or newer.
-   Each successful group prints ``PASS``; failures report a reason and return a nonzero status.
-   Six trajectories, ``summary.csv``, ``relaxation.png`` and ``run.log`` are saved in this test directory's ``results/``.
-   Append a group name such as ``models`` for an individual check, or ``plots`` to redraw existing data.
-   Set ``G03_DSMC_SANITIZERS=1`` to check memory errors and undefined behavior.
+   Requires Bash, C++20, Python 3, NumPy and Matplotlib 3.6+. Outputs are in ``results/``.
+   See :doc:`Theory </rst_files/G_Collision/G03_DSMC/fundamentals>` and :doc:`Source Guide </rst_files/G_Collision/G03_DSMC/implementation>`.
 
 Verification Scope
-------------------------------------------------------------
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 .. container:: ap-lang ap-lang-zh
 
-   前四组检查物性公式、散射方向、空间几何和随机抽样这些基础环节；
-   后四组检查它们进入完整碰撞步后的守恒、事件频率、复现和异常处理。
-   最后的弛豫算例观察这些环节组合后的多步物理演化。
-   解析计算采用浮点误差容差，抽样统计按理论方差和样本量设置容差。
+   前四组检查碰撞核、散射方向、柱坐标几何和随机抽样，后四组检查完整碰撞步中的守恒、事件率、复现和异常回滚。
 
 .. container:: ap-lang ap-lang-en
 
-   The first four groups check properties, scattering, geometry and random sampling; the next four check conservation, event rates, replay and error handling through the complete collision step.
-   The relaxation case then checks the combined multistep evolution.
-   Analytic calculations use floating-point tolerances; sampling checks use theoretical variance and sample count.
+   The first four groups cover kernels, scattering, cylindrical geometry and sampling. The next four check conservation, event rates, replay and rollback in a full collision step.
+
+.. raw:: html
+
+   <details><summary><span class="ap-lang ap-lang-zh">展开 8 组检查的公式与判据</span>
+   <span class="ap-lang ap-lang-en">Equations and criteria for all eight groups</span></summary>
 
 .. _g03-validation-fundamentals:
 
@@ -470,10 +503,33 @@ Verification Scope
    Require exceptions and bitwise unchanged particle state. Then allow a first cell to collide before a second cell exceeds a cell or step candidate budget.
    Both original cells must remain unchanged after failure, and the same workspace must subsequently execute a valid step.
 
+.. raw:: html
+
+   </details>
+
 .. _g03-relaxation-example:
 
 Relaxation Results
-------------------------------------------------------------
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. container:: ap-lang ap-lang-zh
+
+   **弛豫测试。** HS、VHS、VSS 分别采用随机舍入 NTC 和碰撞时钟法。初始粒子沿同一轴反向运动。
+   下图展示 VSS 的方向能量份额趋近 1/3、轴向峰度趋近 3 的过程。后 100 µs 的时间均值相对误差均须在 1% 以内。
+
+.. container:: ap-lang ap-lang-en
+
+   **Relaxation.** Test HS, VHS and VSS with randomized-rounding NTC and the collision clock. Two beams start along opposite directions.
+   For VSS below, directional energy fractions approach 1/3 and x kurtosis approaches 3. Both late means over the final 100 µs must be within 1% of their targets.
+
+.. figure:: /images/tests/009_collision/G03_DSMC/relaxation.png
+   :width: 100%
+   :alt: VSS relaxation with NTC over 200 microseconds: directional energy fractions above, x-component kurtosis below. The shaded region marks the averaging interval from 100 to 200 microseconds.
+
+.. raw:: html
+
+   <details><summary><span class="ap-lang ap-lang-zh">弛豫初值、统计量和回归条件</span>
+   <span class="ap-lang ap-lang-en">Initial state, observables and regression criteria</span></summary>
 
 .. _g03-current-examples:
 
@@ -557,20 +613,6 @@ Relaxation Results
    3. The shaded :math:`100\text{–}200\,\mu\mathrm s` interval supplies the time averages labelled ``Late mean``.
       Curves retain all instantaneous fluctuations.
 
-.. plot::
-   :include-source: false
-   :context: reset
-   :alt: VSS relaxation with NTC over 200 microseconds: directional energy fractions above, x-component kurtosis below. The shaded region marks the averaging interval from 100 to 200 microseconds.
-
-   from pathlib import Path
-   import runpy
-   repo = next(p for p in (Path.cwd(), *Path.cwd().parents)
-               if (p / "tests/009_collision/G03_DSMC/plot_results.py").is_file())
-   test_dir = repo / "tests/009_collision/G03_DSMC"
-   plots = runpy.run_path(str(test_dir / "plot_results.py"))
-   measured = plots["load_results"](test_dir / "results", missing_ok=True)
-   plots["plot_relaxation"](measured)
-
 .. rubric:: 3. Automated regression criteria
 
 .. container:: ap-lang ap-lang-zh
@@ -636,3 +678,311 @@ Relaxation Results
 
    ``summary.csv`` retains endpoint values, late-time means, both relative errors and maximum conservation residuals;
    ``run.log`` records the checks. Spatial transport and transport coefficients require their own cases.
+
+.. raw:: html
+
+   </details>
+
+.. _g03-xenon-a1:
+
+Full neutral-flow validation without PIC
+--------------------------------------------------------------
+
+.. container:: ap-lang ap-lang-zh
+
+   **300 K 环形氙冷流**　采用 `Boccelli 等（2021） <https://doi.org/10.2514/1.B38346>`__ 图 2 的几何，和图 3 首行的冷阳极结果对比。
+   通道长 25 mm，半径 35–50 mm。阳极全环面以 5 mg/s、零漂移供气，阳极和固壁均作 300 K 漫反射。
+
+.. container:: ap-lang ap-lang-en
+
+   **Annular Xe cold flow at 300 K.** The geometry and reference profiles follow Figs. 2 and 3 (first row) of `Boccelli et al. (2021) <https://doi.org/10.2514/1.B38346>`__.
+   The 25 mm channel spans radii 35–50 mm. The entire anode supplies 5 mg/s at zero drift. All walls, including the anode, reflect diffusely at 300 K.
+
+.. container:: ap-lang ap-lang-zh
+
+   **文献设置。** SPARTA 采用 280 × 280 格和 1 µs 步长，Intel i5 单核计算约 15 分钟。稳态时约有 15 万个模拟粒子，作者未给出宏粒子权重。
+
+   **本组设置。** 每组用 8 个 AMD EPYC 9754 核心（8 MPI 进程，每进程 1 线程）。70 mm × 70 mm 计算域划分为 140 × 140 个碰撞与统计格（0.5 mm），其中 15,100 个为气相格。定位格 0.05 mm，步长 0.2 µs，每个宏粒子代表 10¹¹ 个氙原子，随机种子为 341291。
+
+   每步先推进粒子，处理反射和逸出，再完成跨区迁移和注入，最后逐格调用 G03 碰撞核。FM 保留壁面反射，关闭气相碰撞。原计算每 250 步保存一次检查点，仓库算例按同一间隔在线统计。
+
+.. container:: ap-lang ap-lang-en
+
+   **Published setup.** SPARTA used 280 × 280 cells and a 1 µs step. Each case took about 15 minutes on one Intel i5 core. The authors report roughly 150,000 particles at steady state and give no particle weight.
+
+   **Present setup.** Each case uses eight AMD EPYC 9754 cores (8 MPI ranks, one thread each). The 70 mm × 70 mm domain has 140 × 140 collision and sampling cells (0.5 mm), including 15,100 gas cells. Position cells are 0.05 mm wide. Each step spans 0.2 µs and each simulated particle represents 10¹¹ Xe atoms. The seed is 341291.
+
+   Each step advances the particles, handles reflection and escape, migrates and injects particles, then calls G03 in each gas cell. FM keeps wall reflection and disables gas collisions. The original runs saved checkpoints every 250 steps. The repository test samples in memory at the same interval.
+
+.. container:: ap-lang ap-lang-zh
+
+   **稳态与计时。** 四组都从空域开始，计算至 5 ms。4–5 ms 内，每组域内粒子总数的峰谷差均小于该组均值的 0.4%，通道出口平均净流率为 4.996–5.007 mg/s，与供气量接近。按这两项指标，四组在最后 1 ms 均已基本达到统计稳态。
+
+   表中 ω 为黏度指数，α 为散射参数。单步耗时取最后 20 个时间窗的求解总用时除以 5,000 步，不含启动、检查点读写和导出。
+
+.. container:: ap-lang ap-lang-en
+
+   **Steady state and timing.** All four runs started empty and reached 5 ms. Between 4 and 5 ms the peak-to-peak inventory range was below 0.4% of the mean in each case. Mean net channel outflow was 4.996–5.007 mg/s, close to the supply rate. Both measures indicate approximate statistical steady state over the final millisecond.
+
+   In the table, ω is the viscosity exponent and α is the scattering parameter. Time per step is the measured solver time over the last 20 windows divided by 5,000 steps, excluding startup, checkpoint I/O and export.
+
+.. container:: ap-lang ap-lang-zh
+
+   .. csv-table::
+      :header-rows: 1
+      :delim: |
+      :widths: auto
+
+      模型|ω|α|参考直径 / nm|稳态单步耗时 / ms
+      文献|0.85|1.44|0.565000|—
+      FM|—|—|—|4.59
+      HS|0.50|1.00|0.489351|9.44
+      VHS|0.85|1.00|0.573233|9.50
+      VSS|0.85|1.44|0.565000|9.48
+
+.. container:: ap-lang ap-lang-en
+
+   .. csv-table::
+      :header-rows: 1
+      :delim: |
+      :widths: auto
+
+      Model|ω|α|Reference diameter (nm)|Steady-state time per step (ms)
+      Paper|0.85|1.44|0.565000|—
+      FM|—|—|—|4.59
+      HS|0.50|1.00|0.489351|9.44
+      VHS|0.85|1.00|0.573233|9.50
+      VSS|0.85|1.44|0.565000|9.48
+
+.. container:: ap-lang ap-lang-zh
+
+   VSS 参数取自文献。HS、VHS 的参考直径按三种模型在 273.15 K 下剪切黏度相同的条件换算。
+
+.. container:: ap-lang ap-lang-en
+
+   VSS parameters follow the paper. The HS and VHS reference diameters match the VSS shear viscosity at 273.15 K.
+
+.. raw:: html
+
+   <details><summary><span class="ap-lang ap-lang-zh">碰撞截面与参考直径的换算</span>
+   <span class="ap-lang ap-lang-en">Cross sections and reference diameters</span></summary>
+
+.. container:: ap-lang ap-lang-zh
+
+   **参数来源。** 文献给出变软球（VSS）的参考直径 0.565 nm、参考温度 273.15 K、
+   黏度指数 :math:`\omega=0.85` 和散射参数 :math:`\alpha=1.44`。
+   硬球（HS）和变硬球（VHS）是本组增加的对照。为了让三者在参考温度下描述同一氙气剪切黏度，
+   先用 VSS 参数求出 :math:`\mu_*=2.11116\times10^{-5}` Pa·s，再按各自的角度与速率权重反求直径。
+   取氙原子质量 :math:`m=2.1801714\times10^{-25}` kg，:math:`k_B` 为玻尔兹曼常数，星号表示参考状态。
+
+.. container:: ap-lang ap-lang-en
+
+   **Calibration.** The paper specifies variable soft sphere (VSS) parameters of 0.565 nm, 273.15 K,
+   viscosity exponent :math:`\omega=0.85` and angular parameter :math:`\alpha=1.44`.
+   Hard sphere (HS) and variable hard sphere (VHS) are additional controls.
+   With :math:`m=2.1801714\times10^{-25}` kg, VSS gives :math:`\mu_*=2.11116\times10^{-5}` Pa·s.
+   Inverting the model-specific angular and speed weights matches this viscosity at the reference temperature (star). Here :math:`k_B` is the Boltzmann constant.
+
+.. math::
+
+   C(\omega,\alpha)=\frac{5(\alpha+1)(\alpha+2)}
+   {4\alpha(5-2\omega)(7-2\omega)}, \qquad
+   \mu_*=\frac{C}{d_*^2}\sqrt{\frac{m k_B T_*}{\pi}} .
+
+.. math::
+
+   d_{*,i}=d_{*,\mathrm{VSS}}\sqrt{\frac{C_i}{C_\mathrm{VSS}}},\qquad
+   g_*=\sqrt{4 k_B T_*/m}=263.04\ \mathrm{m/s} .
+
+.. math::
+
+   \sigma(g)=\frac{\pi d_*^2}{\Gamma(5/2-\omega)}
+   \left(\frac{g_*}{g}\right)^{2\omega-1},\qquad
+   \cos\chi=2U^{1/\alpha}-1 .
+
+.. container:: ap-lang ap-lang-zh
+
+   这里 :math:`g` 为原子对相对速率，:math:`\chi` 为相对速度的偏转角，:math:`\Gamma` 为伽马函数，:math:`U` 在 (0,1) 上均匀分布。HS 截面恒定，VHS 与 VSS 均随 :math:`g^{-0.70}` 变化。
+   HS、VHS 各向同性散射，VSS 更偏向小角度。
+
+.. container:: ap-lang ap-lang-en
+
+   Here :math:`g` is relative speed, :math:`\chi` is the deflection angle of the relative velocity, :math:`\Gamma` is the gamma function and :math:`U` is uniform on (0,1). HS has constant cross section. VHS and VSS scale as :math:`g^{-0.70}`.
+   HS and VHS scatter isotropically, while VSS favours smaller angles.
+
+.. raw:: html
+
+   </details>
+
+Comparison
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. figure:: /images/tests/009_collision/G03_DSMC/xe_flow_contours.png
+   :width: 100%
+   :alt: Density contours from the paper and four simulations. Gaussian width 1 mm applies only to the displayed simulation contours.
+
+.. container:: ap-lang ap-lang-zh
+
+   **等密度线。** 黑实线按文献图 3 读数重绘。橙色虚线取 4.05–5.00 ms 的 20 帧平均密度。
+
+.. container:: ap-lang ap-lang-en
+
+   **Density contours.** Black lines trace the published contours in Fig. 3. Orange dashes show mean density from 20 snapshots at 4.05–5.00 ms.
+
+.. figure:: /images/tests/009_collision/G03_DSMC/xe_flow_profiles.png
+   :width: 100%
+   :alt: Mid-radius density and mean axial velocity with signed simulation minus reference values below.
+
+.. container:: ap-lang ap-lang-zh
+
+   **中径密度与轴速。** 取半径 42.5 mm，横坐标零点为通道出口。沿轴向每 2 mm 分别统计数密度和轴向通量，用通量除以密度得到平均轴向速度。
+
+.. container:: ap-lang ap-lang-en
+
+   **Mid-radius profiles.** At a radius of 42.5 mm the horizontal origin marks the channel exit. In each 2 mm axial bin, divide the pooled axial flux by the pooled density to obtain mean axial velocity.
+
+Velocity distributions
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. figure:: /images/tests/009_collision/G03_DSMC/xe_flow_distributions.png
+   :width: 100%
+   :alt: Pre- and post-collision VSS distributions in four regions. Columns show axial, radial and azimuthal velocities. Each percentage gives the negative fraction.
+
+.. container:: ap-lang ap-lang-zh
+
+   **四个区域的速度分布。** 蓝实线为碰前，橙虚线为碰后。每格左上角标出该速度分量为负的样本占比。轴向以向下游为正，径向以远离旋转轴为正。
+
+.. container:: ap-lang ap-lang-en
+
+   **Velocity distributions in four regions.** Blue solid curves show both collision partners before scattering and orange dashes after. Percentages indicate the negative fraction of each component. Downstream and radially outward are positive.
+
+.. container:: ap-lang ap-lang-zh
+
+   **通道内（第一行）。** 碰撞把部分径向和周向动能转到轴向，正、反两个方向的速度分布都展宽。反向粒子占比由 31.3% 增至 32.1%，但碰撞对的总动量守恒，同一批原子的平均轴向速度仍为 60.8 m/s。
+
+.. container:: ap-lang ap-lang-en
+
+   **Channel (row 1).** Some radial and azimuthal kinetic energy transfers to axial motion. The distribution broadens in both directions and the negative fraction rises from 31.3% to 32.1%. Pair momentum is conserved, so the same atoms retain a mean axial velocity of 60.8 m/s.
+
+Momentum and transport
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. container:: ap-lang ap-lang-zh
+
+   **羽流平均轴向速度为什么升高？** 气相碰撞改变了哪些粒子会撞壁，以及它们撞壁时的速度。壁面随后与气体交换轴向动量，交换方式取决于壁面朝向。
+
+   - **通道内外圆柱侧壁** 的轴向是切向。漫反射后的平均轴向速度接近零，反向粒子平均获得轴向动量，正向粒子平均损失轴向动量。
+   - **阳极和出口内、外唇口端面** 垂直于轴向，面向下游。反向粒子撞上这些端面后，轴向速度由负变正。
+
+.. container:: ap-lang ap-lang-en
+
+   **Why is the plume faster?** Gas collisions change which atoms reach the walls and their incident velocities. The axial momentum exchanged with a wall depends on its orientation.
+
+   - **Inner and outer cylindrical walls.** Axial motion is tangential. The mean axial velocity after diffuse reflection is near zero. Reverse arrivals gain axial momentum on average and forward arrivals lose it.
+   - **Anode and both exit lip faces.** These planes face downstream, perpendicular to the axis. Reverse arrivals leave with positive axial velocity.
+
+.. container:: ap-lang ap-lang-zh
+
+   4–5 ms 内，**反向粒子入射到壁面时的平均轴向速度** 从 FM 的 −110.1 m/s 变为 VSS 的 −113.8 m/s。反向撞壁次数略减，气体却多获得 35.34 nN·s。正向撞壁次数减少，气体又少损失 45.97 nN·s。
+
+   壁面给气体的净轴向冲量合计增加 **81.31 nN·s**。其中 **66.40 nN·s 来自通道外侧壁吸收的轴向动量减少**。在相同的羽流体积内，20 帧平均的轴向总动量增加 1.7%，平均数密度却下降 6.2%。用总动量除以气体总质量，得到的平均轴向速度由 156.7 升至 169.9 m/s。
+
+.. container:: ap-lang ap-lang-en
+
+   Over 4–5 ms, **the mean axial velocity of reverse-moving particles immediately before wall impact** changed from −110.1 m/s in FM to −113.8 m/s in VSS. Slightly fewer reverse impacts delivered 35.34 nN·s more to the gas. Fewer forward impacts reduced losses by 45.97 nN·s.
+
+   The walls supplied **81.31 nN·s** more net axial impulse. The outer channel wall alone absorbed **66.40 nN·s less**. Over 20 snapshots in the same plume volume, mean axial momentum rose by 1.7% while mean number density fell by 6.2%. Dividing pooled axial momentum by pooled gas mass gives a velocity increase from 156.7 to 169.9 m/s.
+
+.. raw:: html
+
+   <details><summary><span class="ap-lang ap-lang-zh">按壁面和三个开口核对轴向动量</span>
+   <span class="ap-lang ap-lang-en">Axial momentum by wall and opening</span></summary>
+
+.. container:: ap-lang ap-lang-zh
+
+   按壁面分解同一笔 81.31 nN·s，阳极贡献 +11.31，内、外唇口端面分别为 +3.52、+1.85，内、外圆柱侧壁分别为 −1.77、+66.40。外侧壁仍在吸收气体动量，吸收量由 682.65 降至 616.25 nN·s。
+
+   以向下游为正，VSS 比 FM 多注入 1.31 nN·s，域内储存动量的首尾增量多出 3.68 nN·s。这部分仍留在域内，所以三个开口合计多带走 **1.31 + 81.31 − 3.68 = 78.94 nN·s**，其中下游 +91.50，径向 −12.56，上游外环为零。
+
+.. container:: ap-lang ap-lang-en
+
+   The same 81.31 nN·s splits by surface into +11.31 at the anode, +3.52 and +1.85 at the inner and outer lip faces, and −1.77 and +66.40 at the inner and outer channel walls. The outer wall still absorbed momentum, down from 682.65 to 616.25 nN·s.
+
+   With downstream positive, VSS injected 1.31 nN·s more than FM. The change in stored momentum was 3.68 nN·s greater. That portion stayed inside the domain. The openings carried away **1.31 + 81.31 − 3.68 = 78.94 nN·s** more, split into +91.50 downstream, −12.56 radially and zero upstream.
+
+.. raw:: html
+
+   </details>
+
+.. _g03-plume-asymmetry:
+
+.. container:: g03-plume-transport
+
+   .. container:: ap-lang ap-lang-zh
+
+      **为什么碰撞会扩大羽流内外侧的密度差？** 在出口下游 10–15 mm 处，比较内侧（半径 25–35 mm）和外侧（50–60 mm）两个环带。0.5 mm 主算例中，从 FM 到 VSS，内侧数密度升高 1.4%，外侧降低 14.2%。内外密度比从 1.08 升至 1.28，主要因为外侧密度下降。
+
+   .. container:: ap-lang ap-lang-en
+
+      **Why do collisions increase the density contrast across the plume?** Compare the inner (25–35 mm radius) and outer (50–60 mm) bands 10–15 mm downstream of the exit. In the 0.5 mm runs, switching from FM to VSS raised the inner number density by 1.4% and lowered the outer density by 14.2%. The inner-to-outer ratio rose from 1.08 to 1.28, mainly because the outer density fell.
+
+   .. container:: ap-lang ap-lang-zh
+
+      **在通道出口，粒子向外运动的偏向减弱。** 带有周向速度的粒子即使沿直线飞行，越过离轴最近点后也会由向内转为向外。碰撞可以让已经向外飞的粒子重新转向内侧。独立的 0.25 mm 轨迹统计显示，在向下游穿过出口的粒子中，径向速度为负的比例从 FM 的 45.8% 升至 VSS 的 47.5%。
+
+      **离开出口后，更多粒子能越过内缘。** 有些粒子虽向内飞，但周向速度较大，原本只会从半径 35 mm 的内缘旁擦过。碰撞改变了飞行方向，使其中一部分粒子得以进入内侧羽流。
+
+      **密度还取决于粒子停留多久。** 在这组细网格轨迹中，粒子进入内侧环带的次数增加了 8.8%，足以抵消平均停留时间缩短 6.1% 的影响。外侧环带的进入次数减少了 5.7%，平均停留时间又缩短了 8.6%，两者共同降低了外侧密度。
+
+   .. container:: ap-lang ap-lang-en
+
+      **The outward bias weakens at the channel exit.** An atom with an azimuthal velocity component can switch from inward to outward motion as it passes its closest point to the axis, even on a straight path. Scattering can redirect an outward-moving atom inward. In a separate 0.25 mm run for each model, the share of downstream exit crossings with negative radial velocity rose from 45.8% in FM to 47.5% in VSS.
+
+      **More atoms reach the inner plume after leaving the channel.** Some inward-moving atoms have enough azimuthal speed to skim past the inner edge at a radius of 35 mm. A collision can redirect them across that edge.
+
+      **Density also depends on residence time.** In the fine-grid trajectories, 8.8% more entries into the inner band offset a 6.1% drop in mean visit time. The outer band saw 5.7% fewer entries and 8.6% shorter visits. Both changes reduced the outer density.
+
+.. raw:: html
+
+   <details><summary><span class="ap-lang ap-lang-zh">数据来源与复核命令</span>
+   <span class="ap-lang ap-lang-en">Data sources and checks</span></summary>
+
+.. container:: ap-lang ap-lang-zh
+
+   主算例为 0.5 mm 网格。碰撞前后分布和驻留时间另取 0.25 mm 网格的逐事件统计，二者均覆盖 4–5 ms。图示四区每次碰撞的两颗原子都计入统计，上游外环仅计入全域碰撞总数。同一原子多次碰撞时重复计数，各分布按完整速度范围归一化。
+   网页直接展示原计算的图片。以下命令从空域重新运行四组主算例和两组细网格算例，检查粒子数与轴向动量收支，再用新结果绘图。需额外安装 MPI。
+
+.. container:: ap-lang ap-lang-en
+
+   Main cases use 0.5 mm cells. The pre/post collision and residence diagnostics use a separate 0.25 mm mesh over the same 4–5 ms interval.
+   Both atoms are counted for each collision in the four plotted regions. The upstream exterior passage contributes only to the domain-wide count. Repeated collisions contribute repeatedly. Each distribution is normalized over its full velocity range.
+   This page includes figures from the original runs. The command below uses MPI to run four main cases and two fine-grid cases from an empty domain, check particle and axial momentum balances, and plot the new results.
+
+.. code-block:: bash
+
+   bash tests/009_collision/G03_DSMC/application_reference/run.sh
+
+Boccelli, S., Magin, T. E. and Frezzotti, A. (2021).
+`Numerical Investigation of Reversed Gas-Feed Configurations for Hall Thrusters <https://doi.org/10.2514/1.B38346>`__.
+*Journal of Propulsion and Power*, 37(6), 919–927.
+`Fig. 2 <https://arxiv.org/pdf/2107.09446#page=5>`__ · `Fig. 3 <https://arxiv.org/pdf/2107.09446#page=6>`__.
+
+.. raw:: html
+
+   </details>
+
+.. 2026-12-16 20:06 +08:00 | Yingjie Chen | Codex-assisted
+
+.. 2026-12-16 20:57 +08:00 | Yingjie Chen | Codex-assisted
+
+.. 2026-12-16 21:33 +08:00 | Yingjie Chen | Codex-assisted
+.. 2026-12-16 21:47 +08:00 | Yingjie Chen | Codex-assisted
+
+.. 2026-12-16 22:12 +08:00 | Yingjie Chen | Codex-assisted
+
+.. 2026-12-17 01:08 +08:00 | Yingjie Chen | Codex-assisted
+.. 2026-12-17 01:15 +08:00 | Yingjie Chen | Codex-assisted
+.. 2026-12-17 01:29 +08:00 | Yingjie Chen | Codex-assisted
+
+.. 2026-12-17 02:04 +08:00 | Yingjie Chen | Codex-assisted
+.. 2026-12-17 02:19 +08:00 | Yingjie Chen | Codex-assisted

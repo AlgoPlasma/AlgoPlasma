@@ -78,10 +78,12 @@ G03_DSMC
    再顺序阅读 **Theory & Algorithm → Source Guide**。
    完整调用示例与验证判据集中在 :doc:`Tests → 009_collision Tests → G03_DSMC Validation </tests/009_collision/G03_DSMC>`，
    用于组织算例和检查结果。
+   :ref:`无 PIC 耦合的完整流程验证 <g03-xenon-a1>` 在同页对照文献中的等密度线、中径密度和轴向速度。
 
 .. container:: ap-lang ap-lang-en
 
    For a first reading, finish this page before proceeding through **Theory & Algorithm → Source Guide**.
+   :ref:`Full neutral-flow validation without PIC <g03-xenon-a1>` on the same validation page compares density contours and mid-radius profiles with published results.
    Complete call examples and regression criteria are under :doc:`Tests → 009_collision Tests → G03_DSMC Validation </tests/009_collision/G03_DSMC>`.
 
 .. toctree::
@@ -610,3 +612,8 @@ G03_DSMC
    .. raw:: html
 
       <p><a href="../../_static/G_Collision/G03_DSMC/collision-demo.html" target="_blank" rel="noopener">Open the interactive demonstration in a separate page</a></p>
+
+.. 2026-12-16 20:06 +08:00 | Yingjie Chen | Codex-assisted
+
+.. 2026-12-16 20:54 +08:00 | Yingjie Chen | Codex-assisted
+.. 2026-12-16 21:47 +08:00 | Yingjie Chen | Codex-assisted

@@ -104,7 +104,7 @@ int main() {
 ## 测试与文档
 
 测试位于 [tests/009_collision/G03_DSMC](../../tests/009_collision/G03_DSMC/README.zh-CN.md)，
-包含 8 个核心检查组和 6 个碰撞弛豫检查。从仓库根目录运行：
+默认运行 8 个核心检查组和 6 个碰撞弛豫检查。从仓库根目录运行：
 
 ```bash
 bash tests/009_collision/G03_DSMC/run.sh
@@ -114,7 +114,15 @@ bash tests/009_collision/G03_DSMC/run.sh
 
 - [Theory & Algorithm](../../docs/source/rst_files/G_Collision/G03_DSMC/fundamentals.rst)：物理模型、标定、配对率、候选调度与柱坐标单元；公式旁展示真实源码。
 - [Source Guide](../../docs/source/rst_files/G_Collision/G03_DSMC/implementation.rst)：沿 `step()` 阅读数据、分组、工作区与写回流程。
-- [G03_DSMC Validation](../../docs/source/tests/009_collision/G03_DSMC.rst)：调用示例、解析依据、统计容差与检查范围。
+- [G03_DSMC Validation](../../docs/source/tests/009_collision/G03_DSMC.rst)：先做模块化验证，再以中性氙冷流验证无 PIC 耦合的完整流程。[冷流算例](../../tests/009_collision/G03_DSMC/application_reference/README.zh-CN.md)用 MPI 独立运行，直接调用 G03 碰撞核。
 
 随机键的字段顺序、位置标记、用途编号 0–4 与抽样顺序属于重放约定；修改这些规则会改变碰撞轨迹。
 文档通过 `literalinclude` 引入当前源码。
+
+<!-- 2026-12-16 20:06 +08:00 | Yingjie Chen | Codex-assisted -->
+
+<!-- 2026-12-16 20:54 +08:00 | Yingjie Chen | Codex-assisted -->
+<!-- 2026-12-16 21:47 +08:00 | Yingjie Chen | Codex-assisted -->
+<!-- 2026-12-17 01:29 +08:00 | Yingjie Chen | Codex-assisted -->
+
+<!-- 2026-12-17 02:04 +08:00 | Yingjie Chen | Codex-assisted -->

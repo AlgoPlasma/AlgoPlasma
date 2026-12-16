@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: Apache-2.0
-"""Plot the six measured relaxation runs; also used by the Sphinx test page."""
+# 2026-12-17 02:04 +08:00 | Yingjie Chen | Codex-assisted
+"""Plot the six measured relaxation runs and write the regression summary."""
 
 import argparse
 import csv
@@ -26,14 +27,12 @@ plt.rcParams.update({
 })
 
 
-def load_results(directory, missing_ok=False):
+def load_results(directory):
     """Read complete trajectories, keeping integer counters exact."""
     paths = {(m, s): Path(directory) / f"relaxation-{m}-{s}.csv"
              for m in MODELS for s in SCHEDULES}
     missing = [str(path) for path in paths.values() if not path.is_file()]
     if missing:
-        if missing_ok:
-            return None  # A clean documentation build can show the run instruction.
         raise ValueError("missing relaxation data: " + ", ".join(missing))
     data = {}
     integers = {"step", "candidates", "accepted", "particle_count", "seed"}
@@ -65,17 +64,6 @@ def load_results(directory, missing_ok=False):
     return data
 
 
-def missing_figure(title):
-    fig, ax = plt.subplots(figsize=(10, 2.2), layout="constrained")
-    ax.set_axis_off()
-    ax.set_title(title)
-    ax.text(0.5, 0.5, "Generate the measured curves from the repository root:\n"
-            "bash tests/009_collision/G03_DSMC/run.sh relaxation\n"
-            "Then rebuild this documentation page.", ha="center", va="center",
-            transform=ax.transAxes)
-    return fig
-
-
 def time_us(rows):
     return [row["time_s"] * 1e6 for row in rows]
 
@@ -99,8 +87,6 @@ def late_statistics(rows):
 
 def plot_relaxation(data):
     """Show second- and fourth-moment relaxation for one representative run."""
-    if data is None:
-        return missing_figure("Collision relaxation: VSS / NTC")
     rows = data["VSS", "ntc"]
     times = time_us(rows)
     end = rows[-1]

@@ -4,11 +4,11 @@
 
 Verify the [G03_DSMC library](../../../G_Collision/G03_DSMC/README.md) through
 its cylindrical interface for single-species, equal-weight HS/VHS/VSS elastic
-collisions. The suite contains eight core groups and six collision-relaxation regressions.
+collisions. The default suite runs eight core groups and six collision-relaxation regressions.
 
 ## Environment and commands
 
-Requires Bash, GCC/Clang with C++20 support, Python 3 and Matplotlib 3.6 or newer.
+Requires Bash, GCC/Clang with C++20 support, Python 3, NumPy and Matplotlib 3.6 or newer.
 The runner compiles the library's eight implementation files directly. Core groups
 and build-only mode need no Python. Select the compiler with `CXX` and the plotting
 Python environment with `PYTHON`.
@@ -24,7 +24,7 @@ status. The default build directory is temporary and removed on exit. Results ar
 written to this directory's Git-ignored `results/`. Reruns overwrite the log and
 result files belonging to the selected run.
 
-## Test coverage
+## Modular validation
 
 | Group | Source | Purpose |
 | --- | --- | --- |
@@ -91,13 +91,24 @@ late-time averaging interval. `Late mean` labels its averages while curves retai
 instantaneous fluctuations. In `summary.csv`, `mean_*` columns hold these averages
 and `*_relative_error` columns hold the two equilibrium errors defined above.
 
-Redraw existing data with:
+Redraw the existing relaxation data with:
 
 ```bash
 bash tests/009_collision/G03_DSMC/run.sh plots
 ```
 
-Rebuild the documentation after running the tests to update its embedded figure.
+## Full neutral-flow validation without PIC
+
+The separate [Xe cold-flow test](application_reference/README.md) requires MPI. It starts empty, advances
+FM, HS, VHS and VSS to 5 ms and samples FM/VSS trajectories and VSS collision distributions on a finer mesh.
+
+```bash
+bash tests/009_collision/G03_DSMC/application_reference/run.sh smoke
+bash tests/009_collision/G03_DSMC/application_reference/run.sh
+```
+
+The first command checks 1,000 steps. The second runs the full cases, checks conservation and plots results.
+Each invocation writes a new directory under `results/`. Documentation builds use [committed PNGs](../../../docs/source/images/tests/009_collision/G03_DSMC/) independently of local tests.
 
 ## Custom parameters
 
@@ -117,3 +128,15 @@ build directories it creates itself.
 See [G03_DSMC Validation](../../../docs/source/tests/009_collision/G03_DSMC.rst)
 for test purposes, equations and plot interpretation, and the
 [library README](../../../G_Collision/G03_DSMC/README.md) for models and interfaces.
+
+<!-- 2026-12-16 20:06 +08:00 | Yingjie Chen | Codex-assisted -->
+
+<!-- 2026-12-16 20:54 +08:00 | Yingjie Chen | Codex-assisted -->
+
+<!-- 2026-12-16 21:33 +08:00 | Yingjie Chen | Codex-assisted -->
+<!-- 2026-12-16 21:47 +08:00 | Yingjie Chen | Codex-assisted -->
+
+<!-- 2026-12-16 22:12 +08:00 | Yingjie Chen | Codex-assisted -->
+<!-- 2026-12-17 01:29 +08:00 | Yingjie Chen | Codex-assisted -->
+
+<!-- 2026-12-17 02:04 +08:00 | Yingjie Chen | Codex-assisted -->
