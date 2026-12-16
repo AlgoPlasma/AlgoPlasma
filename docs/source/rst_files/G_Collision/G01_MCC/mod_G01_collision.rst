@@ -40,7 +40,7 @@ mod_G01_collision.f90
         - 根据已选电子碰撞类型更新碰后速度，并在电离事件中抽样二次电子和离子。
         - 由电子碰撞例程内部调用，通常不是外层主循环的直接入口。
       * - ``fun_G01_cross_section.f90``
-        - 对均匀能量网格上的截面表做线性插值，超出表范围时钳制到边界值。
+        - 对严格递增的能量网格上的截面表做线性插值，超出表范围时钳制到边界值。
         - 碰撞频率评估需要查询指定能量截面时调用。
 
    .. rubric:: 局部假设
@@ -53,7 +53,7 @@ mod_G01_collision.f90
 
    .. rubric:: 调用注意
 
-   本页只说明该例程本身的调用边界和实现事实；完整接口声明和源码级 API 仍以英文侧的 generated API 为准。
+   用 ``mpifort -cpp`` 编译模块。所有进程（含无粒子进程）均须在 MPI 初始化后按相同顺序调用碰撞例程。
 
 .. container:: ap-lang ap-lang-en
 
@@ -87,7 +87,7 @@ mod_G01_collision.f90
         - Updates the post-collision electron velocity and samples secondary electron/ion particles for ionization events.
         - Called internally by the electron collision routine; normally not the outer loop entry.
       * - ``fun_G01_cross_section.f90``
-        - Linearly interpolates a uniformly spaced cross-section table and clamps out-of-range energies to boundary values.
+        - Linearly interpolates a cross-section table on a strictly increasing energy grid and clamps out-of-range energies to boundary values.
         - When evaluating collision frequencies at a given particle energy.
 
    .. rubric:: Local Assumptions
@@ -98,6 +98,8 @@ mod_G01_collision.f90
 
    This module groups public entries through ``include`` or ``contains``; callers normally ``use`` the module and call the concrete routine.
 
-   .. rubric:: Generated API
+   .. rubric:: Calling Notes
 
-   .. doxygenfile:: mod_G01_collision.f90
+   Compile the module with ``mpifort -cpp``. After MPI initialization, all ranks including empty ranks must call the collision routines in the same order.
+
+.. Codex 2026-12-16 21:44 +0800

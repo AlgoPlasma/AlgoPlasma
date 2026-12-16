@@ -39,15 +39,15 @@ fun_G01_cross_section.f90
 
    .. rubric:: 返回值
 
-   Interpolated or boundary-clamped cross-section value.
+   返回插值或端点截面值。
 
    .. rubric:: 局部假设
 
-   碰撞例程假定粒子数组 ``par(1:6,...)`` 中 ``1:3`` 是位置、``4:6`` 是速度。随机数来自 Fortran ``random_number``；能量、截面、密度和时间步单位必须由调用方保持自洽。这里不替调用方设置随机种子。
+   能量节点至少两个，严格递增，间距可以不同。
 
    .. rubric:: 实现逻辑
 
-   实现假定截面表能量点等间距，先由能量定位区间，再做线性插值；表外能量钳制到端点。
+   二分查找相邻能量节点后做线性插值，表外返回最近端点的截面值。
 
    .. rubric:: 调用注意
 
@@ -89,12 +89,14 @@ fun_G01_cross_section.f90
 
    .. rubric:: Local Assumptions
 
-   Collision routines assume ``par(1:6,...)`` stores position in ``1:3`` and velocity in ``4:6``. Random numbers come from Fortran ``random_number``. Units of energy, cross section, density, and time step must be kept self-consistent by the caller. These routines do not seed the RNG.
+   Use at least two strictly increasing energy nodes. Spacing may vary.
 
    .. rubric:: Implementation Notes
 
-   The implementation assumes uniformly spaced tabulated energies, locates the energy interval, then applies linear interpolation; out-of-range energies are clamped to endpoints.
+   Binary search brackets the energy for linear interpolation. Outside the table, the nearest endpoint value is returned.
 
    .. rubric:: Generated API
 
    The generated Doxygen record for this Fortran function is represented by the source-backed parameter and return tables above. Rendering this function signature directly through Breathe currently emits a parser warning, so the warning-free page keeps the manual API table as the canonical rendered form.
+
+.. Codex 2026-12-16 21:44 +0800

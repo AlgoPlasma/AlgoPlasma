@@ -38,7 +38,7 @@ G01_MCC
       * - :doc:`sub_G01_load_cross_section.f90 <G01_MCC/sub_G01_load_cross_section>`
         - 从两列文本文件读取能量-截面表，并把短表补到 ``Nmax``。
       * - :doc:`fun_G01_cross_section.f90 <G01_MCC/fun_G01_cross_section>`
-        - 对等间隔能量表做线性插值，超出表范围时使用边界截面。
+        - 对严格递增的能量表做线性插值，超出表范围时使用边界截面。
       * - :doc:`sub_G01_collision1.f90 <G01_MCC/sub_G01_collision1>`
         - 电子-中性粒子 MCC；支持弹性散射、激发和电离，并在电离时生成新电子/离子。
       * - :doc:`sub_G01_collision2.f90 <G01_MCC/sub_G01_collision2>`
@@ -51,7 +51,7 @@ G01_MCC
    当前 ``G01_MCC`` 的 null-collision 选择流程、电子散射角抽样和散射角几何示意遵循
    Vahedi 和 Surendra 的 MCC 算法文献。
 
-   为避免每个时间步对所有粒子逐个计算碰撞概率，MCC 先构造一个覆盖所有能量和位置的最大频率
+   为避免每个时间步对所有粒子逐个计算碰撞概率，MCC 先构造一个覆盖指定能区和各进程网格节点的频率上界
    ``nu_prime``：
 
    .. math::
@@ -65,7 +65,7 @@ G01_MCC
 
       P_{\mathrm{null}} = 1 - \exp(-\nu' \Delta t)
 
-   例程用 ``P_null * np`` 得到本步测试粒子数 ``Nc``，随机选取不重复粒子。对每个被选粒子，
+   例程对 ``P_null * np`` 随机取整得到本步测试粒子数 ``Nc``，随机选取不重复粒子。对每个被选粒子，
    先根据当前位置插值得到中性粒子密度 ``n_t``，再对每个碰撞类型计算
 
    .. math::
@@ -86,7 +86,7 @@ G01_MCC
    ``sub_G01_collision2`` 用 ``collision_type`` 区分离子碰撞：
 
    - ``1``：电荷交换，离子速度替换为抽样得到的中性粒子速度。
-   - ``2``：离子-中性粒子散射，使用各向同性方向抽样更新相对速度。
+   - ``2``：等质量弹性散射，在质心系各向同性抽样。
 
    当前 Sphinx 页只按源码中已有路径说明实现状态。分子解离、解离电离和解离附着等过程可按相同
    MCC 选择框架扩展，但当前 ``G01_MCC`` 源码没有对应分支。
@@ -107,7 +107,8 @@ G01_MCC
 
       \Delta E = \frac{2m_e}{m_n}(1-\cos\chi)E
 
-   激发直接扣除激发阈值；电离把剩余能量在保留电子和新电子之间平均分配。
+   激发直接扣除激发阈值，电离把剩余能量在保留电子和新电子之间平均分配。
+   次级电子按分得的能量独立抽样散射角，能量趋于零时方向趋于各向同性。
 
    .. figure:: ../../images/G_Collision/G01_MCC_scatterangle.png
       :align: center
@@ -126,9 +127,10 @@ G01_MCC
 
    .. rubric:: 调用注意
 
-   - ``nu_max < 0`` 时例程会重新扫描截面表以初始化最大 ``sigma*v``；后续调用可复用 ``nu_max``。
+   - 省略 ``nu_max`` 或传入非正值时，自动计算总截面乘速率的上界，不含密度。复用正值时，换表或改变能区、质量、电荷后须重置，也可传 ``rate_cache`` 自动更新。
+   - 默认只抽样一次。可传正数 ``max_tau`` 限制频率上界与子步时长的乘积，上述抽样过程按子步执行。
    - ``den`` 和 ``S`` 使用 ``il(1)-1:iu(1)`` 等节点范围，粒子坐标需要落在可插值的网格单元内。
-   - 当前代码假设位置坐标已经按网格间距归一化，内部注释也指出 ``dx=dy=dz=1``。
+   - 位置使用网格索引坐标，各维范围为 ``[il-1,iu]``，上端点使用最后一个单元。
    - ``np1/np2`` 可能因电离增加；调用方需要保证 ``npmax1/npmax2`` 留有容量。
    - 截面表的能量单位、粒子质量、电荷常数和 ``eV`` 换算需要由调用方保持一致。
 
@@ -160,7 +162,7 @@ G01_MCC
       * - :doc:`sub_G01_load_cross_section.f90 <G01_MCC/sub_G01_load_cross_section>`
         - Load a two-column energy/cross-section table and extend short tables to ``Nmax``.
       * - :doc:`fun_G01_cross_section.f90 <G01_MCC/fun_G01_cross_section>`
-        - Linearly interpolate a uniformly spaced energy table and clamp out-of-range energies to boundary values.
+        - Linearly interpolate a strictly increasing energy grid and clamp out-of-range energies to boundary values.
       * - :doc:`sub_G01_collision1.f90 <G01_MCC/sub_G01_collision1>`
         - Electron-neutral MCC for elastic scattering, excitation, and ionization, including secondary electron/ion creation.
       * - :doc:`sub_G01_collision2.f90 <G01_MCC/sub_G01_collision2>`
@@ -175,8 +177,8 @@ G01_MCC
    algorithm paper by Vahedi and Surendra.
 
    To avoid testing every particle against every physical reaction in every time
-   step, MCC first constructs a maximum frequency ``nu_prime`` that bounds all
-   energies and positions:
+   step, MCC first constructs a frequency bound ``nu_prime`` over the specified
+   energy interval and the grid nodes on all ranks:
 
    .. math::
 
@@ -190,7 +192,7 @@ G01_MCC
 
       P_{\mathrm{null}} = 1 - \exp(-\nu' \Delta t)
 
-   The routines use ``P_null * np`` to obtain the number ``Nc`` of particles to
+   The routines stochastically round ``P_null * np`` to obtain the number ``Nc`` of particles to
    test, then randomly select distinct particles. For each selected particle,
    the neutral density ``n_t`` is interpolated from the particle position, and
    each reaction frequency is evaluated as
@@ -214,7 +216,7 @@ G01_MCC
    ``sub_G01_collision2`` uses ``collision_type`` for ion collisions:
 
    - ``1``: charge exchange, replacing the ion velocity with a sampled neutral velocity.
-   - ``2``: ion-neutral scattering, updating the relative velocity with an isotropic direction sample.
+   - ``2``: equal-mass elastic scattering with isotropic sampling in the center-of-mass frame.
 
    This page documents the paths implemented in the current source. Molecular
    dissociation, dissociative ionization, and dissociative attachment can be
@@ -241,6 +243,7 @@ G01_MCC
 
    Excitation subtracts the excitation threshold directly. Ionization splits the
    remaining energy equally between the retained electron and the new electron.
+   The secondary samples its angle independently using its own energy. Its direction becomes isotropic in the zero-energy limit.
 
    .. figure:: ../../images/G_Collision/G01_MCC_scatterangle.png
       :align: center
@@ -259,9 +262,10 @@ G01_MCC
 
    .. rubric:: Calling Notes
 
-   - When ``nu_max < 0``, the routine scans the cross-section tables to initialize the maximum ``sigma*v``; later calls can reuse ``nu_max``.
+   - Omit ``nu_max`` or pass a nonpositive value to bound total cross section times speed before density. Reset a reused positive bound after changes to tables, limits, mass or charge, or pass ``rate_cache`` for automatic updates.
+   - The default is one step. A positive ``max_tau`` limits the frequency bound times substep duration. Sampling then repeats for each substep.
    - ``den`` and ``S`` use node ranges such as ``il(1)-1:iu(1)``. Particle positions must remain inside cells that can be interpolated from those nodes.
-   - The current code assumes positions are normalized by the grid spacing; an internal comment notes ``dx=dy=dz=1``.
+   - Use grid index coordinates in ``[il-1,iu]`` on each axis. The upper endpoint uses the last cell.
    - ``np1`` and ``np2`` may increase after ionization, so callers must leave capacity in ``npmax1`` and ``npmax2``.
    - Cross-section energy units, particle masses, charge constants, and the ``eV`` conversion factor must be kept consistent by the caller.
 
@@ -271,3 +275,5 @@ G01_MCC
         <p><strong>Contributors</strong></p>
         <p class="ap-home-contact">Lihuan XIE (2025/12/18) · Harbin Institute of Technology</p>
       </div>
+
+.. Codex 2026-12-16 21:44 +0800

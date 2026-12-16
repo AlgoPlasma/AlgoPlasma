@@ -25,9 +25,9 @@ sub_G01_collision2.f90
         - shape/范围
         - 含义与局部约定
       * - ``np``
-        - in/out
+        - in
         - scalar or caller-provided array
-        - 粒子数；读写例程只处理 ``par(:,1:np)``，碰撞/交换例程可能更新它。
+        - 离子数，碰撞前后不变。
       * - ``npmax``
         - in
         - scalar or caller-provided array
@@ -94,8 +94,11 @@ sub_G01_collision2.f90
         - 计算/查表能量上界。
       * - ``nu_max``
         - in/out
-        - scalar or caller-provided array
-        - null-collision 最大频率，可输入缓存值并由例程更新。
+        - scalar
+        - 可选，总截面乘速率的上界，不含密度。
+
+   ``nu_max`` 后可依次传入 ``event_channel`` （各粒子最后一次真实事件）、``candidate_count`` （含空碰撞的候选总数）、
+   ``max_tau`` （子步限制）、``rate_cache`` （上界缓存）和 ``event_counts`` （各通道累计真实事件数）。
 
    .. rubric:: 局部假设
 
@@ -104,6 +107,7 @@ sub_G01_collision2.f90
    .. rubric:: 实现逻辑
 
    实现先计算或复用 ``nu_max``，再用 null-collision 概率抽取候选粒子；每个候选粒子按截面权重选择碰撞类型并更新速度或粒子数组。
+   等质量模型用 ``g = vi - vn`` 和质心能量 ``m*|g|²/(4*e)`` 查表。电荷交换后速度为 ``vn``，弹性散射后为 ``vn + (g + |g|*u)/2``，其中 ``u`` 为各向同性单位向量。
 
    .. rubric:: 调用注意
 
@@ -126,7 +130,7 @@ sub_G01_collision2.f90
         - Shape/range
         - Meaning and local convention
       * - ``np``
-        - in/out
+        - in
         - scalar or caller-provided array
         - integer, number of ions.
       * - ``npmax``
@@ -195,8 +199,11 @@ sub_G01_collision2.f90
         - real, maximum energy for collision frequency evaluation.
       * - ``nu_max``
         - in/out
-        - scalar or caller-provided array
-        - real, maximum null-collision frequency ``nu_prime``.
+        - scalar
+        - Optional bound on total cross section times speed before density.
+
+   Optional arguments after ``nu_max`` are ``event_channel`` (last real event per particle), ``candidate_count`` (including nulls),
+   ``max_tau`` (substep limit), ``rate_cache`` (bound cache) and ``event_counts`` (accepted totals per channel).
 
    .. rubric:: Local Assumptions
 
@@ -205,7 +212,10 @@ sub_G01_collision2.f90
    .. rubric:: Implementation Notes
 
    The implementation computes or reuses ``nu_max``, samples candidate particles with a null-collision probability, then selects collision type by cross-section weights and updates velocity or particle arrays.
+   For equal masses use ``g = vi - vn`` and CM energy ``m*|g|²/(4*e)`` for lookup. Charge exchange returns ``vn``. Elastic scattering returns ``vn + (g + |g|*u)/2`` for an isotropic unit vector ``u``.
 
    .. rubric:: Generated API
 
    .. doxygenfile:: sub_G01_collision2.f90
+
+.. Codex 2026-12-16 21:46 +0800

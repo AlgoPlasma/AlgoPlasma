@@ -3,7 +3,7 @@
 !>
 !> @details
 !> Evaluates the cross section at ``energy`` by linear interpolation on a
-!> uniformly spaced energy grid. Energies outside the table are clamped to the
+!> strictly increasing energy grid. Energies outside the table are clamped to the
 !> nearest boundary value.
 !>
 !> @author Lihuan XIE (2025/12/18)
@@ -16,33 +16,36 @@
 
 function fun_G01_cross_section(energy,Nmax,cross_section)
 
+    use, intrinsic :: ieee_arithmetic, only: ieee_is_finite
     implicit none
 
     real :: fun_G01_cross_section
-    real :: energy
-    integer :: Nmax
-    real,dimension(1:2,1:Nmax) :: cross_section
+    integer,intent(in) :: Nmax
+    real,intent(in) :: energy,cross_section(2,Nmax)
+    integer :: lower,upper,middle
+    real :: weight
 
-    real :: de,buf
-    integer :: i
-
-    de = cross_section(1,2) - cross_section(1,1)
-
-    i = floor((energy - cross_section(1,1)) / de) + 1
-
-    if (i >= Nmax) then
-        ! If bigger, set to be the last value.
-        fun_G01_cross_section = cross_section(2,Nmax)
-        return
-    else if (i < 1) then
-        ! If smaller, set to be the first value.
+    if (Nmax < 2) error stop "G01 requires at least two energy points"
+    if (.not.ieee_is_finite(energy)) error stop "G01 nonfinite interpolation energy"
+    ! Compare energies before converting anything to an integer index.
+    if (energy <= cross_section(1,1)) then
         fun_G01_cross_section = cross_section(2,1)
-        return
+    else if (energy >= cross_section(1,Nmax)) then
+        fun_G01_cross_section = cross_section(2,Nmax)
+    else
+        lower = 1
+        upper = Nmax
+        do while (upper-lower > 1)
+            middle = lower+(upper-lower)/2
+            if (energy < cross_section(1,middle)) then
+                upper = middle
+            else
+                lower = middle
+            end if
+        end do
+        weight = (energy-cross_section(1,lower))/(cross_section(1,upper)-cross_section(1,lower))
+        fun_G01_cross_section = (1.0-weight)*cross_section(2,lower)+weight*cross_section(2,upper)
     end if
-
-    buf = (energy - cross_section(1,i)) / de
-
-    fun_G01_cross_section = &
-        cross_section(2,i) * (1.0 - buf) + cross_section(2,i + 1) * buf
-
 end function fun_G01_cross_section
+
+! Codex 2026-12-16 19:15 +0800

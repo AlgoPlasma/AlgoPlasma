@@ -39,11 +39,11 @@ sub_G01_load_cross_section.f90
 
    .. rubric:: 局部假设
 
-   碰撞例程假定粒子数组 ``par(1:6,...)`` 中 ``1:3`` 是位置、``4:6`` 是速度。随机数来自 Fortran ``random_number``；能量、截面、密度和时间步单位必须由调用方保持自洽。这里不替调用方设置随机种子。
+   每行两列有限非负数，依次为能量和截面。能量严格递增，允许空行及 ``#`` 或 ``!`` 注释。
 
    .. rubric:: 实现逻辑
 
-   实现先计算或复用 ``nu_max``，再用 null-collision 概率抽取候选粒子；每个候选粒子按截面权重选择碰撞类型并更新速度或粒子数组。
+   有效行数为 2 至 ``Nmax``。短表按最后一段能量间距补齐，截面保持末行值。
 
    .. rubric:: 调用注意
 
@@ -53,7 +53,7 @@ sub_G01_load_cross_section.f90
 
    .. rubric:: Direct Purpose
 
-   ``sub_G01_load_cross_section`` load tabulated electron collision cross-section data.
+   ``sub_G01_load_cross_section`` loads tabulated collision cross sections.
 
    .. rubric:: Parameter Table
 
@@ -81,12 +81,14 @@ sub_G01_load_cross_section.f90
 
    .. rubric:: Local Assumptions
 
-   Collision routines assume ``par(1:6,...)`` stores position in ``1:3`` and velocity in ``4:6``. Random numbers come from Fortran ``random_number``. Units of energy, cross section, density, and time step must be kept self-consistent by the caller. These routines do not seed the RNG.
+   Each data row contains two finite nonnegative values, energy and cross section. Energies increase strictly. Blank lines and comments starting with ``#`` or ``!`` are allowed.
 
    .. rubric:: Implementation Notes
 
-   The implementation computes or reuses ``nu_max``, samples candidate particles with a null-collision probability, then selects collision type by cross-section weights and updates velocity or particle arrays.
+   Supply 2 to ``Nmax`` data rows. Short tables repeat the final energy spacing and hold the last cross section constant.
 
    .. rubric:: Generated API
 
    .. doxygenfile:: sub_G01_load_cross_section.f90
+
+.. Codex 2026-12-16 21:44 +0800

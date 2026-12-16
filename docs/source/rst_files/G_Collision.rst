@@ -42,11 +42,11 @@ G_Collision
 
    .. rubric:: 数据和调用边界
 
-   - G01 的截面插值假设等间隔能量网格，碰撞例程使用 ``MPI_Allreduce``。
+   - G01 的截面插值支持严格递增的非等距能量网格，碰撞例程使用 ``MPI_Allreduce``。
    - G02 的 C++20 核心可独立构建，MPI/OpenMP 可选；模型包采用显式单位与状态约定。
    - G03 的 C++20 主库直接接收柱坐标粒子数组与非均匀三维网格，提供 NTC 和连续候选时钟；构建方式由调用工程决定。
    - 三个模块均由调用方负责粒子推进和边界处理；G02 附带数据是合成值，不用于科研结论。
-   - ``tests/009_collision`` 包含 G01 加载器回归、G02 网络验证与 G03 柱坐标碰撞回归；G03 的运行方式与弛豫算例见 :doc:`G03 DSMC Validation </tests/009_collision/G03_DSMC>`。
+   - ``tests/009_collision`` 包含 :doc:`G01 截面表与碰撞测试 </tests/009_collision/G01_MCC>`、G02 网络验证与 G03 柱坐标碰撞回归；G03 的运行方式与弛豫算例见 :doc:`G03 DSMC Validation </tests/009_collision/G03_DSMC>`。
 
    .. rubric:: 文档组织
 
@@ -92,11 +92,11 @@ G_Collision
 
    .. rubric:: Data and Call Boundaries
 
-   - G01 assumes uniform energy spacing and uses ``MPI_Allreduce`` in its collision routines.
+   - G01 supports strictly increasing, nonuniform energy grids and uses ``MPI_Allreduce`` in its collision routines.
    - G02's C++20 core builds independently with optional MPI/OpenMP and explicit model units and states.
    - G03's C++20 library accepts cylindrical particles and a nonuniform 3D grid, with rounded NTC or a continuous candidate clock. The calling project chooses its build setup.
    - All three leave pushing and boundary handling to the caller. G02's bundled data are synthetic and cannot support scientific conclusions.
-   - ``tests/009_collision`` covers the G01 loader, G02 network and G03 cylindrical collision regression. G03 commands and relaxation examples are in :doc:`G03 DSMC Validation </tests/009_collision/G03_DSMC>`.
+   - ``tests/009_collision`` covers :doc:`G01 table and collision tests </tests/009_collision/G01_MCC>`, G02 network and G03 cylindrical collision regression. G03 commands and relaxation examples are in :doc:`G03 DSMC Validation </tests/009_collision/G03_DSMC>`.
 
    .. rubric:: Documentation Layout
 
@@ -113,3 +113,7 @@ G_Collision
    See the module pages for formulas, interfaces and limits, and the
    :doc:`009_collision test overview </tests/009_collision/index>` for G02's
    collision-box validation case.
+
+.. Codex 2026-12-16 21:44 +0800
+
+.. Codex 2026-12-16 22:25 +0800

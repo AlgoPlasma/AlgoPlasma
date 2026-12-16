@@ -51,7 +51,7 @@ sub_G01_electron.f90
       * - ``x``
         - in
         - ``(1:3)``
-        - 粒子位置或 HYPRE solution 句柄，具体取决于接口上下文。
+        - 入射电子位置。
       * - ``par_e``
         - out
         - ``(1:6)``
@@ -79,7 +79,7 @@ sub_G01_electron.f90
 
    .. rubric:: 实现逻辑
 
-   实现先计算或复用 ``nu_max``，再用 null-collision 概率抽取候选粒子；每个候选粒子按截面权重选择碰撞类型并更新速度或粒子数组。
+   主电子按入射能量抽角，电离次级电子按平分后的剩余能量抽角。可选输出 ``accepted`` 表示事件是否接受。入射能量未严格超过所选阈值时，速度不变。
 
    .. rubric:: 调用注意
 
@@ -156,8 +156,10 @@ sub_G01_electron.f90
 
    .. rubric:: Implementation Notes
 
-   The implementation computes or reuses ``nu_max``, samples candidate particles with a null-collision probability, then selects collision type by cross-section weights and updates velocity or particle arrays.
+   The primary samples its angle using the incident energy and the secondary uses its share of the excess energy. Optional ``accepted`` reports acceptance. At or below the selected threshold the velocity stays unchanged.
 
    .. rubric:: Generated API
 
-   .. doxygenfile:: sub_G01_electron.f90
+   .. doxygenfunction:: sub_g01_electron
+
+.. Codex 2026-12-16 21:44 +0800

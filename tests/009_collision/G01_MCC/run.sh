@@ -30,3 +30,30 @@ if ! grep -q "ERROR: i > Nmax in sub_G01_load_cross_section." <<< "${overflow_ou
 fi
 
 echo "PASS: oversized cross-section table rejected without an out-of-bounds access."
+
+if [[ ${G01_MPI_TEST:-0} == 1 ]]; then
+  for bytes in 4 8; do
+    "./build/test_mcc_$bytes"
+    mpirun -np 2 "./build/test_mcc_$bytes"
+  done
+
+  # An aborted MPI job alone does not identify the intended error.
+  for mode in outside full; do
+    if [[ $mode == outside ]]; then message="zero rate bound"; else message="insufficient ionization capacity"; fi
+    if output=$(./build/test_mcc_8 "$mode" 2>&1) || ! grep -Fq "$message" <<<"$output"; then
+      echo "FAIL: $mode did not produce the expected diagnostic."
+      printf '%s\n' "$output"
+      exit 1
+    fi
+  done
+  echo "PASS: energy range and ionization capacity diagnostics."
+fi
+
+# Codex 2026-12-16 16:56 +0800
+# Codex 2026-12-16 19:00 +0800
+# Codex 2026-12-16 19:20 +0800
+# Codex 2026-12-16 20:30 +0800
+# Codex 2026-12-16 21:01 +0800
+# Codex 2026-12-16 21:43 +0800
+
+# Codex 2026-12-16 22:09 +0800

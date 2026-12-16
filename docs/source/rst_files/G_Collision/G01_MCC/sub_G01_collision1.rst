@@ -109,9 +109,9 @@ sub_G01_collision1.f90
         - scalar or caller-provided array
         - 背景密度或中性粒子密度场，按粒子位置插值得到局部密度。
       * - ``S``
-        - in/out
-        - scalar or caller-provided array
-        - 源项数组。
+        - out
+        - ``shape(den)``
+        - 每次调用清零，累积各子步的加权电离计数。
       * - ``energy_min``
         - in
         - scalar or caller-provided array
@@ -130,8 +130,11 @@ sub_G01_collision1.f90
         - 粒子权重。
       * - ``nu_max``
         - in/out
-        - scalar or caller-provided array
-        - null-collision 最大频率，可输入缓存值并由例程更新。
+        - scalar
+        - 可选，总截面乘速率的上界，不含密度。
+
+   ``nu_max`` 后可依次传入 ``event_channel`` （各粒子最后一次真实事件）、``candidate_count`` （含空碰撞的候选总数）、
+   ``max_tau`` （子步限制）、``rate_cache`` （上界缓存）和 ``event_counts`` （各通道累计真实事件数）。
 
    .. rubric:: 局部假设
 
@@ -140,6 +143,7 @@ sub_G01_collision1.f90
    .. rubric:: 实现逻辑
 
    实现先计算或复用 ``nu_max``，再用 null-collision 概率抽取候选粒子；每个候选粒子按截面权重选择碰撞类型并更新速度或粒子数组。
+   激发和电离需严格超过相应阈值。电离前检查两种粒子容量，``sum(S)`` 为本进程电离次数乘 ``wei``。
 
    .. rubric:: 调用注意
 
@@ -246,9 +250,9 @@ sub_G01_collision1.f90
         - scalar or caller-provided array
         - real, neutral density defined on grid points.
       * - ``S``
-        - in/out
-        - scalar or caller-provided array
-        - real, ionization source term on grid points.
+        - out
+        - ``shape(den)``
+        - Weighted nodal ionization counts over all substeps, reset on entry.
       * - ``energy_min``
         - in
         - scalar or caller-provided array
@@ -267,8 +271,11 @@ sub_G01_collision1.f90
         - real, particle weight.
       * - ``nu_max``
         - in/out
-        - scalar or caller-provided array
-        - real, maximum collision frequency ``nu_prime``.
+        - scalar
+        - Optional bound on total cross section times speed before density.
+
+   Optional arguments after ``nu_max`` are ``event_channel`` (last real event per particle), ``candidate_count`` (including nulls),
+   ``max_tau`` (substep limit), ``rate_cache`` (bound cache) and ``event_counts`` (accepted totals per channel).
 
    .. rubric:: Local Assumptions
 
@@ -277,7 +284,10 @@ sub_G01_collision1.f90
    .. rubric:: Implementation Notes
 
    The implementation computes or reuses ``nu_max``, samples candidate particles with a null-collision probability, then selects collision type by cross-section weights and updates velocity or particle arrays.
+   Excitation and ionization require energy strictly above threshold. Ionization checks both capacities. The local ionization count times ``wei`` gives ``sum(S)``.
 
    .. rubric:: Generated API
 
    .. doxygenfile:: sub_G01_collision1.f90
+
+.. Codex 2026-12-16 21:46 +0800
