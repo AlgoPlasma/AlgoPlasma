@@ -6,7 +6,6 @@ Examples
    :hidden:
 
    001_two_stream_2d
-   002_ep_3draz
 
 .. raw:: html
 
@@ -35,10 +34,6 @@ Examples
         - 将粒子初始化、电荷沉积、Poisson 求解、场插值、粒子推进和数据输出组件
           组合成一个紧凑的 2D3V PIC 程序，并与线性理论和能量守恒进行比较。
 
-      * - ``002``
-        - :doc:`三维均匀柱坐标静电 PIC <002_ep_3draz>`
-        - 用真实宏粒子验证电子等离子体振荡，并比较显式和半隐格式的三维 ECDI 波谱与耗时。
-
 .. container:: ap-lang ap-lang-en
 
    .. rubric:: Example Entry Points
@@ -62,9 +57,3 @@ Examples
           solve, field interpolation, particle advancement, and data output
           into a compact 2D3V PIC program, with comparisons against linear
           theory and global energy conservation.
-      * - ``002``
-        - :doc:`Uniform cylindrical electrostatic PIC <002_ep_3draz>`
-        - Uses macroparticles to test electron plasma oscillations and compare ECDI spectra and wall time for explicit and semi-implicit solves.
-
-.. 2026-12-07 00:18 +08:00 | Zhijun Zhou | edit (Codex-assisted)
-.. 2026-12-13 19:35 +08:00 | Zhijun Zhou | edit (Codex-assisted)

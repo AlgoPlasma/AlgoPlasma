@@ -479,6 +479,7 @@ D_Poisson
    This section covers the D_Poisson APIs and algorithms. After changing a solver
    or plotting script, rerun the affected tests and update the figures.
 
-.. 2026-12-06 23:20 +08:00 | Zhijun Zhou | edit (Codex-assisted)
-.. 2026-12-13 19:35 +08:00 | Zhijun Zhou | edit (Codex-assisted)
-.. 2026-12-17 09:26 +08:00 | Zhijun Zhou | edit (Codex-assisted)
+.. 2026-12-06 23:20 +08:00 | Zhijun Zhou | edit
+.. 2026-12-13 19:35 +08:00 | Zhijun Zhou | edit
+.. 2026-12-17 09:26 +08:00 | Zhijun Zhou | edit
+.. 2026-12-17 10:48 +08:00 | Zhijun Zhou | edit

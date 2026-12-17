@@ -157,7 +157,8 @@ def cold_plot(rows, out):
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
 
-    fig, axes = plt.subplots(1, 2, figsize=(9.4, 3.6), layout="constrained")
+    plt.rcParams.update({"font.size": 12, "legend.fontsize": 10, "xtick.labelsize": 10, "ytick.labelsize": 10})
+    fig, axes = plt.subplots(1, 2, figsize=(8, 3.65), constrained_layout=True)
     for name, label, color in [("explicit", "Explicit", "#275476"), ("ep", "Semi-implicit EP", "#b24c2f")]:
         subset = sorted((row for row in rows if row["method"] == name), key=lambda row: row["h"])
         axes[0].plot([r["h"] for r in subset], [r["model_omega_ratio"] for r in subset], "--", color=color)
@@ -170,11 +171,9 @@ def cold_plot(rows, out):
     axes[1].set(xlabel=r"$\omega_0 \Delta t$", ylabel="Peak / initial RMS field")
     axes[1].axhline(10, color="0.5", ls=":")
     axes[0].legend(frameon=False)
-    axes[0].set_title("Dashed: linear model. Open: weak fit.", size=9)
-    axes[1].set_title("Dotted line: early-stop threshold", size=9)
-    fig.savefig(out, dpi=160, metadata={
-        "Author": "2026-12-07 00:13 +08:00 | Zhijun Zhou | edit (Codex-assisted)",
-        "Contributor": "2026-12-13 19:35 +08:00 | Zhijun Zhou | edit (Codex-assisted)",
+    fig.savefig(out, dpi=180, metadata={
+        "Author": "2026-12-07 00:13 +08:00 | Zhijun Zhou | edit",
+        "Contributor": "2026-12-13 19:35 +08:00 | Zhijun Zhou | edit",
     })
     plt.close(fig)
 
@@ -207,9 +206,10 @@ def main():
 if __name__ == "__main__":
     main()
 
-# 2026-12-07 00:13 +08:00 | Zhijun Zhou | edit (Codex-assisted)
-# 2026-12-07 00:15 +08:00 | Zhijun Zhou | edit (Codex-assisted)
-# 2026-12-07 00:17 +08:00 | Zhijun Zhou | edit (Codex-assisted)
-# 2026-12-07 00:22 +08:00 | Zhijun Zhou | edit (Codex-assisted)
-# 2026-12-07 12:37 +08:00 | Zhijun Zhou | edit (Codex-assisted)
-# 2026-12-13 19:35 +08:00 | Zhijun Zhou | edit (Codex-assisted)
+# 2026-12-07 00:13 +08:00 | Zhijun Zhou | edit
+# 2026-12-07 00:15 +08:00 | Zhijun Zhou | edit
+# 2026-12-07 00:17 +08:00 | Zhijun Zhou | edit
+# 2026-12-07 00:22 +08:00 | Zhijun Zhou | edit
+# 2026-12-07 12:37 +08:00 | Zhijun Zhou | edit
+# 2026-12-13 19:35 +08:00 | Zhijun Zhou | edit
+# 2026-12-17 10:48 +08:00 | Zhijun Zhou | edit

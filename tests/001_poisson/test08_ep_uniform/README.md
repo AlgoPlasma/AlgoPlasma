@@ -2,6 +2,8 @@
 
 [简体中文](README.zh-CN.md)
 
+[Cold oscillation and rotating xenon ECDI particle tests](particle/README.md)
+
 Run in this directory with GNU Fortran. The MPI tests use a Fortran MPI compiler, double-precision HYPRE and two ranks by default. Set `HYPRE_INC` and `HYPRE_LIB` for a custom installation. Each script returns a nonzero exit status on failure.
 
 ```bash
@@ -18,13 +20,14 @@ bash run_pic_smoke.sh
 
 [Case setups, acceptance limits, results and figure](../../../docs/source/tests/001_poisson/D08_ep_3Draz_uniform.rst) · [Algorithm and API](../../../D_Poisson/D08_ep_3Draz_uniform/README.md)
 
-<!-- 2026-12-06 23:24 +08:00 | Zhijun Zhou | edit (Codex-assisted) -->
+<!-- 2026-12-06 23:24 +08:00 | Zhijun Zhou | edit -->
 
-<!-- 2026-12-06 23:51 +08:00 | Zhijun Zhou | edit (Codex-assisted) -->
+<!-- 2026-12-06 23:51 +08:00 | Zhijun Zhou | edit -->
 
-<!-- 2026-12-06 23:52 +08:00 | Zhijun Zhou | edit (Codex-assisted) -->
+<!-- 2026-12-06 23:52 +08:00 | Zhijun Zhou | edit -->
 
-<!-- 2026-12-07 00:14 +08:00 | Zhijun Zhou | edit (Codex-assisted) -->
+<!-- 2026-12-07 00:14 +08:00 | Zhijun Zhou | edit -->
 
-<!-- 2026-12-07 12:36 +08:00 | Zhijun Zhou | edit (Codex-assisted) -->
-<!-- 2026-12-13 19:35 +08:00 | Zhijun Zhou | edit (Codex-assisted) -->
+<!-- 2026-12-07 12:36 +08:00 | Zhijun Zhou | edit -->
+<!-- 2026-12-13 19:35 +08:00 | Zhijun Zhou | edit -->
+<!-- 2026-12-17 10:48 +08:00 | Zhijun Zhou | edit -->

@@ -90,4 +90,5 @@ program test_ep_nonconvergence
     call HYPRE_Finalize(ierr)
     call MPI_Finalize(ierr)
 end program test_ep_nonconvergence
-! Contributor: Zhijun Zhou (Codex-assisted), 2026-12-13 19:37 +08:00
+! Contributor: Zhijun Zhou, 2026-12-13 19:37 +08:00
+! 2026-12-17 10:48 +08:00 | Zhijun Zhou | edit

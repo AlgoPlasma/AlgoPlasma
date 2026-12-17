@@ -2,13 +2,12 @@
 # Small end-to-end PIC regression. GNU Fortran, MPI and double-precision HYPRE are required.
 set -eu
 here=$(cd "$(dirname "$0")" && pwd)
-root=$(cd "$here/../../.." && pwd)
 build=$(mktemp -d)
 trap 'rm -rf -- "$build"' EXIT
 export OMP_NUM_THREADS=1
 mpiexec=${MPIEXEC:-mpirun}
 ranks=${NPROC:-2}
-bash "$root/examples/002_ep_3draz/build.sh" "$build/pic_3draz"
+bash "$here/particle/build.sh" "$build/pic_3draz"
 
 run_case() {
     local name=$1 method=$2 dt=$3 steps=$4 stable=$5
@@ -72,5 +71,6 @@ run_case ep_small ep 3.5442e-11 128 1
 run_case explicit_large explicit 7.0884e-10 24 0
 run_case ep_large ep 7.0884e-10 48 1
 
-# 2026-12-07 00:14 +08:00 | Zhijun Zhou | edit (Codex-assisted)
-# 2026-12-13 19:39 +08:00 | Zhijun Zhou | edit (Codex-assisted)
+# 2026-12-07 00:14 +08:00 | Zhijun Zhou | edit
+# 2026-12-13 19:39 +08:00 | Zhijun Zhou | edit
+# 2026-12-17 10:48 +08:00 | Zhijun Zhou | edit

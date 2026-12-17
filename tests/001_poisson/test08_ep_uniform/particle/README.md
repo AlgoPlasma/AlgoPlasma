@@ -1,4 +1,4 @@
-# Uniform cylindrical 3D electrostatic PIC
+# D08 particle tests on a uniform cylindrical grid
 
 [简体中文](README.zh-CN.md)
 
@@ -26,14 +26,16 @@ Supply the original `reflecting/rotating/input_fine` directory, including its `m
 
 ```bash
 python3 run_archived_pair.py work/pic_3draz /path/to/input_fine work/archive_results
+python3 plot_ecdi.py work/archive_results
 ```
 
 The runner verifies the input hashes and runs the two methods in sequence with four MPI ranks each. They share the same archived particles, 24 × 96 × 4 uniform mesh and 5 ps time step. Each run advances to 100 ns, writing `input.nml`, `case.json`, `run.log`, `ecdi_patches.csv` and `ecdi_modes.csv` under its own output directory. Both use the reference particle weights, reflecting walls and initial velocity time level and solve for the total potential with radial electrode voltages of 0 and 61.0156 V.
 
-The [example guide](../../docs/source/examples/002_ep_3draz.rst) records the diagnostic window, probe and measured results. The [D08 test directory](../../tests/001_poisson/test08_ep_uniform/README.md) provides a short automated regression with generated particles.
+The [particle test guide](../../../../docs/source/tests/001_poisson/D08_particle.rst) records the diagnostic window, probe and measured results. The [D08 test directory](../README.md) provides a short automated regression with generated particles.
 
-<!-- 2026-12-07 00:16 +08:00 | Zhijun Zhou | edit (Codex-assisted) -->
-<!-- 2026-12-07 10:01 +08:00 | Zhijun Zhou | edit (Codex-assisted) -->
-<!-- 2026-12-07 10:39 +08:00 | Zhijun Zhou | edit (Codex-assisted) -->
-<!-- 2026-12-07 11:33 +08:00 | Zhijun Zhou | edit (Codex-assisted) -->
-<!-- 2026-12-13 19:35 +08:00 | Zhijun Zhou | edit (Codex-assisted) -->
+<!-- 2026-12-07 00:16 +08:00 | Zhijun Zhou | edit -->
+<!-- 2026-12-07 10:01 +08:00 | Zhijun Zhou | edit -->
+<!-- 2026-12-07 10:39 +08:00 | Zhijun Zhou | edit -->
+<!-- 2026-12-07 11:33 +08:00 | Zhijun Zhou | edit -->
+<!-- 2026-12-13 19:35 +08:00 | Zhijun Zhou | edit -->
+<!-- 2026-12-17 10:48 +08:00 | Zhijun Zhou | edit -->

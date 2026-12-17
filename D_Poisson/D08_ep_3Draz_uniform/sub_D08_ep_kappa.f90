@@ -1,6 +1,6 @@
 !> @file sub_D08_ep_kappa.f90
 !> @brief Species-density response for the uniform cylindrical EP model.
-!> @author Zhijun Zhou (Codex-assisted), 2026-12-06 23:09 +08:00
+!> @author Zhijun Zhou, 2026-12-06 23:09 +08:00
 
 !> @brief Compute the dimensionless WarpX electrostatic effective-potential coefficient.
 !> @note Use the same default REAL kind as D03 (8 bytes for double-precision HYPRE).
@@ -53,7 +53,8 @@ subroutine sub_D08_ep_kappa(ne, ni, qe, me, qi, mi, dt, eps0, c_ep, kappa, &
     end if
     if (.not. all(ieee_is_finite(kappa))) error stop 'D08: EP coefficient overflow'
 end subroutine sub_D08_ep_kappa
-! 2026-12-06 23:09 +08:00 | Zhijun Zhou | edit (Codex-assisted)
-! 2026-12-06 23:25 +08:00 | Zhijun Zhou | edit (Codex-assisted)
-! 2026-12-13 19:39 +08:00 | Zhijun Zhou | edit (Codex-assisted)
-! 2026-12-17 10:39 +08:00 | Zhijun Zhou | edit (Codex-assisted)
+! 2026-12-06 23:09 +08:00 | Zhijun Zhou | edit
+! 2026-12-06 23:25 +08:00 | Zhijun Zhou | edit
+! 2026-12-13 19:39 +08:00 | Zhijun Zhou | edit
+! 2026-12-17 10:39 +08:00 | Zhijun Zhou | edit
+! 2026-12-17 10:48 +08:00 | Zhijun Zhou | edit

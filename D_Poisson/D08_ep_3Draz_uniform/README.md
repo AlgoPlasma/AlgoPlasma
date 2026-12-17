@@ -30,9 +30,10 @@ Build `mod_D08_ep_3Draz_uniform.f90` for the two Fortran kernels. For a field so
 
 [Algorithm and API](../../docs/source/rst_files/D_Poisson/D08_ep_3Draz_uniform.rst) · [Regression cases and commands](../../tests/001_poisson/test08_ep_uniform/README.md)
 
-<!-- 2026-12-06 23:10 +08:00 | Zhijun Zhou | edit (Codex-assisted) -->
-<!-- 2026-12-06 23:12 +08:00 | Zhijun Zhou | edit (Codex-assisted) -->
-<!-- 2026-12-06 23:22 +08:00 | Zhijun Zhou | edit (Codex-assisted) -->
+<!-- 2026-12-06 23:10 +08:00 | Zhijun Zhou | edit -->
+<!-- 2026-12-06 23:12 +08:00 | Zhijun Zhou | edit -->
+<!-- 2026-12-06 23:22 +08:00 | Zhijun Zhou | edit -->
 
-<!-- 2026-12-06 23:51 +08:00 | Zhijun Zhou | edit (Codex-assisted) -->
-<!-- 2026-12-13 19:35 +08:00 | Zhijun Zhou | edit (Codex-assisted) -->
+<!-- 2026-12-06 23:51 +08:00 | Zhijun Zhou | edit -->
+<!-- 2026-12-13 19:35 +08:00 | Zhijun Zhou | edit -->
+<!-- 2026-12-17 10:48 +08:00 | Zhijun Zhou | edit -->

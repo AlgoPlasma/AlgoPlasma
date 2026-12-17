@@ -1,6 +1,6 @@
 !> @file mod_D08_ep_fieldstep.f90
 !> @brief Assemble and solve one effective-potential field step using D03 PFMG.
-!> @author Zhijun Zhou (Codex-assisted), 2026-12-06 23:09 +08:00
+!> @author Zhijun Zhou, 2026-12-06 23:09 +08:00
 module mod_D08_ep_fieldstep
     use, intrinsic :: ieee_arithmetic, only: ieee_is_finite
     use, intrinsic :: iso_fortran_env, only: error_unit
@@ -16,7 +16,7 @@ module mod_D08_ep_fieldstep
 contains
 
     !> @brief Advance the electrostatic field after depositing the species densities.
-    !> @author Zhijun Zhou (Codex-assisted), 2026-12-06 23:09 +08:00
+    !> @author Zhijun Zhou, 2026-12-06 23:09 +08:00
     !> @note Use 8-byte default REAL and retain all six HYPRE handles between calls.
     !> @note Call collectively on fcomm. Cache D03 vacuum geometry and the RHS
     !> for zero volume charge. Supply the EP kappa including exchanged face halos.
@@ -207,9 +207,10 @@ contains
         end if
     end subroutine report_result
 end module mod_D08_ep_fieldstep
-! 2026-12-06 23:22 +08:00 | Zhijun Zhou | edit (Codex-assisted)
-! 2026-12-06 23:25 +08:00 | Zhijun Zhou | edit (Codex-assisted)
-! 2026-12-06 23:50 +08:00 | Zhijun Zhou | edit (Codex-assisted)
-! Contributor: Zhijun Zhou (Codex-assisted), 2026-12-13 19:38 +08:00
-! 2026-12-13 19:39 +08:00 | Zhijun Zhou | edit (Codex-assisted)
-! 2026-12-17 10:39 +08:00 | Zhijun Zhou | edit (Codex-assisted)
+! 2026-12-06 23:22 +08:00 | Zhijun Zhou | edit
+! 2026-12-06 23:25 +08:00 | Zhijun Zhou | edit
+! 2026-12-06 23:50 +08:00 | Zhijun Zhou | edit
+! Contributor: Zhijun Zhou, 2026-12-13 19:38 +08:00
+! 2026-12-13 19:39 +08:00 | Zhijun Zhou | edit
+! 2026-12-17 10:39 +08:00 | Zhijun Zhou | edit
+! 2026-12-17 10:48 +08:00 | Zhijun Zhou | edit

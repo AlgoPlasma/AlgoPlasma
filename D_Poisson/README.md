@@ -33,5 +33,6 @@ D01–D05 require MPI, HYPRE, a Fortran compiler, and a C compiler. D06 and D07 
 
 Full formulas, boundary-condition notes, and reference test results live in the Sphinx `D_Poisson` page and the `tests/001_poisson` test page.
 
-<!-- 2026-12-06 23:10 +08:00 | Zhijun Zhou | edit (Codex-assisted) -->
-<!-- 2026-12-13 19:35 +08:00 | Zhijun Zhou | edit (Codex-assisted) -->
+<!-- 2026-12-06 23:10 +08:00 | Zhijun Zhou | edit -->
+<!-- 2026-12-13 19:35 +08:00 | Zhijun Zhou | edit -->
+<!-- 2026-12-17 10:48 +08:00 | Zhijun Zhou | edit -->

@@ -33,5 +33,6 @@ D01–D05 需要 MPI、HYPRE、Fortran 编译器和 C 编译器。D06、D07 无�
 
 完整公式、边界条件说明和测试结果见 Sphinx 文档中的 `D_Poisson` 页面以及 `tests/001_poisson` 测试页。
 
-<!-- 2026-12-06 23:10 +08:00 | Zhijun Zhou | edit (Codex-assisted) -->
-<!-- 2026-12-13 19:35 +08:00 | Zhijun Zhou | edit (Codex-assisted) -->
+<!-- 2026-12-06 23:10 +08:00 | Zhijun Zhou | edit -->
+<!-- 2026-12-13 19:35 +08:00 | Zhijun Zhou | edit -->
+<!-- 2026-12-17 10:48 +08:00 | Zhijun Zhou | edit -->

@@ -2,6 +2,8 @@
 
 [English](README.md)
 
+[冷电子振荡与旋转氙 ECDI 粒子测试](particle/README.zh-CN.md)
+
 在本目录用 GNU Fortran 运行。MPI 测试需要 MPI Fortran 编译器和双精度 HYPRE，默认使用两个进程。自定义安装位置可用 `HYPRE_INC`、`HYPRE_LIB` 指定。各脚本未通过时返回非零状态。
 
 ```bash
@@ -18,13 +20,14 @@ bash run_pic_smoke.sh
 
 [算例设置、通过标准、实测结果与图](../../../docs/source/tests/001_poisson/D08_ep_3Draz_uniform.rst) · [算法与接口](../../../D_Poisson/D08_ep_3Draz_uniform/README.zh-CN.md)
 
-<!-- 2026-12-06 23:24 +08:00 | Zhijun Zhou | edit (Codex-assisted) -->
+<!-- 2026-12-06 23:24 +08:00 | Zhijun Zhou | edit -->
 
-<!-- 2026-12-06 23:51 +08:00 | Zhijun Zhou | edit (Codex-assisted) -->
+<!-- 2026-12-06 23:51 +08:00 | Zhijun Zhou | edit -->
 
-<!-- 2026-12-06 23:52 +08:00 | Zhijun Zhou | edit (Codex-assisted) -->
+<!-- 2026-12-06 23:52 +08:00 | Zhijun Zhou | edit -->
 
-<!-- 2026-12-07 00:14 +08:00 | Zhijun Zhou | edit (Codex-assisted) -->
+<!-- 2026-12-07 00:14 +08:00 | Zhijun Zhou | edit -->
 
-<!-- 2026-12-07 12:36 +08:00 | Zhijun Zhou | edit (Codex-assisted) -->
-<!-- 2026-12-13 19:35 +08:00 | Zhijun Zhou | edit (Codex-assisted) -->
+<!-- 2026-12-07 12:36 +08:00 | Zhijun Zhou | edit -->
+<!-- 2026-12-13 19:35 +08:00 | Zhijun Zhou | edit -->
+<!-- 2026-12-17 10:48 +08:00 | Zhijun Zhou | edit -->

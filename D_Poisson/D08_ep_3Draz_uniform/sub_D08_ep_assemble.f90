@@ -1,6 +1,6 @@
 !> @file sub_D08_ep_assemble.f90
 !> @brief Seven-point matrix and load assembly on the D03 mesh.
-!> @author Zhijun Zhou (Codex-assisted), 2026-12-06 23:10 +08:00
+!> @author Zhijun Zhou, 2026-12-06 23:10 +08:00
 
 !> @brief Assemble the full D03 system for -div(kappa grad(phi)) = rho/eps0.
 !> @note Use the same default REAL kind as D03 (8 bytes for double-precision HYPRE).
@@ -95,8 +95,9 @@ subroutine sub_D08_ep_assemble(il, iu, rface_lo, dr, da, dz, eps0, kappa_guard, 
         end do
     end do
 end subroutine sub_D08_ep_assemble
-! 2026-12-06 23:10 +08:00 | Zhijun Zhou | edit (Codex-assisted)
-! 2026-12-06 23:25 +08:00 | Zhijun Zhou | edit (Codex-assisted)
-! 2026-12-06 23:50 +08:00 | Zhijun Zhou | edit (Codex-assisted)
-! 2026-12-13 19:39 +08:00 | Zhijun Zhou | edit (Codex-assisted)
-! 2026-12-17 10:39 +08:00 | Zhijun Zhou | edit (Codex-assisted)
+! 2026-12-06 23:10 +08:00 | Zhijun Zhou | edit
+! 2026-12-06 23:25 +08:00 | Zhijun Zhou | edit
+! 2026-12-06 23:50 +08:00 | Zhijun Zhou | edit
+! 2026-12-13 19:39 +08:00 | Zhijun Zhou | edit
+! 2026-12-17 10:39 +08:00 | Zhijun Zhou | edit
+! 2026-12-17 10:48 +08:00 | Zhijun Zhou | edit

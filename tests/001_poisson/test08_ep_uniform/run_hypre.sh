@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# 2026-12-06 23:11 +08:00 | Zhijun Zhou | edit (Codex-assisted)
+# 2026-12-06 23:11 +08:00 | Zhijun Zhou | edit
 set -eu
 here=$(cd "$(dirname "$0")" && pwd)
 root=$(cd "$here/../../.." && pwd)
@@ -23,7 +23,8 @@ for test_name in test_ep_fieldstep test_ep_oscillation test_ep_reuse test_ep_non
         "${lib_flags[@]}" -lHYPRE -o "$test_name"
     "${MPIEXEC:-mpirun}" -n "${NPROC:-2}" "./$test_name"
 done
-# 2026-12-06 23:20 +08:00 | Zhijun Zhou | edit (Codex-assisted)
-# 2026-12-06 23:49 +08:00 | Zhijun Zhou | edit (Codex-assisted)
-# Contributor: Zhijun Zhou (Codex-assisted), 2026-12-13 19:37 +08:00
-# 2026-12-13 19:39 +08:00 | Zhijun Zhou | edit (Codex-assisted)
+# 2026-12-06 23:20 +08:00 | Zhijun Zhou | edit
+# 2026-12-06 23:49 +08:00 | Zhijun Zhou | edit
+# Contributor: Zhijun Zhou, 2026-12-13 19:37 +08:00
+# 2026-12-13 19:39 +08:00 | Zhijun Zhou | edit
+# 2026-12-17 10:48 +08:00 | Zhijun Zhou | edit

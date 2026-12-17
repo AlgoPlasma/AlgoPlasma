@@ -1,6 +1,11 @@
 D08 effective-potential tests
 =============================
 
+.. toctree::
+   :hidden:
+
+   D08_particle
+
 .. raw:: html
 
    <div class="ap-language-switch" role="group" aria-label="Language switch">
@@ -28,13 +33,17 @@ D08 effective-potential tests
    5. **未收敛求解。** 在 32×16×16 网格的一块区域设定 :math:`\kappa=1000`，其余区域设为 1。将 PFMG 限为一次迭代，验证最终残差高于 :math:`10^{-8}` 时返回未收敛状态，并保留调用方原来的电势。随后检查矩阵复用和重新装配仍能成功求解。
 
    .. figure:: /images/tests/001_poisson/D08_ep_3Draz_uniform/annular_potential.png
+      :align: center
+      :width: 720px
       :alt: 同轴圆筒的径向电势与三档网格的最大误差
 
       左图为圆筒单元中心电势，右图虚线给出二阶收敛斜率。
 
    .. rubric:: 三维粒子回归与运行
 
-   在 4×8×8 个单元内，每种粒子每格放 8 个，依次完成沉积、求势、取场和推进。小步长（:math:`\omega_p\Delta t\approx0.2`）下，显式与 EP 均须跑完 128 步且场模态至少两次变号。大步长（约 4）下，显式须在 24 步内超过初始电场 RMS 的 10 倍，EP 须在此门槛内跑完 48 步。1、2、4 进程均通过；小步长两组峰值约 1.10 倍，大步长显式和 EP 分别为 77.48 和 1.05 倍。每组沉积电荷相对误差限值为 :math:`5\times10^{-12}`。完整粒子算例见 :doc:`/examples/002_ep_3draz`。
+   在 4×8×8 个单元内，每种粒子每格放 8 个，依次完成沉积、求势、取场和推进。小步长（:math:`\omega_p\Delta t\approx0.2`）下，显式与 EP 均须跑完 128 步且场模态至少两次变号。大步长（约 4）下，显式须在 24 步内超过初始电场 RMS 的 10 倍，EP 须在此门槛内跑完 48 步。1、2、4 进程均通过；小步长两组峰值约 1.10 倍，大步长显式和 EP 分别为 77.48 和 1.05 倍。每组沉积电荷相对误差限值为 :math:`5\times10^{-12}`。
+
+   另见 :doc:`冷振荡和旋转氙 ECDI 粒子测试 <D08_particle>`。
 
    .. code-block:: bash
 
@@ -65,13 +74,17 @@ D08 effective-potential tests
    5. **Nonconverged solve.** Set :math:`\kappa=1000` in one block of a 32×16×16 grid and 1 elsewhere. Cap PFMG at one iteration. A final residual above :math:`10^{-8}` must return nonconvergence and leave the caller's potential intact. Verify that matrix reuse and a later rebuild still work.
 
    .. figure:: /images/tests/001_poisson/D08_ep_3Draz_uniform/annular_potential.png
+      :align: center
+      :width: 720px
       :alt: Annular cell-centre potential and maximum error on three meshes
 
       The left panel shows the annular potential. The dashed line in the error plot gives a second-order slope.
 
    .. rubric:: Three-dimensional particle regression and execution
 
-   Use 4×8×8 cells with eight macroparticles per cell per species. Each step deposits, solves, gathers and pushes particles. Both small-step runs (:math:`\omega_p\Delta t\approx0.2`) must complete 128 steps with at least two mode sign changes. At the large step (about 4), explicit must cross ten times the initial RMS field within 24 steps and EP must complete 48 steps below that limit. One, two and four ranks passed. Small-step peaks were about 1.10 times the initial field. The large-step peaks were 77.48 for explicit and 1.05 for EP. The relative deposited charge error limit is :math:`5\times10^{-12}` in each case. See the :doc:`full PIC example </examples/002_ep_3draz>`.
+   Use 4×8×8 cells with eight macroparticles per cell per species. Each step deposits, solves, gathers and pushes particles. Both small-step runs (:math:`\omega_p\Delta t\approx0.2`) must complete 128 steps with at least two mode sign changes. At the large step (about 4), explicit must cross ten times the initial RMS field within 24 steps and EP must complete 48 steps below that limit. One, two and four ranks passed. Small-step peaks were about 1.10 times the initial field. The large-step peaks were 77.48 for explicit and 1.05 for EP. The relative deposited charge error limit is :math:`5\times10^{-12}` in each case.
+
+   See the :doc:`cold oscillation and rotating xenon ECDI tests <D08_particle>`.
 
    .. code-block:: bash
 
@@ -82,13 +95,14 @@ D08 effective-potential tests
 
    ``run.sh`` uses GNU Fortran to check the cell response, vacuum limit, volume charge, connected faces and electrode terms. The two MPI scripts use MPI Fortran and double-precision HYPRE, default to two ranks and return nonzero on failure. Set ``HYPRE_INC`` and ``HYPRE_LIB`` for a custom installation. The last command uses NumPy and Matplotlib to regenerate the annular figure from the log.
 
-.. 2026-12-06 23:23 +08:00 | Zhijun Zhou | edit (Codex-assisted)
+.. 2026-12-06 23:23 +08:00 | Zhijun Zhou | edit
 
-.. 2026-12-06 23:51 +08:00 | Zhijun Zhou | edit (Codex-assisted)
+.. 2026-12-06 23:51 +08:00 | Zhijun Zhou | edit
 
-.. 2026-12-06 23:52 +08:00 | Zhijun Zhou | edit (Codex-assisted)
+.. 2026-12-06 23:52 +08:00 | Zhijun Zhou | edit
 
-.. 2026-12-07 00:14 +08:00 | Zhijun Zhou | edit (Codex-assisted)
+.. 2026-12-07 00:14 +08:00 | Zhijun Zhou | edit
 
-.. 2026-12-07 12:36 +08:00 | Zhijun Zhou | edit (Codex-assisted)
-.. 2026-12-13 19:35 +08:00 | Zhijun Zhou | edit (Codex-assisted)
+.. 2026-12-07 12:36 +08:00 | Zhijun Zhou | edit
+.. 2026-12-13 19:35 +08:00 | Zhijun Zhou | edit
+.. 2026-12-17 10:48 +08:00 | Zhijun Zhou | edit

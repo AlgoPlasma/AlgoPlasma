@@ -1,4 +1,4 @@
-# 三维均匀柱坐标静电 PIC
+# D08 均匀柱坐标粒子测试
 
 [English](README.md)
 
@@ -26,14 +26,16 @@ python3 analyze.py work/cold --plots
 
 ```bash
 python3 run_archived_pair.py work/pic_3draz /path/to/input_fine work/archive_results
+python3 plot_ecdi.py work/archive_results
 ```
 
 脚本校验归档文件后，依次运行两个格式，每组用 4 个 MPI 进程。两组使用同一批归档粒子、24 × 96 × 4 均匀网格和 5 ps 时间步，各推进到 100 ns。每组输出目录写入 `input.nml`、`case.json`、`run.log`、`ecdi_patches.csv` 和 `ecdi_modes.csv`。两组沿用原宏粒子权重、镜面反射壁面和初速时间层，在 0、61.0156 V 径向电极边界下求总电势。
 
-[示例说明](../../docs/source/examples/002_ep_3draz.rst)给出探针、诊断时间窗和实测结果。[D08 测试目录](../../tests/001_poisson/test08_ep_uniform/README.zh-CN.md)提供用程序生成的初始粒子做的短程自动回归。
+[粒子测试说明](../../../../docs/source/tests/001_poisson/D08_particle.rst)给出探针、诊断时间窗和实测结果。[D08 测试目录](../README.zh-CN.md)提供用程序生成的初始粒子做的短程自动回归。
 
-<!-- 2026-12-07 00:16 +08:00 | Zhijun Zhou | edit (Codex-assisted) -->
-<!-- 2026-12-07 10:01 +08:00 | Zhijun Zhou | edit (Codex-assisted) -->
-<!-- 2026-12-07 10:39 +08:00 | Zhijun Zhou | edit (Codex-assisted) -->
-<!-- 2026-12-07 11:33 +08:00 | Zhijun Zhou | edit (Codex-assisted) -->
-<!-- 2026-12-13 19:35 +08:00 | Zhijun Zhou | edit (Codex-assisted) -->
+<!-- 2026-12-07 00:16 +08:00 | Zhijun Zhou | edit -->
+<!-- 2026-12-07 10:01 +08:00 | Zhijun Zhou | edit -->
+<!-- 2026-12-07 10:39 +08:00 | Zhijun Zhou | edit -->
+<!-- 2026-12-07 11:33 +08:00 | Zhijun Zhou | edit -->
+<!-- 2026-12-13 19:35 +08:00 | Zhijun Zhou | edit -->
+<!-- 2026-12-17 10:48 +08:00 | Zhijun Zhou | edit -->

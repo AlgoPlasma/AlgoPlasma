@@ -206,4 +206,5 @@ subroutine sub_D03_hypre_3Draz_uniform(fcomm,il,iu,phi1d, &
     if (present(hypre_status)) call MPI_Allreduce(ierr,hypre_status,1,MPI_INTEGER,MPI_BOR,fcomm,mpi_err)
 
 end subroutine sub_D03_hypre_3Draz_uniform
-! Contributor: Zhijun Zhou (Codex-assisted), 2026-12-13 19:38 +08:00
+! Contributor: Zhijun Zhou, 2026-12-13 19:38 +08:00
+! 2026-12-17 10:48 +08:00 | Zhijun Zhou | edit

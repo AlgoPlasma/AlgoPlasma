@@ -51,7 +51,7 @@
         - 非均匀柱坐标 D04 的单 rank 边界条件回归、8-rank 解析/MPI 回归，以及 D03-D04 MMS 对比。
       * - :doc:`D08_ep_3Draz_uniform`
         - ``test08_ep_uniform``
-        - 有效势系数、圆筒电势、轴向电荷和冷电子振荡。
+        - 有效势系数、圆筒电势、轴向电荷、冷振荡与 :doc:`旋转氙 ECDI 粒子测试 <D08_particle>`。
 
    .. rubric:: 使用约定
 
@@ -106,7 +106,7 @@
         - Single-rank BC regression, 8-rank analytic/MPI regression, and D03-D04 MMS comparison for nonuniform cylindrical D04.
       * - :doc:`D08_ep_3Draz_uniform`
         - ``test08_ep_uniform``
-        - Effective susceptibility, annular potential, axial charge and cold-electron oscillation.
+        - Effective susceptibility, annular potential, axial charge, cold oscillations and :doc:`rotating xenon ECDI tests <D08_particle>`.
 
    .. rubric:: Shared Structure
 
@@ -127,5 +127,6 @@
    variables before running ``make.sh``, ``run.sh``, or other build/run
    scripts.
 
-.. 2026-12-06 23:22 +08:00 | Zhijun Zhou | edit (Codex-assisted)
-.. 2026-12-13 19:35 +08:00 | Zhijun Zhou | edit (Codex-assisted)
+.. 2026-12-06 23:22 +08:00 | Zhijun Zhou | edit
+.. 2026-12-13 19:35 +08:00 | Zhijun Zhou | edit
+.. 2026-12-17 10:48 +08:00 | Zhijun Zhou | edit

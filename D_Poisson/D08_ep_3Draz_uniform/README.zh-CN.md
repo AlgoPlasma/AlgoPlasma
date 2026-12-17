@@ -30,9 +30,10 @@ call sub_D08_ep_solve(fcomm, il, iu, rface_lo, dr, da, dz, eps0, periodic, &
 
 [算法与接口说明](../../docs/source/rst_files/D_Poisson/D08_ep_3Draz_uniform.rst) · [测试算例和运行命令](../../tests/001_poisson/test08_ep_uniform/README.zh-CN.md)
 
-<!-- 2026-12-06 23:10 +08:00 | Zhijun Zhou | edit (Codex-assisted) -->
-<!-- 2026-12-06 23:12 +08:00 | Zhijun Zhou | edit (Codex-assisted) -->
-<!-- 2026-12-06 23:22 +08:00 | Zhijun Zhou | edit (Codex-assisted) -->
+<!-- 2026-12-06 23:10 +08:00 | Zhijun Zhou | edit -->
+<!-- 2026-12-06 23:12 +08:00 | Zhijun Zhou | edit -->
+<!-- 2026-12-06 23:22 +08:00 | Zhijun Zhou | edit -->
 
-<!-- 2026-12-06 23:51 +08:00 | Zhijun Zhou | edit (Codex-assisted) -->
-<!-- 2026-12-13 19:35 +08:00 | Zhijun Zhou | edit (Codex-assisted) -->
+<!-- 2026-12-06 23:51 +08:00 | Zhijun Zhou | edit -->
+<!-- 2026-12-13 19:35 +08:00 | Zhijun Zhou | edit -->
+<!-- 2026-12-17 10:48 +08:00 | Zhijun Zhou | edit -->

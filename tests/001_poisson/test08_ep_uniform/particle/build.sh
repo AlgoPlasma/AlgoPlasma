@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Build the 3D cylindrical PIC example with GNU Fortran, MPI and double-precision HYPRE.
+# Build the 3D cylindrical PIC test with GNU Fortran, MPI and double-precision HYPRE.
 set -eu
 
 if [[ $# -ne 1 ]]; then
@@ -7,7 +7,7 @@ if [[ $# -ne 1 ]]; then
     exit 2
 fi
 here=$(cd "$(dirname "$0")" && pwd)
-root=$(cd "$here/../.." && pwd)
+root=$(cd "$here/../../../.." && pwd)
 output_dir=$(cd "$(dirname "$1")" && pwd)
 output="$output_dir/$(basename "$1")"
 fc=${MPIFC:-mpif90}
@@ -38,5 +38,6 @@ cd "$build"
     "${lib_flags[@]}" -lHYPRE -o "$output"
 printf 'Built %s\n' "$output"
 
-# 2026-12-07 00:10 +08:00 | Zhijun Zhou | edit (Codex-assisted)
-# 2026-12-13 19:35 +08:00 | Zhijun Zhou | edit (Codex-assisted)
+# 2026-12-07 00:10 +08:00 | Zhijun Zhou | edit
+# 2026-12-13 19:35 +08:00 | Zhijun Zhou | edit
+# 2026-12-17 10:48 +08:00 | Zhijun Zhou | edit
