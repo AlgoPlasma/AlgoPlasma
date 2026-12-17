@@ -12,7 +12,7 @@ sub_G01_electron.f90
 
    .. rubric:: 直接用途
 
-   ``sub_G01_electron`` 执行电子碰撞后的速度/粒子状态更新，包括激发和电离相关分支。
+   ``sub_G01_electron`` 更新弹性散射、激发或电离后的电子速度，并在电离时生成次级电子和离子。
 
    .. rubric:: 参数表
 
@@ -22,74 +22,74 @@ sub_G01_electron.f90
 
       * - 参数
         - 方向
-        - shape/范围
+        - 形状/范围
         - 含义与局部约定
       * - ``v``
         - in/out
         - ``(1:3)``
-        - 入射粒子速度向量。
+        - 电子碰撞前后的速度。
       * - ``me``
         - in
-        - scalar or caller-provided array
+        - 标量
         - 电子质量。
       * - ``mn``
         - in
-        - scalar or caller-provided array
+        - 标量
         - 中性粒子质量。
       * - ``e``
         - in
-        - scalar or caller-provided array
-        - 基本电荷或电荷单位换算因子。
+        - 标量
+        - 基本电荷。
       * - ``energy_excitation``
         - in
-        - scalar or caller-provided array
-        - 激发能量阈值。
+        - 标量
+        - 正值选用激发，数值为激发阈值。
       * - ``energy_ionization``
         - in
-        - scalar or caller-provided array
-        - 电离能量阈值。
+        - 标量
+        - 正值选用电离，数值为电离阈值。
       * - ``x``
         - in
         - ``(1:3)``
-        - 粒子位置或 HYPRE solution 句柄，具体取决于接口上下文。
+        - 入射电子位置。
       * - ``par_e``
         - out
         - ``(1:6)``
-        - 电子粒子数组。
+        - 次级电子的位置和速度。
       * - ``par_i``
         - out
         - ``(1:6)``
-        - 离子粒子数组。
+        - 新生离子的位置和速度。
       * - ``vti``
         - in
-        - scalar or caller-provided array
-        - 中性粒子热速度。
+        - 标量
+        - 新生离子各速度分量的标准差。
       * - ``vd``
         - in
         - ``(1:3)``
-        - 漂移速度向量。
+        - 新生离子的漂移速度。
       * - ``eV``
         - in
-        - scalar or caller-provided array
-        - 电子伏特换算因子。
+        - 标量
+        - 散射角抽样时的能量换算因子。
+      * - ``accepted``
+        - out
+        - 标量
+        - 可选，逻辑值，表示是否接受本次碰撞。
 
    .. rubric:: 局部假设
 
-   碰撞例程假定粒子数组 ``par(1:6,...)`` 中 ``1:3`` 是位置、``4:6`` 是速度。随机数来自 Fortran ``random_number``；能量、截面、密度和时间步单位必须由调用方保持自洽。这里不替调用方设置随机种子。
+   两个阈值不能同时为正。两者均非正（``<= 0``）时选择弹性散射。只有接受电离事件时，``par_e`` 和 ``par_i`` 才返回新粒子，其余情况均清零。
 
    .. rubric:: 实现逻辑
 
-   实现先计算或复用 ``nu_max``，再用 null-collision 概率抽取候选粒子；每个候选粒子按截面权重选择碰撞类型并更新速度或粒子数组。
-
-   .. rubric:: 调用注意
-
-   本页只说明该例程本身的调用边界和实现事实；完整接口声明和源码级 API 仍以英文侧的 generated API 为准。
+   主电子按入射能量抽角，电离次级电子按平分后的剩余能量抽角。可选输出 ``accepted`` 表示事件是否接受。入射能量未严格超过所选阈值时，速度不变。
 
 .. container:: ap-lang ap-lang-en
 
    .. rubric:: Direct Purpose
 
-   ``sub_G01_electron`` electron collision and post-collision velocity update.
+   ``sub_G01_electron`` updates the electron velocity after elastic scattering, excitation or ionization and creates a secondary electron and an ion on ionization.
 
    .. rubric:: Parameter Table
 
@@ -104,60 +104,69 @@ sub_G01_electron.f90
       * - ``v``
         - in/out
         - ``(1:3)``
-        - real (1:3), electron velocity.
+        - Electron velocity before and after the collision.
       * - ``me``
         - in
-        - scalar or caller-provided array
-        - real, electron mass.
+        - scalar
+        - Electron mass.
       * - ``mn``
         - in
-        - scalar or caller-provided array
-        - real, neutral particle mass.
+        - scalar
+        - Neutral particle mass.
       * - ``e``
         - in
-        - scalar or caller-provided array
-        - real, unit charge.
+        - scalar
+        - Elementary charge.
       * - ``energy_excitation``
         - in
-        - scalar or caller-provided array
-        - real, excitation energy, if > 0 then excitation is applied.
+        - scalar
+        - A positive value selects excitation and sets its threshold.
       * - ``energy_ionization``
         - in
-        - scalar or caller-provided array
-        - real, ionization energy, if > 0 then ionization is applied.
+        - scalar
+        - A positive value selects ionization and sets its threshold.
       * - ``x``
         - in
         - ``(1:3)``
-        - real (1:3), electron position.
+        - Incident electron position.
       * - ``par_e``
         - out
         - ``(1:6)``
-        - real (1:6), new electron particle array.
+        - Position and velocity of the secondary electron.
       * - ``par_i``
         - out
         - ``(1:6)``
-        - real (1:6), new ion particle array.
+        - Position and velocity of the new ion.
       * - ``vti``
         - in
-        - scalar or caller-provided array
-        - real, thermal velocity of ion.
+        - scalar
+        - Standard deviation of each velocity component of the new ion.
       * - ``vd``
         - in
         - ``(1:3)``
-        - real (1:3), drifting velocity of ion.
+        - Drift velocity of the new ion.
       * - ``eV``
         - in
-        - scalar or caller-provided array
-        - real, electron volt conversion factor.
+        - scalar
+        - Energy conversion factor for scattering angle sampling.
+      * - ``accepted``
+        - out
+        - scalar
+        - Optional logical flag indicating whether the collision was accepted.
 
    .. rubric:: Local Assumptions
 
-   Collision routines assume ``par(1:6,...)`` stores position in ``1:3`` and velocity in ``4:6``. Random numbers come from Fortran ``random_number``. Units of energy, cross section, density, and time step must be kept self-consistent by the caller. These routines do not seed the RNG.
+   The two thresholds cannot both be positive. Two nonpositive thresholds (``<= 0``) select elastic scattering. Only accepted ionization events return new particles in ``par_e`` and ``par_i``. Otherwise both arrays are zero.
 
    .. rubric:: Implementation Notes
 
-   The implementation computes or reuses ``nu_max``, samples candidate particles with a null-collision probability, then selects collision type by cross-section weights and updates velocity or particle arrays.
+   The primary samples its angle using the incident energy and the secondary uses its share of the excess energy. Optional ``accepted`` reports acceptance. At or below the selected threshold the velocity stays unchanged.
 
    .. rubric:: Generated API
 
-   .. doxygenfile:: sub_G01_electron.f90
+   .. doxygenfunction:: sub_g01_electron
+
+.. Contribution history
+   2026-12-16 21:44 +08:00 | Baisheng Wang
+   2026-12-17 11:05 +08:00 | Baisheng Wang
+   2026-12-17 14:44 +08:00 | Baisheng Wang

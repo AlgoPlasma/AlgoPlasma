@@ -12,7 +12,7 @@ sub_G01_collision2.f90
 
    .. rubric:: 直接用途
 
-   ``sub_G01_collision2`` 执行离子-中性粒子 MCC 碰撞，包含 charge exchange 和 ion-neutral 分支。
+   ``sub_G01_collision2`` 采用 Vahedi 和 Surendra 的 MCC 算法处理离子与中性粒子的电荷交换和等质量弹性散射。
 
    .. rubric:: 参数表
 
@@ -22,80 +22,103 @@ sub_G01_collision2.f90
 
       * - 参数
         - 方向
-        - shape/范围
+        - 形状/范围
         - 含义与局部约定
       * - ``np``
-        - in/out
-        - scalar or caller-provided array
-        - 粒子数；读写例程只处理 ``par(:,1:np)``，碰撞/交换例程可能更新它。
+        - in
+        - 标量
+        - 离子数，碰撞前后不变。
       * - ``npmax``
         - in
-        - scalar or caller-provided array
-        - 粒子数组第二维容量上限，调用前必须足以容纳本地粒子。
+        - 标量
+        - 离子数组容量。
       * - ``par``
         - in/out
         - ``(1:6,1:npmax)``
-        - 粒子数组；通常 ``1:3`` 为位置，``4:6`` 为速度，列或第二维为粒子编号。
+        - 离子位置和速度。
       * - ``dt``
         - in
-        - scalar or caller-provided array
+        - 标量
         - 时间步长。
       * - ``e``
         - in
-        - scalar or caller-provided array
-        - 基本电荷或电荷单位换算因子。
+        - 标量
+        - 基本电荷。
       * - ``m``
         - in
-        - scalar or caller-provided array
-        - 粒子质量。
+        - 标量
+        - 离子质量，与中性粒子质量相同。
       * - ``Nmax``
         - in
-        - scalar or caller-provided array
-        - 截面表最大点数。
+        - 标量
+        - 截面表的能量节点数。
       * - ``Ntype``
         - in
-        - scalar or caller-provided array
-        - 碰撞类型数。
+        - 标量
+        - 碰撞通道数。
       * - ``cross_section``
         - in
         - ``(1:2,1:Nmax,1:Ntype)``
-        - 截面表；第一行通常为能量，第二行为截面值。
+        - 第一行为能量，第二行为对应的截面值。
       * - ``collision_type``
         - in
         - ``(1:Ntype)``
-        - 碰撞类型编号数组。
+        - 碰撞通道编号。
       * - ``vti``
         - in
-        - scalar or caller-provided array
-        - 中性粒子热速度。
+        - 标量
+        - 中性粒子各速度分量的标准差。
       * - ``vd``
         - in
         - ``(1:3)``
-        - 漂移速度向量。
+        - 中性粒子的漂移速度。
       * - ``il``
         - in
         - ``(1:3)``
-        - 本地 active cell 下界索引。
+        - 本地有效网格单元的下界索引。
       * - ``iu``
         - in
         - ``(1:3)``
-        - 本地 active cell 上界索引。
+        - 本地有效网格单元的上界索引。
       * - ``den``
         - in
-        - scalar or caller-provided array
-        - 背景密度或中性粒子密度场，按粒子位置插值得到局部密度。
+        - ``(il(1)-1:iu(1),il(2)-1:iu(2),il(3)-1:iu(3))``
+        - 网格节点上的中性粒子数密度。
       * - ``energy_min``
         - in
-        - scalar or caller-provided array
-        - 计算/查表能量下界。
+        - 标量
+        - 计算碰撞频率上界的能量下限。
       * - ``energy_max``
         - in
-        - scalar or caller-provided array
-        - 计算/查表能量上界。
+        - 标量
+        - 计算碰撞频率上界的能量上限。
       * - ``nu_max``
         - in/out
-        - scalar or caller-provided array
-        - null-collision 最大频率，可输入缓存值并由例程更新。
+        - 标量
+        - 可选，总截面与速率乘积的上界，不含密度。
+      * - ``event_channel``
+        - out
+        - ``(1:npmax)``
+        - 可选，每个粒子最后一次真实碰撞的通道编号，无碰撞时为 0。
+      * - ``candidate_count``
+        - out
+        - 标量
+        - 可选，各子步的候选粒子总数，包含空碰撞。
+      * - ``max_tau``
+        - in
+        - 标量
+        - 可选，全局频率上界与子步时长乘积的正上限。省略时只执行一步。
+      * - ``rate_cache``
+        - in/out
+        - 标量
+        - 可选，调用方持有的 ``g01_rate_cache`` 类型上界缓存。
+      * - ``event_counts``
+        - out
+        - ``(1:2)``
+        - 可选，本进程各通道在全部子步中发生的真实碰撞次数。
+
+   省略 ``nu_max`` 或传入负值时自动计算上界。显式传零时，本进程跳过碰撞，仍参与 MPI 归约。只有未传入 ``rate_cache`` 时，正值才指定上界。
+   自动算得的上界为零时，``nu_max`` 返回 ``-1.0``，下次调用仍按自动模式处理。
 
    .. rubric:: 局部假设
 
@@ -103,17 +126,14 @@ sub_G01_collision2.f90
 
    .. rubric:: 实现逻辑
 
-   实现先计算或复用 ``nu_max``，再用 null-collision 概率抽取候选粒子；每个候选粒子按截面权重选择碰撞类型并更新速度或粒子数组。
-
-   .. rubric:: 调用注意
-
-   本页只说明该例程本身的调用边界和实现事实；完整接口声明和源码级 API 仍以英文侧的 generated API 为准。
+   例程按空碰撞法抽取候选粒子，再依据各通道的碰撞频率选择真实碰撞或空碰撞。
+   等质量模型用 ``g = vi - vn`` 和质心能量 ``m*|g|²/(4*e)`` 查表。若原表按靶静止系入射能量给出，能量轴与查询能区均须除以 2，截面值不变。电荷交换后速度为 ``vn``，弹性散射后为 ``vn + (g + |g|*u)/2``，其中 ``u`` 为各向同性单位向量。
 
 .. container:: ap-lang ap-lang-en
 
    .. rubric:: Direct Purpose
 
-   ``sub_G01_collision2`` ion-neutral collision process based on Vahedi's MCC algorithm.
+   ``sub_G01_collision2`` uses the MCC algorithm of Vahedi and Surendra for ion-neutral charge exchange and equal-mass elastic scattering.
 
    .. rubric:: Parameter Table
 
@@ -126,77 +146,100 @@ sub_G01_collision2.f90
         - Shape/range
         - Meaning and local convention
       * - ``np``
-        - in/out
-        - scalar or caller-provided array
-        - integer, number of ions.
+        - in
+        - scalar
+        - Number of ions, unchanged by collisions.
       * - ``npmax``
         - in
-        - scalar or caller-provided array
-        - integer, maximum number of ions.
+        - scalar
+        - Ion array capacity.
       * - ``par``
         - in/out
         - ``(1:6,1:npmax)``
-        - real (1:6,1:npmax), particle array containing position and velocity.
+        - Ion positions and velocities.
       * - ``dt``
         - in
-        - scalar or caller-provided array
-        - real, time step.
+        - scalar
+        - Time step.
       * - ``e``
         - in
-        - scalar or caller-provided array
-        - real, elementary charge.
+        - scalar
+        - Elementary charge.
       * - ``m``
         - in
-        - scalar or caller-provided array
-        - real, particle mass.
+        - scalar
+        - Ion mass, equal to the neutral mass.
       * - ``Nmax``
         - in
-        - scalar or caller-provided array
-        - integer, maximum number of cross section data points.
+        - scalar
+        - Number of energy nodes in the cross-section table.
       * - ``Ntype``
         - in
-        - scalar or caller-provided array
-        - integer, number of collision types.
+        - scalar
+        - Number of collision channels.
       * - ``cross_section``
         - in
         - ``(1:2,1:Nmax,1:Ntype)``
-        - real (1:2,1:Nmax,1:Ntype), cross section tables.
+        - Row 1 stores energies and row 2 the corresponding cross sections.
       * - ``collision_type``
         - in
         - ``(1:Ntype)``
-        - integer (1:Ntype), collision type identifiers.
+        - Collision channel identifiers.
       * - ``vti``
         - in
-        - scalar or caller-provided array
-        - real, thermal velocity.
+        - scalar
+        - Standard deviation of each neutral velocity component.
       * - ``vd``
         - in
         - ``(1:3)``
-        - real (1:3), drift velocity.
+        - Neutral drift velocity.
       * - ``il``
         - in
         - ``(1:3)``
-        - integer (1:3), cell-center lower indices in x,y,z.
+        - Lower indices of local active cells.
       * - ``iu``
         - in
         - ``(1:3)``
-        - integer (1:3), cell-center upper indices in x,y,z.
+        - Upper indices of local active cells.
       * - ``den``
         - in
-        - scalar or caller-provided array
-        - real (il(1)-1:iu(1),il(2)-1:iu(2),il(3)-1:iu(3)), neutral density.
+        - ``(il(1)-1:iu(1),il(2)-1:iu(2),il(3)-1:iu(3))``
+        - Neutral number density at grid nodes.
       * - ``energy_min``
         - in
-        - scalar or caller-provided array
-        - real, minimum energy for collision frequency evaluation.
+        - scalar
+        - Lower energy limit for the collision frequency bound.
       * - ``energy_max``
         - in
-        - scalar or caller-provided array
-        - real, maximum energy for collision frequency evaluation.
+        - scalar
+        - Upper energy limit for the collision frequency bound.
       * - ``nu_max``
         - in/out
-        - scalar or caller-provided array
-        - real, maximum null-collision frequency ``nu_prime``.
+        - scalar
+        - Optional upper bound on total cross section times speed, excluding density.
+      * - ``event_channel``
+        - out
+        - ``(1:npmax)``
+        - Optional channel of the last real collision per particle, or 0 if none.
+      * - ``candidate_count``
+        - out
+        - scalar
+        - Optional total number of candidates over all substeps, including null collisions.
+      * - ``max_tau``
+        - in
+        - scalar
+        - Optional positive limit on the global frequency bound times the substep duration. The default is one step.
+      * - ``rate_cache``
+        - in/out
+        - scalar
+        - Optional caller-owned bound cache of type ``g01_rate_cache``.
+      * - ``event_counts``
+        - out
+        - ``(1:2)``
+        - Optional local counts of all real collisions per channel over all substeps.
+
+   Omit ``nu_max`` or pass a negative value to compute the bound automatically. An explicit zero skips local collisions while the rank still participates in the MPI reduction. A positive value sets the bound only without ``rate_cache``.
+   If the computed bound is zero, ``nu_max`` returns ``-1.0`` to keep automatic evaluation active on the next call.
 
    .. rubric:: Local Assumptions
 
@@ -204,8 +247,14 @@ sub_G01_collision2.f90
 
    .. rubric:: Implementation Notes
 
-   The implementation computes or reuses ``nu_max``, samples candidate particles with a null-collision probability, then selects collision type by cross-section weights and updates velocity or particle arrays.
+   The null-collision method samples candidates and uses the channel frequencies to select a real or null collision.
+   For equal masses use ``g = vi - vn`` and CM energy ``m*|g|²/(4*e)`` for lookup. For tables in the target rest frame, halve the projectile energy axis and lookup limits and leave the cross sections unchanged. Charge exchange returns ``vn``. Elastic scattering returns ``vn + (g + |g|*u)/2`` for an isotropic unit vector ``u``.
 
    .. rubric:: Generated API
 
    .. doxygenfile:: sub_G01_collision2.f90
+
+.. Contribution history
+   2026-12-16 21:46 +08:00 | Baisheng Wang
+   2026-12-17 11:05 +08:00 | Baisheng Wang
+   2026-12-17 14:44 +08:00 | Baisheng Wang
