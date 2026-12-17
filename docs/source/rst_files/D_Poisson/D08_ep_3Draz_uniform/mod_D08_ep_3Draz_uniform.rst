@@ -12,7 +12,7 @@ mod_D08_ep_3Draz_uniform.f90
 
    .. rubric:: 直接用途
 
-   这个模块在本地单元计算响应系数并装配七点矩阵。单独验证时无需链接 MPI 和 HYPRE。
+   这个模块做两件事。先根据电子和离子的分布算出每格的系数，再把各格与相邻单元的关系写成矩阵。只检查这两步时，单进程就能运行，无需安装 MPI 和 HYPRE。
 
    .. rubric:: 公开入口与 include 关系
 
@@ -50,3 +50,4 @@ mod_D08_ep_3Draz_uniform.f90
 
    See :doc:`/tests/001_poisson/D08_ep_3Draz_uniform`.
 .. 2026-12-17 13:23 +08:00 | Zhijun Zhou
+.. 2026-12-17 14:44 +08:00 | Zhijun Zhou

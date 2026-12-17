@@ -17,7 +17,9 @@ D08 effective-potential tests
 
    .. rubric:: 测试定位
 
-   在 ``tests/001_poisson/test08_ep_uniform`` 下先检查 :doc:`D08 静电有效势接口 </rst_files/D_Poisson/D08_ep_3Draz_uniform>` 的本地装配，再验证 MPI 求势和粒子耦合。无需外部粒子文件。
+   想检查 D08 算得对不对，可以先做一个简单的测试。把两个同轴圆筒的电势分别固定在 1 V 和 0 V，筒间的电势分布可以用公式直接算出。让 D08 求一次电势，再逐格对照，就能找出误差最大的地方。把径向网格加密一倍，最大误差应当大约降到原来的四分之一。
+
+   接下来的测试分别检查电荷不变时电势怎样变化、电子振荡频率是否正确、沿用旧矩阵会不会影响结果，以及求解失败时能否及时停止。所有测试都在 ``tests/001_poisson/test08_ep_uniform`` 中运行，不需要外部粒子文件。算法见 :doc:`D08 总览 </rst_files/D_Poisson/D08_ep_3Draz_uniform>`。
 
    .. rubric:: 参数设置与通过判据
 
@@ -161,3 +163,4 @@ D08 effective-potential tests
 .. 2026-12-13 19:35 +08:00 | Zhijun Zhou | edit
 .. 2026-12-17 10:48 +08:00 | Zhijun Zhou | edit
 .. 2026-12-17 13:24 +08:00 | Zhijun Zhou
+.. 2026-12-17 14:44 +08:00 | Zhijun Zhou

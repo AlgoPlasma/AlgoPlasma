@@ -12,7 +12,7 @@ mod_D08_ep_fieldstep.f90
 
    .. rubric:: 直接用途
 
-   这个模块封装 D03 和 HYPRE 的集体求势。残差计算和错误处理仅供模块内部使用。
+   需要在多个进程上一起求电势时，使用这个模块。它调用 D03 求解泊松方程，再把求出的电势代回方程，检查误差是否在允许范围内。
 
    .. rubric:: 公开入口与 include 关系
 
@@ -48,3 +48,4 @@ mod_D08_ep_fieldstep.f90
 
    See :doc:`/tests/001_poisson/D08_ep_3Draz_uniform`.
 .. 2026-12-17 13:23 +08:00 | Zhijun Zhou
+.. 2026-12-17 14:44 +08:00 | Zhijun Zhou

@@ -20,9 +20,25 @@ D08_ep_3Draz_uniform
 
 .. container:: ap-lang ap-lang-zh
 
-   .. rubric:: 模块定位
+   .. rubric:: D08 在粒子模拟里做什么？
 
-   在均匀柱坐标网格上，静电有效势法（EP）用无量纲系数 :math:`\kappa` 表示一个时间步内电子和离子对电场的响应。输入本步沉积的单元中心数密度 :math:`n_s` 和带符号的净电荷密度 :math:`\rho`，求解一次电势。
+   每推进一步，电子和离子的位置都会变。把它们的电荷分配到网格上，就知道了每个网格单元里有多少净电荷。接下来要算出各处的电势，才能用相邻单元的电势差求电场，决定粒子下一步怎么运动。**D08 负责其中求电势这一步。**
+
+   .. rubric:: 为什么还要分别统计电子和离子的数量？
+
+   假设两个单元都呈电中性。一个单元几乎没有粒子，另一个单元里有很多电子和等量的单价正离子。两处净电荷都是零，但如果加上同样的电场，第二个单元里有更多带电粒子会移动，正负电荷的分布也会随之改变。
+
+   半隐式有效势法（EP）在求电势时，先估计这一步内粒子运动对电场的影响。程序用每个单元的电子和离子数密度、粒子电荷和质量、时间步长，算出一个系数 :math:`\kappa`。净电荷密度 :math:`\rho` 决定方程右边的电荷项，:math:`\kappa` 决定相邻单元的电势怎样相互影响。
+
+   .. rubric:: 和显式计算相比，结果有什么区别？
+
+   以两端接地、净电荷分布固定的测试为例。当所有单元的 :math:`\kappa=1` 时，求解的就是普通泊松方程。把所有单元的 :math:`\kappa` 改为 4，电势和电场都会降到原来的四分之一。如果各处的系数不同，就需要重新求解整个方程。
+
+   时间步长增大时，半隐式计算可以减弱电场的快速振荡，但算出的振荡频率也可能偏低。比如在 :doc:`冷等离子体振荡测试 </tests/001_poisson/D08_particle>` 中，时间步长从 35.44 ps 增至 708.84 ps，半隐式计算都能跑完，测得的频率却从理论值的 97.59% 降到了 25.12%。因此，选步长时还要看频率误差是否可以接受。
+
+   .. rubric:: 程序求解的方程
+
+   下式中，:math:`s` 代表电子或离子，:math:`n_s`、:math:`q_s` 和 :math:`m_s` 分别是数密度、单粒子电荷和质量。:math:`\omega_{ps}` 是该物种的等离子体角频率，:math:`\Delta t` 是时间步长，:math:`\epsilon_0` 是真空介电常数，:math:`\phi` 是待求的电势。这里的半隐式粒子测试取 :math:`C_{\mathrm{EP}}=4`。
 
    .. math::
 
@@ -33,16 +49,18 @@ D08_ep_3Draz_uniform
       -\nabla\!\cdot(\kappa\nabla\phi) &= \frac{\rho}{\epsilon_0}.
       \end{aligned}
 
-   .. rubric:: 文件角色
+   .. rubric:: 每个时间步怎么调用？
 
-   - :doc:`D08_ep_3Draz_uniform/mod_D08_ep_3Draz_uniform` — 本地响应与矩阵装配。
-   - :doc:`D08_ep_3Draz_uniform/mod_D08_ep_fieldstep` — MPI 集体求势与残差检查。
+   1. 主程序先统计各格的电子数密度、离子数密度和净电荷密度。调用 :doc:`sub_D08_ep_kappa <D08_ep_3Draz_uniform/sub_D08_ep_kappa>` 计算各格的系数。
+   2. 分区交界处的单元需要知道相邻分区的系数。各进程先交换边界上的数据，再一起调用 :doc:`sub_D08_ep_solve <D08_ep_3Draz_uniform/sub_D08_ep_solve>` 求电势。它会在需要时调用 :doc:`sub_D08_ep_assemble <D08_ep_3Draz_uniform/sub_D08_ep_assemble>` 建立方程，主程序无需重复调用。
+   3. 求解收敛后，主程序由 :math:`\mathbf E=-\nabla\phi` 算出电场，把电场插值到粒子位置，再结合给定的静磁场推进粒子。磁场由外部指定，在整个测试中保持不变。
 
-   .. rubric:: 调用顺序
+   如果只有净电荷密度变了，网格、系数和电极条件都没变，就可以沿用上一步的矩阵和求解器。只要有一个单元的系数发生变化，各进程就要一起更新矩阵和求解器。
 
-   1. :doc:`sub_D08_ep_kappa <D08_ep_3Draz_uniform/sub_D08_ep_kappa>` 用各物种的电荷、质量、数密度及步长计算每个单元的系数。
-   2. 填充系数的分区面和周期面保护层。:doc:`sub_D08_ep_assemble <D08_ep_3Draz_uniform/sub_D08_ep_assemble>` 用相邻单元的平均系数给 D03 的面通量加权。右端体电荷按单元体积 :math:`r_i\Delta r\Delta\alpha\Delta z` 计算。
-   3. :doc:`sub_D08_ep_solve <D08_ep_3Draz_uniform/sub_D08_ep_solve>` 完成装配并调用 HYPRE 求势。只有体电荷变化时可复用矩阵。调用方由 :math:`\mathbf E=-\nabla\phi` 取场，和给定的静磁场一起推进粒子。
+   .. rubric:: 源码在哪里？
+
+   - :doc:`D08_ep_3Draz_uniform/mod_D08_ep_3Draz_uniform` 负责计算系数和建立方程。
+   - :doc:`D08_ep_3Draz_uniform/mod_D08_ep_fieldstep` 负责并行求电势和检查求解误差。
 
    .. rubric:: 测试与参考资料
 
@@ -86,3 +104,4 @@ D08_ep_3Draz_uniform
 .. 2026-12-13 19:35 +08:00 | Zhijun Zhou | edit
 .. 2026-12-17 10:48 +08:00 | Zhijun Zhou | edit
 .. 2026-12-17 13:23 +08:00 | Zhijun Zhou
+.. 2026-12-17 14:43 +08:00 | Zhijun Zhou

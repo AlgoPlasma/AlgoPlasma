@@ -2,7 +2,9 @@
 
 [English](README.md)
 
-D08 在均匀柱坐标网格 `(r, alpha, z)` 的单元中心求电势。粒子沉积完成后，用各格的电子、离子数密度算出系数 `kappa`，再由 D03 Poisson 求解器用这个系数求一次有效电势。粒子推进时使用由电势算出的电场和给定的外部静磁场。[WarpX 有效势模型](https://warpx.readthedocs.io/en/26.01/theory/models_algorithms/electrostatic_pic.html#effective-potential)
+D08 用于三维均匀柱坐标网格上的静电粒子模拟。主程序先统计每个网格单元里的电子、离子和净电荷，D08 据此算出各格的电势。主程序再用相邻单元的电势差计算电场，结合外加静磁场推进粒子。
+
+半隐式求解会估计粒子在这一步内移动后对电场的影响。这个影响用系数 `kappa` 表示，同一单元里电子和离子的电荷可以相互抵消，但两者对 `kappa` 的贡献会相加。具体公式见[WarpX 有效势模型](https://warpx.readthedocs.io/en/26.01/theory/models_algorithms/electrostatic_pic.html#effective-potential)
 
 | 子程序 | 用途 |
 |---|---|
@@ -41,3 +43,4 @@ call sub_D08_ep_solve(fcomm, il, iu, rface_lo, dr, da, dz, eps0, periodic, &
 <!-- 2026-12-13 19:35 +08:00 | Zhijun Zhou | edit -->
 <!-- 2026-12-17 10:48 +08:00 | Zhijun Zhou | edit -->
 <!-- 2026-12-17 13:23 +08:00 | Zhijun Zhou -->
+<!-- 2026-12-17 14:43 +08:00 | Zhijun Zhou -->
