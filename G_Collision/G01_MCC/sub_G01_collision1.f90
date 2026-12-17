@@ -6,12 +6,13 @@
 !> electron-neutral interactions following the classic algorithm proposed
 !> by V. Vahedi (CPC 87, 1995, 179-198). Elastic scattering, excitation, and
 !> ionization processes are handled using the null-collision method.
-!> The bound ``nu_max`` excludes density. Reset it after changes or pass rate_cache.
+!> The bound ``nu_max`` excludes density. Use a negative value to recompute after table changes.
 !> Particle collisions are sampled statistically,
 !> and ionization events generate new electron and ion particles while
 !> accumulating the ionization source term ``S`` on the grid.
 
 !> @author Lihuan XIE (2025/12/18)
+!> @author Updates: Baisheng Wang (Codex-assisted)
 
 !> @param[in,out] np1: integer, number of electron particles.
 !> @param[in,out] np2: integer, number of ion particles.
@@ -41,7 +42,9 @@
 !> @param[in] wei: real, particle weight.
 !> @param[out] event_channel: optional last real event per electron (0 none, 1 elastic, 2 excitation, 3 ionization).
 !> @param[out] candidate_count: optional sum of candidate counts over all substeps.
-!> @param[in,out] nu_max: optional bound on total cross section times speed. Omit for automatic evaluation.
+!> @param[in,out] nu_max: optional bound on total cross section times speed, excluding density.
+!>   Omit or pass a negative value for automatic evaluation. An explicit zero skips collisions
+!>   even with rate_cache. A positive value overrides the bound only without rate_cache.
 !> @param[in,out] rate_cache: optional validated bound cache, owned by this caller.
 !> @param[out] event_counts: optional local counts of all accepted events by channel over all substeps.
 !> @param[in] max_tau: optional positive limit on global frequency times substep. Default is one step.
@@ -77,6 +80,7 @@ subroutine sub_G01_collision1(np1,np2,npmax1,npmax2,par1,par2,&
 
     integer :: i,ip,ii,jj,kk,cell(3),nc,nsteps,step,ch
     integer,allocatable :: pool(:)
+    logical :: disabled
     real :: w(2,2,2),nu_p,prob,nn,vm,energy,rate
 
     real :: pe(6),pi_new(6),ex,ion
@@ -101,12 +105,13 @@ subroutine sub_G01_collision1(np1,np2,npmax1,npmax2,par1,par2,&
     if (energy_min<0.0 .or. energy_max<energy_min) call g01_fail("invalid energy interval")
 
     ! Vahedi and Surendra (5)-(6). Use the same speed-energy law as the event lookup.
-    call g01_update_bound(cross_section,energy_min,energy_max,sqrt(2.0*(e/m1)),rate,rate_cache,nu_max)
-    if (rate<=0.0.and.dt>0.0) then
+    call g01_update_bound(cross_section,energy_min,energy_max,sqrt(2.0*(e/m1)),rate,rate_cache,nu_max,disabled)
+    if (.not.disabled.and.rate<=0.0.and.dt>0.0) then
         if (any(den>0.0)) call g01_check_zero(cross_section,par1(:,:np1),energy_min,energy_max,m1,e)
     end if
+    ! Disabled ranks still contribute zero to the collective bound.
     call g01_setup(dt,den,rate,max_tau,nu_p,nsteps,prob)
-    if (np1==0 .or. prob<=0.0) return
+    if (disabled.or.np1==0 .or. prob<=0.0) return
     ! Start with an empty descriptor. Allocate the full grid only if a pair is created.
     if (storage_size(wei)<64) allocate(source64(0,0,0))
     do step=1,nsteps
@@ -163,10 +168,12 @@ subroutine sub_G01_collision1(np1,np2,npmax1,npmax2,par1,par2,&
     end if
 end subroutine sub_G01_collision1
 
-! Codex 2026-12-16 19:15 +0800
+! 2026-12-16 19:15 +08:00 | Baisheng Wang (Codex-assisted)
 
-! Codex 2026-12-16 20:30 +0800
+! 2026-12-16 20:30 +08:00 | Baisheng Wang (Codex-assisted)
 
-! Codex 2026-12-16 20:59 +0800
+! 2026-12-16 20:59 +08:00 | Baisheng Wang (Codex-assisted)
 
-! Codex 2026-12-16 21:06 +0800
+! 2026-12-16 21:06 +08:00 | Baisheng Wang (Codex-assisted)
+
+! 2026-12-17 11:05 +08:00 | Baisheng Wang (Codex-assisted)

@@ -8,8 +8,9 @@
 !> energy-dependent cross sections and spatially varying neutral density.
 
 !> @author Lihuan XIE (2025/12/18)
+!> @author Updates: Baisheng Wang (Codex-assisted)
 
-!> @param[in,out] np: integer, number of ions.
+!> @param[in] np: integer, number of ions. The population stays fixed.
 !> @param[in] npmax: integer, maximum number of ions.
 !> @param[in,out] par: real (1:6,1:npmax), particle array containing position and velocity.
 !> @param[in] dt: real, time step.
@@ -27,8 +28,9 @@
 !> @param[in] den: real (il(1)-1:iu(1),il(2)-1:iu(2),il(3)-1:iu(3)), neutral density.
 !> @param[in] energy_min: real, minimum energy for collision frequency evaluation.
 !> @param[in] energy_max: real, maximum energy for collision frequency evaluation.
-!> @param[in,out] nu_max: optional bound on sum(sigma)*relative speed. Omit for automatic evaluation.
-!>   Set negative initially and after changing tables, energy range, m or e.
+!> @param[in,out] nu_max: optional bound on total cross section times speed, excluding density.
+!>   Omit or pass a negative value for automatic evaluation. An explicit zero skips collisions
+!>   even with rate_cache. A positive value overrides the bound only without rate_cache.
 !> @param[out] event_channel: optional last real event per ion (0 none, 1 exchange, 2 elastic).
 !> @param[out] candidate_count: optional sum of candidates over all substeps, including nulls.
 !> @param[in,out] rate_cache: optional validated bound cache, owned by this caller.
@@ -60,6 +62,7 @@ subroutine sub_G01_collision2(np,npmax,par,dt,e,m,Nmax,Ntype,cross_section,&
 
     integer :: i,ip,ii,jj,kk,cell(3),nc,nsteps,step,ch
     integer,allocatable :: pool(:)
+    logical :: disabled
     real :: w(2,2,2),nu_p,prob,nn,vm,energy,rate
 
     real :: rr(6),vn(3),vr(3),mu,phi,sint
@@ -79,12 +82,13 @@ subroutine sub_G01_collision2(np,npmax,par,dt,e,m,Nmax,Ntype,cross_section,&
     if (energy_min<0.0 .or. energy_max<energy_min) call g01_fail("invalid energy interval")
 
     ! Vahedi and Surendra (5)-(6). Use the same speed-energy law as the event lookup.
-    call g01_update_bound(cross_section,energy_min,energy_max,2.0*sqrt(e/m),rate,rate_cache,nu_max)
-    if (rate<=0.0.and.dt>0.0) then
+    call g01_update_bound(cross_section,energy_min,energy_max,2.0*sqrt(e/m),rate,rate_cache,nu_max,disabled)
+    if (.not.disabled.and.rate<=0.0.and.dt>0.0) then
         if (any(den>0.0)) call g01_check_zero(cross_section,par(:,:np),energy_min,energy_max,m,e,vd,vti)
     end if
+    ! Disabled ranks still contribute zero to the collective bound.
     call g01_setup(dt,den,rate,max_tau,nu_p,nsteps,prob)
-    if (np==0 .or. prob<=0.0) return
+    if (disabled.or.np==0 .or. prob<=0.0) return
     do step=1,nsteps
         call g01_candidates(np,prob,pool,nc,candidate_count)
         do i=1,nc
@@ -126,12 +130,14 @@ subroutine sub_G01_collision2(np,npmax,par,dt,e,m,Nmax,Ntype,cross_section,&
     end do
 end subroutine sub_G01_collision2
 
-! Codex 2026-12-16 18:59 +0800
+! 2026-12-16 18:59 +08:00 | Baisheng Wang (Codex-assisted)
 
-! Codex 2026-12-16 19:15 +0800
+! 2026-12-16 19:15 +08:00 | Baisheng Wang (Codex-assisted)
 
-! Codex 2026-12-16 20:30 +0800
+! 2026-12-16 20:30 +08:00 | Baisheng Wang (Codex-assisted)
 
-! Codex 2026-12-16 20:59 +0800
+! 2026-12-16 20:59 +08:00 | Baisheng Wang (Codex-assisted)
 
-! Codex 2026-12-16 21:06 +0800
+! 2026-12-16 21:06 +08:00 | Baisheng Wang (Codex-assisted)
+
+! 2026-12-17 11:05 +08:00 | Baisheng Wang (Codex-assisted)

@@ -9,13 +9,15 @@
    G02_MCC verification and performance </rst_files/G_Collision/G02_MCC_network/swarm_performance>
    G03_DSMC Validation <G03_DSMC>
 
-.. Codex 2026-12-16 21:44 +0800
+.. 2026-12-16 21:44 +08:00 | Baisheng Wang (Codex-assisted)
 
-.. Codex 2026-12-16 22:02 +0800
+.. 2026-12-16 22:02 +08:00 | Baisheng Wang (Codex-assisted)
 
-.. Codex 2026-12-16 22:14 +0800
+.. 2026-12-16 22:14 +08:00 | Baisheng Wang (Codex-assisted)
 
-.. Codex 2026-12-16 22:25 +0800
+.. 2026-12-16 22:25 +08:00 | Baisheng Wang (Codex-assisted)
+
+.. 2026-12-17 11:05 +08:00 | Baisheng Wang (Codex-assisted)
 
 .. raw:: html
 

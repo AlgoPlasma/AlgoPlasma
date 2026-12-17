@@ -102,4 +102,6 @@ mod_G01_collision.f90
 
    Compile the module with ``mpifort -cpp``. After MPI initialization, all ranks including empty ranks must call the collision routines in the same order.
 
-.. Codex 2026-12-16 21:44 +0800
+.. 2026-12-16 21:44 +08:00 | Baisheng Wang (Codex-assisted)
+
+.. 2026-12-17 11:05 +08:00 | Baisheng Wang (Codex-assisted)

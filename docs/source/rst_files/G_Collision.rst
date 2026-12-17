@@ -114,6 +114,8 @@ G_Collision
    :doc:`009_collision test overview </tests/009_collision/index>` for G02's
    collision-box validation case.
 
-.. Codex 2026-12-16 21:44 +0800
+.. 2026-12-16 21:44 +08:00 | Baisheng Wang (Codex-assisted)
 
-.. Codex 2026-12-16 22:25 +0800
+.. 2026-12-16 22:25 +08:00 | Baisheng Wang (Codex-assisted)
+
+.. 2026-12-17 11:05 +08:00 | Baisheng Wang (Codex-assisted)

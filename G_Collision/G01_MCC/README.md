@@ -43,14 +43,19 @@ parameters, an observed rate above the bound or insufficient ionization capacity
   checks segment endpoints and interior maxima in the requested energy interval. Each call
   uses the local density maximum to obtain `nu_p`, followed by a maximum reduction over MPI ranks.
   Cover relevant particle energies including thermal tails. For a positive bound only sampled candidates are checked.
-  If the bound is zero but other parts of the table are positive, G01 checks active particle energies
+  If the computed bound is zero but other parts of the table are positive, G01 checks active particle energies
   before accepting zero rates. The ion check includes a conservative thermal range derived from
   the lower cutoff of the random draws.
-- Omit `nu_max` for automatic evaluation. In legacy calls set `nu_max=-1.0` initially and after changing tables, energy limits, mass or charge.
+- Omit `nu_max` or pass a negative value for automatic evaluation. An explicit zero skips collisions
+  on that rank even with `rate_cache`. The rank still participates in the MPI reduction.
+  Particle states stay unchanged. Counters and the electron ionization source are cleared.
+  If an automatic call wrote back zero, omit the parameter or reset it to `-1.0` to resume.
+- Without a cache, a positive value supplies the bound. Reset it to a negative value after
+  changing tables, energy limits, mass or charge.
   With a positive override G01 still validates table format. The caller must ensure the bound
   is sufficient. A stale underestimate may produce no candidates and miss events.
   For automatic validation, declare
-  `type(g01_rate_cache) :: cache`, initialize `nu_max=-1.0` and pass `rate_cache=cache`.
+  `type(g01_rate_cache) :: cache`, pass `rate_cache=cache` and omit `nu_max`.
   This mode ignores positive overrides. The object stores one table copy, compares its
   contents and energy parameters on each call and rebuilds the bound after changes.
   Prefer a separate object per species.
@@ -90,10 +95,12 @@ scattering returns `vn + (g + |g| u)/2` for an isotropic CM unit vector `u`.
   halve target-rest projectile energies and corresponding lookup limits when
   converting such tables. Keep the cross sections unchanged.
 
-<!-- Codex 2026-12-16 19:04 +0800 -->
+<!-- 2026-12-16 19:04 +08:00 | Baisheng Wang (Codex-assisted) -->
 
-<!-- Codex 2026-12-16 20:35 +0800 -->
+<!-- 2026-12-16 20:35 +08:00 | Baisheng Wang (Codex-assisted) -->
 
-<!-- Codex 2026-12-16 21:06 +0800 -->
+<!-- 2026-12-16 21:06 +08:00 | Baisheng Wang (Codex-assisted) -->
 
-<!-- Codex 2026-12-16 21:43 +0800 -->
+<!-- 2026-12-16 21:43 +08:00 | Baisheng Wang (Codex-assisted) -->
+
+<!-- 2026-12-17 11:05 +08:00 | Baisheng Wang (Codex-assisted) -->

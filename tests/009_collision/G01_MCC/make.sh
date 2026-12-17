@@ -35,10 +35,12 @@ if [[ ${G01_MPI_TEST:-0} == 1 ]]; then
   done
 fi
 
-# Codex 2026-12-16 16:56 +0800
-# Codex 2026-12-16 19:00 +0800
-# Codex 2026-12-16 19:20 +0800
-# Codex 2026-12-16 21:01 +0800
-# Codex 2026-12-16 21:43 +0800
+# 2026-12-16 16:56 +08:00 | Baisheng Wang (Codex-assisted)
+# 2026-12-16 19:00 +08:00 | Baisheng Wang (Codex-assisted)
+# 2026-12-16 19:20 +08:00 | Baisheng Wang (Codex-assisted)
+# 2026-12-16 21:01 +08:00 | Baisheng Wang (Codex-assisted)
+# 2026-12-16 21:43 +08:00 | Baisheng Wang (Codex-assisted)
 
-# Codex 2026-12-16 22:09 +0800
+# 2026-12-16 22:09 +08:00 | Baisheng Wang (Codex-assisted)
+
+# 2026-12-17 11:05 +08:00 | Baisheng Wang (Codex-assisted)

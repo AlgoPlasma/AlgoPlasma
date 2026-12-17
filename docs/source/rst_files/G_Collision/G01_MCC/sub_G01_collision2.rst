@@ -95,7 +95,7 @@ sub_G01_collision2.f90
       * - ``nu_max``
         - in/out
         - scalar
-        - 可选，总截面乘速率的上界，不含密度。
+        - 可选，总截面乘速率的上界，不含密度。省略或传负值自动计算，显式传零跳过本次碰撞。
 
    ``nu_max`` 后可依次传入 ``event_channel`` （各粒子最后一次真实事件）、``candidate_count`` （含空碰撞的候选总数）、
    ``max_tau`` （子步限制）、``rate_cache`` （上界缓存）和 ``event_counts`` （各通道累计真实事件数）。
@@ -200,7 +200,7 @@ sub_G01_collision2.f90
       * - ``nu_max``
         - in/out
         - scalar
-        - Optional bound on total cross section times speed before density.
+        - Optional bound before density. Omit or pass a negative value for automatic evaluation. Zero skips collisions.
 
    Optional arguments after ``nu_max`` are ``event_channel`` (last real event per particle), ``candidate_count`` (including nulls),
    ``max_tau`` (substep limit), ``rate_cache`` (bound cache) and ``event_counts`` (accepted totals per channel).
@@ -218,4 +218,6 @@ sub_G01_collision2.f90
 
    .. doxygenfile:: sub_G01_collision2.f90
 
-.. Codex 2026-12-16 21:46 +0800
+.. 2026-12-16 21:46 +08:00 | Baisheng Wang (Codex-assisted)
+
+.. 2026-12-17 11:05 +08:00 | Baisheng Wang (Codex-assisted)

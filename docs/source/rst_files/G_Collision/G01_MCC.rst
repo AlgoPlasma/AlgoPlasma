@@ -127,7 +127,8 @@ G01_MCC
 
    .. rubric:: 调用注意
 
-   - 省略 ``nu_max`` 或传入非正值时，自动计算总截面乘速率的上界，不含密度。复用正值时，换表或改变能区、质量、电荷后须重置，也可传 ``rate_cache`` 自动更新。
+   - 显式传入 ``nu_max=0`` 时，本进程跳过碰撞，仍参加 MPI 归约。零值优先于缓存。若上次回写了零，请省略该参数或重置为负值以恢复碰撞。
+   - 省略 ``nu_max`` 或传入负值时，自动计算总截面乘速率的上界，不含密度。复用正值时，换表或改变能区、质量、电荷后须重置，也可传 ``rate_cache`` 自动更新。
    - 默认只抽样一次。可传正数 ``max_tau`` 限制频率上界与子步时长的乘积，上述抽样过程按子步执行。
    - ``den`` 和 ``S`` 使用 ``il(1)-1:iu(1)`` 等节点范围，粒子坐标需要落在可插值的网格单元内。
    - 位置使用网格索引坐标，各维范围为 ``[il-1,iu]``，上端点使用最后一个单元。
@@ -139,6 +140,7 @@ G01_MCC
       <div class="ap-home-footer-band">
         <p><strong>贡献者</strong></p>
         <p class="ap-home-contact">谢礼桓 (2025/12/18) · 哈尔滨工业大学</p>
+        <p class="ap-home-contact">更新：王佰胜（Baisheng Wang）</p>
       </div>
 
 .. container:: ap-lang ap-lang-en
@@ -262,7 +264,8 @@ G01_MCC
 
    .. rubric:: Calling Notes
 
-   - Omit ``nu_max`` or pass a nonpositive value to bound total cross section times speed before density. Reset a reused positive bound after changes to tables, limits, mass or charge, or pass ``rate_cache`` for automatic updates.
+   - An explicit ``nu_max=0`` skips local collisions even with a cache. The rank still participates in the reduction. If zero was written back, omit the argument or reset it to a negative value to resume.
+   - Omit ``nu_max`` or pass a negative value to bound total cross section times speed before density. Reset a reused positive bound after changes to tables, limits, mass or charge, or pass ``rate_cache`` for automatic updates.
    - The default is one step. A positive ``max_tau`` limits the frequency bound times substep duration. Sampling then repeats for each substep.
    - ``den`` and ``S`` use node ranges such as ``il(1)-1:iu(1)``. Particle positions must remain inside cells that can be interpolated from those nodes.
    - Use grid index coordinates in ``[il-1,iu]`` on each axis. The upper endpoint uses the last cell.
@@ -274,6 +277,9 @@ G01_MCC
       <div class="ap-home-footer-band">
         <p><strong>Contributors</strong></p>
         <p class="ap-home-contact">Lihuan XIE (2025/12/18) · Harbin Institute of Technology</p>
+        <p class="ap-home-contact">Updated by Baisheng Wang</p>
       </div>
 
-.. Codex 2026-12-16 21:44 +0800
+.. 2026-12-16 21:44 +08:00 | Baisheng Wang (Codex-assisted)
+
+.. 2026-12-17 11:05 +08:00 | Baisheng Wang (Codex-assisted)

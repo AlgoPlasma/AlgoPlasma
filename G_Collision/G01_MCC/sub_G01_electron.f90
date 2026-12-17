@@ -7,8 +7,11 @@
 !> electron velocity is updated according to the selected collision type.
 !> For ionization events, a secondary electron and an ion are generated,
 !> with their velocities sampled from the corresponding distributions.
+!> Ionization splits the excess energy equally. The secondary angle uses its own energy
+!> and tends to isotropic scattering just above the ionization threshold.
 
 !> @author Lihuan XIE (2025/12/18)
+!> @author Updates: Baisheng Wang (Codex-assisted)
 
 !> @param[in,out] v: real (1:3), electron velocity.
 !> @param[in] me: real, electron mass.
@@ -108,8 +111,10 @@ subroutine g01_scatter_direction(n,t,b,x,direction,mu)
     direction=mu*n+sine*(cos(phi)*t+sin(phi)*b)
 end subroutine
 
-! Codex 2026-12-16 19:15 +0800
+! 2026-12-16 19:15 +08:00 | Baisheng Wang (Codex-assisted)
 
-! Codex 2026-12-16 20:30 +0800
+! 2026-12-16 20:30 +08:00 | Baisheng Wang (Codex-assisted)
 
-! Codex 2026-12-16 21:06 +0800
+! 2026-12-16 21:06 +08:00 | Baisheng Wang (Codex-assisted)
+
+! 2026-12-17 11:05 +08:00 | Baisheng Wang (Codex-assisted)

@@ -1,3 +1,9 @@
+!> @file mod_G01_collision.f90
+!> @brief MPI null-collision routines for electron-neutral and equal-mass ion-neutral collisions.
+!> @details Compile this module with preprocessing enabled. All MPI ranks participate in the rate reduction.
+!> @author Original G01 routines: Lihuan XIE (2025/12/18)
+!> @author Updates: Baisheng Wang (Codex-assisted)
+
 module mod_G01_collision
 
     implicit none
@@ -20,26 +26,29 @@ module mod_G01_collision
 #   include "sub_G01_electron.f90"
 #   include "fun_G01_cross_section.f90"
 
-    subroutine g01_update_bound(table,emin,emax,scale,rate,cache,nu_max)
+    subroutine g01_update_bound(table,emin,emax,scale,rate,cache,nu_max,disabled)
         use, intrinsic :: ieee_arithmetic, only: ieee_is_finite
         real,intent(in) :: table(:,:,:),emin,emax,scale
         real,intent(out) :: rate
+        logical,intent(out) :: disabled
         real,optional,intent(inout) :: nu_max
         type(g01_rate_cache),optional,intent(inout) :: cache
         real :: key(3)
 
-        ! A positive legacy scalar may be an explicit upper bound chosen by the caller.
-        ! With a cache object the table and speed law are authoritative instead.
-        if (.not.present(cache)) then
-            if (present(nu_max)) then
-                if (.not.ieee_is_finite(nu_max)) call g01_fail("nonfinite nu_max")
-                if (nu_max>0.0) then
-                    call g01_check_table(table)
-                    rate=nu_max
-                    return
-                end if
+        ! Only an explicit input zero disables collisions. A computed zero still needs
+        ! the energy coverage check. Do not overwrite the caller's cache while disabled.
+        disabled=.false.
+        if (present(nu_max)) then
+            if (.not.ieee_is_finite(nu_max)) call g01_fail("nonfinite nu_max")
+            ! Exact zero only. Very small positive bounds remain valid overrides.
+            disabled=abs(nu_max)<=0.0
+            if (disabled.or.(nu_max>0.0.and..not.present(cache))) then
+                if (.not.disabled) call g01_check_table(table)
+                rate=nu_max
+                return
             end if
-        else
+        end if
+        if (present(cache)) then
             key=[emin,emax,scale]
             if (allocated(cache%table)) then
                 if (all(shape(table)==shape(cache%table))) then
@@ -271,10 +280,12 @@ module mod_G01_collision
 
 end module mod_G01_collision
 
-! Codex 2026-12-16 19:15 +0800
+! 2026-12-16 19:15 +08:00 | Baisheng Wang (Codex-assisted)
 
-! Codex 2026-12-16 20:30 +0800
+! 2026-12-16 20:30 +08:00 | Baisheng Wang (Codex-assisted)
 
-! Codex 2026-12-16 20:59 +0800
+! 2026-12-16 20:59 +08:00 | Baisheng Wang (Codex-assisted)
 
-! Codex 2026-12-16 21:43 +0800
+! 2026-12-16 21:43 +08:00 | Baisheng Wang (Codex-assisted)
+
+! 2026-12-17 11:05 +08:00 | Baisheng Wang (Codex-assisted)

@@ -61,6 +61,7 @@ G01_MPI_TEST=1 bash tests/009_collision/G01_MCC/run.sh
 The full module runs in single and double precision on one and two MPI ranks.
 The two-rank case places the highest density on an empty rank to check the global rate bound.
 
+- An explicit `nu_max=0` preserves both particle states. Omitting it lets a stationary cold target stop the ion by charge exchange.
 - For each of four energies, 100000 secondary electrons are sampled. Probabilities at
   seven polar cosine cutoffs must agree with the analytic values within 0.01.
   Just above the ionization threshold the forward probability approaches 1/2.
@@ -81,16 +82,18 @@ bash tests/009_collision/G01_MCC/clean.sh
 
 This removes the local `build/` directory.
 
-<!-- Codex 2026-12-16 16:56 +0800 -->
+<!-- 2026-12-16 16:56 +08:00 | Baisheng Wang (Codex-assisted) -->
 
-<!-- Codex 2026-12-16 19:04 +0800 -->
+<!-- 2026-12-16 19:04 +08:00 | Baisheng Wang (Codex-assisted) -->
 
-<!-- Codex 2026-12-16 20:35 +0800 -->
+<!-- 2026-12-16 20:35 +08:00 | Baisheng Wang (Codex-assisted) -->
 
-<!-- Codex 2026-12-16 21:06 +0800 -->
+<!-- 2026-12-16 21:06 +08:00 | Baisheng Wang (Codex-assisted) -->
 
-<!-- Codex 2026-12-16 21:43 +0800 -->
+<!-- 2026-12-16 21:43 +08:00 | Baisheng Wang (Codex-assisted) -->
 
-<!-- Codex 2026-12-16 22:02 +0800 -->
+<!-- 2026-12-16 22:02 +08:00 | Baisheng Wang (Codex-assisted) -->
 
-<!-- Codex 2026-12-16 22:14 +0800 -->
+<!-- 2026-12-16 22:14 +08:00 | Baisheng Wang (Codex-assisted) -->
+
+<!-- 2026-12-17 11:05 +08:00 | Baisheng Wang (Codex-assisted) -->

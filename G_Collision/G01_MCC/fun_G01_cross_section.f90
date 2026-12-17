@@ -3,10 +3,11 @@
 !>
 !> @details
 !> Evaluates the cross section at ``energy`` by linear interpolation on a
-!> strictly increasing energy grid. Energies outside the table are clamped to the
+!> strictly increasing, possibly nonuniform energy grid. Energies outside the table are clamped to the
 !> nearest boundary value.
 !>
 !> @author Lihuan XIE (2025/12/18)
+!> @author Updates: Baisheng Wang (Codex-assisted)
 !>
 !> @param[in] energy Particle energy at which the cross section is evaluated.
 !> @param[in] Nmax Number of tabulated energy points.
@@ -48,4 +49,6 @@ function fun_G01_cross_section(energy,Nmax,cross_section)
     end if
 end function fun_G01_cross_section
 
-! Codex 2026-12-16 19:15 +0800
+! 2026-12-16 19:15 +08:00 | Baisheng Wang (Codex-assisted)
+
+! 2026-12-17 11:05 +08:00 | Baisheng Wang (Codex-assisted)

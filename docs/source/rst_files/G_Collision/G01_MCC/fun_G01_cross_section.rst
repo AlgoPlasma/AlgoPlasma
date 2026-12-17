@@ -99,4 +99,6 @@ fun_G01_cross_section.f90
 
    The generated Doxygen record for this Fortran function is represented by the source-backed parameter and return tables above. Rendering this function signature directly through Breathe currently emits a parser warning, so the warning-free page keeps the manual API table as the canonical rendered form.
 
-.. Codex 2026-12-16 21:44 +0800
+.. 2026-12-16 21:44 +08:00 | Baisheng Wang (Codex-assisted)
+
+.. 2026-12-17 11:05 +08:00 | Baisheng Wang (Codex-assisted)

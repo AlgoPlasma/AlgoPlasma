@@ -66,8 +66,9 @@ G01_MCC Validation
 
    .. rubric:: 验证内容与通过判据
 
-   - **截面与上界**　检查非等距插值、表外端点值和零速率能区。原位修改截面后，上界应从 0 更新为 1。
+   - **截面与上界**　检查非等距插值、表外端点值和零速率能区。原位修改截面并将 ``nu_max`` 重置为负值后，上界应从 0 更新为 1。
      对速率系数 :math:`\sqrt{E}(1-E/2)`，检查区间 :math:`[0,1]` 内的最大值 :math:`(2/3)^{3/2}`。
+   - **零值兼容性**　显式传零时电子和离子均不碰撞，省略上界时冷靶电荷交换使离子停止。另测双进程中仅一个进程禁用碰撞。
    - **次级电子散射**　四组能量各抽样 100000 次，检查次级电子能量及散射极角。
      七个余弦分界点的累计概率与解析值的绝对差均不得超过 0.01。
      第一组入射能量刚超过电离阈值，前向概率应接近 1/2。
@@ -154,8 +155,9 @@ G01_MCC Validation
    .. rubric:: Checks and acceptance criteria
 
    - **Cross sections and bounds.** Check nonuniform interpolation, endpoint clamping and a zero-rate interval.
-     Editing the table in place must change the cached bound from 0 to 1. For
+     After editing the table and resetting ``nu_max`` to a negative value, the cached bound must change from 0 to 1. For
      :math:`\sqrt{E}(1-E/2)`, the maximum on :math:`[0,1]` is :math:`(2/3)^{3/2}`.
+   - **Zero override.** An explicit zero skips electron and ion collisions. Omitting the bound allows charge exchange with a stationary target. The two-rank test also disables collisions on just one rank.
    - **Secondary scattering.** Check secondary energy and polar angle with 100000 samples at each of four energies.
      The absolute probability error at each of seven cosine cutoffs must be at most 0.01.
      Just above threshold, the first case has a forward probability close to 1/2.
@@ -183,4 +185,6 @@ G01_MCC Validation
 
       bash tests/009_collision/G01_MCC/clean.sh
 
-.. Codex 2026-12-16 22:25 +0800
+.. 2026-12-16 22:25 +08:00 | Baisheng Wang (Codex-assisted)
+
+.. 2026-12-17 11:05 +08:00 | Baisheng Wang (Codex-assisted)

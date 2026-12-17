@@ -1,3 +1,7 @@
+!> @file test_mcc.f90
+!> @brief G01 electron and ion regression tests with one and two MPI ranks.
+!> @author Baisheng Wang (Codex-assisted)
+
 program test_mcc
     use mpi
     use ieee_arithmetic, only: ieee_is_finite
@@ -26,6 +30,7 @@ program test_mcc
     if (abs(fun_G01_cross_section(2.,3,table(:,:,1))-0.5)>tol) error stop 'nonuniform interpolation'
     if (abs(fun_G01_cross_section(5.,3,table(:,:,1))-1.)>tol) error stop 'endpoint clamp'
 
+    call check_zero_override()
     call check_electrons()
     if (len_trim(mode)>0) error stop 'missing expected rejection'
     call check_ions()
@@ -37,6 +42,49 @@ program test_mcc
     call MPI_Finalize(ierr)
 
 contains
+
+    subroutine check_zero_override()
+        real :: particle(6,1),products(6,1),initial(6),tab(2,3,1),source(0:1,0:1,0:1),rate
+        integer :: np,ni,nc,events(1),totals(3)
+        type(g01_rate_cache) :: cache
+
+        ! A cold stationary target and unit rate guarantee exchange when enabled.
+        initial=[0.5,0.5,0.5,1.,0.,0.]
+        particle(:,1)=initial
+        tab(1,:,1)=[0.,1.,2.]
+        tab(2,:,1)=1.
+        np=1
+        ni=0
+        rate=0.
+        call sub_G01_collision2(np,1,particle,100.,1.,4.,3,1,tab,[1],0.,zero,cell,cell,den,0.,1., &
+            rate,events,nc,event_counts=totals(:2))
+        if (abs(rate)>0.or.nc/=0.or.events(1)/=0.or.any(totals(:2)/=0)) error stop 'disabled ion counters'
+        if (maxval(abs(particle(:,1)-initial))>0.) error stop 'zero bound changed ion'
+
+        ! The full electron array must not trigger a capacity error on a disabled call.
+        source=1.
+        call sub_G01_collision1(np,ni,1,1,particle,products,100.,1.,2.,1.e6,3,1,tab,[3],0.,zero, &
+            0.,0.5,cell,cell,den,source,0.,1.,1.,3.,rate,events,nc,event_counts=totals)
+        if (np/=1.or.ni/=0.or.nc/=0.or.events(1)/=0.or.any(totals/=0)) error stop 'disabled electron counters'
+        if (any(abs(source)>0.).or.any(abs(particle(:,1)-initial)>0.)) error stop 'disabled electron state'
+
+        ! The same call without nu_max must allow charge exchange.
+        call sub_G01_collision2(np,1,particle,100.,1.,4.,3,1,tab,[1],0.,zero,cell,cell,den,0.,1., &
+            candidate_count=nc,event_counts=totals(:2))
+        if (nc/=1.or.totals(1)/=1.or.any(abs(particle(4:6,1))>tol)) error stop 'omitted bound'
+
+        ! Populate the cache, then disable it on rank zero only.
+        particle(:,1)=initial
+        call sub_G01_collision2(np,1,particle,100.,1.,4.,3,1,tab,[1],0.,zero,cell,cell,den,0.,1., &
+            rate_cache=cache,event_counts=totals(:2))
+        if (totals(1)/=1.or.any(abs(particle(4:6,1))>tol)) error stop 'automatic charge exchange'
+        particle(:,1)=initial
+        rate=merge(0.,-1.,rank==0)
+        call sub_G01_collision2(np,1,particle,100.,1.,4.,3,1,tab,[1],0.,zero,cell,cell,den,0.,1., &
+            rate,events,nc,rate_cache=cache)
+        if (nc/=merge(0,1,rank==0).or.events(1)/=nc) error stop 'mixed MPI zero override'
+        if (abs(particle(4,1)-real(1-nc))>tol) error stop 'mixed MPI exchange'
+    end subroutine
 
     subroutine check_electrons()
         integer, parameter :: steps(2)=[1,100]
@@ -60,6 +108,8 @@ contains
 
         ! Force every electron to be selected, first at threshold, then above it.
         table(2,:,1)=[0.,1.,0.]
+        ! Request automatic evaluation again after the previous call wrote back zero.
+        rate=-1.
         do i=1,2
             threshold=1./i
             if (i==2.and.mode=='full') ni=n
@@ -158,4 +208,6 @@ contains
     end subroutine
 end program test_mcc
 
-! Codex 2026-12-16 22:10 +0800
+! 2026-12-16 22:10 +08:00 | Baisheng Wang (Codex-assisted)
+
+! 2026-12-17 11:05 +08:00 | Baisheng Wang (Codex-assisted)
