@@ -126,9 +126,9 @@ G01_MCC
 
    .. rubric:: 调用注意
 
-   - 显式传入 ``nu_max=0`` 时，本进程跳过碰撞，仍参加 MPI 归约。零值优先于缓存。若上次回写了零，请省略该参数或重置为负值以恢复碰撞。
+   - 显式传入 ``nu_max=0`` 时，本进程跳过碰撞，仍参加 MPI 归约。零值优先于缓存。自动算得的上界为零时，``nu_max`` 返回 ``-1.0``，以便下次继续自动计算。
    - 省略 ``nu_max`` 或传入负值时，自动计算总截面乘速率的上界，不含密度。复用正值时，换表或改变能区、质量、电荷后须重置，也可传 ``rate_cache`` 自动更新，此时忽略传入的正值。
-   - 默认只抽样一次。可传正数 ``max_tau`` 限制频率上界与子步时长的乘积，上述抽样过程按子步执行。
+   - 频率上界或它与时间步长的乘积溢出时，例程报错并终止。默认只抽样一次。可传正数 ``max_tau`` 限制频率上界与子步时长的乘积，上述抽样过程按子步执行。
    - ``den`` 和 ``S`` 使用 ``il(1)-1:iu(1)`` 等节点范围，粒子坐标需要落在可插值的网格单元内。
    - 位置使用网格索引坐标，各维范围为 ``[il-1,iu]``，上端点使用最后一个单元。
    - ``np1`` 和 ``np2`` 可能因电离增加；调用方需要保证 ``npmax1`` 和 ``npmax2`` 留有容量。
@@ -260,9 +260,9 @@ G01_MCC
 
    .. rubric:: Calling Notes
 
-   - An explicit ``nu_max=0`` skips local collisions even with a cache. The rank still participates in the MPI reduction. If zero was written back, omit the argument or reset it to a negative value to resume.
+   - An explicit ``nu_max=0`` skips local collisions even with a cache. The rank still participates in the MPI reduction. If the computed bound is zero, ``nu_max`` returns ``-1.0`` so the next call stays in automatic mode.
    - Omit ``nu_max`` or pass a negative value to bound total cross section times speed before density. Reset a reused positive bound after changes to tables, limits, mass or charge, or pass ``rate_cache`` for automatic updates. With a cache, a positive input is ignored.
-   - The default is one step. A positive ``max_tau`` limits the frequency bound times substep duration. Sampling then repeats for each substep.
+   - The routine aborts with a diagnostic if the frequency bound or its product with the time step overflows. The default is one step. A positive ``max_tau`` limits the frequency bound times substep duration. Sampling then repeats for each substep.
    - ``den`` and ``S`` use node ranges such as ``il(1)-1:iu(1)``. Particle positions must remain inside cells that can be interpolated from those nodes.
    - Use grid index coordinates in ``[il-1,iu]`` on each axis. The upper endpoint uses the last cell.
    - ``np1`` and ``np2`` may increase after ionization, so callers must leave capacity in ``npmax1`` and ``npmax2``.
@@ -275,3 +275,8 @@ G01_MCC
         <p class="ap-home-contact">Lihuan XIE (2025/12/18) · Harbin Institute of Technology</p>
         <p class="ap-home-contact">Baisheng WANG (2026/12/17) · Harbin Institute of Technology</p>
       </div>
+
+.. Contribution history
+   2026-12-16 21:44 +08:00 | Baisheng Wang
+   2026-12-17 11:05 +08:00 | Baisheng Wang
+   2026-12-17 14:44 +08:00 | Baisheng Wang

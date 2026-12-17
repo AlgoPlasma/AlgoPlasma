@@ -8,8 +8,8 @@ module mod_G01_collision
 
     implicit none
     private :: g01_bound, g01_setup, g01_candidates, g01_channel, g01_fail, g01_weights, g01_update_bound
-
     private :: g01_check_table, g01_check_zero
+    private :: g01_scattering_basis, g01_scatter_direction
 
     ! Optional caller-owned cache. Separate instances are safe for interleaved species.
     type :: g01_rate_cache
@@ -34,6 +34,7 @@ module mod_G01_collision
         real,optional,intent(inout) :: nu_max
         type(g01_rate_cache),optional,intent(inout) :: cache
         real :: key(3)
+        logical :: cache_hit
 
         ! Only an explicit input zero disables collisions. A computed zero still needs
         ! the energy coverage check. Do not overwrite the caller's cache while disabled.
@@ -48,26 +49,29 @@ module mod_G01_collision
                 return
             end if
         end if
+        cache_hit=.false.
         if (present(cache)) then
             key=[emin,emax,scale]
             if (allocated(cache%table)) then
                 if (all(shape(table)==shape(cache%table))) then
                     ! Exact comparison is intentional: no tolerance for a changed peak.
-                    if (all(abs(key-cache%limits)<=0.0) .and. all(abs(table-cache%table)<=0.0)) then
-                        rate=cache%bound
-                        if (present(nu_max)) nu_max=rate
-                        return
-                    end if
+                    cache_hit=all(abs(key-cache%limits)<=0.0) .and. all(abs(table-cache%table)<=0.0)
                 end if
             end if
         end if
-        rate=g01_bound(size(table,2),size(table,3),table,emin,emax,scale)
-        if (present(nu_max)) nu_max=rate
-        if (present(cache)) then
-            cache%limits=key
-            cache%table=table
-            cache%bound=rate
+        if (cache_hit) then
+            rate=cache%bound
+        else
+            rate=g01_bound(size(table,2),size(table,3),table,emin,emax,scale)
+            if (.not.ieee_is_finite(rate)) call g01_fail("nonfinite rate bound")
+            if (present(cache)) then
+                cache%limits=key
+                cache%table=table
+                cache%bound=rate
+            end if
         end if
+        ! Keep a computed zero in the cache, but never turn it into a disable request.
+        if (present(nu_max)) nu_max=merge(rate,-1.0,rate>0.0)
     end subroutine
 
     subroutine g01_check_table(cross_section)
@@ -172,20 +176,30 @@ module mod_G01_collision
         real,intent(out) :: nu_p,prob
         integer,intent(out) :: nsteps
         integer :: mpi_scalar,ierr
-        real :: local_max
+        real :: local_max,peak_density
         double precision :: tau
         if (.not.all(ieee_is_finite(den)) .or. minval(den)<0.0) call g01_fail("invalid neutral density")
-        local_max=nu_max*maxval(den)
+        ! Guard before multiplying as well, for builds that trap floating-point overflow.
+        peak_density=maxval(den)
+        if (nu_max>1.0) then
+            if (peak_density>huge(local_max)/nu_max) call g01_fail("collision frequency overflow")
+        end if
+        local_max=nu_max*peak_density
+        if (.not.ieee_is_finite(local_max)) call g01_fail("collision frequency overflow")
         call MPI_Type_match_size(MPI_TYPECLASS_REAL,storage_size(local_max)/8,mpi_scalar,ierr)
         if (ierr /= MPI_SUCCESS) call g01_fail("no matching MPI real datatype")
         call MPI_Allreduce(local_max,nu_p,1,mpi_scalar,MPI_MAX,MPI_COMM_WORLD,ierr)
         if (ierr /= MPI_SUCCESS) call g01_fail("collision frequency reduction failed")
         nsteps=1
+        if (dt>1.0) then
+            if (dble(nu_p)>huge(tau)/dble(dt)) call g01_fail("collision optical depth overflow")
+        end if
         tau=dble(nu_p)*dble(dt)
+        if (.not.ieee_is_finite(tau)) call g01_fail("collision optical depth overflow")
         if (present(max_tau)) then
             if (.not.ieee_is_finite(max_tau)) call g01_fail("nonfinite max_tau")
             if (max_tau<=0.0) call g01_fail("max_tau must be positive")
-            if (tau/dble(max_tau) >= huge(nsteps)) call g01_fail("too many collision substeps")
+            if (tau/dble(huge(nsteps)) >= dble(max_tau)) call g01_fail("too many collision substeps")
             nsteps=max(1,ceiling(tau/dble(max_tau)))
             tau=tau/nsteps
         end if
@@ -279,3 +293,10 @@ module mod_G01_collision
     end subroutine
 
 end module mod_G01_collision
+
+! 2026-12-16 19:15 +08:00 | Baisheng Wang
+! 2026-12-16 20:30 +08:00 | Baisheng Wang
+! 2026-12-16 20:59 +08:00 | Baisheng Wang
+! 2026-12-16 21:43 +08:00 | Baisheng Wang
+! 2026-12-17 11:05 +08:00 | Baisheng Wang
+! 2026-12-17 14:44 +08:00 | Baisheng Wang

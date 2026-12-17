@@ -43,6 +43,7 @@
 !> @param[in,out] nu_max: optional bound on total cross section times speed, excluding density.
 !>   Omit or pass a negative value for automatic evaluation. An explicit zero skips collisions
 !>   even with rate_cache. A positive value overrides the bound only without rate_cache.
+!>   A computed zero returns -1.0 in nu_max to keep automatic evaluation active on the next call.
 !> @param[out] event_channel: optional last real event per electron (0 none, 1 elastic, 2 excitation, 3 ionization).
 !> @param[out] candidate_count: optional sum of candidate counts over all substeps.
 !> @param[in] max_tau: optional positive limit on global frequency times substep. Default is one step.
@@ -167,3 +168,10 @@ subroutine sub_G01_collision1(np1,np2,npmax1,npmax2,par1,par2,&
         S=S*wei
     end if
 end subroutine sub_G01_collision1
+
+! 2026-12-16 19:15 +08:00 | Baisheng Wang
+! 2026-12-16 20:30 +08:00 | Baisheng Wang
+! 2026-12-16 20:59 +08:00 | Baisheng Wang
+! 2026-12-16 21:06 +08:00 | Baisheng Wang
+! 2026-12-17 11:05 +08:00 | Baisheng Wang
+! 2026-12-17 14:44 +08:00 | Baisheng Wang

@@ -1,5 +1,4 @@
 #!/usr/bin/env bash
-# Baisheng WANG (2026/12/17)
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
@@ -39,13 +38,32 @@ if [[ ${G01_MPI_TEST:-0} == 1 ]]; then
   done
 
   # An aborted MPI job alone does not identify the intended error.
-  for mode in outside full; do
-    if [[ $mode == outside ]]; then message="zero rate bound"; else message="insufficient ionization capacity"; fi
-    if output=$(./build/test_mcc_8 "$mode" 2>&1) || ! grep -Fq "$message" <<<"$output"; then
-      echo "FAIL: $mode did not produce the expected diagnostic."
+  check_failure() {
+    local bytes=$1 mode=$2 message=$3 output
+    if output=$("./build/test_mcc_$bytes" "$mode" 2>&1) || ! grep -Fq "G01: $message" <<<"$output"; then
+      echo "FAIL: $mode (real bytes=$bytes) did not produce the expected diagnostic."
       printf '%s\n' "$output"
       exit 1
     fi
+  }
+  check_failure 8 outside "zero rate bound"
+  check_failure 8 full "insufficient ionization capacity"
+  for bytes in 4 8; do
+    check_failure "$bytes" outside_next "zero rate bound"
+    check_failure "$bytes" overflow_dt0 "collision frequency overflow"
+    check_failure "$bytes" overflow_dt1 "collision frequency overflow"
   done
-  echo "PASS: energy range and ionization capacity diagnostics."
+  # tau uses double precision even with four-byte default reals.
+  check_failure 8 overflow_tau "collision optical depth overflow"
+  echo "PASS: energy range, ionization capacity and overflow diagnostics."
 fi
+
+# 2026-12-16 16:56 +08:00 | Baisheng Wang
+# 2026-12-16 19:00 +08:00 | Baisheng Wang
+# 2026-12-16 19:20 +08:00 | Baisheng Wang
+# 2026-12-16 20:30 +08:00 | Baisheng Wang
+# 2026-12-16 21:01 +08:00 | Baisheng Wang
+# 2026-12-16 21:43 +08:00 | Baisheng Wang
+# 2026-12-16 22:09 +08:00 | Baisheng Wang
+# 2026-12-17 11:05 +08:00 | Baisheng Wang
+# 2026-12-17 14:44 +08:00 | Baisheng Wang

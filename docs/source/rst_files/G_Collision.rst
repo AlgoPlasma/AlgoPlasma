@@ -114,4 +114,8 @@ G_Collision
    :doc:`009_collision test overview </tests/009_collision/index>` for G02's
    collision-box validation case.
 
-.. Baisheng WANG (2026/12/17) · Harbin Institute of Technology
+.. Contribution history
+   2026-12-16 21:44 +08:00 | Baisheng Wang
+   2026-12-16 22:25 +08:00 | Baisheng Wang
+   2026-12-17 11:05 +08:00 | Baisheng Wang
+   2026-12-17 14:44 +08:00 | Baisheng Wang

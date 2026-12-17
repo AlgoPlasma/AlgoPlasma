@@ -21,8 +21,6 @@ Tests
    014_boundary/index
    kunpeng_compare/index
 
-.. Baisheng WANG (2026/12/17) · Harbin Institute of Technology
-
 .. raw:: html
 
    <div class="ap-language-switch" role="group" aria-label="Language switch">
@@ -209,3 +207,6 @@ Tests
 
 .. Contributor: Yinjian Zhao (Codex-assisted) 2026-12-01 08:43 +0800
 .. Contributor: Yinjian Zhao (Codex-assisted) 2026-12-03 16:10 +0800
+.. 2026-12-16 22:02 +08:00 | Baisheng Wang
+.. 2026-12-17 11:05 +08:00 | Baisheng Wang
+.. 2026-12-17 14:44 +08:00 | Baisheng Wang

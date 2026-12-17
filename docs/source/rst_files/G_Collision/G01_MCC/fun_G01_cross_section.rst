@@ -90,4 +90,7 @@ fun_G01_cross_section.f90
 
    Binary search brackets the energy for linear interpolation. Outside the table, the nearest endpoint value is returned.
 
-.. Baisheng WANG (2026/12/17) · Harbin Institute of Technology
+.. Contribution history
+   2026-12-16 21:44 +08:00 | Baisheng Wang
+   2026-12-17 11:05 +08:00 | Baisheng Wang
+   2026-12-17 14:44 +08:00 | Baisheng Wang

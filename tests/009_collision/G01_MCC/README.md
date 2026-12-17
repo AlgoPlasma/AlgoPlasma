@@ -72,7 +72,9 @@ The two-rank case places the highest density on an empty rank to check the globa
   target frame must agree with 1/2 and 1/3 respectively within 0.01.
 
 Expect four `PASS: G01 MCC` lines. The script also checks the nonzero exits and diagnostics
-for insufficient energy coverage and ionization capacity. A successful run returns zero.
+for insufficient energy coverage, exhausted ion storage and overflow of the frequency bound
+or its product with the time step. After an automatic zero, the same `nu_max` must allow
+energy checks and cache updates on the next call. A successful run returns zero.
 
 ## Clean
 
@@ -82,4 +84,14 @@ bash tests/009_collision/G01_MCC/clean.sh
 
 This removes the local `build/` directory.
 
-<!-- Baisheng WANG (2026/12/17) · Harbin Institute of Technology -->
+<!--
+2026-12-16 16:56 +08:00 | Baisheng Wang
+2026-12-16 19:04 +08:00 | Baisheng Wang
+2026-12-16 20:35 +08:00 | Baisheng Wang
+2026-12-16 21:06 +08:00 | Baisheng Wang
+2026-12-16 21:43 +08:00 | Baisheng Wang
+2026-12-16 22:02 +08:00 | Baisheng Wang
+2026-12-16 22:14 +08:00 | Baisheng Wang
+2026-12-17 11:05 +08:00 | Baisheng Wang
+2026-12-17 14:44 +08:00 | Baisheng Wang
+-->

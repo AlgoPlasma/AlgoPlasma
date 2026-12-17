@@ -1,5 +1,4 @@
 #!/usr/bin/env bash
-# Baisheng WANG (2026/12/17)
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
@@ -35,3 +34,12 @@ if [[ ${G01_MPI_TEST:-0} == 1 ]]; then
       "$src/mod_G01_collision.f90" source_f90/test_mcc.f90 -o "build/test_mcc_$bytes"
   done
 fi
+
+# 2026-12-16 16:56 +08:00 | Baisheng Wang
+# 2026-12-16 19:00 +08:00 | Baisheng Wang
+# 2026-12-16 19:20 +08:00 | Baisheng Wang
+# 2026-12-16 21:01 +08:00 | Baisheng Wang
+# 2026-12-16 21:43 +08:00 | Baisheng Wang
+# 2026-12-16 22:09 +08:00 | Baisheng Wang
+# 2026-12-17 11:05 +08:00 | Baisheng Wang
+# 2026-12-17 14:44 +08:00 | Baisheng Wang

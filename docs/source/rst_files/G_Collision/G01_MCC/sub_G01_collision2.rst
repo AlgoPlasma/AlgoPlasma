@@ -118,6 +118,7 @@ sub_G01_collision2.f90
         - 可选，本进程各通道在全部子步中发生的真实碰撞次数。
 
    省略 ``nu_max`` 或传入负值时自动计算上界。显式传零时，本进程跳过碰撞，仍参与 MPI 归约。只有未传入 ``rate_cache`` 时，正值才指定上界。
+   自动算得的上界为零时，``nu_max`` 返回 ``-1.0``，下次调用仍按自动模式处理。
 
    .. rubric:: 局部假设
 
@@ -238,6 +239,7 @@ sub_G01_collision2.f90
         - Optional local counts of all real collisions per channel over all substeps.
 
    Omit ``nu_max`` or pass a negative value to compute the bound automatically. An explicit zero skips local collisions while the rank still participates in the MPI reduction. A positive value sets the bound only without ``rate_cache``.
+   If the computed bound is zero, ``nu_max`` returns ``-1.0`` to keep automatic evaluation active on the next call.
 
    .. rubric:: Local Assumptions
 
@@ -252,4 +254,7 @@ sub_G01_collision2.f90
 
    .. doxygenfile:: sub_G01_collision2.f90
 
-.. Baisheng WANG (2026/12/17) · Harbin Institute of Technology
+.. Contribution history
+   2026-12-16 21:46 +08:00 | Baisheng Wang
+   2026-12-17 11:05 +08:00 | Baisheng Wang
+   2026-12-17 14:44 +08:00 | Baisheng Wang

@@ -110,3 +110,9 @@ subroutine g01_scatter_direction(n,t,b,x,direction,mu)
     phi=(2.0*acos(-1.0))*phi
     direction=mu*n+sine*(cos(phi)*t+sin(phi)*b)
 end subroutine
+
+! 2026-12-16 19:15 +08:00 | Baisheng Wang
+! 2026-12-16 20:30 +08:00 | Baisheng Wang
+! 2026-12-16 21:06 +08:00 | Baisheng Wang
+! 2026-12-17 11:05 +08:00 | Baisheng Wang
+! 2026-12-17 14:44 +08:00 | Baisheng Wang

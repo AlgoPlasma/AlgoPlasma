@@ -30,6 +30,7 @@ program test_mcc
     if (abs(fun_G01_cross_section(2.,3,table(:,:,1))-0.5)>tol) error stop 'nonuniform interpolation'
     if (abs(fun_G01_cross_section(5.,3,table(:,:,1))-1.)>tol) error stop 'endpoint clamp'
 
+    if (mode=='overflow_dt0'.or.mode=='overflow_dt1'.or.mode=='overflow_tau') call check_overflow()
     call check_zero_override()
     call check_electrons()
     if (len_trim(mode)>0) error stop 'missing expected rejection'
@@ -42,6 +43,22 @@ program test_mcc
     call MPI_Finalize(ierr)
 
 contains
+
+    subroutine check_overflow()
+        integer :: np
+        real :: rate,dt
+        np=1
+        p(:,1)=[0.5,0.5,0.5,1.,0.,0.]
+        rate=huge(1.)
+        den=2.
+        dt=merge(0.,1.,mode=='overflow_dt0')
+        if (mode=='overflow_tau') then
+            den=1.
+            dt=2.
+        end if
+        call sub_G01_collision2(np,1,p(:,:1),dt,1.,4.,3,1,table,[1],0.,zero,cell,cell,den,0.,1.,rate)
+        error stop 'overflow was not rejected'
+    end subroutine
 
     subroutine check_zero_override()
         real :: particle(6,1),products(6,1),initial(6),tab(2,3,1),source(0:1,0:1,0:1),rate
@@ -73,7 +90,27 @@ contains
             candidate_count=nc,event_counts=totals(:2))
         if (nc/=1.or.totals(1)/=1.or.any(abs(particle(4:6,1))>tol)) error stop 'omitted bound'
 
+        ! Reuse a zero bound without a cache. An energy change must still be checked.
+        particle(:,1)=initial
+        tab(2,:,1)=[0.,0.,1.]
+        rate=-1.
+        call sub_G01_collision2(np,1,particle,100.,1.,4.,3,1,tab,[1],0.,zero,cell,cell,den,0.,1.,rate)
+        if (mode=='outside_next') then
+            particle(4,1)=2.
+            call sub_G01_collision2(np,1,particle,100.,1.,4.,3,1,tab,[1],0.,zero,cell,cell,den,0.,1.,rate)
+            error stop 'missing second-step energy check'
+        end if
+        if (rate>=0.) error stop 'computed zero disabled ions'
+
+        ! A cache hit at zero must not prevent the next energy-range update.
+        call sub_G01_collision2(np,1,particle,100.,1.,4.,3,1,tab,[1],0.,zero,cell,cell,den,0.,1.,rate,rate_cache=cache)
+        call sub_G01_collision2(np,1,particle,100.,1.,4.,3,1,tab,[1],0.,zero,cell,cell,den,0.,1.,rate,rate_cache=cache)
+        if (rate>=0.) error stop 'cached zero disabled ions'
+        call sub_G01_collision2(np,1,particle,0.,1.,4.,3,1,tab,[1],0.,zero,cell,cell,den,0.,2.,rate,rate_cache=cache)
+        if (abs(rate-sqrt(2.))>tol) error stop 'stale energy range'
+
         ! Populate the cache, then disable it on rank zero only.
+        tab(2,:,1)=1.
         particle(:,1)=initial
         call sub_G01_collision2(np,1,particle,100.,1.,4.,3,1,tab,[1],0.,zero,cell,cell,den,0.,1., &
             rate_cache=cache,event_counts=totals(:2))
@@ -104,12 +141,11 @@ contains
         if (mode=='outside') p(4,1)=2.
         call sub_G01_collision1(ne,ni,2*n,n,p,q,100.,1.,2.,1.e6,3,1,table,[3],0.,zero, &
             0.,0.5,cell,cell,den,source,0.,1.,1.,3.,rate,candidate_count=nc,rate_cache=cache)
-        if (nc/=0.or.ni/=0.or.abs(rate)>tol.or.any(abs(source)>0.)) error stop 'zero rate'
+        if (nc/=0.or.ni/=0.or.rate>=0.0.or.any(abs(source)>0.)) error stop 'zero rate'
 
         ! Force every electron to be selected, first at threshold, then above it.
         table(2,:,1)=[0.,1.,0.]
-        ! Request automatic evaluation again after the previous call wrote back zero.
-        rate=-1.
+        ! Reuse the returned value without resetting it after the change.
         do i=1,2
             threshold=1./i
             if (i==2.and.mode=='full') ni=n
@@ -207,3 +243,7 @@ contains
         if (maxval(abs(real(hits)/n-expected))>0.01) error stop 'secondary polar distribution'
     end subroutine
 end program test_mcc
+
+! 2026-12-16 22:10 +08:00 | Baisheng Wang
+! 2026-12-17 11:05 +08:00 | Baisheng Wang
+! 2026-12-17 14:44 +08:00 | Baisheng Wang

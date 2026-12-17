@@ -62,11 +62,12 @@ G01_MCC Validation
       PASS: G01 MCC, real bytes=4, ranks=2
       PASS: G01 MCC, real bytes=8, ranks=1
       PASS: G01 MCC, real bytes=8, ranks=2
-      PASS: energy range and ionization capacity diagnostics.
+      PASS: energy range, ionization capacity and overflow diagnostics.
 
    .. rubric:: 验证内容与通过判据
 
-   - **截面与上界**　检查非等距插值、表外端点值和零速率能区。原位修改截面并将 ``nu_max`` 重置为负值后，缓存上界应从 0 更新为 1。
+   - **截面与上界**　检查非等距插值、表外端点值和零速率能区。自动求零后直接复用 ``nu_max``。原位修改截面后，缓存上界应从 0 更新为 1。
+     离子用例命中零值缓存后扩展能区，检查上界更新为 :math:`\sqrt{2}`。
      对速率系数 :math:`\sqrt{E}(1-E/2)`，检查区间 :math:`[0,1]` 内的最大值 :math:`(2/3)^{3/2}`。
    - **零值兼容性**　显式传零时电子和离子均不碰撞，省略上界时冷靶电荷交换使离子停止。另测双进程中仅一个进程禁用碰撞。
    - **次级电子散射**　四组能量各抽样 100000 次，检查次级电子能量及散射极角。
@@ -81,7 +82,9 @@ G01_MCC Validation
      在靶静止系，碰后与碰前动能之比的一阶和二阶矩与 1/2、1/3 的绝对差各不得超过 0.01。
    - **MPI 归约**　双进程用例将最大密度放在无粒子的进程上，用全局频率上界核对候选数，并检查网格上端点的碰撞计数。
 
-   双精度下另运行 ``outside`` 和 ``full`` 两个异常用例，分别检查自动计算的上界为零时能区不足和离子数组已满。
+   单、双精度下，``outside_next`` 验证自动求零后的下一步仍能发现粒子能量越界。
+   ``overflow_dt0`` 和 ``overflow_dt1`` 分别在时间步长为 0 和 1 时检查频率上界溢出。
+   双精度另用 ``overflow_tau`` 检查频率上界与时间步长的乘积溢出，``outside`` 和 ``full`` 分别检查初次调用时能区不足和离子数组已满。
    只有收到预期诊断及非零退出状态，脚本才会输出最后一条 ``PASS``。全部通过时 ``run.sh`` 返回零。
 
    .. rubric:: 清理
@@ -96,6 +99,7 @@ G01_MCC Validation
 
       <div class="ap-home-footer-band">
         <p><strong>贡献者</strong></p>
+        <p class="ap-home-contact">赵隐剑 (2026/08/16) · 哈尔滨工业大学</p>
         <p class="ap-home-contact">王佰胜 (2026/12/17) · 哈尔滨工业大学</p>
       </div>
 
@@ -157,12 +161,13 @@ G01_MCC Validation
       PASS: G01 MCC, real bytes=4, ranks=2
       PASS: G01 MCC, real bytes=8, ranks=1
       PASS: G01 MCC, real bytes=8, ranks=2
-      PASS: energy range and ionization capacity diagnostics.
+      PASS: energy range, ionization capacity and overflow diagnostics.
 
    .. rubric:: Checks and acceptance criteria
 
    - **Cross sections and bounds.** Check nonuniform interpolation, endpoint clamping and a zero-rate interval.
-     After editing the table and resetting ``nu_max`` to a negative value, the cached bound must change from 0 to 1. For
+     Reuse ``nu_max`` after an automatic zero. Editing the table in place must change the cached bound from 0 to 1.
+     In the ion test, expanding the energy range after a zero cache hit must update the bound to :math:`\sqrt{2}`. For
      :math:`\sqrt{E}(1-E/2)`, the maximum on :math:`[0,1]` is :math:`(2/3)^{3/2}`.
    - **Zero override.** An explicit zero skips electron and ion collisions. Omitting the bound stops the ion by charge exchange with a cold stationary target. The two-rank test also disables collisions on just one rank.
    - **Secondary scattering.** Check secondary energy and polar angle with 100000 samples at each of four energies.
@@ -180,8 +185,10 @@ G01_MCC Validation
    - **MPI reduction.** The two-rank test places the highest density on the empty rank. It checks candidate
      counts against the global frequency bound and collision counts at the upper grid node.
 
-   The double-precision ``outside`` and ``full`` cases check insufficient energy coverage when the computed bound is zero and
-   exhausted ion storage. Both must exit with nonzero status and the expected diagnostic before the last ``PASS``.
+   In both precisions, ``outside_next`` checks energy coverage on the step after an automatic zero.
+   ``overflow_dt0`` and ``overflow_dt1`` check frequency overflow at time steps of 0 and 1.
+   In double precision, ``overflow_tau`` checks overflow of frequency times step length. ``outside`` and ``full`` check
+   insufficient initial energy coverage and exhausted ion storage. All cases must exit with nonzero status and the expected diagnostic before the last ``PASS``.
    ``run.sh`` returns zero on success.
 
    .. rubric:: Cleanup
@@ -196,5 +203,12 @@ G01_MCC Validation
 
       <div class="ap-home-footer-band">
         <p><strong>Contributors</strong></p>
+        <p class="ap-home-contact">Yinjian ZHAO (2026/08/16) · Harbin Institute of Technology</p>
         <p class="ap-home-contact">Baisheng WANG (2026/12/17) · Harbin Institute of Technology</p>
       </div>
+
+.. Contribution history
+   2026-08-16 19:36 +08:00 | Yinjian Zhao | git f5945e401ab8
+   2026-12-16 22:25 +08:00 | Baisheng Wang
+   2026-12-17 11:05 +08:00 | Baisheng Wang
+   2026-12-17 14:44 +08:00 | Baisheng Wang

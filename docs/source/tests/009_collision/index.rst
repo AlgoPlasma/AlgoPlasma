@@ -9,8 +9,6 @@
    G02_MCC verification and performance </rst_files/G_Collision/G02_MCC_network/swarm_performance>
    G03_DSMC Validation <G03_DSMC>
 
-.. Baisheng WANG (2026/12/17) · Harbin Institute of Technology
-
 .. raw:: html
 
    <div class="ap-language-switch" role="group" aria-label="Language switch">
@@ -142,3 +140,9 @@
    2026-11-25 20:26 +08:00 | Wushun Zhang | edit (Codex-assisted)
 
 .. 2026-12-07 18:21 +08:00 | Zhongping Zhao | edit (Codex-assisted)
+.. 2026-12-16 21:44 +08:00 | Baisheng Wang
+.. 2026-12-16 22:02 +08:00 | Baisheng Wang
+.. 2026-12-16 22:14 +08:00 | Baisheng Wang
+.. 2026-12-16 22:25 +08:00 | Baisheng Wang
+.. 2026-12-17 11:05 +08:00 | Baisheng Wang
+.. 2026-12-17 14:44 +08:00 | Baisheng Wang

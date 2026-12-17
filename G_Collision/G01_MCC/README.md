@@ -49,7 +49,9 @@ parameters, an observed rate above the bound or insufficient ionization capacity
 - Omit `nu_max` or pass a negative value for automatic evaluation. An explicit zero skips collisions
   on that rank even with `rate_cache`. The rank still participates in the MPI reduction.
   Particle states stay unchanged. Counters and the electron ionization source are cleared.
-  If an automatic call wrote back zero, omit the parameter or reset it to `-1.0` to resume.
+  A computed zero remains the rate bound, but `nu_max` returns `-1.0` so the next call
+  still checks energy coverage and the cache. Overflow of the frequency bound or its
+  product with the time step aborts the run with a diagnostic.
 - Without a cache, a positive value supplies the bound. Reset it to a negative value after
   changing tables, energy limits, mass or charge.
   With a positive override G01 still validates table format. The caller must ensure the bound
@@ -95,4 +97,11 @@ scattering returns `vn + (g + |g| u)/2` for an isotropic CM unit vector `u`.
   halve target-rest projectile energies and corresponding lookup limits when
   converting such tables. Keep the cross sections unchanged.
 
-<!-- Baisheng WANG (2026/12/17) · Harbin Institute of Technology -->
+<!--
+2026-12-16 19:04 +08:00 | Baisheng Wang
+2026-12-16 20:35 +08:00 | Baisheng Wang
+2026-12-16 21:06 +08:00 | Baisheng Wang
+2026-12-16 21:43 +08:00 | Baisheng Wang
+2026-12-17 11:05 +08:00 | Baisheng Wang
+2026-12-17 14:44 +08:00 | Baisheng Wang
+-->

@@ -79,7 +79,7 @@ sub_G01_electron.f90
 
    .. rubric:: 局部假设
 
-   两个阈值不能同时为正。两者均为零时选择弹性散射。只有接受电离事件时，``par_e`` 和 ``par_i`` 才返回新粒子，其余情况均清零。
+   两个阈值不能同时为正。两者均非正（``<= 0``）时选择弹性散射。只有接受电离事件时，``par_e`` 和 ``par_i`` 才返回新粒子，其余情况均清零。
 
    .. rubric:: 实现逻辑
 
@@ -156,7 +156,7 @@ sub_G01_electron.f90
 
    .. rubric:: Local Assumptions
 
-   The two thresholds cannot both be positive. Zero for both selects elastic scattering. Only accepted ionization events return new particles in ``par_e`` and ``par_i``. Otherwise both arrays are zero.
+   The two thresholds cannot both be positive. Two nonpositive thresholds (``<= 0``) select elastic scattering. Only accepted ionization events return new particles in ``par_e`` and ``par_i``. Otherwise both arrays are zero.
 
    .. rubric:: Implementation Notes
 
@@ -166,4 +166,7 @@ sub_G01_electron.f90
 
    .. doxygenfunction:: sub_g01_electron
 
-.. Baisheng WANG (2026/12/17) · Harbin Institute of Technology
+.. Contribution history
+   2026-12-16 21:44 +08:00 | Baisheng Wang
+   2026-12-17 11:05 +08:00 | Baisheng Wang
+   2026-12-17 14:44 +08:00 | Baisheng Wang
