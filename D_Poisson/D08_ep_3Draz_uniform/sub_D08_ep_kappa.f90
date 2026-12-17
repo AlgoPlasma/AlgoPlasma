@@ -1,17 +1,25 @@
+!> @file sub_D08_ep_kappa.f90
+!> @brief Species-density response for the uniform cylindrical EP model.
+!> @author Zhijun Zhou (Codex-assisted), 2026-12-06 23:09 +08:00
+
 !> @brief Compute the dimensionless WarpX electrostatic effective-potential coefficient.
+!> @note Use the same default REAL kind as D03 (8 bytes for double-precision HYPRE).
 !> ne, ni are cell-centred physical number densities (m^-3); q (C), m (kg), dt (s),
 !> and eps0 (F/m) use SI. The caller passes c_ep=4 for the standard WarpX setting.
 !> Optional history is the previous accepted coefficient, stored separately from the output.
-!> @param[in] ne,ni Matching cell-centred electron and ion number densities (m^-3), including macro weights.
-!> @param[in] qe,qi Single-particle charges (C).
-!> @param[in] me,mi Positive single-particle masses (kg).
-!> @param[in] dt Field time step (s).
-!> @param[in] eps0 Positive vacuum permittivity (F/m).
-!> @param[in] c_ep Dimensionless scalar response factor.
-!> @param[out] kappa Dimensionless response, same shape as ne.
-!> @param[in] previous_kappa Optional previous accepted response, same shape as ne.
-!> @param[in] filter_alpha Optional new-sample weight in [0,1] for history filtering.
-!> @param[in] density_floor Optional lower bound (m^-3) used for each species response.
+!> @param[in]     ne               Cell-centred electron number density including macro weights (m^-3).
+!> @param[in]     ni               Ion number density on the same cells including macro weights (m^-3).
+!> @param[in]     qe               Electron charge (C).
+!> @param[in]     qi               Ion charge (C).
+!> @param[in]     me               Positive electron mass (kg).
+!> @param[in]     mi               Positive ion mass (kg).
+!> @param[in]     dt               Field time step (s).
+!> @param[in]     eps0             Positive vacuum permittivity (F/m).
+!> @param[in]     c_ep             Dimensionless scalar response factor.
+!> @param[out]    kappa            Dimensionless response, same shape as ne.
+!> @param[in]     previous_kappa   Optional previous accepted response, same shape as ne.
+!> @param[in]     filter_alpha     Optional new-sample weight in [0,1] for history filtering.
+!> @param[in]     density_floor    Optional lower bound (m^-3) used for each species response.
 subroutine sub_D08_ep_kappa(ne, ni, qe, me, qi, mi, dt, eps0, c_ep, kappa, &
                             previous_kappa, filter_alpha, density_floor)
     real, intent(in) :: ne(:,:,:), ni(:,:,:), qe, me, qi, mi, dt, eps0, c_ep
@@ -48,3 +56,4 @@ end subroutine sub_D08_ep_kappa
 ! 2026-12-06 23:09 +08:00 | Zhijun Zhou | edit (Codex-assisted)
 ! 2026-12-06 23:25 +08:00 | Zhijun Zhou | edit (Codex-assisted)
 ! 2026-12-13 19:39 +08:00 | Zhijun Zhou | edit (Codex-assisted)
+! 2026-12-17 10:39 +08:00 | Zhijun Zhou | edit (Codex-assisted)

@@ -1,19 +1,29 @@
+!> @file sub_D08_ep_assemble.f90
+!> @brief Seven-point matrix and load assembly on the D03 mesh.
+!> @author Zhijun Zhou (Codex-assisted), 2026-12-06 23:10 +08:00
+
 !> @brief Assemble the full D03 system for -div(kappa grad(phi)) = rho/eps0.
+!> @note Use the same default REAL kind as D03 (8 bytes for double-precision HYPRE).
 !> a_vac, rhs_bc_vac come from D03 uniform base assembly with zero volume charge.
 !> Each input row has seven entries (centre, r-, r+, alpha-, alpha+, z-, z+).
 !> Owned cells il:iu are flattened r fastest. kappa_guard and optional vacuum
 !> electrode solution phi_ext have one halo on each side; fill connected faces.
 !> Optional phi_ext selects the fixed-electrode split of the original EP module.
-!> @param[in] il,iu Inclusive lower and upper owned indices (r,alpha,z); N is the local cell count.
-!> @param[in] rface_lo Radius (m) of this rank's lower radial face.
-!> @param[in] dr,da,dz Uniform widths (m, rad, m).
-!> @param[in] eps0 Vacuum permittivity (F/m).
-!> @param[in] kappa_guard 3D dimensionless response, indices il-1:iu+1, with connected face halos filled.
-!> @param[in] a_vac,rhs_bc_vac D03 base matrix (7*N entries) and boundary-only load (N entries) at zero volume charge.
-!> @param[in] rho1d Net volume charge density (C/m^3), N cells in radial-fastest order.
-!> @param[out] a_ep,rhs_ep D03 matrix (7*N entries) and complete right-hand side (N entries).
-!> @param[in] phi_ext Optional vacuum electrode potential (V), same guarded box as kappa_guard.
-!> @param[out] boundary_rhs Optional boundary load only, N cells; save for fixed-matrix steps.
+!> @param[in]     il               Inclusive lower local indices (r, alpha, z).
+!> @param[in]     iu               Inclusive upper local indices. N is the number of owned cells.
+!> @param[in]     rface_lo         Radius (m) of this rank's lower radial face.
+!> @param[in]     dr               Radial spacing (m).
+!> @param[in]     da               Azimuthal spacing (rad).
+!> @param[in]     dz               Axial spacing (m).
+!> @param[in]     eps0             Vacuum permittivity (F/m).
+!> @param[in]     kappa_guard      3D dimensionless response, indices il-1:iu+1, with connected face halos filled.
+!> @param[in]     a_vac            D03 vacuum matrix with seven entries per owned cell.
+!> @param[in]     rhs_bc_vac       D03 boundary load at zero volume charge (N entries).
+!> @param[in]     rho1d            Net volume charge density (C/m^3), N cells in radial-fastest order.
+!> @param[out]    a_ep             Effective-potential matrix with seven entries per owned cell.
+!> @param[out]    rhs_ep           Complete right-hand side including volume charge (N entries).
+!> @param[in]     phi_ext          Optional vacuum electrode potential (V), same guarded box as kappa_guard.
+!> @param[out]    boundary_rhs     Optional boundary load only, N cells; save for fixed-matrix steps.
 subroutine sub_D08_ep_assemble(il, iu, rface_lo, dr, da, dz, eps0, kappa_guard, &
                                a_vac, rhs_bc_vac, rho1d, a_ep, rhs_ep, phi_ext, boundary_rhs)
     integer, intent(in) :: il(3), iu(3)
@@ -89,3 +99,4 @@ end subroutine sub_D08_ep_assemble
 ! 2026-12-06 23:25 +08:00 | Zhijun Zhou | edit (Codex-assisted)
 ! 2026-12-06 23:50 +08:00 | Zhijun Zhou | edit (Codex-assisted)
 ! 2026-12-13 19:39 +08:00 | Zhijun Zhou | edit (Codex-assisted)
+! 2026-12-17 10:39 +08:00 | Zhijun Zhou | edit (Codex-assisted)

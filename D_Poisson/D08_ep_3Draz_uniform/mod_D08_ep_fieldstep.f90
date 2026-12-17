@@ -16,32 +16,45 @@ module mod_D08_ep_fieldstep
 contains
 
     !> @brief Advance the electrostatic field after depositing the species densities.
-    !> @details Call collectively on fcomm. Cache D03 vacuum geometry and the RHS
+    !> @author Zhijun Zhou (Codex-assisted), 2026-12-06 23:09 +08:00
+    !> @note Use 8-byte default REAL and retain all six HYPRE handles between calls.
+    !> @note Call collectively on fcomm. Cache D03 vacuum geometry and the RHS
     !> for zero volume charge. Supply the EP kappa including exchanged face halos.
     !> First call with do_init, then call with both flags false on the same grid.
     !> Set do_finalize alone on the last, release-only call and before MPI_Finalize.
     !> phi1d is the initial guess and receives the effective potential in volts.
     !> The optional electrode reference has the same halo layout as kappa_guard.
-    !> @param[in] fcomm Fortran MPI communicator shared by all participating ranks.
-    !> @param[in] il,iu Inclusive local index bounds (r,alpha,z); N is the local cell count.
-    !> @param[in] rface_lo,dr,da,dz Local inner radius (m) and uniform widths (m, rad, m).
-    !> @param[in] eps0 Vacuum permittivity (F/m).
-    !> @param[in] periodic Three global period lengths in cells; zero on each nonperiodic axis.
-    !> @param[in] kappa_guard 3D coefficient field on il-1:iu+1 with connected face halos filled.
-    !> @param[in] a_vac,rhs_bc_vac D03 matrix (7*N entries) and load (N entries) assembled at zero volume charge.
-    !> @param[in] rho1d Signed net density (C/m^3), N cells with radius fastest.
-    !> @param[in] tolerance Relative HYPRE solver tolerance.
-    !> @param[in,out] phi1d N potentials (V); input initial guess, replaced only on successful convergence.
-    !> @param[in] do_init,do_finalize Initialize on first solve, finalize on release-only call, both false on updates.
-    !> @param[in,out] solver,grid,stencil,a,b,x Caller-owned HYPRE handles; pass current values through all calls.
-    !> @param[in] phi_ext Optional vacuum electrode potential (V) on the same guarded box as kappa_guard.
-    !> @param[in] reuse_matrix Optional collective flag. True updates only the volume charge of an existing solve.
-    !> @param[in,out] boundary_rhs Optional N-cell boundary load. Written during assembly, required as input for reuse.
-    !> @param[out] status Optional collective code: 0 success, 1 nonconvergence, 2 HYPRE/numerical error.
+    !> @param[in]     fcomm            Fortran MPI communicator shared by all participating ranks.
+    !> @param[in]     il               Inclusive lower local indices (r, alpha, z).
+    !> @param[in]     iu               Inclusive upper local indices. N is the number of owned cells.
+    !> @param[in]     rface_lo         Radius of the local inner face (m).
+    !> @param[in]     dr               Radial spacing (m).
+    !> @param[in]     da               Azimuthal spacing (rad).
+    !> @param[in]     dz               Axial spacing (m).
+    !> @param[in]     eps0             Vacuum permittivity (F/m).
+    !> @param[in]     periodic         Three global period lengths in cells; zero on each nonperiodic axis.
+    !> @param[in]     kappa_guard      3D coefficient field on il-1:iu+1 with connected face halos filled.
+    !> @param[in]     a_vac            D03 vacuum matrix with seven entries per owned cell.
+    !> @param[in]     rhs_bc_vac       D03 boundary load at zero volume charge (N entries).
+    !> @param[in]     rho1d            Signed net density (C/m^3), N cells with radius fastest.
+    !> @param[in]     tolerance        Residual limit relative to the RHS norm, or absolute for a zero RHS.
+    !> @param[in,out] phi1d            N potentials (V); input initial guess, replaced only on successful convergence.
+    !> @param[in]     do_init          True on the first solve only.
+    !> @param[in]     do_finalize      True on the release-only call before MPI finalization.
+    !> @param[in,out] solver           PFMG solver handle.
+    !> @param[in,out] grid             HYPRE grid handle.
+    !> @param[in,out] stencil          Seven-point stencil handle.
+    !> @param[in,out] a                System matrix handle.
+    !> @param[in,out] b                Right-hand side vector handle.
+    !> @param[in,out] x                Solution vector handle.
+    !> @param[in]     phi_ext          Optional vacuum electrode potential (V) on the same guarded box as kappa_guard.
+    !> @param[in]     reuse_matrix     Optional collective flag. True updates only the volume charge of an existing solve.
+    !> @param[in,out] boundary_rhs     Optional N-cell boundary load. Written during assembly, required as input for reuse.
+    !> @param[out]    status           Optional collective code: 0 success, 1 nonconvergence, 2 HYPRE/numerical error.
     !> Either supply status on all ranks or omit it on all ranks to abort collectively on solver failure.
-    !> @param[out] residual Optional final norm of b-A*x, relative to b unless b is zero.
+    !> @param[out]    residual         Optional final norm of b-A*x, relative to b unless b is zero.
     !> It is zero on successful finalization and huge if unavailable after a backend error.
-    !> @param[in] max_iterations Optional positive PFMG iteration limit (default 200 per solve).
+    !> @param[in]     max_iterations   Optional positive PFMG iteration limit (default 200 per solve).
     subroutine sub_D08_ep_solve(fcomm, il, iu, rface_lo, dr, da, dz, eps0, periodic, &
             kappa_guard, a_vac, rhs_bc_vac, rho1d, tolerance, phi1d, do_init, do_finalize, &
             solver, grid, stencil, a, b, x, phi_ext, reuse_matrix, boundary_rhs, status, residual, max_iterations)
@@ -199,3 +212,4 @@ end module mod_D08_ep_fieldstep
 ! 2026-12-06 23:50 +08:00 | Zhijun Zhou | edit (Codex-assisted)
 ! Contributor: Zhijun Zhou (Codex-assisted), 2026-12-13 19:38 +08:00
 ! 2026-12-13 19:39 +08:00 | Zhijun Zhou | edit (Codex-assisted)
+! 2026-12-17 10:39 +08:00 | Zhijun Zhou | edit (Codex-assisted)
