@@ -4,7 +4,7 @@
 !> @details
 !> This subroutine implements a Monte Carlo collision (MCC) model for
 !> electron-neutral interactions following the classic algorithm proposed
-!> by V. Vahedi (CPC 87, 1995, 179-198). Elastic scattering, excitation, and
+!> by V. Vahedi and M. Surendra (CPC 87, 1995, 179-198). Elastic scattering, excitation, and
 !> ionization processes are handled using the null-collision method.
 !> The bound ``nu_max`` excludes density. Use a negative value to recompute after table changes.
 !> Particle collisions are sampled statistically,
@@ -12,7 +12,7 @@
 !> accumulating the ionization source term ``S`` on the grid.
 
 !> @author Lihuan XIE (2025/12/18)
-!> @author Updates: Baisheng Wang (Codex-assisted)
+!> @author Baisheng WANG (2026/12/17)
 
 !> @param[in,out] np1: integer, number of electron particles.
 !> @param[in,out] np2: integer, number of ion particles.
@@ -28,8 +28,8 @@
 !> @param[in] Ntype: integer, number of collision types.
 !> @param[in] cross_section: real (1:2,1:Nmax,1:Ntype), cross-section tables.
 !> @param[in] collision_type: integer (1:Ntype), collision type identifiers.
-!> @param[in] vti: real, thermal velocity of ions.
-!> @param[in] vd: real (1:3), drifting velocity.
+!> @param[in] vti: standard deviation of each velocity component of the newly created ion.
+!> @param[in] vd: real (1:3), drift velocity of the newly created ion.
 !> @param[in] energy_excitation: real, excitation energy threshold.
 !> @param[in] energy_ionization: real, ionization energy threshold.
 !> @param[in] il: integer (1:3), cell-center lower indices in x,y,z.
@@ -40,14 +40,14 @@
 !> @param[in] energy_max: real, maximum energy (eV) for nu_prime evaluation.
 !> @param[in] eV: real, electron volt conversion factor.
 !> @param[in] wei: real, particle weight.
-!> @param[out] event_channel: optional last real event per electron (0 none, 1 elastic, 2 excitation, 3 ionization).
-!> @param[out] candidate_count: optional sum of candidate counts over all substeps.
 !> @param[in,out] nu_max: optional bound on total cross section times speed, excluding density.
 !>   Omit or pass a negative value for automatic evaluation. An explicit zero skips collisions
 !>   even with rate_cache. A positive value overrides the bound only without rate_cache.
+!> @param[out] event_channel: optional last real event per electron (0 none, 1 elastic, 2 excitation, 3 ionization).
+!> @param[out] candidate_count: optional sum of candidate counts over all substeps.
+!> @param[in] max_tau: optional positive limit on global frequency times substep. Default is one step.
 !> @param[in,out] rate_cache: optional validated bound cache, owned by this caller.
 !> @param[out] event_counts: optional local counts of all accepted events by channel over all substeps.
-!> @param[in] max_tau: optional positive limit on global frequency times substep. Default is one step.
 
 subroutine sub_G01_collision1(np1,np2,npmax1,npmax2,par1,par2,&
     dt,e,m1,m2,Nmax,Ntype,cross_section,collision_type,vti,vd,&
@@ -167,13 +167,3 @@ subroutine sub_G01_collision1(np1,np2,npmax1,npmax2,par1,par2,&
         S=S*wei
     end if
 end subroutine sub_G01_collision1
-
-! 2026-12-16 19:15 +08:00 | Baisheng Wang (Codex-assisted)
-
-! 2026-12-16 20:30 +08:00 | Baisheng Wang (Codex-assisted)
-
-! 2026-12-16 20:59 +08:00 | Baisheng Wang (Codex-assisted)
-
-! 2026-12-16 21:06 +08:00 | Baisheng Wang (Codex-assisted)
-
-! 2026-12-17 11:05 +08:00 | Baisheng Wang (Codex-assisted)

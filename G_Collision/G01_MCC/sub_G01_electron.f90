@@ -11,7 +11,7 @@
 !> and tends to isotropic scattering just above the ionization threshold.
 
 !> @author Lihuan XIE (2025/12/18)
-!> @author Updates: Baisheng Wang (Codex-assisted)
+!> @author Baisheng WANG (2026/12/17)
 
 !> @param[in,out] v: real (1:3), electron velocity.
 !> @param[in] me: real, electron mass.
@@ -22,8 +22,8 @@
 !> @param[in] x: real (1:3), electron position.
 !> @param[out] par_e: real (1:6), new electron particle array.
 !> @param[out] par_i: real (1:6), new ion particle array.
-!> @param[in] vti: real, thermal velocity of ion.
-!> @param[in] vd: real (1:3), drifting velocity of ion.
+!> @param[in] vti: standard deviation of each velocity component of the newly created ion.
+!> @param[in] vd: real (1:3), drift velocity of the newly created ion.
 !> @param[in] eV: real, electron volt conversion factor.
 !> @param[out] accepted: optional event status for callers that book ionization products.
 
@@ -110,11 +110,3 @@ subroutine g01_scatter_direction(n,t,b,x,direction,mu)
     phi=(2.0*acos(-1.0))*phi
     direction=mu*n+sine*(cos(phi)*t+sin(phi)*b)
 end subroutine
-
-! 2026-12-16 19:15 +08:00 | Baisheng Wang (Codex-assisted)
-
-! 2026-12-16 20:30 +08:00 | Baisheng Wang (Codex-assisted)
-
-! 2026-12-16 21:06 +08:00 | Baisheng Wang (Codex-assisted)
-
-! 2026-12-17 11:05 +08:00 | Baisheng Wang (Codex-assisted)

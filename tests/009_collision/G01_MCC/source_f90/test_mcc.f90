@@ -1,6 +1,6 @@
 !> @file test_mcc.f90
 !> @brief G01 electron and ion regression tests with one and two MPI ranks.
-!> @author Baisheng Wang (Codex-assisted)
+!> @author Baisheng WANG (2026/12/17)
 
 program test_mcc
     use mpi
@@ -207,7 +207,3 @@ contains
         if (maxval(abs(real(hits)/n-expected))>0.01) error stop 'secondary polar distribution'
     end subroutine
 end program test_mcc
-
-! 2026-12-16 22:10 +08:00 | Baisheng Wang (Codex-assisted)
-
-! 2026-12-17 11:05 +08:00 | Baisheng Wang (Codex-assisted)

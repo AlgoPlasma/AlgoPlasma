@@ -21,9 +21,7 @@ Tests
    014_boundary/index
    kunpeng_compare/index
 
-.. 2026-12-16 22:02 +08:00 | Baisheng Wang (Codex-assisted)
-
-.. 2026-12-17 11:05 +08:00 | Baisheng Wang (Codex-assisted)
+.. Baisheng WANG (2026/12/17) · Harbin Institute of Technology
 
 .. raw:: html
 

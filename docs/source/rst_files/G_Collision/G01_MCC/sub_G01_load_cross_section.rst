@@ -12,7 +12,7 @@ sub_G01_load_cross_section.f90
 
    .. rubric:: 直接用途
 
-   ``sub_G01_load_cross_section`` 从文本文件载入能量-碰撞截面表，供 MCC 碰撞例程查询。
+   ``sub_G01_load_cross_section`` 从文本文件读取能量与碰撞截面，供 MCC 例程查表。
 
    .. rubric:: 参数表
 
@@ -22,19 +22,19 @@ sub_G01_load_cross_section.f90
 
       * - 参数
         - 方向
-        - shape/范围
+        - 形状/范围
         - 含义与局部约定
       * - ``Nmax``
         - in
-        - scalar or caller-provided array
-        - 截面表最大点数。
+        - 标量
+        - 截面表最大行数。
       * - ``cross_section``
         - out
         - ``(1:2,1:Nmax)``
-        - 截面表；第一行通常为能量，第二行为截面值。
+        - 第一行为能量，第二行为对应的截面值。
       * - ``path``
         - in
-        - scalar or caller-provided array
+        - 标量
         - 截面数据文件路径。
 
    .. rubric:: 局部假设
@@ -45,15 +45,11 @@ sub_G01_load_cross_section.f90
 
    有效行数为 2 至 ``Nmax``。短表按最后一段能量间距补齐，截面保持末行值。
 
-   .. rubric:: 调用注意
-
-   本页只说明该例程本身的调用边界和实现事实；完整接口声明和源码级 API 仍以英文侧的 generated API 为准。
-
 .. container:: ap-lang ap-lang-en
 
    .. rubric:: Direct Purpose
 
-   ``sub_G01_load_cross_section`` loads tabulated collision cross sections.
+   ``sub_G01_load_cross_section`` reads energies and collision cross sections from a text file for MCC lookup.
 
    .. rubric:: Parameter Table
 
@@ -67,16 +63,15 @@ sub_G01_load_cross_section.f90
         - Meaning and local convention
       * - ``Nmax``
         - in
-        - scalar or caller-provided array
+        - scalar
         - Maximum number of table rows to load.
       * - ``cross_section``
         - out
         - ``(1:2,1:Nmax)``
-        - Table ``(1:2,1:Nmax)``. Row 1 stores energies and row 2 stores the corresponding
-          cross sections.
+        - Row 1 stores energies and row 2 the corresponding cross sections.
       * - ``path``
         - in
-        - scalar or caller-provided array
+        - scalar
         - Path to the cross-section data file.
 
    .. rubric:: Local Assumptions
@@ -91,6 +86,4 @@ sub_G01_load_cross_section.f90
 
    .. doxygenfile:: sub_G01_load_cross_section.f90
 
-.. 2026-12-16 21:44 +08:00 | Baisheng Wang (Codex-assisted)
-
-.. 2026-12-17 11:05 +08:00 | Baisheng Wang (Codex-assisted)
+.. Baisheng WANG (2026/12/17) · Harbin Institute of Technology

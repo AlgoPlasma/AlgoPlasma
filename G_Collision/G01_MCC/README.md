@@ -95,12 +95,4 @@ scattering returns `vn + (g + |g| u)/2` for an isotropic CM unit vector `u`.
   halve target-rest projectile energies and corresponding lookup limits when
   converting such tables. Keep the cross sections unchanged.
 
-<!-- 2026-12-16 19:04 +08:00 | Baisheng Wang (Codex-assisted) -->
-
-<!-- 2026-12-16 20:35 +08:00 | Baisheng Wang (Codex-assisted) -->
-
-<!-- 2026-12-16 21:06 +08:00 | Baisheng Wang (Codex-assisted) -->
-
-<!-- 2026-12-16 21:43 +08:00 | Baisheng Wang (Codex-assisted) -->
-
-<!-- 2026-12-17 11:05 +08:00 | Baisheng Wang (Codex-assisted) -->
+<!-- Baisheng WANG (2026/12/17) · Harbin Institute of Technology -->

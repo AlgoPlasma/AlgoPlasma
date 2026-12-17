@@ -8,7 +8,7 @@
 !> energy-dependent cross sections and spatially varying neutral density.
 
 !> @author Lihuan XIE (2025/12/18)
-!> @author Updates: Baisheng Wang (Codex-assisted)
+!> @author Baisheng WANG (2026/12/17)
 
 !> @param[in] np: integer, number of ions. The population stays fixed.
 !> @param[in] npmax: integer, maximum number of ions.
@@ -22,7 +22,7 @@
 !>   Convert target-rest projectile energy axes to this convention before use.
 !> @param[in] collision_type: integer (1:Ntype), collision type identifiers.
 !> @param[in] vti: neutral thermal velocity standard deviation per component.
-!> @param[in] vd: real (1:3), drift velocity.
+!> @param[in] vd: real (1:3), neutral drift velocity.
 !> @param[in] il: integer (1:3), cell-center lower indices in x,y,z.
 !> @param[in] iu: integer (1:3), cell-center upper indices in x,y,z.
 !> @param[in] den: real (il(1)-1:iu(1),il(2)-1:iu(2),il(3)-1:iu(3)), neutral density.
@@ -33,9 +33,9 @@
 !>   even with rate_cache. A positive value overrides the bound only without rate_cache.
 !> @param[out] event_channel: optional last real event per ion (0 none, 1 exchange, 2 elastic).
 !> @param[out] candidate_count: optional sum of candidates over all substeps, including nulls.
+!> @param[in] max_tau: optional positive limit on global frequency times substep. Default is one step.
 !> @param[in,out] rate_cache: optional validated bound cache, owned by this caller.
 !> @param[out] event_counts: optional local counts of all accepted events by channel over all substeps.
-!> @param[in] max_tau: optional positive limit on global frequency times substep. Default is one step.
 
 subroutine sub_G01_collision2(np,npmax,par,dt,e,m,Nmax,Ntype,cross_section,&
     collision_type,vti,vd,il,iu,den,energy_min,energy_max,nu_max,event_channel,candidate_count,max_tau,rate_cache,event_counts)
@@ -129,15 +129,3 @@ subroutine sub_G01_collision2(np,npmax,par,dt,e,m,Nmax,Ntype,cross_section,&
         end do
     end do
 end subroutine sub_G01_collision2
-
-! 2026-12-16 18:59 +08:00 | Baisheng Wang (Codex-assisted)
-
-! 2026-12-16 19:15 +08:00 | Baisheng Wang (Codex-assisted)
-
-! 2026-12-16 20:30 +08:00 | Baisheng Wang (Codex-assisted)
-
-! 2026-12-16 20:59 +08:00 | Baisheng Wang (Codex-assisted)
-
-! 2026-12-16 21:06 +08:00 | Baisheng Wang (Codex-assisted)
-
-! 2026-12-17 11:05 +08:00 | Baisheng Wang (Codex-assisted)

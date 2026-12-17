@@ -9,7 +9,7 @@
 !> entries are extrapolated and the last cross-section value is held constant.
 !>
 !> @author Lihuan XIE (2025/12/18)
-!> @author Updates: Baisheng Wang (Codex-assisted)
+!> @author Baisheng WANG (2026/12/17)
 !>
 !> @param[in] Nmax Maximum number of table rows to load.
 !> @param[out] cross_section Table ``(1:2,1:Nmax)``. Row 1 stores energies and
@@ -82,9 +82,3 @@ subroutine sub_G01_load_cross_section(Nmax,cross_section,path)
         cross_section(2,k)=cross_section(2,n)
     end do
 end subroutine sub_G01_load_cross_section
-
-! 2026-12-16 19:15 +08:00 | Baisheng Wang (Codex-assisted)
-
-! 2026-12-16 20:30 +08:00 | Baisheng Wang (Codex-assisted)
-
-! 2026-12-17 11:05 +08:00 | Baisheng Wang (Codex-assisted)

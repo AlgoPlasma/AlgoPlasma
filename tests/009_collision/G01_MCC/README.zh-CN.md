@@ -13,7 +13,7 @@
 - `cross_section_too_many_rows.dat` 包含 `Nmax + 1` 行，用于验证加载器会输出
   尺寸错误信息、以非零状态退出，并且不会触发 AddressSanitizer 越界报告。
 - [`test_mcc.f90`](source_f90/test_mcc.f90) 是可选的碰撞回归测试。它检查非等距插值、
-  零速率、截面更新、电离阈值和粒子数，核对电离源项，验证离子电荷交换与等质量弹性散射。
+  零速率、截面更新、电离阈值和粒子数，核对加权电离源项，验证离子电荷交换与等质量弹性散射。
 
 ## 环境要求
 
@@ -76,18 +76,4 @@ bash tests/009_collision/G01_MCC/clean.sh
 
 该命令删除本测试目录下的 `build/`。
 
-<!-- 2026-12-16 16:56 +08:00 | Baisheng Wang (Codex-assisted) -->
-
-<!-- 2026-12-16 19:04 +08:00 | Baisheng Wang (Codex-assisted) -->
-
-<!-- 2026-12-16 20:35 +08:00 | Baisheng Wang (Codex-assisted) -->
-
-<!-- 2026-12-16 21:06 +08:00 | Baisheng Wang (Codex-assisted) -->
-
-<!-- 2026-12-16 21:43 +08:00 | Baisheng Wang (Codex-assisted) -->
-
-<!-- 2026-12-16 22:02 +08:00 | Baisheng Wang (Codex-assisted) -->
-
-<!-- 2026-12-16 22:14 +08:00 | Baisheng Wang (Codex-assisted) -->
-
-<!-- 2026-12-17 11:05 +08:00 | Baisheng Wang (Codex-assisted) -->
+<!-- 王佰胜 (2026/12/17) · 哈尔滨工业大学 -->

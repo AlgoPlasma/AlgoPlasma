@@ -12,13 +12,12 @@ mod_G01_collision.f90
 
    .. rubric:: 直接用途
 
-   ``mod_G01_collision`` 是该目录的模块包装器，集中 include 或暴露本组公开入口。
+   ``mod_G01_collision`` 封装截面表读取、插值、电子散射和两类 MCC 碰撞例程。
 
    .. rubric:: 公开入口与 include 关系
 
-   下列源码文件由 ``mod_G01_collision`` 在 ``contains`` 中 include；调用方通常
-   ``use mod_G01_collision`` 后调用具体例程，不应把这些 include 文件当作独立
-   translation unit 编译。
+   下列源码文件由 ``mod_G01_collision`` 在 ``contains`` 中引入；调用方通常
+   ``use mod_G01_collision`` 后调用具体例程，这些文件无需单独编译。
 
    .. list-table::
       :header-rows: 1
@@ -59,7 +58,7 @@ mod_G01_collision.f90
 
    .. rubric:: Direct Purpose
 
-   ``mod_G01_collision`` is documented by its generated API and local notes on this page.
+   ``mod_G01_collision`` provides table loading, interpolation, electron scattering and both MCC collision routines.
 
    .. rubric:: Public Entries And Includes
 
@@ -102,6 +101,4 @@ mod_G01_collision.f90
 
    Compile the module with ``mpifort -cpp``. After MPI initialization, all ranks including empty ranks must call the collision routines in the same order.
 
-.. 2026-12-16 21:44 +08:00 | Baisheng Wang (Codex-assisted)
-
-.. 2026-12-17 11:05 +08:00 | Baisheng Wang (Codex-assisted)
+.. Baisheng WANG (2026/12/17) · Harbin Institute of Technology

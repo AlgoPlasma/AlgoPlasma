@@ -1,8 +1,8 @@
 !> @file mod_G01_collision.f90
 !> @brief MPI null-collision routines for electron-neutral and equal-mass ion-neutral collisions.
 !> @details Compile this module with preprocessing enabled. All MPI ranks participate in the rate reduction.
-!> @author Original G01 routines: Lihuan XIE (2025/12/18)
-!> @author Updates: Baisheng Wang (Codex-assisted)
+!> @author Lihuan XIE (2025/12/18)
+!> @author Baisheng WANG (2026/12/17)
 
 module mod_G01_collision
 
@@ -279,13 +279,3 @@ module mod_G01_collision
     end subroutine
 
 end module mod_G01_collision
-
-! 2026-12-16 19:15 +08:00 | Baisheng Wang (Codex-assisted)
-
-! 2026-12-16 20:30 +08:00 | Baisheng Wang (Codex-assisted)
-
-! 2026-12-16 20:59 +08:00 | Baisheng Wang (Codex-assisted)
-
-! 2026-12-16 21:43 +08:00 | Baisheng Wang (Codex-assisted)
-
-! 2026-12-17 11:05 +08:00 | Baisheng Wang (Codex-assisted)

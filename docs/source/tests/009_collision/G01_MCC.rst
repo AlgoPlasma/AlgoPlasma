@@ -45,7 +45,7 @@ G01_MCC Validation
       PASS: exact-length cross-section table loaded.
       PASS: oversized cross-section table rejected without an out-of-bounds access.
 
-   .. rubric:: 可选的 MCC 碰撞测试
+   .. rubric:: 可选的 MCC 测试
 
    安装 ``mpifort`` 和 ``mpirun`` 后，以下命令会先运行默认测试，再编译并运行完整的 MPI 模块。
 
@@ -66,7 +66,7 @@ G01_MCC Validation
 
    .. rubric:: 验证内容与通过判据
 
-   - **截面与上界**　检查非等距插值、表外端点值和零速率能区。原位修改截面并将 ``nu_max`` 重置为负值后，上界应从 0 更新为 1。
+   - **截面与上界**　检查非等距插值、表外端点值和零速率能区。原位修改截面并将 ``nu_max`` 重置为负值后，缓存上界应从 0 更新为 1。
      对速率系数 :math:`\sqrt{E}(1-E/2)`，检查区间 :math:`[0,1]` 内的最大值 :math:`(2/3)^{3/2}`。
    - **零值兼容性**　显式传零时电子和离子均不碰撞，省略上界时冷靶电荷交换使离子停止。另测双进程中仅一个进程禁用碰撞。
    - **次级电子散射**　四组能量各抽样 100000 次，检查次级电子能量及散射极角。
@@ -75,13 +75,13 @@ G01_MCC Validation
    - **电离与源项**　阈值处不产生新粒子。超过阈值后，每次电离新增一个电子和一个离子。
      集中电离用例的粒子权重为 3，要求 ``sum(S)`` 与电离次数的 3 倍相对误差不超过 ``1e-6``。
    - **子步概率**　分别取 :math:`m=1` 和 :math:`m=100` 个子步。
-     本例中频率上界乘总时长为 1，真实频率为上界的 1/10，电离后电子能量低于阈值。
+     本例中频率上界乘总时长为 1，真实频率为上界的 1/10，电离后两个电子的能量均低于阈值。
      电离比例与离散期望 :math:`1-[1-(1-\exp(-1/m))/10]^m` 的绝对差不得超过 0.005。
    - **离子碰撞**　电荷交换后离子速度应等于冷靶漂移速度。弹性散射保持质心系相对速率。
      在靶静止系，碰后与碰前动能之比的一阶和二阶矩与 1/2、1/3 的绝对差各不得超过 0.01。
    - **MPI 归约**　双进程用例将最大密度放在无粒子的进程上，用全局频率上界核对候选数，并检查网格上端点的碰撞计数。
 
-   双精度下另运行 ``outside`` 和 ``full`` 两个异常用例，分别检查零上界时能区不足和离子数组已满。
+   双精度下另运行 ``outside`` 和 ``full`` 两个异常用例，分别检查自动计算的上界为零时能区不足和离子数组已满。
    只有收到预期诊断及非零退出状态，脚本才会输出最后一条 ``PASS``。全部通过时 ``run.sh`` 返回零。
 
    .. rubric:: 清理
@@ -91,6 +91,13 @@ G01_MCC Validation
    .. code-block:: bash
 
       bash tests/009_collision/G01_MCC/clean.sh
+
+   .. raw:: html
+
+      <div class="ap-home-footer-band">
+        <p><strong>贡献者</strong></p>
+        <p class="ap-home-contact">王佰胜 (2026/12/17) · 哈尔滨工业大学</p>
+      </div>
 
 .. container:: ap-lang ap-lang-en
 
@@ -157,7 +164,7 @@ G01_MCC Validation
    - **Cross sections and bounds.** Check nonuniform interpolation, endpoint clamping and a zero-rate interval.
      After editing the table and resetting ``nu_max`` to a negative value, the cached bound must change from 0 to 1. For
      :math:`\sqrt{E}(1-E/2)`, the maximum on :math:`[0,1]` is :math:`(2/3)^{3/2}`.
-   - **Zero override.** An explicit zero skips electron and ion collisions. Omitting the bound allows charge exchange with a stationary target. The two-rank test also disables collisions on just one rank.
+   - **Zero override.** An explicit zero skips electron and ion collisions. Omitting the bound stops the ion by charge exchange with a cold stationary target. The two-rank test also disables collisions on just one rank.
    - **Secondary scattering.** Check secondary energy and polar angle with 100000 samples at each of four energies.
      The absolute probability error at each of seven cosine cutoffs must be at most 0.01.
      Just above threshold, the first case has a forward probability close to 1/2.
@@ -166,16 +173,16 @@ G01_MCC Validation
      ionization count to within a relative error of ``1e-6``.
    - **Substep probability.** The test uses :math:`m=1` and :math:`m=100` substeps. The rate bound times
      the total duration is 1, the actual rate is one tenth of the bound, and both outgoing electrons are
-     below threshold. The ionization fraction must agree with :math:`1-[1-(1-\exp(-1/m))/10]^m` within 0.005.
+     below threshold. The ionization fraction must agree with :math:`1-[1-(1-\exp(-1/m))/10]^m` within an absolute error of 0.005.
    - **Ion collisions.** Charge exchange must return the cold target drift velocity. Elastic scattering preserves
      the relative speed in the center-of-mass frame. In the target rest frame, the first two moments of the
      final-to-initial kinetic energy ratio must agree with 1/2 and 1/3 within 0.01 each.
    - **MPI reduction.** The two-rank test places the highest density on the empty rank. It checks candidate
      counts against the global frequency bound and collision counts at the upper grid node.
 
-   The double-precision ``outside`` and ``full`` cases check insufficient energy coverage at zero bound and
+   The double-precision ``outside`` and ``full`` cases check insufficient energy coverage when the computed bound is zero and
    exhausted ion storage. Both must exit with nonzero status and the expected diagnostic before the last ``PASS``.
-   The complete script returns zero on success.
+   ``run.sh`` returns zero on success.
 
    .. rubric:: Cleanup
 
@@ -185,6 +192,9 @@ G01_MCC Validation
 
       bash tests/009_collision/G01_MCC/clean.sh
 
-.. 2026-12-16 22:25 +08:00 | Baisheng Wang (Codex-assisted)
+   .. raw:: html
 
-.. 2026-12-17 11:05 +08:00 | Baisheng Wang (Codex-assisted)
+      <div class="ap-home-footer-band">
+        <p><strong>Contributors</strong></p>
+        <p class="ap-home-contact">Baisheng WANG (2026/12/17) · Harbin Institute of Technology</p>
+      </div>

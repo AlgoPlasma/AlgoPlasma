@@ -7,7 +7,7 @@
 !> nearest boundary value.
 !>
 !> @author Lihuan XIE (2025/12/18)
-!> @author Updates: Baisheng Wang (Codex-assisted)
+!> @author Baisheng WANG (2026/12/17)
 !>
 !> @param[in] energy Particle energy at which the cross section is evaluated.
 !> @param[in] Nmax Number of tabulated energy points.
@@ -48,7 +48,3 @@ function fun_G01_cross_section(energy,Nmax,cross_section)
         fun_G01_cross_section = (1.0-weight)*cross_section(2,lower)+weight*cross_section(2,upper)
     end if
 end function fun_G01_cross_section
-
-! 2026-12-16 19:15 +08:00 | Baisheng Wang (Codex-assisted)
-
-! 2026-12-17 11:05 +08:00 | Baisheng Wang (Codex-assisted)

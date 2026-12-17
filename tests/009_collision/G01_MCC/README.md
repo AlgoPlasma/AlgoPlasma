@@ -82,18 +82,4 @@ bash tests/009_collision/G01_MCC/clean.sh
 
 This removes the local `build/` directory.
 
-<!-- 2026-12-16 16:56 +08:00 | Baisheng Wang (Codex-assisted) -->
-
-<!-- 2026-12-16 19:04 +08:00 | Baisheng Wang (Codex-assisted) -->
-
-<!-- 2026-12-16 20:35 +08:00 | Baisheng Wang (Codex-assisted) -->
-
-<!-- 2026-12-16 21:06 +08:00 | Baisheng Wang (Codex-assisted) -->
-
-<!-- 2026-12-16 21:43 +08:00 | Baisheng Wang (Codex-assisted) -->
-
-<!-- 2026-12-16 22:02 +08:00 | Baisheng Wang (Codex-assisted) -->
-
-<!-- 2026-12-16 22:14 +08:00 | Baisheng Wang (Codex-assisted) -->
-
-<!-- 2026-12-17 11:05 +08:00 | Baisheng Wang (Codex-assisted) -->
+<!-- Baisheng WANG (2026/12/17) · Harbin Institute of Technology -->
