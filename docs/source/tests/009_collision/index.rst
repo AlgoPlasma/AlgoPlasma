@@ -4,6 +4,7 @@
 .. toctree::
    :maxdepth: 1
 
+   G01_MCC Validation <G01_MCC>
    G02_collision_box
    G02_MCC verification and performance </rst_files/G_Collision/G02_MCC_network/swarm_performance>
    G03_DSMC Validation <G03_DSMC>
@@ -17,39 +18,14 @@
 
 .. container:: ap-lang ap-lang-zh
 
-   .. rubric:: G01 MCC 截面表加载器回归测试
+   .. rubric:: G01 MCC 回归测试
 
-   ``tests/009_collision/G01_MCC`` 检查
-   :doc:`sub_G01_load_cross_section </rst_files/G_Collision/G01_MCC/sub_G01_load_cross_section>`
-   的数组边界行为。测试数据是合成的两列数值，不表示真实碰撞截面，也不验证完整
-   MCC 碰撞物理。
+   ``tests/009_collision/G01_MCC`` 使用合成数据检查
+   :doc:`G01_MCC </rst_files/G_Collision/G01_MCC>` 的截面读取、散射抽样和碰撞过程。
+   测试不涉及特定气体截面数据的物理适用性。
 
-   .. list-table:: 测试内容
-      :header-rows: 1
-      :widths: 30 70
-
-      * - 输入
-        - 验证内容
-      * - ``cross_section_exact_nmax.dat``
-        - 恰好包含 ``Nmax`` 行；检查数值完整载入且文件结尾探测不越界。
-      * - ``cross_section_too_many_rows.dat``
-        - 包含 ``Nmax + 1`` 行；检查加载器输出诊断、以非零状态退出，并且
-          AddressSanitizer 不报告数组越界。
-
-   从仓库根目录运行：
-
-   .. code-block:: bash
-
-      bash tests/009_collision/G01_MCC/clean.sh
-      bash tests/009_collision/G01_MCC/run.sh
-
-   成功时会打印两条 ``PASS`` 信息。完成后运行：
-
-   .. code-block:: bash
-
-      bash tests/009_collision/G01_MCC/clean.sh
-
-   清理命令只删除该测试目录下的 ``build/``。
+   默认检查截面表边界。设置 ``G01_MPI_TEST=1`` 可加测电子和离子碰撞。
+   运行命令、预期输出和通过判据见 :doc:`G01 MCC 测试说明 <G01_MCC>`。
 
    .. rubric:: G02 零维碰撞盒与回归测试
 
@@ -96,41 +72,14 @@
 
 .. container:: ap-lang ap-lang-en
 
-   .. rubric:: G01 MCC Cross-Section Loader Regression Test
+   .. rubric:: G01 MCC regression tests
 
-   ``tests/009_collision/G01_MCC`` checks the array-bound behavior of
-   :doc:`sub_G01_load_cross_section </rst_files/G_Collision/G01_MCC/sub_G01_load_cross_section>`.
-   The two-column inputs are synthetic: they are not physical cross sections,
-   and this test does not validate the complete MCC collision model.
+   ``tests/009_collision/G01_MCC`` uses synthetic inputs to check table loading,
+   scattering and collisions in :doc:`G01_MCC </rst_files/G_Collision/G01_MCC>`.
+   The tests do not assess the suitability of cross sections for a particular gas.
 
-   .. list-table:: Test Cases
-      :header-rows: 1
-      :widths: 30 70
-
-      * - Input
-        - What it verifies
-      * - ``cross_section_exact_nmax.dat``
-        - Contains exactly ``Nmax`` rows; checks value preservation and a safe
-          end-of-file probe.
-      * - ``cross_section_too_many_rows.dat``
-        - Contains ``Nmax + 1`` rows; checks for a diagnostic, a nonzero exit
-          status, and no AddressSanitizer array-bound report.
-
-   Run from the repository root:
-
-   .. code-block:: bash
-
-      bash tests/009_collision/G01_MCC/clean.sh
-      bash tests/009_collision/G01_MCC/run.sh
-
-   A successful run prints two ``PASS`` messages. Clean the generated executable
-   files with:
-
-   .. code-block:: bash
-
-      bash tests/009_collision/G01_MCC/clean.sh
-
-   The clean script removes only this test directory's ``build/`` directory.
+   The default run checks table bounds. Set ``G01_MPI_TEST=1`` to include electron and ion collisions.
+   See :doc:`G01_MCC Validation <G01_MCC>` for commands, expected output and acceptance criteria.
 
    .. rubric:: G02 Collision-Box and Regression Tests
 
@@ -191,3 +140,9 @@
    2026-11-25 20:26 +08:00 | Wushun Zhang | edit (Codex-assisted)
 
 .. 2026-12-07 18:21 +08:00 | Zhongping Zhao | edit (Codex-assisted)
+.. 2026-12-16 21:44 +08:00 | Baisheng Wang
+.. 2026-12-16 22:02 +08:00 | Baisheng Wang
+.. 2026-12-16 22:14 +08:00 | Baisheng Wang
+.. 2026-12-16 22:25 +08:00 | Baisheng Wang
+.. 2026-12-17 11:05 +08:00 | Baisheng Wang
+.. 2026-12-17 14:44 +08:00 | Baisheng Wang

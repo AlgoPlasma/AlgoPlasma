@@ -12,13 +12,12 @@ mod_G01_collision.f90
 
    .. rubric:: 直接用途
 
-   ``mod_G01_collision`` 是该目录的模块包装器，集中 include 或暴露本组公开入口。
+   ``mod_G01_collision`` 封装截面表读取、插值、电子散射和两类 MCC 碰撞例程。
 
    .. rubric:: 公开入口与 include 关系
 
-   下列源码文件由 ``mod_G01_collision`` 在 ``contains`` 中 include；调用方通常
-   ``use mod_G01_collision`` 后调用具体例程，不应把这些 include 文件当作独立
-   translation unit 编译。
+   下列源码文件由 ``mod_G01_collision`` 在 ``contains`` 中引入；调用方通常
+   ``use mod_G01_collision`` 后调用具体例程，这些文件无需单独编译。
 
    .. list-table::
       :header-rows: 1
@@ -40,7 +39,7 @@ mod_G01_collision.f90
         - 根据已选电子碰撞类型更新碰后速度，并在电离事件中抽样二次电子和离子。
         - 由电子碰撞例程内部调用，通常不是外层主循环的直接入口。
       * - ``fun_G01_cross_section.f90``
-        - 对均匀能量网格上的截面表做线性插值，超出表范围时钳制到边界值。
+        - 对严格递增的能量网格上的截面表做线性插值，超出表范围时钳制到边界值。
         - 碰撞频率评估需要查询指定能量截面时调用。
 
    .. rubric:: 局部假设
@@ -53,13 +52,13 @@ mod_G01_collision.f90
 
    .. rubric:: 调用注意
 
-   本页只说明该例程本身的调用边界和实现事实；完整接口声明和源码级 API 仍以英文侧的 generated API 为准。
+   用 ``mpifort -cpp`` 编译模块。所有进程（含无粒子进程）均须在 MPI 初始化后按相同顺序调用碰撞例程。
 
 .. container:: ap-lang ap-lang-en
 
    .. rubric:: Direct Purpose
 
-   ``mod_G01_collision`` is documented by its generated API and local notes on this page.
+   ``mod_G01_collision`` provides table loading, interpolation, electron scattering and both MCC collision routines.
 
    .. rubric:: Public Entries And Includes
 
@@ -87,7 +86,7 @@ mod_G01_collision.f90
         - Updates the post-collision electron velocity and samples secondary electron/ion particles for ionization events.
         - Called internally by the electron collision routine; normally not the outer loop entry.
       * - ``fun_G01_cross_section.f90``
-        - Linearly interpolates a uniformly spaced cross-section table and clamps out-of-range energies to boundary values.
+        - Linearly interpolates a cross-section table on a strictly increasing energy grid and clamps out-of-range energies to boundary values.
         - When evaluating collision frequencies at a given particle energy.
 
    .. rubric:: Local Assumptions
@@ -98,6 +97,11 @@ mod_G01_collision.f90
 
    This module groups public entries through ``include`` or ``contains``; callers normally ``use`` the module and call the concrete routine.
 
-   .. rubric:: Generated API
+   .. rubric:: Calling Notes
 
-   .. doxygenfile:: mod_G01_collision.f90
+   Compile the module with ``mpifort -cpp``. After MPI initialization, all ranks including empty ranks must call the collision routines in the same order.
+
+.. Contribution history
+   2026-12-16 21:44 +08:00 | Baisheng Wang
+   2026-12-17 11:05 +08:00 | Baisheng Wang
+   2026-12-17 14:44 +08:00 | Baisheng Wang

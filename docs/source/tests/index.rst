@@ -76,7 +76,7 @@ Tests
         - :doc:`H_MPI_Exchange </rst_files/H_MPI_Exchange>`
         - :doc:`008_mpi_exchange 测试总览 <008_mpi_exchange/index>`
       * - ``009_collision``
-        - G01 截面表加载器回归，以及 G02 碰撞网络和零维碰撞盒验证。
+        - G01 截面表、散射与碰撞回归，以及 G02 碰撞网络和零维碰撞盒验证。
         - :doc:`G_Collision </rst_files/G_Collision>`
         - :doc:`009_collision 测试总览 <009_collision/index>`
       * - ``010_diagnostics``
@@ -106,7 +106,7 @@ Tests
 
    .. rubric:: 覆盖状态说明
 
-   ``G_Collision`` 的 G01 测试覆盖截面表加载器边界；G02 测试覆盖算法、统计和零维碰撞盒，
+   ``G_Collision`` 的 G01 测试覆盖截面表边界、次级电子极角和电子、离子碰撞；G02 测试覆盖算法、统计和零维碰撞盒，
    使用合成数据。``tests/012_fluid`` 覆盖 J01 单步/自由分子历史、
    J02 求积、离散算子、反射边界及并行一致性，以及 J03 瞬态推进和稳态求解。
    应用测试页记录 FM B0、SN B0、SN ION 前处理与各自的 J03 结果。
@@ -165,7 +165,7 @@ Tests
         - :doc:`H_MPI_Exchange </rst_files/H_MPI_Exchange>`
         - :doc:`008_mpi_exchange test overview <008_mpi_exchange/index>`
       * - ``009_collision``
-        - G01 cross-section loader regressions plus G02 collision-network and zero-dimensional collision-box validation.
+        - G01 cross-section, scattering and collision regressions plus G02 collision-network and zero-dimensional collision-box validation.
         - :doc:`G_Collision </rst_files/G_Collision>`
         - :doc:`009_collision test overview <009_collision/index>`
       * - ``010_diagnostics``
@@ -195,7 +195,7 @@ Tests
 
    .. rubric:: Coverage Notes
 
-   ``G_Collision`` has G01 loader-boundary tests and G02 algorithm, statistical
+   ``G_Collision`` has G01 tests for table bounds, secondary electron polar angles and electron and ion collisions and G02 algorithm, statistical
    and zero-dimensional collision-box tests using synthetic data.
    ``tests/012_fluid`` covers the J01 FM path, J02 quadrature/DG/reflection
    and parallel consistency, plus J03 transient and steady solvers.
@@ -207,3 +207,6 @@ Tests
 
 .. Contributor: Yinjian Zhao (Codex-assisted) 2026-12-01 08:43 +0800
 .. Contributor: Yinjian Zhao (Codex-assisted) 2026-12-03 16:10 +0800
+.. 2026-12-16 22:02 +08:00 | Baisheng Wang
+.. 2026-12-17 11:05 +08:00 | Baisheng Wang
+.. 2026-12-17 14:44 +08:00 | Baisheng Wang
