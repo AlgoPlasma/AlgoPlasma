@@ -225,8 +225,7 @@ D_Poisson
 
    .. rubric:: 测试与图片
 
-   Poisson 参考测试已整理在 :doc:`/tests/001_poisson/index`。该测试页包含 ``test00`` 到
-   ``test07`` 的运行环境、误差表和参考图片。本节只描述 D_Poisson API 与算法结构，
+   各模块的运行说明、误差表和参考图片见 :doc:`Poisson 测试索引 </tests/001_poisson/index>`。本节只描述 D_Poisson API 与算法结构，
    不重复保存测试结果；修改求解器或绘图脚本后，应重新运行测试页中对应用例并刷新图片。
 
 .. container:: ap-lang ap-lang-en
@@ -475,12 +474,11 @@ D_Poisson
 
    .. rubric:: Tests and Figures
 
-   The Poisson reference tests are documented in :doc:`/tests/001_poisson/index`.
-   That page includes the runtime notes, error tables, and reference figures for
-   ``test00`` through ``test07``. This section describes D_Poisson APIs and
-   algorithm structure; it intentionally does not duplicate the test results. If a
-   solver or plotting script changes, rerun the relevant test page cases and
-   refresh those images.
+   For run instructions, error tables, and reference figures for each module, see the
+   :doc:`Poisson test index </tests/001_poisson/index>`.
+   This section covers the D_Poisson APIs and algorithms. After changing a solver
+   or plotting script, rerun the affected tests and update the figures.
 
 .. 2026-12-06 23:20 +08:00 | Zhijun Zhou | edit (Codex-assisted)
 .. 2026-12-13 19:35 +08:00 | Zhijun Zhou | edit (Codex-assisted)
+.. 2026-12-17 09:26 +08:00 | Zhijun Zhou | edit (Codex-assisted)
