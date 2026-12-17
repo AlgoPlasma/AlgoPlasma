@@ -1,4 +1,8 @@
-! @author Zhijun Zhou, 2026-12-06 23:11 +08:00
+!> @file test_ep_fieldstep.f90
+!> @author Zhijun ZHOU (2026/12/06)
+!> @brief Verify the annular potential and the fixed-charge response.
+
+! Contributor: Zhijun Zhou, 2026-12-06 23:11 +08:00
 program test_ep_fieldstep
     use mpi
     use mod_D03_hypre_3Draz_uniform, only: sub_D03_hypre_3Draz_uniform_A_mpi
@@ -139,3 +143,4 @@ end program test_ep_fieldstep
 ! 2026-12-06 23:21 +08:00 | Zhijun Zhou | edit
 ! 2026-12-13 19:39 +08:00 | Zhijun Zhou | edit
 ! 2026-12-17 10:48 +08:00 | Zhijun Zhou | edit
+! 2026-12-17 13:21 +08:00 | Zhijun Zhou

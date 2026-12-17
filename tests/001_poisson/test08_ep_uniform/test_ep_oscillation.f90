@@ -1,3 +1,7 @@
+!> @file test_ep_oscillation.f90
+!> @author Zhijun ZHOU (2026/12/06)
+!> @brief Compare the cold-electron mode with its discrete frequency.
+
 ! Longitudinal, linear cold-electron oscillation. The fixed ions neutralize
 ! the equilibrium; normalized n0 = |qe| = me = eps0 = omega_pe = Lz = 1.
 program test_ep_oscillation
@@ -111,3 +115,4 @@ end program test_ep_oscillation
 ! 2026-12-06 23:51 +08:00 | Zhijun Zhou | edit
 ! 2026-12-13 19:39 +08:00 | Zhijun Zhou | edit
 ! 2026-12-17 10:48 +08:00 | Zhijun Zhou | edit
+! 2026-12-17 13:21 +08:00 | Zhijun Zhou

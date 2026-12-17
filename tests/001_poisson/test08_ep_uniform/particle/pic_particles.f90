@@ -1,3 +1,7 @@
+!> @file pic_particles.f90
+!> @author Zhijun ZHOU (2026/12/07)
+!> @brief Load particles, deposit densities, gather fields and apply the Boris push.
+
 ! Particle loading, cell-centred CIC, and the Boris step for a cylindrical annulus.
 module pic_particles
     use, intrinsic :: iso_fortran_env, only: int64, real64, file_storage_size
@@ -313,3 +317,4 @@ end module pic_particles
 ! 2026-12-07 12:36 +08:00 | Zhijun Zhou | edit
 ! 2026-12-13 19:35 +08:00 | Zhijun Zhou | edit
 ! 2026-12-17 10:48 +08:00 | Zhijun Zhou | edit
+! 2026-12-17 13:21 +08:00 | Zhijun Zhou

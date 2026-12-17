@@ -1,3 +1,7 @@
+!> @file test_ep_nonconvergence.f90
+!> @author Zhijun ZHOU (2026/12/13)
+!> @brief Reject an unconverged potential and check both restart paths.
+
 ! Force a failed PFMG solve, then verify that D08 can retry on the same grid.
 program test_ep_nonconvergence
     use mpi
@@ -92,3 +96,4 @@ program test_ep_nonconvergence
 end program test_ep_nonconvergence
 ! Contributor: Zhijun Zhou, 2026-12-13 19:37 +08:00
 ! 2026-12-17 10:48 +08:00 | Zhijun Zhou | edit
+! 2026-12-17 13:21 +08:00 | Zhijun Zhou

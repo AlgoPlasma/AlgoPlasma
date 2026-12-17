@@ -1,3 +1,7 @@
+!> @file test_ep_reuse.f90
+!> @author Zhijun ZHOU (2026/12/06)
+!> @brief Compare charge-only updates with full matrix assembly.
+
 ! Compare a charge-only update to a freshly assembled matrix at every step.
 program test_ep_reuse
     use mpi
@@ -185,3 +189,4 @@ end program test_ep_reuse
 ! 2026-12-06 23:49 +08:00 | Zhijun Zhou | edit
 ! 2026-12-13 19:39 +08:00 | Zhijun Zhou | edit
 ! 2026-12-17 10:48 +08:00 | Zhijun Zhou | edit
+! 2026-12-17 13:21 +08:00 | Zhijun Zhou

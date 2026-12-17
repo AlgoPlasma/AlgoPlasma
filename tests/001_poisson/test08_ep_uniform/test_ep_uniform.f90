@@ -1,3 +1,7 @@
+!> @file test_ep_uniform.f90
+!> @author Zhijun ZHOU (2026/12/06)
+!> @brief Check the local response and the D03 stencil without a HYPRE solve.
+
 ! 2026-12-06 23:09 +08:00 | Zhijun Zhou | edit
 ! Exercise the production D03 matrix builder without linking the HYPRE solver.
 module d03_assembly
@@ -142,3 +146,4 @@ contains
 end program test_ep_uniform
 ! 2026-12-13 19:39 +08:00 | Zhijun Zhou | edit
 ! 2026-12-17 10:48 +08:00 | Zhijun Zhou | edit
+! 2026-12-17 13:21 +08:00 | Zhijun Zhou

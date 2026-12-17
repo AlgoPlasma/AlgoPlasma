@@ -8,9 +8,9 @@ D08 particle tests
      <button type="button" class="ap-lang-button" data-ap-set-lang="en">English</button>
    </div>
 
-.. container:: ap-lang ap-lang-zh
+.. container:: ap-lang ap-lang-zh ap-d08-doc
 
-   .. rubric:: 测试范围与推进流程
+   .. rubric:: 测试定位与推进流程
 
    这两项测试用简化的三维粒子推进程序验证 D08 的静电求势和粒子耦合。以每个圆柱单元的实际体积把宏粒子权重换成数密度，用同一套单元中心线性权重沉积和取场。电子和离子各走一步，程序重新沉积两种密度，求电势并由差分得到三分量电场，再用电场和给定的静磁场推进粒子。速度用 A01 的 Boris 算法推进，位置沿速度漂移。径向和轴向碰壁时反转法向速度，粒子跨过周向扇区接缝时同时旋转位置和速度。
 
@@ -107,7 +107,7 @@ D08 particle tests
 
       旋转氙测试。5 号探针第 4 模在离子系中经 1 ns 高斯滤波后的振幅，时间窗为 4–76 ns。
 
-   .. rubric:: 构建和运行
+   .. rubric:: 运行方式
 
    编译需要 GNU Fortran、MPI 和双精度 HYPRE。自定义安装目录用 ``HYPRE_INC`` 和 ``HYPRE_LIB`` 指定。冷振荡算例自带初始条件，分析与绘图需要 Python、NumPy、SciPy 和 Matplotlib。
 
@@ -118,6 +118,12 @@ D08 particle tests
       bash build.sh work/pic_3draz
       python3 run_study.py work/pic_3draz work/study --case cold --ranks 4
       python3 analyze.py work/study --plots
+
+   .. rubric:: 输出文件
+
+   冷振荡测试在 ``work/study`` 下生成 ``cold_summary.csv``、``summary.json`` 和 ``cold_comparison.png``。旋转氙测试的绘图脚本从两组探针记录生成 ``archive_results/ecdi_archive_pair.png``。该图显示振幅，频率与增长率由独立的归档拟合流程给出。
+
+   .. rubric:: 归档粒子测试
 
    运行归档 ECDI 算例还需要单独取得 ``reflecting/rotating/input_fine`` 归档目录。八个粒子文件（每物种四份）随外部归档提供。将下列路径换成包含 ``manifest.json`` 和 ``output_init_particles_bin`` 的目录。
 
@@ -132,9 +138,9 @@ D08 particle tests
 
       6e7e803836a25937f022648ab490f09a7c970e92fc5e379f190a32dccb2acf45
 
-.. container:: ap-lang ap-lang-en
+.. container:: ap-lang ap-lang-en ap-d08-doc
 
-   .. rubric:: Test scope and particle advance
+   .. rubric:: Test Role and Particle Advance
 
    These two tests check the D08 electrostatic solve coupled to particle motion. The test driver evolves three position and three velocity components per particle. Cell-centred linear weights deposit the particle weights onto a uniform cylindrical mesh. Dividing by each cell's volume gives the number densities. After each particle advance the code deposits both species, solves for the potential, and takes differences to reconstruct the three electric-field components. The same linear weights gather the field. The A01 Boris pusher uses this field and the prescribed static magnetic field. Radial and axial reflections reverse the normal velocity, and the angular seam rotates positions and velocities together.
 
@@ -231,7 +237,7 @@ D08 particle tests
 
       Rotating xenon. Mode 4 amplitudes at probe 5 over 4–76 ns after Gaussian filtering in the ion frame with a 1 ns width.
 
-   .. rubric:: Build and run
+   .. rubric:: How To Run
 
    Build with GNU Fortran, MPI and double-precision HYPRE. Set ``HYPRE_INC`` and ``HYPRE_LIB`` for a custom installation. The cold-oscillation runs generate their own initial conditions. Analysis and plotting use Python, NumPy, SciPy and Matplotlib.
 
@@ -242,6 +248,12 @@ D08 particle tests
       bash build.sh work/pic_3draz
       python3 run_study.py work/pic_3draz work/study --case cold --ranks 4
       python3 analyze.py work/study --plots
+
+   .. rubric:: Output Files
+
+   The cold tests write ``cold_summary.csv``, ``summary.json`` and ``cold_comparison.png`` in ``work/study``. The xenon plotting script produces ``archive_results/ecdi_archive_pair.png`` from the two probe records. It plots amplitudes. The reported frequencies and growth rates come from the separate archive analysis.
+
+   .. rubric:: Archived Particle Test
 
    The ECDI pair also requires a separately supplied ``reflecting/rotating/input_fine`` archive. Its eight particle shards (four per species) are distributed separately from this repository. Supply the directory containing ``manifest.json`` and ``output_init_particles_bin``.
 
@@ -270,3 +282,4 @@ D08 particle tests
 .. 2026-12-13 19:35 +08:00 | Zhijun Zhou | edit
 .. 2026-12-17 09:26 +08:00 | Zhijun Zhou | edit
 .. 2026-12-17 10:48 +08:00 | Zhijun Zhou | edit
+.. 2026-12-17 13:24 +08:00 | Zhijun Zhou

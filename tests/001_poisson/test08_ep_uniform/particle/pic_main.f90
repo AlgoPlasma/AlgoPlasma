@@ -1,4 +1,7 @@
-!> Self-consistent electrostatic PIC on a uniform cylindrical sector.
+!> @file pic_main.f90
+!> @author Zhijun ZHOU (2026/12/07)
+!> @brief Test electrostatic field coupling with cold and rotating particle populations.
+
 program pic_3draz
     use, intrinsic :: iso_fortran_env, only: error_unit
     use mpi
@@ -404,3 +407,4 @@ end program pic_3draz
 ! Contributor: Zhijun Zhou, 2026-12-13 19:35 +08:00
 ! 2026-12-13 19:39 +08:00 | Zhijun Zhou | edit
 ! 2026-12-17 10:48 +08:00 | Zhijun Zhou | edit
+! 2026-12-17 13:21 +08:00 | Zhijun Zhou
