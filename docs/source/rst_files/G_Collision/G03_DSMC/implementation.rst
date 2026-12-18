@@ -32,3 +32,7 @@ Source Guide
 .. include:: particles.inc
 
 .. include:: model.inc
+
+.. include:: contributors.inc
+
+.. 2026-12-18 16:58 +08:00 | Yingjie Chen | Codex-assisted
