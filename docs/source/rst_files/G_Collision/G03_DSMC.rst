@@ -613,7 +613,10 @@ G03_DSMC
 
       <p><a href="../../_static/G_Collision/G03_DSMC/collision-demo.html" target="_blank" rel="noopener">Open the interactive demonstration in a separate page</a></p>
 
+.. include:: G03_DSMC/contributors.inc
+
 .. 2026-12-16 20:06 +08:00 | Yingjie Chen | Codex-assisted
 
 .. 2026-12-16 20:54 +08:00 | Yingjie Chen | Codex-assisted
 .. 2026-12-16 21:47 +08:00 | Yingjie Chen | Codex-assisted
+.. 2026-12-18 16:58 +08:00 | Yingjie Chen | Codex-assisted

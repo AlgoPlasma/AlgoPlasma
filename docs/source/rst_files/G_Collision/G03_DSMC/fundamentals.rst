@@ -41,3 +41,7 @@ Theory & Algorithm
 .. include:: random.inc
 
 .. include:: references.inc
+
+.. include:: contributors.inc
+
+.. 2026-12-18 16:58 +08:00 | Yingjie Chen | Codex-assisted

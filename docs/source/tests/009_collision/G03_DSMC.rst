@@ -44,6 +44,9 @@ G03_DSMC Validation
        const links = Array.from(nav.querySelectorAll("a"));
        const sections = links.map(link => document.getElementById(link.hash.slice(1)));
        if (!root || sections.includes(null)) return;
+       // Keep the shared footer outside the two switchable sections.
+       const credits = root.querySelector(".g03-contributors");
+       if (credits) root.append(credits);
        function select() {
          const target = document.getElementById(location.hash.slice(1));
          const index = Math.max(0, sections.findIndex(section => section.contains(target)));
@@ -971,6 +974,8 @@ Boccelli, S., Magin, T. E. and Frezzotti, A. (2021).
 
    </details>
 
+.. include:: /rst_files/G_Collision/G03_DSMC/contributors.inc
+
 .. 2026-12-16 20:06 +08:00 | Yingjie Chen | Codex-assisted
 
 .. 2026-12-16 20:57 +08:00 | Yingjie Chen | Codex-assisted
@@ -986,3 +991,4 @@ Boccelli, S., Magin, T. E. and Frezzotti, A. (2021).
 
 .. 2026-12-17 02:04 +08:00 | Yingjie Chen | Codex-assisted
 .. 2026-12-17 02:19 +08:00 | Yingjie Chen | Codex-assisted
+.. 2026-12-18 16:58 +08:00 | Yingjie Chen | Codex-assisted
