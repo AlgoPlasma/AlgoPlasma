@@ -32,6 +32,8 @@ DOXYGEN_FILE_REF_RE = re.compile(
 DOXYGEN_FORTRAN_SIGNATURE_FIXES = (
     ("<type>recursive real function</type>", "<type>real</type>"),
     ("<definition>recursive real function ", "<definition>real "),
+    ("<type>subroutine, public</type>", "<type>subroutine</type>"),
+    ("<definition>subroutine, public ", "<definition>subroutine "),
     ("<type>real function</type>", "<type>real</type>"),
     ("<definition>real function ", "<definition>real "),
     # Breathe's C++ renderer needs a type without Fortran declaration attributes.
@@ -347,3 +349,8 @@ def setup(app):
 # Contributor: Codex (HEMPT source download), 2026-12-07 12:22 +0800
 # 2026-12-07 12:22 +08:00 | Yinjian Zhao | HEMPT source download (Codex-assisted)
 # 2026-12-09 15:09 +08:00 | Yinjian Zhao | contribution record update (Codex-assisted)
+
+# 2026-12-06 23:23 +08:00 | Zhijun Zhou | edit
+# 2026-12-13 19:35 +08:00 | Zhijun Zhou | edit
+# 2026-12-13 19:40 +08:00 | Zhijun Zhou | merge D08 documentation configuration
+# 2026-12-17 10:48 +08:00 | Zhijun Zhou | edit
