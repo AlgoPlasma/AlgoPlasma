@@ -87,12 +87,45 @@ Papers & Supplementary Materials
       :doc:`Magnet profiles, usage and extension <hempt_magnetic_optimization>` ·
       `Download Python source <../_static/papers/hempt_magnetic_optimization.zip>`__
 
+#. :doc:`Full-gap kinetic limitation of thermionic-electron transport for electron transpiration cooling </papers/thermionic_transport>`
+
+   .. container:: ap-lang ap-lang-zh
+
+      .. rst-class:: ap-paper-citation
+
+      | Wushun Zhang、Weixing Zhou、Yinjian Zhao（通讯作者）
+      | Zhang、Zhou：哈尔滨工业大学能源科学与工程学院、哈尔滨工业大学郑州研究院
+      | Zhao：哈尔滨工业大学能源科学与工程学院
+      | Aerospace Science and Technology 179 (2026) 113517 · 在线发表于 2026 年 8 月 17 日
+      | `DOI 10.1016/j.ast.2026.113517 <https://doi.org/10.1016/j.ast.2026.113517>`__ · `arXiv:2605.07083v1 <https://arxiv.org/abs/2605.07083v1>`__
+      | 补充材料贡献者 · 张武顺（Wushun Zhang）
+
+      .. rst-class:: ap-paper-resources
+
+      :doc:`交互数据 </papers/thermionic_transport>` · `模拟主脚本 <../_static/papers/thermionic_transport/data.html?zh#etc-main-script>`__ · `完整补充材料（Zenodo） <https://doi.org/10.5281/zenodo.25314268>`__
+
+   .. container:: ap-lang ap-lang-en
+
+      .. rst-class:: ap-paper-citation
+
+      | Wushun Zhang, Weixing Zhou, Yinjian Zhao (corresponding author)
+      | Zhang and Zhou: School of Energy Science and Engineering, Harbin Institute of Technology; Zhengzhou Research Institute of Harbin Institute of Technology
+      | Zhao: School of Energy Science and Engineering, Harbin Institute of Technology
+      | Aerospace Science and Technology 179 (2026) 113517 · Published online 17 August 2026
+      | `DOI 10.1016/j.ast.2026.113517 <https://doi.org/10.1016/j.ast.2026.113517>`__ · `arXiv:2605.07083v1 <https://arxiv.org/abs/2605.07083v1>`__
+      | Supplementary materials contributor · Wushun Zhang (张武顺)
+
+      .. rst-class:: ap-paper-resources
+
+      :doc:`Interactive data </papers/thermionic_transport>` · `Main simulation script <../_static/papers/thermionic_transport/data.html?en#etc-main-script>`__ · `Full archive on Zenodo <https://doi.org/10.5281/zenodo.25314268>`__
+
 .. toctree::
    :hidden:
    :maxdepth: 1
 
    EUV-induced hydrogen plasma near a photoemitting mask </rst_files/L_Physics_Models/L01_EUV_mask_plasma_1Dz>
    HEMPT magnetic-circuit optimization with FEMM <hempt_magnetic_optimization>
+   Thermionic-electron transport <thermionic_transport>
 
 
 
@@ -126,3 +159,17 @@ Papers & Supplementary Materials
 .. 2026-12-09 13:52 +08:00 | Yinjian Zhao (Codex-assisted)
 
 .. 2026-12-09 15:24 +08:00 | Yinjian Zhao | record original authorship (Codex-assisted)
+
+.. 2026-12-05 18:16 +08:00 | Wushun Zhang | user-directed revision (Codex-assisted; attribution verified in 6116a86)
+.. 2026-12-06 14:59 +08:00 | Wushun Zhang | ETC paper entry (Codex-assisted)
+.. 2026-12-06 19:55 +08:00 | Wushun Zhang | ETC paper entry (Codex-assisted)
+.. 2026-12-06 23:08 +08:00 | Wushun Zhang | ETC paper entry (Codex-assisted)
+.. 2026-12-06 23:55 +08:00 | Wushun Zhang | ETC paper entry (Codex-assisted)
+.. 2026-12-12 18:10 +08:00 | Wushun Zhang | supplementary materials entry (Codex-assisted)
+.. 2026-12-12 20:09 +08:00 | Wushun Zhang | simplify the bilingual supplement (Codex-assisted)
+
+.. 2026-12-14 12:26 +08:00 | Wushun Zhang | Codex-assisted
+
+.. 2026-12-17 10:49 +08:00 | Wushun Zhang | Codex-assisted
+.. 2026-12-17 12:19 +08:00 | Wushun Zhang | Codex-assisted
+.. 2026-12-17 12:53 +08:00 | Wushun Zhang | Codex-assisted
