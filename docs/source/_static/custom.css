@@ -1,3 +1,30 @@
+/* Keep D08 parameter tables and long Fortran signatures within the text column. */
+.rst-content .ap-d08-doc .wy-table-responsive table.docutils {
+    width: 100% !important;
+    min-width: 0;
+    table-layout: fixed;
+}
+.rst-content .ap-d08-doc table.docutils :is(th, td, code, .pre, p, caption),
+.rst-content .ap-d08-doc dl :is(dt, .sig-param, .pre) {
+    white-space: normal !important;
+    overflow-wrap: anywhere;
+}
+.rst-content .ap-d08-doc dl dt {
+    max-width: 100%;
+}
+.rst-content .ap-d08-doc div.highlight pre {
+    white-space: pre-wrap !important;
+    overflow-wrap: anywhere;
+}
+@media (max-width: 600px) {
+    .rst-content .ap-d08-doc table.docutils :is(th, td) {
+        padding: 6px 4px;
+    }
+    .rst-content .ap-d08-doc table.docutils :is(.math, .katex) {
+        font-size: 0.9em;
+    }
+}
+
 /* Wrap long interface names without changing the shared documentation theme. */
 .ap-fluid-doc table.docutils,
 .ap-b04-doc table.docutils {
@@ -1203,3 +1230,4 @@ html[data-ap-lang="en"] .l01-label.ap-lang-en {
 /* Contributor: Yinjian Zhao (Codex-assisted) 2026-12-01 10:03 +0800 */
 /* Contributor: Yinjian Zhao (Codex-assisted) 2026-12-03 15:09 +0800 */
 /* Contributor: Yinjian Zhao (Codex-assisted) 2026-12-03 16:10 +0800 */
+/* 2026-12-17 13:28 +08:00 | Zhijun Zhou */

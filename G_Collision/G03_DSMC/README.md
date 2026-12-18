@@ -119,7 +119,7 @@ collision-function declarations. The public computation entry is `DsmcStepper::s
 ## Tests and documentation
 
 [tests/009_collision/G03_DSMC](../../tests/009_collision/G03_DSMC/README.md)
-provides eight core groups and six collision-relaxation checks. Run from the repository root:
+runs eight core groups and six collision-relaxation checks by default. Run from the repository root:
 
 ```bash
 bash tests/009_collision/G03_DSMC/run.sh
@@ -130,8 +130,16 @@ by default. See the test README for dependencies, run groups and output location
 
 - [Theory & Algorithm](../../docs/source/rst_files/G_Collision/G03_DSMC/fundamentals.rst): models, calibration, pair rates, candidate schedules and cylindrical cells, with actual source next to the equations.
 - [Source Guide](../../docs/source/rst_files/G_Collision/G03_DSMC/implementation.rst): data, grouping, workspace and writeback along `step()`.
-- [G03_DSMC Validation](../../docs/source/tests/009_collision/G03_DSMC.rst): call examples, analytical references, statistical tolerances and verification scope.
+- [G03_DSMC Validation](../../docs/source/tests/009_collision/G03_DSMC.rst): modular checks followed by the full neutral Xe flow without PIC. The standalone [cold-flow test](../../tests/009_collision/G03_DSMC/application_reference/README.md) runs with MPI and calls the G03 cell kernel.
 
 Random-key field order, position tags, purpose IDs 0–4 and sampling order form part
 of the replay convention; changing these rules changes collision trajectories.
 Documentation includes current source through `literalinclude`.
+
+<!-- 2026-12-16 20:06 +08:00 | Yingjie Chen | Codex-assisted -->
+
+<!-- 2026-12-16 20:54 +08:00 | Yingjie Chen | Codex-assisted -->
+<!-- 2026-12-16 21:47 +08:00 | Yingjie Chen | Codex-assisted -->
+<!-- 2026-12-17 01:29 +08:00 | Yingjie Chen | Codex-assisted -->
+
+<!-- 2026-12-17 02:04 +08:00 | Yingjie Chen | Codex-assisted -->

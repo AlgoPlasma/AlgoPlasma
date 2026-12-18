@@ -32,6 +32,8 @@ DOXYGEN_FILE_REF_RE = re.compile(
 DOXYGEN_FORTRAN_SIGNATURE_FIXES = (
     ("<type>recursive real function</type>", "<type>real</type>"),
     ("<definition>recursive real function ", "<definition>real "),
+    ("<type>subroutine, public</type>", "<type>subroutine</type>"),
+    ("<definition>subroutine, public ", "<definition>subroutine "),
     ("<type>real function</type>", "<type>real</type>"),
     ("<definition>real function ", "<definition>real "),
     # Breathe's C++ renderer needs a type without Fortran declaration attributes.
@@ -288,18 +290,6 @@ def keep_g03_navigation_shallow(app, pagename, templatename, context, doctree):
     context["toctree"] = render_navigation
 
 
-def track_g03_test_plot_inputs(app, docname, source):
-    """Rebuild measured plots when the test data or renderer changes."""
-    if docname != "tests/009_collision/G03_DSMC":
-        return
-    test_dir = Path(HERE).parent.parent / "tests/009_collision/G03_DSMC"
-    app.env.note_dependency(str(test_dir / "plot_results.py"))
-    for model in ("HS", "VHS", "VSS"):
-        for schedule in ("ntc", "clock"):
-            app.env.note_dependency(str(test_dir / "results" /
-                                        f"relaxation-{model}-{schedule}.csv"))
-
-
 def add_m01_page_assets(app, pagename, templatename, context, doctree):
     """Keep EB disclosure styling and math support on the M01 chapter pages."""
     if pagename == "rst_files/M_Boundary" or pagename.startswith("rst_files/M_Boundary/M01_embedded_boundary"):
@@ -329,7 +319,6 @@ def setup(app):
     app.connect("object-description-transform", apply_api_toc_setting)
     app.connect("html-page-context", keep_g03_navigation_shallow)
     app.connect("html-page-context", add_m01_page_assets)
-    app.connect("source-read", track_g03_test_plot_inputs)
     app.connect("build-finished", mark_reference_links_in_html)
 
 # Plasma-wave contribution history (Git author dates; edit time includes timezone).
@@ -347,3 +336,10 @@ def setup(app):
 # Contributor: Codex (HEMPT source download), 2026-12-07 12:22 +0800
 # 2026-12-07 12:22 +08:00 | Yinjian Zhao | HEMPT source download (Codex-assisted)
 # 2026-12-09 15:09 +08:00 | Yinjian Zhao | contribution record update (Codex-assisted)
+
+# 2026-12-06 23:23 +08:00 | Zhijun Zhou | edit
+# 2026-12-13 19:35 +08:00 | Zhijun Zhou | edit
+# 2026-12-13 19:40 +08:00 | Zhijun Zhou | merge D08 documentation configuration
+# 2026-12-17 02:04 +08:00 | Yingjie Chen | Codex-assisted
+# 2026-12-17 10:48 +08:00 | Zhijun Zhou | edit
+# 2026-12-18 16:57 +08:00 | Yingjie Chen | Codex-assisted

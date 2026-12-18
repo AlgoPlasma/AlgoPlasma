@@ -3,11 +3,11 @@
 [English](README.md)
 
 通过柱坐标接口验证 [G03_DSMC 主库](../../../G_Collision/G03_DSMC/README.zh-CN.md)的
-单组分、等权重 HS/VHS/VSS 弹性碰撞，包括 8 个核心检查组和 6 个碰撞弛豫回归。
+单组分、等权重 HS/VHS/VSS 弹性碰撞。默认执行 8 个核心检查组和 6 个碰撞弛豫回归。
 
 ## 环境与运行
 
-依赖 Bash、支持 C++20 的 GCC/Clang、Python 3 和 Matplotlib 3.6 或以上。
+依赖 Bash、支持 C++20 的 GCC/Clang、Python 3、NumPy 和 Matplotlib 3.6 或以上。
 测试直接编译主库的 8 个实现文件。只运行核心检查组或只构建时无需 Python。
 可用 `CXX` 选择 C++ 编译器，`PYTHON` 选择绘图的 Python 环境。
 
@@ -21,7 +21,7 @@ bash tests/009_collision/G03_DSMC/run.sh
 默认构建目录位于系统临时目录，退出时清理；结果保存在本目录的 `results/`，已由 Git 忽略。
 重复运行会覆盖本次运行对应的日志与结果文件。
 
-## 检查范围
+## 模块化验证
 
 | 运行组 | 源码 | 测试目的 |
 | --- | --- | --- |
@@ -79,13 +79,24 @@ results/
 灰色区域为后期取平均区间；`Late mean` 标注时间均值，曲线保留统计涨落。
 `summary.csv` 中 `mean_*` 为该区间的均值，`*_relative_error` 为上述两项平衡误差。
 
-只重新绘制已有数据：
+只重绘已有的弛豫数据：
 
 ```bash
 bash tests/009_collision/G03_DSMC/run.sh plots
 ```
 
-运行测试后重建文档可更新页面内的图。
+## 无 PIC 耦合的完整流程验证
+
+[中性氙冷流算例](application_reference/README.zh-CN.md)单独编译并运行，需 MPI。完整计算从空域推进至 5 ms，
+对比 FM、HS、VHS、VSS，并用细网格统计 FM 和 VSS 的粒子轨迹以及 VSS 的碰撞前后速度分布。
+
+```bash
+bash tests/009_collision/G03_DSMC/application_reference/run.sh smoke
+bash tests/009_collision/G03_DSMC/application_reference/run.sh
+```
+
+首行仅检查前 1,000 步。第二行完成计算，检查守恒并绘图。两者各自写入 `results/` 下的新目录。
+文档直接引用 [PNG 图片](../../../docs/source/images/tests/009_collision/G03_DSMC/)，构建时无需运行测试。
 
 ## 自选参数
 
@@ -103,3 +114,15 @@ tests/009_collision/G03_DSMC/build/relaxation VSS ntc 16384 2000 42 --check \
 
 测试目的、公式与读图说明见 [G03_DSMC Validation](../../../docs/source/tests/009_collision/G03_DSMC.rst)，
 模型与接口见[主库说明](../../../G_Collision/G03_DSMC/README.zh-CN.md)。
+
+<!-- 2026-12-16 20:06 +08:00 | Yingjie Chen | Codex-assisted -->
+
+<!-- 2026-12-16 20:54 +08:00 | Yingjie Chen | Codex-assisted -->
+
+<!-- 2026-12-16 21:33 +08:00 | Yingjie Chen | Codex-assisted -->
+<!-- 2026-12-16 21:47 +08:00 | Yingjie Chen | Codex-assisted -->
+
+<!-- 2026-12-16 22:12 +08:00 | Yingjie Chen | Codex-assisted -->
+<!-- 2026-12-17 01:29 +08:00 | Yingjie Chen | Codex-assisted -->
+
+<!-- 2026-12-17 02:04 +08:00 | Yingjie Chen | Codex-assisted -->
