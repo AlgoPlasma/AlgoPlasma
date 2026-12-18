@@ -13,6 +13,7 @@
 - `D05_phi1d_to_phi3d`: 将 HYPRE 输出的一维解向量展开为含幽灵格点的三维数组，并进行 MPI halo 交换。
 - `D06_phi_to_E`: 使用二阶中心差分由电势计算电场分量。
 - `D07_phi_to_E_nonuniform`: 非均匀柱坐标电势到电场计算，与 D04 配套。
+- [D08_ep_3Draz_uniform](D08_ep_3Draz_uniform/README.zh-CN.md) 在 D03 均匀柱坐标网格上装配静电有效势方程。
 
 ## 典型调用顺序
 
@@ -31,3 +32,7 @@ D01–D05 需要 MPI、HYPRE、Fortran 编译器和 C 编译器。D06、D07 无�
 ## 文档
 
 完整公式、边界条件说明和测试结果见 Sphinx 文档中的 `D_Poisson` 页面以及 `tests/001_poisson` 测试页。
+
+<!-- 2026-12-06 23:10 +08:00 | Zhijun Zhou | edit -->
+<!-- 2026-12-13 19:35 +08:00 | Zhijun Zhou | edit -->
+<!-- 2026-12-17 10:48 +08:00 | Zhijun Zhou | edit -->
