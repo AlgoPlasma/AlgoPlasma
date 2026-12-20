@@ -5,7 +5,11 @@ Copyright 2026 Harbin Institute of Technology and AlgoPlasma contributors.
 Project lead: Yinjian Zhao (赵隐剑)
 Contact: contact@algoplasma.com
 
-AlgoPlasma is licensed under the Apache License, Version 2.0.
+AlgoPlasma is licensed under the Apache License, Version 2.0, except where a
+component specifies its own license. M_Boundary/M02_multimaterial_eb_geometry
+and its M02-specific tests and examples use GPL-3.0-only. See the component
+LICENSE and notices/THIRD_PARTY_NOTICES.md. M02 reference documents retain
+their individual license markings.
 
 Third-party attribution: HYPRE example material
 ----------------------------------------------
@@ -48,3 +52,9 @@ The views and opinions of authors expressed herein do not necessarily
 state or reflect those of the United States Government or Lawrence
 Livermore National Security, LLC, and shall not be used for advertising
 or product endorsement purposes.
+
+2026-11-29 14:49 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
+
+2026-12-01 15:39 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
+
+2026-12-20 17:34 +0800 | Kunpeng Zhong | edit (Codex-assisted)

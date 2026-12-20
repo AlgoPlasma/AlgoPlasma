@@ -148,9 +148,11 @@ Please keep algorithm units independent, interfaces clear, and dependencies expl
 
 ## License
 
-Original AlgoPlasma material is distributed under the [Apache License 2.0](LICENSE). See [NOTICE](NOTICE) for copyright and attribution information. Third-party dependencies and any redistributed third-party code or data remain subject to their respective licenses.
+Except where a component specifies its own license, original AlgoPlasma material is distributed under the [Apache License 2.0](LICENSE). See [NOTICE](NOTICE) for copyright and attribution information. Third-party dependencies and any redistributed third-party code or data remain subject to their respective licenses.
 
 Per-file license headers are not yet uniform across the source tree. Original project files without individual headers are covered by the repository-level `LICENSE` and `NOTICE`.
+
+The [M02 multi-material EB geometry module](M_Boundary/M02_multimaterial_eb_geometry/README.md) and its tests and examples use [GPL-3.0-only](M_Boundary/M02_multimaterial_eb_geometry/LICENSE). See its [dependency notices](M_Boundary/M02_multimaterial_eb_geometry/notices/THIRD_PARTY_NOTICES.md).
 
 `D_Poisson/D01_hypre_3Dxyz/fun_D01_hypre_3Dxyz_bc.c` contains material adapted from the HYPRE Struct-interface examples. Its header retains the upstream copyright attribution, identifies the AlgoPlasma modifications, and specifies the Apache-2.0 option of the upstream dual license. The relevant upstream notice is retained in `NOTICE`.
 
@@ -166,3 +168,15 @@ Per-file license headers are not yet uniform across the source tree. Original pr
 
 <!-- Contributor: Yinjian Zhao (Codex-assisted) 2026-12-01 08:43 +0800 -->
 <!-- Contributor: Yinjian Zhao (Codex-assisted) 2026-12-03 16:10 +0800 -->
+
+<!-- 2026-11-29 14:49 +08:00 | Kunpeng Zhong | edit (Codex-assisted) -->
+
+<!-- 2026-12-01 15:39 +08:00 | Kunpeng Zhong | edit (Codex-assisted) -->
+
+<!-- 2026-12-01 16:09 +08:00 | Kunpeng Zhong | edit (Codex-assisted) -->
+
+<!-- 2026-12-01 16:25 +08:00 | Kunpeng Zhong | edit (Codex-assisted) -->
+
+<!-- 2026-12-01 16:34 +08:00 | Kunpeng Zhong | edit (Codex-assisted) -->
+
+<!-- 2026-12-20 17:34 +0800 | Kunpeng Zhong | edit (Codex-assisted) -->

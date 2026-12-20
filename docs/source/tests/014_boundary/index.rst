@@ -1,6 +1,12 @@
 014_boundary Tests
 ===================
 
+.. toctree::
+   :hidden:
+   :maxdepth: 1
+
+   M02_multimaterial_eb_geometry/index
+
 .. raw:: html
 
    <div class="ap-language-switch" role="group" aria-label="Language switch">
@@ -10,14 +16,19 @@
 
 .. container:: ap-lang ap-lang-zh
 
-   .. rubric:: 测试范围与关联模块
+   .. rubric:: M02 多材料嵌入边界几何
 
-   本页记录 ``tests/014_boundary/M01_embedded_boundary`` 中的 CMake/CTest 自动化回归测试，
+   :doc:`M02 测试指南 <M02_multimaterial_eb_geometry/index>` 提供双端面切割和霍尔构型的独立验证命令。
+   :doc:`M02 调用示例 </rst_files/M_Boundary/M02_multimaterial_eb_geometry/examples>` 展示紧凑图、完整快照和跨层开口。
+
+   .. rubric:: M01 测试范围与关联模块
+
+   以下记录 ``tests/014_boundary/M01_embedded_boundary`` 中的 CMake/CTest 自动化回归测试，
    用于验证 :doc:`M_Boundary </rst_files/M_Boundary>` 下的
    :doc:`M01 嵌入边界模块 </rst_files/M_Boundary/M01_embedded_boundary>`。
    算法与接口说明见 :doc:`M01 程序说明 </rst_files/M_Boundary/M01_embedded_boundary/program_guide>`
    和 :doc:`M01 高阶 CEB 与验证 </rst_files/M_Boundary/M01_embedded_boundary/ceb_high_order_and_verification>`。
-   本仓库目前以自动化回归测试与程序说明中的最小代码片段为主，暂未在 ``examples/`` 下单独设置完整端到端应用算例。
+   M01 目前以自动化回归测试与程序说明中的最小代码片段为主，暂未在 ``examples/`` 下单独设置完整端到端应用算例。
 
    .. rubric:: 编译与运行
 
@@ -93,16 +104,21 @@
 
 .. container:: ap-lang ap-lang-en
 
-   .. rubric:: Scope and Related Modules
+   .. rubric:: M02 Multi-material Embedded Boundary Geometry
 
-   This page documents the CMake/CTest automated regression suite in
+   The :doc:`M02 test guide <M02_multimaterial_eb_geometry/index>` checks a surface cutting both caps and a Hall channel.
+   The :doc:`M02 examples </rst_files/M_Boundary/M02_multimaterial_eb_geometry/examples>` cover compact connectivity, full snapshots and interlevel openings.
+
+   .. rubric:: M01 Scope and Related Modules
+
+   The following sections document the CMake/CTest automated regression suite in
    ``tests/014_boundary/M01_embedded_boundary`` for
    :doc:`M01 Embedded Boundaries </rst_files/M_Boundary/M01_embedded_boundary>` under
    :doc:`M_Boundary </rst_files/M_Boundary>`.
    For algorithm descriptions and API contracts, see the
    :doc:`M01 Program Guide </rst_files/M_Boundary/M01_embedded_boundary/program_guide>` and
    :doc:`M01 High-Order CEB and Verification </rst_files/M_Boundary/M01_embedded_boundary/ceb_high_order_and_verification>`.
-   The current repository provides automated regression tests and minimal API snippets in the program guide, with no standalone end-to-end example under ``examples/`` yet.
+   M01 provides automated regression tests and minimal API snippets in the program guide, with no standalone end-to-end example under ``examples/`` yet.
 
    .. rubric:: Build and Execution
 
@@ -175,3 +191,5 @@
 
 .. M01 contribution history (Git author dates; edit times include timezone).
    2026-12-07 12:55 +08:00 | Zhe Liu | edit (AI-assisted)
+
+.. 2026-12-20 17:35 +0800 | Kunpeng Zhong | edit (Codex-assisted)

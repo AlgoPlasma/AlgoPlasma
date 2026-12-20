@@ -1,0 +1,27 @@
+# C++ EB API; keep the existing Fortran XML and its cleanup independent.
+PROJECT_NAME = "AlgoPlasma M02 EB Geometry"
+OUTPUT_DIRECTORY = _doxygen/m02
+INPUT = ../../M_Boundary/M02_multimaterial_eb_geometry/include
+FILE_PATTERNS = *.hpp
+RECURSIVE = YES
+OPTIMIZE_OUTPUT_FOR_C = NO
+OPTIMIZE_FOR_FORTRAN = NO
+GENERATE_HTML = NO
+GENERATE_LATEX = NO
+GENERATE_XML = YES
+XML_OUTPUT = xml
+XML_PROGRAMLISTING = NO
+EXTRACT_ALL = YES
+EXTRACT_PRIVATE = NO
+EXTRACT_STATIC = NO
+JAVADOC_AUTOBRIEF = YES
+WARN_IF_UNDOCUMENTED = NO
+WARN_IF_DOC_ERROR = YES
+WARNINGS = YES
+QUIET = YES
+ENABLE_PREPROCESSING = YES
+MACRO_EXPANSION = NO
+
+# 2026-11-29 14:49 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
+
+# 2026-12-20 17:30 +0800 | Kunpeng Zhong | edit (Codex-assisted)

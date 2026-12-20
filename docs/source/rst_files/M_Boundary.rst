@@ -9,6 +9,7 @@ M_Boundary
    :titlesonly:
 
    M_Boundary/M01_embedded_boundary
+   M_Boundary/M02_multimaterial_eb_geometry
 
 .. raw:: html
 
@@ -20,6 +21,13 @@ M_Boundary
 .. container:: ap-lang ap-lang-zh
 
    边界算法描述物理壁面怎样进入网格方程，以及边界附近需要保存和传递哪些几何信息。计算域内的真实壁面由嵌入边界（EB）描述，计算盒的外边界另行给定条件。
+
+   .. rubric:: M02 多材料嵌入边界几何
+
+   :doc:`M02 几何接口 <M_Boundary/M02_multimaterial_eb_geometry>` 通过隐函数和符号规则构造各材料的连通区域、开口与界面。
+   :doc:`单格截面 <M_Boundary/M02_multimaterial_eb_geometry/overview>` 展示曲面如何切开网格。
+   :doc:`调用示例 <M_Boundary/M02_multimaterial_eb_geometry/examples>` 包括笛卡尔网格、柱坐标分层和四材料分区。
+   :doc:`M02 测试 </tests/014_boundary/M02_multimaterial_eb_geometry/index>` 给出可复现的计数。
 
    .. list-table:: M01 文档入口
       :class: m01-api-table
@@ -42,6 +50,13 @@ M_Boundary
 .. container:: ap-lang ap-lang-en
 
    Boundary algorithms describe how physical walls enter grid equations and which geometric data must be stored or exchanged near them. An embedded boundary (EB) represents walls within the domain. The outside of the computational box has separate boundary conditions.
+
+   .. rubric:: M02 Multi-material Embedded Boundary Geometry
+
+   :doc:`M02 geometry <M_Boundary/M02_multimaterial_eb_geometry>` builds material fragments, openings and interfaces from implicit functions and sign rules.
+   See :doc:`two sections of one cell <M_Boundary/M02_multimaterial_eb_geometry/overview>`,
+   :doc:`Cartesian, cylindrical and four-material examples <M_Boundary/M02_multimaterial_eb_geometry/examples>`
+   and :doc:`M02 regression checks </tests/014_boundary/M02_multimaterial_eb_geometry/index>`.
 
    .. list-table:: M01 documentation
       :class: m01-api-table
@@ -67,3 +82,5 @@ M_Boundary
    2026-11-15 22:19 +08:00 | Zhe Liu | git c67a98f
    2026-11-29 14:20 +08:00 | Zhe Liu | edit (Codex-assisted)
    2026-12-07 12:55 +08:00 | Zhe Liu | edit (AI-assisted)
+
+.. 2026-12-20 17:35 +0800 | Kunpeng Zhong | edit (Codex-assisted)

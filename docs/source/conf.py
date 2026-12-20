@@ -6,6 +6,7 @@
 # -- Project information -----------------------------------------------------
 # https://www.sphinx-doc.org/en/master/usage/configuration.html#project-information
 
+import hashlib
 import os
 import re
 import subprocess
@@ -58,10 +59,32 @@ def _clean_doxygen_xml_for_sphinx(xml_dir):
             xml_file.write_text(updated, encoding="utf-8")
 
 
-subprocess.run(["doxygen", "Doxyfile"], cwd=HERE, check=True)
-_clean_doxygen_xml_for_sphinx(Path(HERE) / "_doxygen" / "xml")
+def _build_doxygen_xml(config, xml_dir, normalize=None):
+    """Regenerate API data while keeping unchanged XML stable for Breathe."""
+    xml_dir = Path(HERE) / xml_dir
+    previous = {
+        path: (path.stat().st_mtime_ns, hashlib.sha256(path.read_bytes()).digest())
+        for path in xml_dir.glob("*.xml")
+    }
+    subprocess.run(["doxygen", config], cwd=HERE, check=True)
+    if normalize is not None:
+        normalize(xml_dir)
 
-breathe_projects = {"AlgoPlasma": os.path.join("_doxygen", "xml")}
+    # Breathe marks every page using an XML file as stale when its mtime advances.
+    for path, (mtime, digest) in previous.items():
+        if path.is_file():
+            stat = path.stat()
+            if stat.st_mtime_ns != mtime and hashlib.sha256(path.read_bytes()).digest() == digest:
+                os.utime(path, ns=(stat.st_atime_ns, mtime))
+
+
+_build_doxygen_xml("Doxyfile", "_doxygen/xml", _clean_doxygen_xml_for_sphinx)
+_build_doxygen_xml("Doxyfile.m02", "_doxygen/m02/xml")
+
+breathe_projects = {
+    "AlgoPlasma": os.path.join("_doxygen", "xml"),
+    "AlgoPlasmaM02": os.path.join("_doxygen", "m02", "xml"),
+}
 breathe_default_project = "AlgoPlasma"
 nitpick_ignore_regex = [
     ("cpp:identifier", r".*"),
@@ -343,3 +366,9 @@ def setup(app):
 # 2026-12-17 02:04 +08:00 | Yingjie Chen | Codex-assisted
 # 2026-12-17 10:48 +08:00 | Zhijun Zhou | edit
 # 2026-12-18 16:57 +08:00 | Yingjie Chen | Codex-assisted
+
+# 2026-11-29 14:49 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
+
+# 2026-12-01 16:34 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
+
+# 2026-12-20 17:34 +0800 | Kunpeng Zhong | edit (Codex-assisted)

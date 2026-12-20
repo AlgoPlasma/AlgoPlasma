@@ -1,0 +1,319 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "coordinates": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "enum": [
+                "Cartesian2",
+                "Cartesian3"
+              ]
+            },
+            "length_unit": {
+              "enum": [
+                "m",
+                "cm",
+                "mm"
+              ]
+            }
+          },
+          "required": [
+            "kind",
+            "length_unit"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "CylindricalRZ"
+            },
+            "length_unit": {
+              "enum": [
+                "m",
+                "cm",
+                "mm"
+              ]
+            },
+            "angle_unit": {
+              "enum": [
+                "rad",
+                "deg"
+              ]
+            },
+            "angular_domain": {
+              "oneOf": [
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "full_circle": {
+                      "const": true
+                    },
+                    "theta_start": {
+                      "type": "string",
+                      "pattern": "^[+-]?(?:[0-9]+/[+-]?[0-9]+|(?:[0-9]+(?:\\.[0-9]*)?|\\.[0-9]+)(?:[eE][+-]?[0-9]+)?)$"
+                    }
+                  },
+                  "required": [
+                    "full_circle",
+                    "theta_start"
+                  ]
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "full_circle": {
+                      "const": false
+                    },
+                    "theta_start": {
+                      "type": "string",
+                      "pattern": "^[+-]?(?:[0-9]+/[+-]?[0-9]+|(?:[0-9]+(?:\\.[0-9]*)?|\\.[0-9]+)(?:[eE][+-]?[0-9]+)?)$"
+                    },
+                    "theta_width": {
+                      "type": "string",
+                      "pattern": "^[+-]?(?:[0-9]+/[+-]?[0-9]+|(?:[0-9]+(?:\\.[0-9]*)?|\\.[0-9]+)(?:[eE][+-]?[0-9]+)?)$"
+                    }
+                  },
+                  "required": [
+                    "full_circle",
+                    "theta_start",
+                    "theta_width"
+                  ]
+                }
+              ]
+            }
+          },
+          "required": [
+            "kind",
+            "length_unit",
+            "angle_unit",
+            "angular_domain"
+          ]
+        }
+      ]
+    },
+    "materials": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true
+    },
+    "regions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "material": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "id",
+          "material"
+        ]
+      }
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "oneOf": [
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "op": {
+                "const": "affine"
+              },
+              "a": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[+-]?(?:[0-9]+/[+-]?[0-9]+|(?:[0-9]+(?:\\.[0-9]*)?|\\.[0-9]+)(?:[eE][+-]?[0-9]+)?)$"
+                },
+                "minItems": 2,
+                "maxItems": 3
+              },
+              "b": {
+                "type": "string",
+                "pattern": "^[+-]?(?:[0-9]+/[+-]?[0-9]+|(?:[0-9]+(?:\\.[0-9]*)?|\\.[0-9]+)(?:[eE][+-]?[0-9]+)?)$"
+              }
+            },
+            "required": [
+              "id",
+              "op",
+              "a",
+              "b"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "op": {
+                "enum": [
+                  "min",
+                  "max",
+                  "neg"
+                ]
+              },
+              "operands": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "minItems": 1
+              }
+            },
+            "required": [
+              "id",
+              "op",
+              "operands"
+            ]
+          }
+        ]
+      }
+    },
+    "partition": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "root": {
+          "type": "string",
+          "minLength": 1
+        },
+        "nodes": {
+          "type": "array",
+          "items": {
+            "oneOf": [
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "region": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "id",
+                  "region"
+                ]
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "source": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "negative": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "positive": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "id",
+                  "source",
+                  "negative",
+                  "positive"
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "required": [
+        "root",
+        "nodes"
+      ]
+    },
+    "surfaces": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "use": {
+            "type": "string",
+            "minLength": 1
+          },
+          "negative_region": {
+            "type": "string",
+            "minLength": 1
+          },
+          "positive_region": {
+            "type": "string",
+            "minLength": 1
+          },
+          "negative_material": {
+            "type": "string",
+            "minLength": 1
+          },
+          "positive_material": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "id",
+          "use"
+        ]
+      }
+    }
+  },
+  "required": [
+    "schema_version",
+    "coordinates",
+    "materials",
+    "regions",
+    "sources",
+    "partition"
+  ],
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AlgoPlasma geometry declaration v1"
+}

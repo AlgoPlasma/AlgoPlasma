@@ -5,3 +5,22 @@ docs/source/_doxygen/
 # Python bytecode caches
 __pycache__/
 *.py[cod]
+
+# Out-of-tree M02 builds, editor files and example output
+/.build*/
+/M_Boundary/M02_multimaterial_eb_geometry/build*/
+/tests/014_boundary/M02_multimaterial_eb_geometry/build*/
+/.artifacts/
+hall_channel_results/
+/.venv/
+/.venvs/
+.*.swp
+.*.swo
+
+# 2026-11-29 14:49 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
+
+# 2026-12-01 16:48 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
+
+# 2026-12-01 19:16 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
+
+# 2026-12-20 17:34 +0800 | Kunpeng Zhong | edit (Codex-assisted)
