@@ -10,6 +10,4 @@ Result<FiniteSourceQuery> independent_section_source_with_work(const MotherGeome
     const SourceId&,const MotherP3&,AnalysisWork&);
 }
 
-// 2026-12-03 13:32 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
 // 2026-12-20 01:44 +0800 | Kunpeng Zhong | edit (Codex-assisted)

@@ -9,8 +9,4 @@ namespace algoplasma::geometry::implicit::detail {
 inline Rational cylindrical_rational_value(const Rational& value){return Rational(value.get_mp());}
 }
 
-// 2026-12-02 17:28 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-02 18:49 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
 // 2026-12-04 22:11 +08:00 | Kunpeng Zhong | edit (Codex-assisted)

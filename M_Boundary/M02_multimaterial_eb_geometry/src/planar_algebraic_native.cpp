@@ -569,26 +569,4 @@ AlgebraicPosition algebraic_locate(const AlgebraicData& original,std::size_t id,
 }
 } // namespace algoplasma::geometry::implicit::detail
 
-// 2026-11-29 14:47 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-04 18:38 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-04 18:43 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-04 20:26 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-04 20:39 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-04 20:42 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-04 20:46 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-04 20:49 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-04 20:54 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-17 11:00 +0800 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-17 12:28 +0800 | Kunpeng Zhong | edit (Codex-assisted)
-// 2026-12-17 17:58 +0800 | Kunpeng Zhong | edit (Codex-assisted)
 // 2026-12-18 11:17 +0800 | Kunpeng Zhong | edit (Codex-assisted)

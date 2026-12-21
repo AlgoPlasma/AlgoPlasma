@@ -74,8 +74,4 @@ Result<ImplicitTopologyOutcome> material_topology_with_work(const CheckedDefinit
 Result<FaceNormalQuery> reference_normals_with_work(const PiecewiseFaceDirectionRef&,const geometry_internal::P3&,const NormalQueryRequest&,AnalysisWork&);
 } // namespace algoplasma::geometry::implicit::detail
 
-// 2026-11-29 14:47 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-02 21:58 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
 // 2026-12-02 22:10 +08:00 | Kunpeng Zhong | edit (Codex-assisted)

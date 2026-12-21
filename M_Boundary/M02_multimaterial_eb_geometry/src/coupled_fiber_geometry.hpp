@@ -60,6 +60,4 @@ Result<CoupledFiberGeometry> build_coupled_fiber_geometry_with_work(CoupledFiber
 
 } // namespace algoplasma::geometry::implicit::detail
 
-// 2026-12-04 18:18 +08:00 | Kunpeng Zhong | create (Codex-assisted)
-
 // 2026-12-04 21:09 +08:00 | Kunpeng Zhong | edit (Codex-assisted)

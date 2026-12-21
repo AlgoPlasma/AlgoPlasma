@@ -330,6 +330,4 @@ const SubblockBodyRecord& SubblockVolumeRef::body()const noexcept{return data_->
 const SubblockInput& SubblockVolumeRef::input()const noexcept{return *data_->input;}
 } // namespace algoplasma::geometry::implicit::detail
 
-// 2026-11-29 14:47 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
 // 2026-12-14 13:38 +0800 | Kunpeng Zhong | edit (Codex-assisted)

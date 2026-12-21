@@ -164,8 +164,4 @@ void mother_sources(MotherBuilder& b){
 }
 }
 
-// 2026-11-29 14:47 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-// 2026-12-01 20:08 +0800 | Kunpeng Zhong | edit (Codex-assisted)
-// 2026-12-01 21:02 +0800 | Kunpeng Zhong | edit (Codex-assisted)
-
 // 2026-12-14 13:39 +0800 | Kunpeng Zhong | edit (Codex-assisted)

@@ -81,10 +81,4 @@ API Reference
 
    :doc:`Numerical context <numeric-context>` · :doc:`Parallel work and budgets <parallel>` · :doc:`C++ declarations <generated>` · :doc:`Test guide </tests/014_boundary/M02_multimaterial_eb_geometry/index>`.
 
-.. 2026-12-01 15:49 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-.. 2026-12-01 16:37 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-.. 2026-12-20 14:38 +0800 | Kunpeng Zhong | edit (Codex-assisted)
-.. 2026-12-20 17:30 +0800 | Kunpeng Zhong | edit (Codex-assisted)
-.. 2026-12-21 10:56 +0800 | Kunpeng Zhong | edit (Codex-assisted)
-.. 2026-12-21 11:10 +0800 | Kunpeng Zhong | edit (Codex-assisted)
 .. 2026-12-21 13:20 +0800 | Kunpeng Zhong | edit (Codex-assisted)

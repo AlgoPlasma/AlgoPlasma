@@ -236,8 +236,4 @@ void prove_ordered_root_sources(OrderedRootProofContext& context,const MaterialT
 }
 }
 
-// 2026-11-29 14:47 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-20 01:27 +0800 | Kunpeng Zhong | edit (Codex-assisted)
-
 // 2026-12-20 01:31 +0800 | Kunpeng Zhong | edit (Codex-assisted)

@@ -89,10 +89,4 @@ Result<FragmentPointQuery> hierarchy_volume_query_with_work(
 }
 }
 
-// 2026-12-02 18:24 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-02 18:27 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-02 18:38 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
 // 2026-12-02 18:49 +08:00 | Kunpeng Zhong | edit (Codex-assisted)

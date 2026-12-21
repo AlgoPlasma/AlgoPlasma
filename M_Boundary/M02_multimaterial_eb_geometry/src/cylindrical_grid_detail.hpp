@@ -117,23 +117,4 @@ Result<CylindricalPointLocation> cylindrical_axis_location_with_work(const Cylin
 Result<std::array<Bounds,3>> cylindrical_face_normal_with_work(const CylindricalGrid&,std::size_t,const CylindricalPoint&,AnalysisWork&);
 }
 
-// 2026-12-02 00:14 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-02 00:20 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-02 17:32 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-02 18:31 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-02 20:45 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-03 00:15 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-// 2026-12-03 12:46 +0800 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-13 18:06 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-13 18:22 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-20 00:44 +0800 | Kunpeng Zhong | edit (Codex-assisted)
-
 // 2026-12-20 00:55 +0800 | Kunpeng Zhong | edit (Codex-assisted)

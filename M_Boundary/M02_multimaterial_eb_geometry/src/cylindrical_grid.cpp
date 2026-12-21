@@ -735,39 +735,4 @@ Result<Vector> cylindrical_face_normal_with_work(const CylindricalGrid& grid,std
 }
 }
 
-// 2026-12-02 00:16 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-02 00:18 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-02 00:22 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-02 00:26 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-02 17:28 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-02 17:32 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-02 17:42 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-02 17:59 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-02 18:31 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-02 20:35 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-02 20:45 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-02 23:14 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-03 00:15 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-// 2026-12-03 12:46 +0800 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-04 22:11 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-13 18:06 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-13 18:22 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-20 00:44 +0800 | Kunpeng Zhong | edit (Codex-assisted)
-
 // 2026-12-20 00:55 +0800 | Kunpeng Zhong | edit (Codex-assisted)

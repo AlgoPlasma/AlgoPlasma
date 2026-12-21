@@ -95,8 +95,4 @@ Result<ConnectivityPoint> MaterialConnectivity::locate(ConnectivityIndex cell,co
 }
 } // namespace algoplasma::geometry::implicit
 
-// 2026-12-20 01:41 +0800 | Kunpeng Zhong | create (Codex-assisted)
-
-// 2026-12-20 01:42 +0800 | Kunpeng Zhong | edit (Codex-assisted)
-
 // 2026-12-20 01:59 +0800 | Kunpeng Zhong | edit (Codex-assisted)

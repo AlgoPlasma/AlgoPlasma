@@ -44,16 +44,4 @@ Result<FunctionRange> cylindrical_pure_source_with_work(
     const CylindricalPureTopology&,const SourceId&,const CylindricalPointAddress&,AnalysisWork&);
 }
 
-// 2026-12-02 17:34 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-02 17:42 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-02 17:50 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-02 23:13 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-02 23:45 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-03 01:02 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
 // 2026-12-20 00:44 +0800 | Kunpeng Zhong | edit (Codex-assisted)

@@ -82,5 +82,4 @@ void write_hall(const eb::CylindricalMLHierarchy& h, const std::vector<eb::Cylin
 }
 }
 
-// 2026-12-07 12:20 +08:00 | Kunpeng Zhong | create (Codex-assisted)
 // 2026-12-07 12:26 +08:00 | Kunpeng Zhong | edit (Codex-assisted)

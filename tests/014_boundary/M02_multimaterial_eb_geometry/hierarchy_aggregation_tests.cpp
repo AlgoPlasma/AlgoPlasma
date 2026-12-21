@@ -251,16 +251,4 @@ int main() try {
     return 1;
 }
 
-// 2026-12-02 18:26 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-02 18:27 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-02 18:28 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-02 18:35 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-02 18:39 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-02 18:50 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
 // 2026-12-20 14:29 +0800 | Kunpeng Zhong | edit (Codex-assisted)

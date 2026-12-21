@@ -452,12 +452,4 @@ int main(int argc,char** argv)try{
     return 1;
 }
 
-// 2026-12-03 00:13 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-03 00:21 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-02 21:16 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-05 15:39 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
 // 2026-12-20 14:29 +0800 | Kunpeng Zhong | edit (Codex-assisted)

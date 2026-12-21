@@ -142,6 +142,4 @@
 
    Next, :doc:`assemble fragments from subregions <topology>`.
 
-.. 2026-12-21 10:46 +0800 | Kunpeng Zhong | edit (Codex-assisted)
-.. 2026-12-21 11:03 +0800 | Kunpeng Zhong | edit (Codex-assisted)
 .. 2026-12-21 13:22 +0800 | Kunpeng Zhong | edit (Codex-assisted)

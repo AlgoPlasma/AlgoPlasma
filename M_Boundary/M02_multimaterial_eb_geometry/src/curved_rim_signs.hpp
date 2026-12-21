@@ -75,12 +75,4 @@ std::string section_polynomial_expression(const RootRelationPolynomial&,Analysis
 std::string strict_section_carrier_expression(const SeparableSectionProof&,AnalysisWork&);
 }
 
-// 2026-12-01 21:27 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-01 22:03 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-01 22:27 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-04 16:19 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
 // 2026-12-17 15:44 +0800 | Kunpeng Zhong | edit (Codex-assisted)

@@ -22,6 +22,4 @@ QUIET = YES
 ENABLE_PREPROCESSING = YES
 MACRO_EXPANSION = NO
 
-# 2026-11-29 14:49 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
 # 2026-12-20 17:30 +0800 | Kunpeng Zhong | edit (Codex-assisted)

@@ -62,10 +62,4 @@ void locate_convex(ConnectivityLocation& at){
 }
 } // namespace algoplasma::geometry::implicit::detail
 
-// 2026-12-20 01:42 +0800 | Kunpeng Zhong | create (Codex-assisted)
-
-// 2026-12-20 01:50 +0800 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-20 01:54 +0800 | Kunpeng Zhong | edit (Codex-assisted)
-
 // 2026-12-20 01:59 +0800 | Kunpeng Zhong | edit (Codex-assisted)

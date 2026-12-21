@@ -169,21 +169,4 @@ Result<FiniteOriginalNormalQuery> FiniteFaceSupportRef::effective_normals(const 
 }
 }
 
-// 2026-11-29 14:47 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-// 2026-12-01 21:02 +0800 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-01 21:27 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-01 21:58 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-01 22:30 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-02 20:35 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-03 13:22 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-04 18:25 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-14 13:24 +0800 | Kunpeng Zhong | edit (Codex-assisted)
-
 // 2026-12-14 13:37 +0800 | Kunpeng Zhong | edit (Codex-assisted)

@@ -53,5 +53,4 @@ Use `make_mg_base(snapshot, budget)` for a complete physical snapshot or obtain 
 
 Start with `hierarchy_ml_plane`, `hierarchy_mg_from_ml` and `hierarchy_mg_cylindrical_steps`. Also check `hierarchy_ml_cartesian_stack`, `hierarchy_mg_stripes` and the cylindrical ML tests in an extended build. The gallery witness is a separate example.
 
-<!-- 2026-12-21 14:19 +0800 | Kunpeng Zhong | create (Codex-assisted) -->
 <!-- 2026-12-21 14:22 +0800 | Kunpeng Zhong | edit (Codex-assisted) -->

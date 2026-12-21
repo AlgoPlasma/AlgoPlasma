@@ -74,8 +74,4 @@ Result<FragmentPointQuery> hierarchy_volume_query_with_work(
     const HierarchyAggregation&,std::size_t,const PhysicalPoint&,AnalysisWork&);
 }
 
-// 2026-12-02 18:21 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-02 18:28 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
 // 2026-12-02 18:35 +08:00 | Kunpeng Zhong | edit (Codex-assisted)

@@ -26,10 +26,4 @@ Result<CylindricalGrid> angular_support_grid_with_work(const CylindricalGridRequ
 void connect_cylindrical_cells(CylindricalPureTopology&);
 } // namespace algoplasma::geometry::implicit::detail
 
-// 2026-12-20 00:41 +0800 | Kunpeng Zhong | create (Codex-assisted)
-
-// 2026-12-20 00:45 +0800 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-20 00:55 +0800 | Kunpeng Zhong | edit (Codex-assisted)
-
 // 2026-12-20 01:00 +0800 | Kunpeng Zhong | edit (Codex-assisted)

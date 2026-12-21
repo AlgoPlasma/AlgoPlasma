@@ -196,8 +196,4 @@ void format_boundary(){
 }
 int main(){try{compact_signature();format_boundary();pieces();bindings(definition(),face_request());whole_zero();stopped();shared_first();std::cout<<"PASS quota-construction checks="<<checks<<'\n';return 0;}catch(const std::exception& e){std::cerr<<"FAIL "<<e.what()<<'\n';return 1;}}
 
-// 2026-11-29 14:47 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-14 12:20 +0800 | Kunpeng Zhong | edit (Codex-assisted)
-
 // 2026-12-14 12:22 +0800 | Kunpeng Zhong | edit (Codex-assisted)

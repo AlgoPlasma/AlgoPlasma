@@ -139,8 +139,4 @@ JointOperation<AdaptiveCurvePosition> locate_adaptive_curve_with_work(
     const AdaptiveCurvePiece&,const std::string& parameter,const std::string& width,AnalysisWork&);
 }
 
-// 2026-11-29 14:47 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-14 14:59 +0800 | Kunpeng Zhong | edit (Codex-assisted)
-
 // 2026-12-14 16:42 +0800 | Kunpeng Zhong | edit (Codex-assisted)

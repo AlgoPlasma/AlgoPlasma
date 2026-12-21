@@ -23,5 +23,4 @@ inline std::optional<QuarterTurn> exact_quarter_turn(mpq_srcptr q){
 }
 }
 
-// 2026-12-14 11:30 +0800 | Kunpeng Zhong | create (Codex-assisted)
 // 2026-12-14 11:43 +0800 | Kunpeng Zhong | edit (Codex-assisted)

@@ -454,18 +454,4 @@ Result<std::shared_ptr<const CylindricalPureTopology>> build_cylindrical_active_
 }
 }
 
-// 2026-12-02 23:45 +08:00 | Kunpeng Zhong | create (Codex-assisted)
-
-// 2026-12-02 23:50 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-02 23:59 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-03 14:57 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-04 22:44 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-05 17:37 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-13 13:23 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
 // 2026-12-16 17:19 +0800 | Kunpeng Zhong | edit (Codex-assisted)

@@ -38,5 +38,4 @@ for ax, common, span in zip(axes, [True, False], [0.345, 1.105]):
     ax.text(-0.83*span+scale/2, -0.88*span, f"{scale} m", ha="center", color="#173550")
     ax.axis("off")
 
-# 2026-12-21 10:51 +0800 | Kunpeng Zhong
 # 2026-12-21 11:06 +0800 | Kunpeng Zhong | edit (Codex-assisted)

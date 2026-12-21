@@ -158,19 +158,4 @@ Result<PiecewiseFeatureQuery> adaptive_mother_feature_query(const MotherFeatureA
 Result<BoundaryPosition> adaptive_mother_point_position(const MotherFeatureAddress&,const std::string&,AnalysisWork&);
 }
 
-// 2026-11-29 14:47 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-// 2026-12-01 21:02 +0800 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-01 21:29 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-01 21:58 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-01 22:27 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-01 23:57 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-04 18:25 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-14 16:42 +0800 | Kunpeng Zhong | edit (Codex-assisted)
-
 // 2026-12-17 11:00 +0800 | Kunpeng Zhong | edit (Codex-assisted)

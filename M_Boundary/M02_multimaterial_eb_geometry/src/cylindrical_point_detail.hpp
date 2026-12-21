@@ -38,6 +38,4 @@ Result<Box> cylindrical_face_normal_with_work(
     const CylindricalGrid&,std::size_t,const CylindricalPointAddress&,AnalysisWork&);
 }
 
-// 2026-12-02 17:41 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
 // 2026-12-20 00:55 +0800 | Kunpeng Zhong | edit (Codex-assisted)

@@ -60,6 +60,5 @@ The indexed branch has the same reviewed change; no indexed runtime coverage
 is claimed.
 
 <!-- Contribution history (edit times include timezone).
-2026-11-29 14:53 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
 2026-12-01 15:39 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
 -->

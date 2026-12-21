@@ -141,6 +141,4 @@ const Input& CheckedDefinition::input() const noexcept {return data_->input;}
 const std::vector<SourceRecord>& CheckedDefinition::sources() const noexcept {return data_->records;}
 } // namespace algoplasma::geometry::implicit
 
-// 2026-11-29 14:47 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
 // 2026-12-02 20:35 +08:00 | Kunpeng Zhong | edit (Codex-assisted)

@@ -92,12 +92,4 @@ Location locate(const Field& field,const Region& region,const Point& point,Work&
 }
 } // namespace algoplasma::geometry::implicit::detail::convex
 
-// 2026-12-19 23:56 +0800 | Kunpeng Zhong | create (Codex-assisted)
-
-// 2026-12-20 00:02 +0800 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-20 00:28 +0800 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-20 00:35 +0800 | Kunpeng Zhong | edit (Codex-assisted)
-
 // 2026-12-20 01:54 +0800 | Kunpeng Zhong | edit (Codex-assisted)

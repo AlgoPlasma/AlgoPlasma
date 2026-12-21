@@ -26,6 +26,4 @@ for ax, height in zip(axes, (0.0, length / 8)):
     for spine in ax.spines.values():
         spine.set_visible(False)
 
-# 2026-12-01 16:09 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
 # 2026-12-20 17:30 +0800 | Kunpeng Zhong | edit (Codex-assisted)

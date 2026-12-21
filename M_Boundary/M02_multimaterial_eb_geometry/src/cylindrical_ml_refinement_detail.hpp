@@ -15,8 +15,4 @@ ImplicitTopologySnapshot publish_cylindrical_ml_refined_window(const CheckedDefi
     const std::vector<Rational>&,const MaterialTopologyOptions&,AnalysisWork&,unsigned support_axis=0);
 }
 
-// 2026-12-03 14:57 +08:00 | Kunpeng Zhong | create (Codex-assisted)
-
-// 2026-12-04 22:44 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
 // 2026-12-13 14:10 +08:00 | Kunpeng Zhong | edit (Codex-assisted)

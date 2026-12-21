@@ -50,6 +50,4 @@ const ImplicitTopologyRequest* adaptive_implicit_request(const ImplicitTopologyS
 const MaterialTopologyRequest* adaptive_material_request(const ImplicitTopologySnapshot&) noexcept;
 }
 
-// 2026-11-29 14:47 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
 // 2026-12-01 21:58 +08:00 | Kunpeng Zhong | edit (Codex-assisted)

@@ -202,10 +202,4 @@ Result<AngularCandidate> build_angular_regions_with_work(CylindricalPureTopology
 }
 } // namespace algoplasma::geometry::implicit::detail
 
-// 2026-12-20 00:44 +0800 | Kunpeng Zhong | create (Codex-assisted)
-
-// 2026-12-20 00:55 +0800 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-20 01:00 +0800 | Kunpeng Zhong | edit (Codex-assisted)
-
 // 2026-12-20 01:03 +0800 | Kunpeng Zhong | edit (Codex-assisted)

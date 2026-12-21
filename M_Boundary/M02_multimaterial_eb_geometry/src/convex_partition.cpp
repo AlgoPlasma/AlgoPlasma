@@ -398,12 +398,4 @@ Cell partition(const Field& field,const Box& box,Work& w){
 }
 } // namespace algoplasma::geometry::implicit::detail::convex
 
-// 2026-12-19 23:50 +0800 | Kunpeng Zhong | create (Codex-assisted)
-
-// 2026-12-19 23:56 +0800 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-20 00:13 +0800 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-20 00:28 +0800 | Kunpeng Zhong | edit (Codex-assisted)
-
 // 2026-12-20 01:54 +0800 | Kunpeng Zhong | edit (Codex-assisted)

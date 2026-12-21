@@ -156,8 +156,4 @@ void compatible(const Cell& left,const Layout& a,const Cell& right,const Layout&
 }
 } // namespace algoplasma::geometry::implicit::detail::convex
 
-// 2026-12-19 23:50 +0800 | Kunpeng Zhong | create (Codex-assisted)
-
-// 2026-12-19 23:55 +0800 | Kunpeng Zhong | edit (Codex-assisted)
-
 // 2026-12-20 00:28 +0800 | Kunpeng Zhong | edit (Codex-assisted)

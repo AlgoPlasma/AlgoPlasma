@@ -23,6 +23,4 @@ Result<FiniteFaceQuery> curved_rim_face_with_work(const FiniteFaceSupportRef&,co
 Result<FragmentPointQuery> curved_rim_volume_with_work(const MotherVolumeAddress&,const finite_internal::P3&,AnalysisWork&);
 }
 
-// 2026-12-01 21:23 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
 // 2026-12-01 22:13 +08:00 | Kunpeng Zhong | edit (Codex-assisted)

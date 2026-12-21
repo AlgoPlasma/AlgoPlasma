@@ -48,12 +48,4 @@ FiniteFacePieceRef mother_piece(const MotherFaceAddress& address,std::size_t pie
 }
 }
 
-// 2026-11-29 14:47 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-01 21:27 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-01 22:30 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-04 18:25 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
 // 2026-12-17 11:00 +0800 | Kunpeng Zhong | edit (Codex-assisted)

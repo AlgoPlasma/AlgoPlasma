@@ -152,6 +152,4 @@ bool transverse_sources(TransverseBuilder& b,std::vector<Diagnostic>& diagnostic
 }
 }
 
-// 2026-11-29 14:47 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
 // 2026-12-17 15:14 +0800 | Kunpeng Zhong | edit (Codex-assisted)

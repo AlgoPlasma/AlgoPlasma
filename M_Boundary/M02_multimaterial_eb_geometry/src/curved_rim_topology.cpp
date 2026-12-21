@@ -762,10 +762,4 @@ std::optional<Result<ImplicitTopologyOutcome>> try_curved_rim_with_work(const Ch
 }
 }
 
-// 2026-12-01 21:45 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-18 18:23 +0800 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-18 18:38 +0800 | Kunpeng Zhong | edit (Codex-assisted)
-
 // 2026-12-18 18:48 +0800 | Kunpeng Zhong | edit (Codex-assisted)

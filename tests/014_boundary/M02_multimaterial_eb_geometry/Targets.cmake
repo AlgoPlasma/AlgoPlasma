@@ -223,10 +223,4 @@ if(ALGOPLASMA_EB_EXTENDED_TESTS)
   m02_use_algebraic_headers(hierarchy_sparse_fine_tests)
 endif()
 
-# 2026-12-17 11:17 +0800 | Kunpeng Zhong | create (Codex-assisted)
-
-# 2026-12-20 14:29 +0800 | Kunpeng Zhong | edit (Codex-assisted)
-
-# 2026-12-20 14:42 +0800 | Kunpeng Zhong | edit (Codex-assisted)
-
 # 2026-12-20 17:30 +0800 | Kunpeng Zhong | edit (Codex-assisted)

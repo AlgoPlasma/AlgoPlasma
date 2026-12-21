@@ -477,7 +477,4 @@ std::vector<AdaptiveSharedFeatureMatch> match_adaptive_shared_features(
 }
 }
 
-// 2026-11-29 14:47 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-// 2026-12-01 20:08 +0800 | Kunpeng Zhong | edit (Codex-assisted)
-
 // 2026-12-14 14:01 +0800 | Kunpeng Zhong | edit (Codex-assisted)

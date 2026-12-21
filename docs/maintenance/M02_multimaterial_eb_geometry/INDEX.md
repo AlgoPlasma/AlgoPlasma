@@ -58,6 +58,4 @@ Run `python3 "$guide/source_map.py" check` from the repository root using the va
 
 For user-facing semantics use the [module README](../../../M_Boundary/M02_multimaterial_eb_geometry/README.md) and [API guide](../../source/rst_files/M_Boundary/M02_multimaterial_eb_geometry/reference.rst). This guide is separate from the Sphinx navigation. A handoff should name the tested revision, changed contract, decisive witness, actual commands, remaining risks and the next bounded task.
 
-<!-- 2026-12-21 14:11 +0800 | Kunpeng Zhong | create (Codex-assisted) -->
-<!-- 2026-12-21 14:22 +0800 | Kunpeng Zhong | edit (Codex-assisted) -->
 <!-- 2026-12-21 14:32 +0800 | Kunpeng Zhong | edit (Codex-assisted) -->

@@ -52,7 +52,4 @@ int main() try {
     gallery::write_hall(hierarchy, grids, coarse);
 } catch (const std::exception& e) { std::cerr << e.what() << '\n'; return 1; }
 
-// 2026-12-07 12:20 +08:00 | Kunpeng Zhong | create (Codex-assisted)
-// 2026-12-07 12:26 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-// 2026-12-17 13:23 +0800 | Kunpeng Zhong | edit (Codex-assisted)
 // 2026-12-17 13:56 +0800 | Kunpeng Zhong | edit (Codex-assisted)

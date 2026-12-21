@@ -141,10 +141,4 @@ Result<MaterialComponentsOutcome> components_with_work(const ImplicitTopologyDat
 Result<ImplicitTopologyOutcome> topology_with_work(const CheckedDefinition&,ImplicitTopologyRequest,AnalysisWork&,const CartesianLeafSourceRef* =nullptr);
 } // namespace algoplasma::geometry::implicit::detail
 
-// 2026-11-29 14:47 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-02 20:35 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-14 13:24 +0800 | Kunpeng Zhong | edit (Codex-assisted)
-
 // 2026-12-17 11:00 +0800 | Kunpeng Zhong | edit (Codex-assisted)

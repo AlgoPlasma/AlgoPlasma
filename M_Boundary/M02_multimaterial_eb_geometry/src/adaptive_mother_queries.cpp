@@ -286,6 +286,4 @@ Result<CurveChartLocation> adaptive_mother_chart_location(const MotherFeatureAdd
 }
 }
 
-// 2026-11-29 14:47 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
 // 2026-12-01 22:05 +08:00 | Kunpeng Zhong | edit (Codex-assisted)

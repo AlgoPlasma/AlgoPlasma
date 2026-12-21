@@ -122,5 +122,4 @@
 
    :doc:`Expressions, zeros and domains <implicit-input>` · Next, :doc:`determine a sign over a whole region <analysis>`.
 
-.. 2026-12-21 10:45 +0800 | Kunpeng Zhong | edit (Codex-assisted)
 .. 2026-12-21 13:22 +0800 | Kunpeng Zhong | edit (Codex-assisted)

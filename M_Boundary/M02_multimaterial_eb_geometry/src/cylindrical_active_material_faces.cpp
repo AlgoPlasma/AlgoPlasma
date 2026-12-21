@@ -279,18 +279,4 @@ Result<OutwardNormalQuery> CylindricalActiveMaterialFace::outward_normals(std::s
 }
 }
 
-// 2026-12-04 23:39 +08:00 | Kunpeng Zhong | create (Codex-assisted)
-
-// 2026-12-04 23:46 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-05 00:35 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-05 00:42 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-05 00:44 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-05 15:00 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-05 15:12 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
 // 2026-12-05 16:15 +08:00 | Kunpeng Zhong | edit (Codex-assisted)

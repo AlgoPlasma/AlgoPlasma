@@ -14,6 +14,4 @@ Cell profile_partition(const Field&,const Box&,Work&);
 void append_monotone_box(const Field&,const Box& host,const Box&,std::size_t term,unsigned low,Cell&,Work&);
 } // namespace algoplasma::geometry::implicit::detail::convex
 
-// 2026-12-20 00:26 +0800 | Kunpeng Zhong | create (Codex-assisted)
-
 // 2026-12-20 01:42 +0800 | Kunpeng Zhong | edit (Codex-assisted)

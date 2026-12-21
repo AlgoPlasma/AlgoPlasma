@@ -237,17 +237,4 @@ Result<FiniteFaceQuery> mother_face_query(const FiniteFaceSupportRef& support,co
 }
 }
 
-// 2026-11-29 14:47 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-// 2026-12-01 21:02 +0800 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-01 21:27 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-01 22:05 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-01 22:30 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-04 18:25 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-14 14:01 +0800 | Kunpeng Zhong | edit (Codex-assisted)
-
 // 2026-12-14 16:42 +0800 | Kunpeng Zhong | edit (Codex-assisted)

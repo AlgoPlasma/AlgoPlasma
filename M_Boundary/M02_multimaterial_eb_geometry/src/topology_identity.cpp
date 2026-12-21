@@ -140,10 +140,4 @@ void topology_signature(TopologyBuilder& b) {
 }
 } // namespace algoplasma::geometry::implicit::detail
 
-// 2026-11-29 14:47 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-14 12:18 +0800 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-14 12:22 +0800 | Kunpeng Zhong | edit (Codex-assisted)
-
 // 2026-12-14 13:10 +0800 | Kunpeng Zhong | edit (Codex-assisted)

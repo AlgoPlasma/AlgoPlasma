@@ -77,12 +77,4 @@ Result<Out> cylindrical_public_query(const Point& p,const AnalysisBudget& budget
 }
 }
 
-// 2026-12-02 20:35 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-02 20:45 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-02 23:50 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-03 00:08 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
 // 2026-12-03 00:15 +08:00 | Kunpeng Zhong | edit (Codex-assisted)

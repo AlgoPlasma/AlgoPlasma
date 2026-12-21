@@ -42,10 +42,5 @@ Curve, chart and endpoint handles own the data they need. Keep the view for repe
 ````
 
 <!-- Contribution history
-2026-11-29 14:53 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-2026-12-01 15:39 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-2026-12-20 14:37 +0800 | Kunpeng Zhong | edit (Codex-assisted)
-2026-12-20 17:30 +0800 | Kunpeng Zhong | edit (Codex-assisted)
-2026-12-21 10:59 +0800 | Kunpeng Zhong | edit (Codex-assisted)
 2026-12-21 13:22 +0800 | Kunpeng Zhong | edit (Codex-assisted)
 -->

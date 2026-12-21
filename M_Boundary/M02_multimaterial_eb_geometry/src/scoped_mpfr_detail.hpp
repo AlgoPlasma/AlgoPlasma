@@ -81,6 +81,4 @@ using MpfrSavedState=CylindricalMpfrState;
 
 }
 
-// 2026-12-02 17:28 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
 // 2026-12-02 18:49 +08:00 | Kunpeng Zhong | edit (Codex-assisted)

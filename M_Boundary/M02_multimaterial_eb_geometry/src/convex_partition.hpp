@@ -61,8 +61,4 @@ bool contains(const Tet&,const Point&,Work&);
 bool contains(const Triangle&,unsigned axis,const Point&,Work&);
 } // namespace algoplasma::geometry::implicit::detail::convex
 
-// 2026-12-19 23:50 +0800 | Kunpeng Zhong | create (Codex-assisted)
-
-// 2026-12-19 23:56 +0800 | Kunpeng Zhong | edit (Codex-assisted)
-
 // 2026-12-20 00:28 +0800 | Kunpeng Zhong | edit (Codex-assisted)

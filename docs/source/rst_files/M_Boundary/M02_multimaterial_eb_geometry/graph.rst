@@ -98,5 +98,4 @@
 
    Next, :doc:`cylindrical and multilevel grids <hierarchy>`.
 
-.. 2026-12-21 10:49 +0800 | Kunpeng Zhong | edit (Codex-assisted)
 .. 2026-12-21 13:19 +0800 | Kunpeng Zhong | edit (Codex-assisted)

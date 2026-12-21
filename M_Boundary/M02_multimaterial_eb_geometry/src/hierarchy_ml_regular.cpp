@@ -546,26 +546,4 @@ std::vector<MLInterfacePiece> join_regular_ml_interface(const CheckedDefinition&
 
 } // namespace algoplasma::geometry::implicit::detail
 
-// 2026-12-06 16:32 +08:00 | Kunpeng Zhong | create (Codex-assisted)
-
-// 2026-12-06 17:17 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-06 17:40 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-06 17:48 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-06 17:52 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-06 17:59 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-11 18:01 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-11 18:06 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-11 18:09 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-13 12:21 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-20 01:11 +0800 | Kunpeng Zhong | edit (Codex-assisted)
-
 // 2026-12-20 01:15 +0800 | Kunpeng Zhong | edit (Codex-assisted)

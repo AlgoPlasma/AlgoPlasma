@@ -99,6 +99,4 @@ std::optional<Result<ImplicitTopologyOutcome>> try_signed_factor_topology_with_w
     return success(std::move(out));
 }
 }
-// 2026-12-01 21:02 +0800 | Kunpeng Zhong | edit (Codex-assisted)
-
 // 2026-12-01 21:33 +08:00 | Kunpeng Zhong | edit (Codex-assisted)

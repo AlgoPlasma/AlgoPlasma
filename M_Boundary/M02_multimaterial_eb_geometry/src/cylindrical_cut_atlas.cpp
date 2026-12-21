@@ -99,6 +99,4 @@ std::vector<CylindricalSectionFootprint> cylindrical_footprints(const CheckedDef
 }
 }
 
-// 2026-12-02 17:49 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
 // 2026-12-02 20:45 +08:00 | Kunpeng Zhong | edit (Codex-assisted)

@@ -45,9 +45,4 @@ echo "Figure: $out/hall_channel.png"
 if (( status == 3 )); then echo "C++ returned no complete snapshot for the requested domain or cell." >&2; fi
 exit "$status"
 
-# 2026-12-01 18:25 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-# 2026-12-01 18:37 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-# 2026-12-01 18:39 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-# 2026-12-01 19:16 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
 # 2026-12-20 17:30 +0800 | Kunpeng Zhong | edit (Codex-assisted)

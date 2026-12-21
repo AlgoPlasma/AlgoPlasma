@@ -136,6 +136,4 @@ std::optional<Field> lower_profiles(const CheckedDefinition& def,const SourceId&
 }
 } // namespace algoplasma::geometry::implicit::detail::convex
 
-// 2026-12-20 00:26 +0800 | Kunpeng Zhong | create (Codex-assisted)
-
 // 2026-12-20 00:35 +0800 | Kunpeng Zhong | edit (Codex-assisted)

@@ -178,27 +178,4 @@ std::optional<Result<ImplicitTopologyOutcome>> single_source_material_try_with_w
 }
 }
 
-// 2026-11-29 14:47 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-// 2026-12-01 21:02 +0800 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-01 21:29 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-01 21:58 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-01 22:30 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-01 23:41 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-03 13:22 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-11 18:19 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-11 18:42 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-14 13:10 +0800 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-14 13:24 +0800 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-14 13:37 +0800 | Kunpeng Zhong | edit (Codex-assisted)
-
 // 2026-12-17 11:00 +0800 | Kunpeng Zhong | edit (Codex-assisted)

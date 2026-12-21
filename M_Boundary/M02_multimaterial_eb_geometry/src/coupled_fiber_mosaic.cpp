@@ -170,10 +170,4 @@ Result<CoupledFiberMosaic> build_coupled_fiber_mosaic_with_work(const CoupledSec
 
 } // namespace algoplasma::geometry::implicit::detail
 
-// 2026-12-04 19:31 +08:00 | Kunpeng Zhong | create (Codex-assisted)
-
-// 2026-12-04 20:00 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-04 20:12 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
 // 2026-12-04 20:59 +08:00 | Kunpeng Zhong | edit (Codex-assisted)

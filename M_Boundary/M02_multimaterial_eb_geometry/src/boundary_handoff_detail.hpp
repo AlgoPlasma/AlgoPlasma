@@ -203,5 +203,4 @@ void certify_handoff_point_use_with_work(ComplexBuilder&,const GeometricFaceRef&
     const BoundaryVertexRef&,const std::vector<FacePointBranch>&,std::size_t public_use);
 } // namespace algoplasma::geometry::implicit::detail
 
-// 2026-11-29 14:47 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
 // 2026-12-14 11:03 +0800 | Kunpeng Zhong | edit (Codex-assisted)

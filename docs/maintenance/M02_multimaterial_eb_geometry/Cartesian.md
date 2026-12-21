@@ -88,5 +88,4 @@ Start with `adaptive_leaf_cover.cpp` → `adaptive_leaf_faces.cpp` → `adaptive
 
 `algoplasma::geometry::load_geometry_file` and `build_topology` use `input.cpp`, `geometry.cpp`, `exact.cpp` and `topology.cpp` with the planar partition, assembly and validation files. `topology_local.cpp` supports local subdivisions. Check the [v1 contract](../../source/rst_files/M_Boundary/M02_multimaterial_eb_geometry/affine-v1.md) before changing units, scoped splits, Cartesian2 or full-turn RZ. A name starting with `topology_` is not sufficient to identify this route. Check the namespace and request type.
 
-<!-- 2026-12-21 14:13 +0800 | Kunpeng Zhong | create (Codex-assisted) -->
 <!-- 2026-12-21 14:24 +0800 | Kunpeng Zhong | edit (Codex-assisted) -->

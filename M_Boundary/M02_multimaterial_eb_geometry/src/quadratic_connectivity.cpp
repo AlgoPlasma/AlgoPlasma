@@ -713,23 +713,4 @@ void walk_quadratic(const ConnectivityData& data,const FragmentAddress* body,voi
 }
 } // namespace algoplasma::geometry::implicit::detail
 
-// 2026-12-17 16:25 +0800 | Kunpeng Zhong | create (Codex-assisted)
-// 2026-12-17 16:32 +0800 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-18 12:11 +0800 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-18 12:18 +0800 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-18 12:33 +0800 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-19 23:51 +0800 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-20 00:02 +0800 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-20 00:13 +0800 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-20 00:17 +0800 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-20 00:28 +0800 | Kunpeng Zhong | edit (Codex-assisted)
-
 // 2026-12-20 01:46 +0800 | Kunpeng Zhong | edit (Codex-assisted)

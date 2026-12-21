@@ -209,14 +209,4 @@ int main(int argc, char** argv) try {
     return 1;
 }
 
-// 2026-12-01 18:22 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-// 2026-12-01 18:31 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-// 2026-12-01 18:37 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-// 2026-12-01 18:39 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-// 2026-12-01 19:16 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-// 2026-12-01 22:33 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-// 2026-12-17 13:23 +0800 | Kunpeng Zhong | edit (Codex-assisted)
-// 2026-12-17 13:56 +0800 | Kunpeng Zhong | edit (Codex-assisted)
-// 2026-12-17 15:58 +0800 | Kunpeng Zhong | edit (Codex-assisted)
-
 // 2026-12-20 17:30 +0800 | Kunpeng Zhong | edit (Codex-assisted)

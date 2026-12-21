@@ -503,18 +503,4 @@ std::array<SweepPoint,2> sweep_edge_endpoints(const SectionSweepGeometry& sweep,
 }
 }
 
-// 2026-12-01 22:40 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-01 23:07 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-17 15:14 +0800 | Kunpeng Zhong | edit (Codex-assisted)
-// 2026-12-17 16:49 +0800 | Kunpeng Zhong | edit (Codex-assisted)
-// 2026-12-17 17:15 +0800 | Kunpeng Zhong | edit (Codex-assisted)
-// 2026-12-17 17:23 +0800 | Kunpeng Zhong | edit (Codex-assisted)
-// 2026-12-17 17:41 +0800 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-18 18:29 +0800 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-18 18:38 +0800 | Kunpeng Zhong | edit (Codex-assisted)
-
 // 2026-12-18 18:48 +0800 | Kunpeng Zhong | edit (Codex-assisted)

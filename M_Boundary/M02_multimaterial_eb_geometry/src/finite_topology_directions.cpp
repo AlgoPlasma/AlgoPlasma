@@ -342,24 +342,4 @@ Result<FiniteFaceDirectionRef> ImplicitTopologySnapshot::finite_direction(Implic
 }
 }
 
-// 2026-11-29 14:47 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-02 20:35 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-02 20:45 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-02 21:58 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-02 22:10 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-02 22:22 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-02 23:50 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-03 11:23 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-04 19:17 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-04 21:22 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
 // 2026-12-04 23:39 +08:00 | Kunpeng Zhong | edit (Codex-assisted)

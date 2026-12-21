@@ -320,6 +320,4 @@ PiecewiseMaterialPointOutcome piecewise_material_query_with_work(const Piecewise
 }
 } // namespace algoplasma::geometry::implicit::detail
 
-// 2026-11-29 14:47 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
 // 2026-12-03 01:24 +08:00 | Kunpeng Zhong | edit (Codex-assisted)

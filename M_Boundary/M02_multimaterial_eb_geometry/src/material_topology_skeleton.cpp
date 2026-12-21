@@ -230,6 +230,4 @@ void multicell_skeleton(MulticellBuilder& b){
 }
 } // namespace algoplasma::geometry::implicit::detail
 
-// 2026-11-29 14:47 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
 // 2026-12-05 19:38 +08:00 | Kunpeng Zhong | edit (Codex-assisted)

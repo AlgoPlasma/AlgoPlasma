@@ -88,9 +88,4 @@ Result<AdaptiveMotherSkeletonOutcome> build_adaptive_mother_skeleton_with_work(
     const BoundaryPreparationRequest* =nullptr,AdaptiveMotherEdgeInventory* =nullptr);
 }
 
-// 2026-11-29 14:47 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-// 2026-12-01 20:08 +0800 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-14 14:01 +0800 | Kunpeng Zhong | edit (Codex-assisted)
-
 // 2026-12-14 16:42 +0800 | Kunpeng Zhong | edit (Codex-assisted)

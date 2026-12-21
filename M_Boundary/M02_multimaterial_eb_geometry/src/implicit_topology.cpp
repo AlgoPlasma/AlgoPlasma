@@ -151,18 +151,4 @@ Result<ImplicitTopologyOutcome> build_implicit_topology(const CheckedDefinition&
 }
 } // namespace algoplasma::geometry::implicit
 
-// 2026-11-29 14:47 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-// 2026-12-01 20:08 +0800 | Kunpeng Zhong | edit (Codex-assisted)
-// 2026-12-01 21:02 +0800 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-01 21:29 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-01 21:58 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-01 22:30 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-01 23:41 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-14 13:17 +0800 | Kunpeng Zhong | edit (Codex-assisted)
-
 // 2026-12-14 13:55 +0800 | Kunpeng Zhong | edit (Codex-assisted)

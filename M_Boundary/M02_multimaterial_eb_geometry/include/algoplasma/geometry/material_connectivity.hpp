@@ -127,13 +127,4 @@ Result<MaterialConnectivity> build_material_topology(
     const CheckedDefinition&,const MaterialTopologyRequest&,ConnectivityOnly);
 } // namespace algoplasma::geometry::implicit
 
-// 2026-12-17 15:44 +0800 | Kunpeng Zhong | create (Codex-assisted)
-// 2026-12-17 15:54 +0800 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-17 16:25 +0800 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-18 12:19 +0800 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-19 23:57 +0800 | Kunpeng Zhong | edit (Codex-assisted)
-
 // 2026-12-20 01:41 +0800 | Kunpeng Zhong | edit (Codex-assisted)

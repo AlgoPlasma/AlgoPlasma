@@ -265,18 +265,4 @@ Result<const HierarchyFaceRecord*> MLMaterialTopology::formal_face(std::size_t p
 }
 }
 
-// 2026-12-02 21:01 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-02 21:16 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-02 22:43 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-03 00:08 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-03 00:18 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-05 15:38 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-05 16:58 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
 // 2026-12-14 13:24 +0800 | Kunpeng Zhong | edit (Codex-assisted)

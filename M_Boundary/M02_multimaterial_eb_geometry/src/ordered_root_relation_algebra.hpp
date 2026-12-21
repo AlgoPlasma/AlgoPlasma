@@ -53,6 +53,4 @@ std::optional<Interval> quotient(const Interval&,const Interval&,Algebra&);
 RootRelationInterval save(const Interval&,Algebra&);
 }
 
-// 2026-11-29 14:47 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
 // 2026-12-01 21:17 +08:00 | Kunpeng Zhong | edit (Codex-assisted)

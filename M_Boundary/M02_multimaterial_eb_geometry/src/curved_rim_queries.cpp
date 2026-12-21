@@ -466,18 +466,4 @@ Result<FragmentPointQuery> curved_rim_volume_with_work(const MotherVolumeAddress
 }
 }
 
-// 2026-12-01 21:33 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-01 22:13 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-01 22:33 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-01 23:07 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-03 13:32 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-04 16:19 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-20 01:44 +0800 | Kunpeng Zhong | edit (Codex-assisted)
-
 // 2026-12-20 01:54 +0800 | Kunpeng Zhong | edit (Codex-assisted)

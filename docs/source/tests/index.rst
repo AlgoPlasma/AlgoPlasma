@@ -211,6 +211,4 @@ Tests
 .. 2026-12-17 11:05 +08:00 | Baisheng Wang
 .. 2026-12-17 14:44 +08:00 | Baisheng Wang
 
-.. 2026-11-29 14:49 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
 .. 2026-12-20 17:35 +0800 | Kunpeng Zhong | edit (Codex-assisted)

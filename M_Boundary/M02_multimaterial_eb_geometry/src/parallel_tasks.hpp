@@ -31,6 +31,4 @@ ParallelTaskResult run_cell_batches(std::size_t tasks,std::size_t workers,
     const std::atomic<bool>* external_stop=nullptr,const ParallelTaskOptions& options={});
 } // namespace algoplasma::geometry::implicit::detail
 
-// 2026-11-29 14:47 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
 // 2026-12-19 22:55 +0800 | Kunpeng Zhong | edit (Codex-assisted)

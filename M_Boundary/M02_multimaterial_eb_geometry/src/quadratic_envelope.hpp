@@ -78,10 +78,4 @@ std::optional<Envelope> lower_envelope(const CheckedDefinition&,const SourceId&,
 } // namespace quad
 } // namespace algoplasma::geometry::implicit::detail
 
-// 2026-12-18 12:09 +0800 | Kunpeng Zhong | create (Codex-assisted)
-
-// 2026-12-18 12:11 +0800 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-18 12:18 +0800 | Kunpeng Zhong | edit (Codex-assisted)
-
 // 2026-12-20 01:46 +0800 | Kunpeng Zhong | edit (Codex-assisted)

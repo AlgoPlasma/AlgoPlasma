@@ -943,32 +943,4 @@ Result<FaceNormalQuery> cylindrical_reference_normals(const FiniteFaceDirectionR
 }
 }
 
-// 2026-12-02 20:35 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-02 20:45 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-02 23:16 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-02 23:52 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-02 23:59 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-03 00:03 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-03 00:08 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-03 00:21 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-03 01:04 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-03 01:08 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-03 13:57 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-04 22:11 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-20 00:45 +0800 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-20 00:55 +0800 | Kunpeng Zhong | edit (Codex-assisted)
-
 // 2026-12-20 01:00 +0800 | Kunpeng Zhong | edit (Codex-assisted)

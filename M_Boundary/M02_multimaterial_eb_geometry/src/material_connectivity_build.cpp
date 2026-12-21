@@ -461,18 +461,4 @@ Result<MaterialConnectivity> build_material_topology(const CheckedDefinition& de
 }
 }
 
-// 2026-12-17 15:44 +0800 | Kunpeng Zhong | create (Codex-assisted)
-// 2026-12-17 15:54 +0800 | Kunpeng Zhong | edit (Codex-assisted)
-// 2026-12-17 15:58 +0800 | Kunpeng Zhong | edit (Codex-assisted)
-// 2026-12-17 16:00 +0800 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-17 16:25 +0800 | Kunpeng Zhong | edit (Codex-assisted)
-// 2026-12-17 16:32 +0800 | Kunpeng Zhong | edit (Codex-assisted)
-// 2026-12-17 16:35 +0800 | Kunpeng Zhong | edit (Codex-assisted)
-// 2026-12-17 17:15 +0800 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-18 16:12 +0800 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-19 23:22 +0800 | Kunpeng Zhong | edit (Codex-assisted)
-
 // 2026-12-19 23:51 +0800 | Kunpeng Zhong | edit (Codex-assisted)

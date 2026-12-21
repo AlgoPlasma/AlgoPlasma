@@ -1119,42 +1119,4 @@ Result<CylindricalMLHierarchy> build_ml_material_topology(const CheckedDefinitio
     const MaterialTopologyOptions& options){return detail::build_list(definition,grids,coverage,options);}
 }
 
-// 2026-12-03 14:50 +08:00 | Kunpeng Zhong | create (Codex-assisted)
-
-// 2026-12-05 00:35 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-05 00:42 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-05 00:52 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-05 15:00 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-05 15:12 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-05 15:38 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-05 15:45 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-05 15:56 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-05 16:15 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-05 16:41 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-05 16:58 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-05 17:18 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-05 17:25 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-05 17:46 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-13 12:51 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-13 13:23 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-13 13:44 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-13 13:59 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
 // 2026-12-13 15:23 +08:00 | Kunpeng Zhong | edit (Codex-assisted)

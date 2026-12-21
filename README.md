@@ -169,14 +169,4 @@ The [M02 multi-material EB geometry module](M_Boundary/M02_multimaterial_eb_geom
 <!-- Contributor: Yinjian Zhao (Codex-assisted) 2026-12-01 08:43 +0800 -->
 <!-- Contributor: Yinjian Zhao (Codex-assisted) 2026-12-03 16:10 +0800 -->
 
-<!-- 2026-11-29 14:49 +08:00 | Kunpeng Zhong | edit (Codex-assisted) -->
-
-<!-- 2026-12-01 15:39 +08:00 | Kunpeng Zhong | edit (Codex-assisted) -->
-
-<!-- 2026-12-01 16:09 +08:00 | Kunpeng Zhong | edit (Codex-assisted) -->
-
-<!-- 2026-12-01 16:25 +08:00 | Kunpeng Zhong | edit (Codex-assisted) -->
-
-<!-- 2026-12-01 16:34 +08:00 | Kunpeng Zhong | edit (Codex-assisted) -->
-
 <!-- 2026-12-20 17:34 +0800 | Kunpeng Zhong | edit (Codex-assisted) -->

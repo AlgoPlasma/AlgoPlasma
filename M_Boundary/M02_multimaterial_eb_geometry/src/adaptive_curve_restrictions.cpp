@@ -791,10 +791,4 @@ Result<AdaptiveCurveOutcome> build_adaptive_curve_restrictions_with_work(
 }
 }
 
-// 2026-11-29 14:47 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-14 14:59 +0800 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-14 16:42 +0800 | Kunpeng Zhong | edit (Codex-assisted)
-
 // 2026-12-14 16:44 +0800 | Kunpeng Zhong | edit (Codex-assisted)

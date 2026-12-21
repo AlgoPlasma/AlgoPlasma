@@ -99,8 +99,4 @@ namespace algoplasma::geometry::implicit {
 Result<ImplicitTopologyOutcome> build_material_topology(const CheckedDefinition& d,MaterialTopologyRequest r){detail::AnalysisWork work{r.budget,{}};try{return detail::material_topology_with_work(d,r,work);}catch(const detail::Failure& e){return detail::failure<ImplicitTopologyOutcome>(e);}}
 } // namespace algoplasma::geometry::implicit
 
-// 2026-11-29 14:47 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-03 13:22 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
 // 2026-12-14 12:57 +0800 | Kunpeng Zhong | edit (Codex-assisted)

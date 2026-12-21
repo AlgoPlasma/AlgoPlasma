@@ -351,8 +351,4 @@ MotherRankCertificate mother_rank(MotherBuilder& b,const std::vector<int>& axes,
 }
 }
 
-// 2026-11-29 14:47 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-01 23:57 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
 // 2026-12-01 23:58 +08:00 | Kunpeng Zhong | edit (Codex-assisted)

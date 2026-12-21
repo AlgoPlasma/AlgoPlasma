@@ -755,32 +755,4 @@ Result<MLMaterialTopology> build_ml_material_topology(const CheckedDefinition& d
 }
 }
 
-// 2026-12-02 21:01 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-02 21:16 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-02 21:35 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-02 21:41 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-02 22:02 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-02 22:43 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-03 00:35 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-03 00:42 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-05 15:38 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-06 16:27 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-06 16:32 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-11 17:40 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-13 12:21 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-14 12:57 +0800 | Kunpeng Zhong | edit (Codex-assisted)
-
 // 2026-12-20 01:11 +0800 | Kunpeng Zhong | edit (Codex-assisted)

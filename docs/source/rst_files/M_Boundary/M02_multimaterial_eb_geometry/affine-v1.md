@@ -54,10 +54,5 @@ The example cuts the unit square at `x-1/3`. Top and bottom split into two segme
 ````
 
 <!-- Contribution history
-2026-11-29 14:53 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-2026-12-01 15:39 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-2026-12-01 15:51 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-2026-12-20 14:37 +0800 | Kunpeng Zhong | edit (Codex-assisted)
-2026-12-20 17:30 +0800 | Kunpeng Zhong | edit (Codex-assisted)
 2026-12-21 10:58 +0800 | Kunpeng Zhong | edit (Codex-assisted)
 -->

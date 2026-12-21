@@ -177,10 +177,4 @@ bool construct_faces(FaceAssemblyData& data,FaceExecutionData& report,AnalysisWo
 }
 } // namespace algoplasma::geometry::implicit::detail
 
-// 2026-11-29 14:47 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-11 18:19 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-17 15:14 +0800 | Kunpeng Zhong | edit (Codex-assisted)
-
 // 2026-12-19 22:55 +0800 | Kunpeng Zhong | edit (Codex-assisted)

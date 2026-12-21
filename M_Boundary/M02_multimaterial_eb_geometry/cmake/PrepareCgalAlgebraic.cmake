@@ -241,8 +241,4 @@ if(NOT _hook_sha STREQUAL "973de2c859664a02697ab75e11947a8334d09520a2542cb87f67e
   message(FATAL_ERROR "Unreviewed native lifetime hook SHA ${_hook_sha}")
 endif()
 
-# 2026-11-29 14:47 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-# 2026-12-16 16:11 +0800 | Kunpeng Zhong | edit (Codex-assisted)
-
 # 2026-12-20 17:42 +0800 | Kunpeng Zhong | edit (Codex-assisted)

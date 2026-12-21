@@ -28,10 +28,4 @@ geometry_internal::Q coupled_section_transport_x(const CoupledSectionProof&,
     const geometry_internal::Q& y,const geometry_internal::Q& z,bool to_physical,geometry_internal::Work&);
 }
 
-// 2026-12-04 16:19 +08:00 | Kunpeng Zhong | create (Codex-assisted)
-
-// 2026-12-04 16:33 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-04 16:54 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
 // 2026-12-04 17:06 +08:00 | Kunpeng Zhong | edit (Codex-assisted)

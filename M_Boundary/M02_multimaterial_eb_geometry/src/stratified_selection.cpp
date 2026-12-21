@@ -171,8 +171,4 @@ Result<SelectionPointQuery> detail::selection_query_with_work(const StratifiedSe
 Result<SelectionPointQuery> StratifiedSelection::query(const std::array<std::string,2>& point,const AnalysisBudget& budget)const {detail::AnalysisWork work{budget,{}};return detail::selection_query_with_work(*this,point,work);}
 } // namespace algoplasma::geometry::implicit
 
-// 2026-11-29 14:47 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-04 18:58 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
 // 2026-12-04 19:38 +08:00 | Kunpeng Zhong | edit (Codex-assisted)

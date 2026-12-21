@@ -27,6 +27,4 @@ AlgebraicContext::AlgebraicContext():lifetime_(&kernel_),binding_(kernel_){}
 AlgebraicContext::~AlgebraicContext() noexcept=default;
 } // namespace algoplasma::geometry::implicit::detail
 
-// 2026-11-29 14:47 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
 // 2026-12-16 16:11 +0800 | Kunpeng Zhong | edit (Codex-assisted)

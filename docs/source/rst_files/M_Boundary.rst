@@ -107,6 +107,4 @@ M_Boundary
    2026-11-29 14:20 +08:00 | Zhe Liu | edit (Codex-assisted)
    2026-12-07 12:55 +08:00 | Zhe Liu | edit (AI-assisted)
 
-.. 2026-12-20 17:35 +0800 | Kunpeng Zhong | edit (Codex-assisted)
-.. 2026-12-21 10:44 +0800 | Kunpeng Zhong | edit (Codex-assisted)
 .. 2026-12-21 13:18 +0800 | Kunpeng Zhong | edit (Codex-assisted)

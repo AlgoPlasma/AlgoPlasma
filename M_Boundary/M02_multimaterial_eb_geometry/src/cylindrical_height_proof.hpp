@@ -186,39 +186,4 @@ Result<CylindricalHeightInterval> cylindrical_height_root_with_work(
     const CylindricalHeightLaw&,const std::array<CylindricalHeightInterval,2>&,const Rational& radius_squared,AnalysisWork&);
 }
 
-// 2026-12-03 00:57 +08:00 | Kunpeng Zhong | create (Codex-assisted)
-
-// 2026-12-03 12:31 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-// 2026-12-03 12:46 +0800 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-03 12:56 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-03 13:05 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-03 14:05 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-03 14:12 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-04 21:24 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-04 21:30 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-04 21:36 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-04 21:47 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-04 21:52 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-04 23:02 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-04 23:05 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-04 23:14 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-04 23:30 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-13 15:59 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-13 18:06 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
 // 2026-12-13 18:18 +08:00 | Kunpeng Zhong | edit (Codex-assisted)

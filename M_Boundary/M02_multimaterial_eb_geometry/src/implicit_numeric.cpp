@@ -163,7 +163,4 @@ Workspace::Workspace(Workspace&&) noexcept=default;
 Workspace& Workspace::operator=(Workspace&&) noexcept=default;
 } // namespace algoplasma::geometry::implicit
 
-// 2026-11-29 14:47 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-// 2026-12-01 20:25 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
 // 2026-12-04 18:48 +08:00 | Kunpeng Zhong | edit (Codex-assisted)

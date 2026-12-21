@@ -224,9 +224,4 @@ def render(path):
 if __name__ == "__main__":
     render(Path(sys.argv[1]))
 
-# 2026-12-01 18:24 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-# 2026-12-01 18:32 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-# 2026-12-01 18:37 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-# 2026-12-01 18:40 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-# 2026-12-01 19:16 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
 # 2026-12-01 23:29 +08:00 | Kunpeng Zhong | edit (Codex-assisted)

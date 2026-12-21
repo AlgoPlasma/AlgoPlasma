@@ -24,5 +24,4 @@ void write_four(const eb::CheckedDefinition& definition, const eb::ImplicitTopol
                 const eb::AnalysisBudget& budget);
 }
 
-// 2026-12-07 12:20 +08:00 | Kunpeng Zhong | create (Codex-assisted)
 // 2026-12-07 12:26 +08:00 | Kunpeng Zhong | edit (Codex-assisted)

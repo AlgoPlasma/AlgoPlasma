@@ -14,11 +14,4 @@ The [Nef overlay](../cmake/CgalNefOverlay.md) separately verifies and adjusts tw
 
 CGAL source header notices include GeometryFactory and individual authors; Boost uses the Boost Software License; nlohmann JSON uses MIT; GMP and MPFR retain their respective upstream GNU library licenses. No complete third-party source header is copied into this source directory. Inspect the actual dependency distribution notices before distributing a combined binary.
 
-<!-- Contribution history (edit times include timezone).
-2026-11-29 14:53 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-2026-11-29 14:59 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-2026-12-01 15:39 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-2026-12-16 16:11 +0800 | Kunpeng Zhong | edit (Codex-assisted)
--->
-
 <!-- 2026-12-20 17:30 +0800 | Kunpeng Zhong | edit (Codex-assisted) -->

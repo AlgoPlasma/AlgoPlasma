@@ -301,10 +301,4 @@ Result<ImplicitTopologySnapshot> publish_coupled_fiber_with_work(CoupledSectionP
 
 } // namespace algoplasma::geometry::implicit::detail
 
-// 2026-12-04 18:32 +08:00 | Kunpeng Zhong | create (Codex-assisted)
-
-// 2026-12-04 19:00 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-04 19:48 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
 // 2026-12-04 20:00 +08:00 | Kunpeng Zhong | edit (Codex-assisted)

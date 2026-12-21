@@ -92,5 +92,4 @@
 
    Next, :doc:`where construction spends time <implementation>`.
 
-.. 2026-12-21 10:51 +0800 | Kunpeng Zhong | edit (Codex-assisted)
 .. 2026-12-21 13:19 +0800 | Kunpeng Zhong | edit (Codex-assisted)

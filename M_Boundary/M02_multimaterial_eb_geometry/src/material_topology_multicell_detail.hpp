@@ -112,8 +112,4 @@ void multicell_publish(MulticellBuilder&,ImplicitTopologyData&);
 PiecewiseVolumeSupportRef multicell_volume(MulticellBuilder&,const ScopedMaterialComponent&);
 } // namespace algoplasma::geometry::implicit::detail
 
-// 2026-11-29 14:47 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-02 21:35 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
 // 2026-12-14 12:57 +0800 | Kunpeng Zhong | edit (Codex-assisted)

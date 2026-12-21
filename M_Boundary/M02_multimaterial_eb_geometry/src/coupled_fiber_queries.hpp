@@ -21,10 +21,4 @@ void fiber_chart_location(CurveChartLocation&,const MotherFeatureAddress&,std::s
 
 } // namespace algoplasma::geometry::implicit::detail
 
-// 2026-12-04 18:25 +08:00 | Kunpeng Zhong | create (Codex-assisted)
-
-// 2026-12-04 18:38 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-04 19:10 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
 // 2026-12-04 19:16 +08:00 | Kunpeng Zhong | edit (Codex-assisted)

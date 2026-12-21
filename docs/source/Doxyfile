@@ -50,6 +50,4 @@ WARNINGS = YES
 # Keep the separate M02 API and local working notes out of the Fortran inventory.
 EXCLUDE_PATTERNS += */M02_multimaterial_eb_geometry/* */docs/design/* */docs/construction/*
 
-# 2026-11-29 14:49 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
 # 2026-12-20 17:34 +0800 | Kunpeng Zhong | edit (Codex-assisted)

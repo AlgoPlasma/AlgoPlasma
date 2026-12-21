@@ -318,6 +318,4 @@ Result<PlanarPartition> partition_planar(const CheckedDefinition& d,PlanarReques
 Result<PlanarPointQuery> PlanarPartition::query(const std::array<std::string,2>& point,const AnalysisBudget& budget) const {detail::AnalysisWork work{budget,{}};return detail::planar_query_with_work(*this,point,work);}
 } // namespace algoplasma::geometry::implicit
 
-// 2026-11-29 14:47 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
 // 2026-12-16 13:17 +0800 | Kunpeng Zhong | edit (Codex-assisted)

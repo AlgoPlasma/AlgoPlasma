@@ -499,14 +499,4 @@ namespace algoplasma::geometry::implicit::detail {
     }
 }
 
-// 2026-11-29 14:47 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-03 13:22 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-03 13:41 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-14 12:57 +0800 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-14 13:24 +0800 | Kunpeng Zhong | edit (Codex-assisted)
-
 // 2026-12-17 15:14 +0800 | Kunpeng Zhong | edit (Codex-assisted)

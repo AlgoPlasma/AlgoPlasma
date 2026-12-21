@@ -26,12 +26,4 @@ bool regular_ml_contains_patch(const MLInterfaceJoin&,const MLInterfacePiece& pa
     const MLInterfacePiece& child,RegularMLLocations&,geometry_internal::Work&);
 } // namespace algoplasma::geometry::implicit::detail
 
-// 2026-12-06 17:17 +08:00 | Kunpeng Zhong | create (Codex-assisted)
-
-// 2026-12-06 17:40 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-06 17:48 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-20 01:11 +0800 | Kunpeng Zhong | edit (Codex-assisted)
-
 // 2026-12-20 01:15 +0800 | Kunpeng Zhong | edit (Codex-assisted)

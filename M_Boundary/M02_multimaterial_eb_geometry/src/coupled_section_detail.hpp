@@ -43,6 +43,4 @@ Result<RootRelationPolynomial> coupled_section_slice_with_work(const CoupledSect
 
 }
 
-// 2026-12-03 15:19 +08:00 | Kunpeng Zhong | create (Codex-assisted)
-
 // 2026-12-04 16:19 +08:00 | Kunpeng Zhong | edit (Codex-assisted)

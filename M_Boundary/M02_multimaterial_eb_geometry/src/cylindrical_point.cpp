@@ -186,10 +186,4 @@ Result<Box> cylindrical_source_point_box_with_work(const CylindricalPointAddress
 }
 }
 
-// 2026-12-02 17:41 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-02 20:35 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-20 00:44 +0800 | Kunpeng Zhong | edit (Codex-assisted)
-
 // 2026-12-20 00:55 +0800 | Kunpeng Zhong | edit (Codex-assisted)

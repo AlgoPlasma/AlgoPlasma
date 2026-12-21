@@ -302,28 +302,4 @@ target_sources(algoplasma_geometry PRIVATE
 )
 unset(_geometry_numeric_sources)
 
-# 2026-12-17 11:11 +0800 | Kunpeng Zhong | create (Codex-assisted)
-
-# 2026-12-17 15:14 +0800 | Kunpeng Zhong | edit (Codex-assisted)
-
-# 2026-12-17 15:44 +0800 | Kunpeng Zhong | edit (Codex-assisted)
-
-# 2026-12-17 16:25 +0800 | Kunpeng Zhong | edit (Codex-assisted)
-
-# 2026-12-18 12:11 +0800 | Kunpeng Zhong | edit (Codex-assisted)
-
-# 2026-12-19 23:51 +0800 | Kunpeng Zhong | edit (Codex-assisted)
-
-# 2026-12-19 23:55 +0800 | Kunpeng Zhong | edit (Codex-assisted)
-
-# 2026-12-19 23:56 +0800 | Kunpeng Zhong | edit (Codex-assisted)
-
-# 2026-12-20 00:28 +0800 | Kunpeng Zhong | edit (Codex-assisted)
-
-# 2026-12-20 00:44 +0800 | Kunpeng Zhong | edit (Codex-assisted)
-
-# 2026-12-20 01:11 +0800 | Kunpeng Zhong | edit (Codex-assisted)
-
-# 2026-12-20 01:41 +0800 | Kunpeng Zhong | edit (Codex-assisted)
-
 # 2026-12-20 01:50 +0800 | Kunpeng Zhong | edit (Codex-assisted)

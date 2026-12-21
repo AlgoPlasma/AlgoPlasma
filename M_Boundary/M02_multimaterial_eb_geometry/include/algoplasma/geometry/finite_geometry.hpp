@@ -188,8 +188,4 @@ struct FiniteOriginalNormalQuery {
 };
 } // namespace algoplasma::geometry::implicit
 
-// 2026-11-29 14:47 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-02 20:35 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
 // 2026-12-14 13:24 +0800 | Kunpeng Zhong | edit (Codex-assisted)

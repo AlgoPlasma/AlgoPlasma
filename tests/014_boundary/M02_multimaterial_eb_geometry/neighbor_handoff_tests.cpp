@@ -261,11 +261,4 @@ int main(int argc,char** argv){
     }catch(const std::exception& error){std::cerr<<error.what()<<'\n';if(!output.is_null())std::cout<<output.dump(2)<<'\n';return 1;}
 }
 
-// 2026-11-29 14:47 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-// 2026-12-14 11:27 +0800 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-14 17:08 +0800 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-20 14:29 +0800 | Kunpeng Zhong | edit (Codex-assisted)
-
 // 2026-12-20 14:42 +0800 | Kunpeng Zhong | edit (Codex-assisted)

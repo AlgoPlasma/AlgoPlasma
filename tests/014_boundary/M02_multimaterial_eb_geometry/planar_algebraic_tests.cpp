@@ -249,28 +249,4 @@ int main(int argc,char** argv){try{const std::string name=argc>1?argv[1]:"";
     std::cout<<name<<" checks="<<checks.load()<<" passed\n";return 0;
 }catch(const std::exception& e){std::cerr<<e.what()<<'\n';return 1;}}
 
-// 2026-11-29 14:47 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-04 20:28 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-04 20:39 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-04 20:46 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-04 20:49 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-04 20:50 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-04 20:52 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-04 20:52 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-17 11:17 +0800 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-17 12:28 +0800 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-17 15:14 +0800 | Kunpeng Zhong | edit (Codex-assisted)
-// 2026-12-17 17:41 +0800 | Kunpeng Zhong | edit (Codex-assisted)
-// 2026-12-17 17:58 +0800 | Kunpeng Zhong | edit (Codex-assisted)
-// 2026-12-18 11:17 +0800 | Kunpeng Zhong | edit (Codex-assisted)
 // 2026-12-18 11:20 +0800 | Kunpeng Zhong | edit (Codex-assisted)

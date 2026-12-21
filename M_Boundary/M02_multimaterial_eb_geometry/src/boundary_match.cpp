@@ -396,6 +396,4 @@ void match_original_atoms(ComplexBuilder& b) {
 }
 } // namespace algoplasma::geometry::implicit::detail
 
-// 2026-11-29 14:47 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
 // 2026-12-14 15:59 +0800 | Kunpeng Zhong | edit (Codex-assisted)

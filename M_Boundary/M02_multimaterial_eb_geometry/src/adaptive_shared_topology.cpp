@@ -1163,23 +1163,4 @@ std::optional<Result<ImplicitTopologyOutcome>> try_adaptive_physical_grid_with_w
 }
 }
 
-// 2026-11-29 14:47 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-// 2026-12-01 20:08 +0800 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-01 23:44 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-01 23:45 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-01 23:47 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-14 13:10 +0800 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-14 14:01 +0800 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-14 16:42 +0800 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-14 16:44 +0800 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-16 13:17 +0800 | Kunpeng Zhong | edit (Codex-assisted)
-
 // 2026-12-16 16:40 +0800 | Kunpeng Zhong | edit (Codex-assisted)

@@ -114,5 +114,4 @@
 
    Next, :doc:`build and run the examples <examples>`.
 
-.. 2026-12-21 10:52 +0800 | Kunpeng Zhong | edit (Codex-assisted)
 .. 2026-12-21 13:22 +0800 | Kunpeng Zhong | edit (Codex-assisted)

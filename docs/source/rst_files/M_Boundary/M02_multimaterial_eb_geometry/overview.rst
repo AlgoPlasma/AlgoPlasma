@@ -106,8 +106,4 @@
 
    Next, :doc:`describe four materials with two functions <materials>`.
 
-.. 2026-11-29 14:49 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-.. 2026-12-01 16:09 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-.. 2026-12-20 17:30 +0800 | Kunpeng Zhong | edit (Codex-assisted)
-.. 2026-12-21 10:45 +0800 | Kunpeng Zhong | edit (Codex-assisted)
 .. 2026-12-21 13:22 +0800 | Kunpeng Zhong | edit (Codex-assisted)

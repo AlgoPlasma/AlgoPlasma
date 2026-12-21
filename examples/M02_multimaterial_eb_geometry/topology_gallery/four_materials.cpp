@@ -30,6 +30,4 @@ int main() try {
     gallery::write_four(definition, *built.snapshot, request.budget);
 } catch (const std::exception& e) { std::cerr << e.what() << '\n'; return 1; }
 
-// 2026-12-07 12:20 +08:00 | Kunpeng Zhong | create (Codex-assisted)
-
 // 2026-12-20 17:30 +0800 | Kunpeng Zhong | edit (Codex-assisted)

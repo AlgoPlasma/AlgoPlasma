@@ -15,8 +15,4 @@ Result<CylindricalActiveMaterialFaces> index_cylindrical_active_material_faces_w
     const CylindricalMLHierarchy&,AnalysisWork&);
 }
 
-// 2026-12-04 23:39 +08:00 | Kunpeng Zhong | create (Codex-assisted)
-
-// 2026-12-04 23:46 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
 // 2026-12-05 15:00 +08:00 | Kunpeng Zhong | edit (Codex-assisted)

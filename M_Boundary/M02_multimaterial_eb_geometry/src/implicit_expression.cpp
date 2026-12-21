@@ -231,6 +231,4 @@ void compile(Definition& definition) {
 }
 } // namespace algoplasma::geometry::implicit::detail
 
-// 2026-11-29 14:47 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
 // 2026-12-02 20:35 +08:00 | Kunpeng Zhong | edit (Codex-assisted)

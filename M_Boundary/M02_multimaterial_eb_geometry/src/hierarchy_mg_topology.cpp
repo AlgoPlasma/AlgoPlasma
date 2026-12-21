@@ -746,18 +746,4 @@ Result<HierarchyLevel> coarsen_material_topology(const HierarchyLevel& previous,
 }
 }
 
-// 2026-12-02 21:16 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-02 21:35 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-03 00:10 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-03 00:18 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-03 11:40 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-05 16:52 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-13 12:21 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
 // 2026-12-13 15:06 +08:00 | Kunpeng Zhong | edit (Codex-assisted)

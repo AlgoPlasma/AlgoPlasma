@@ -101,10 +101,4 @@ int main(int argc, char** argv) try {
     return 1;
 }
 
-// 2026-11-29 14:47 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-17 11:13 +0800 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-20 14:29 +0800 | Kunpeng Zhong | edit (Codex-assisted)
-
 // 2026-12-20 14:42 +0800 | Kunpeng Zhong | edit (Codex-assisted)

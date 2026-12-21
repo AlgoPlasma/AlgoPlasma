@@ -119,6 +119,4 @@ Result<FaceAssemblyOutcome> assemble_cartesian_faces(const CheckedDefinition& de
 
 } // namespace algoplasma::geometry::implicit
 
-// 2026-11-29 14:47 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
 // 2026-12-11 18:19 +08:00 | Kunpeng Zhong | edit (Codex-assisted)

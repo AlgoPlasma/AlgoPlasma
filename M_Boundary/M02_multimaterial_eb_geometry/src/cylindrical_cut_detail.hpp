@@ -65,14 +65,4 @@ std::vector<CylindricalSectionFootprint> cylindrical_footprints(
     const CheckedDefinition&,const CylindricalGrid&,const CylindricalSectionPlane&,AnalysisWork&);
 }
 
-// 2026-12-02 17:49 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-02 17:54 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-02 17:56 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-02 17:57 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-02 17:59 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
 // 2026-12-02 18:02 +08:00 | Kunpeng Zhong | edit (Codex-assisted)

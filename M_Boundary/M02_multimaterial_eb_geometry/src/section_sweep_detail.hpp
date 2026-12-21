@@ -129,19 +129,4 @@ Result<FiniteSourceQuery> sweep_branch_with_work(const SeparableSectionProof&,bo
 std::array<SweepPoint,2> sweep_edge_endpoints(const SectionSweepGeometry&,const SweepEdge&);
 }
 
-// 2026-12-01 22:40 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-01 23:07 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-01 23:47 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-03 13:22 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-04 16:19 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-// 2026-12-17 17:15 +0800 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-18 18:29 +0800 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-18 18:38 +0800 | Kunpeng Zhong | edit (Codex-assisted)
-
 // 2026-12-18 18:48 +0800 | Kunpeng Zhong | edit (Codex-assisted)

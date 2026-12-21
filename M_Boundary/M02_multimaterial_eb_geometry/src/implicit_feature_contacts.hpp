@@ -81,8 +81,4 @@ void append_feature_contacts(const ImplicitTopologyData& graph,const Add& add){
 }
 } // namespace algoplasma::geometry::implicit::detail
 
-// 2026-12-14 13:09 +0800 | Kunpeng Zhong | create (Codex-assisted)
-
-// 2026-12-14 14:01 +0800 | Kunpeng Zhong | edit (Codex-assisted)
-
 // 2026-12-18 17:46 +0800 | Kunpeng Zhong | edit (Codex-assisted)

@@ -266,18 +266,4 @@ Result<AlgebraicPosition> AlgebraicPartition::locate_arc(std::size_t id,const st
 }
 } // namespace algoplasma::geometry::implicit
 
-// 2026-11-29 14:47 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-04 18:51 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-04 19:03 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-04 19:28 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-04 19:38 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-04 20:12 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-17 15:14 +0800 | Kunpeng Zhong | edit (Codex-assisted)
-// 2026-12-17 17:15 +0800 | Kunpeng Zhong | edit (Codex-assisted)
 // 2026-12-17 17:41 +0800 | Kunpeng Zhong | edit (Codex-assisted)

@@ -106,6 +106,4 @@ The executable paths assume the single-configuration build above. For multi-conf
 4. **Scheduling.** Hold the request and input fixed. Compare one worker and several workers, including repeated runs and resource failures. Compare physical results across representations, never raw IDs. For a performance change distinguish construction, traversal, validation, peak memory and cut-cell counts. [Historical measurements](../../source/rst_files/M_Boundary/M02_multimaterial_eb_geometry/implementation.rst) are context for reproductions.
 5. **Branch-specific fixes.** In particular, the transverse group has neighboring tests here. Trace the actual dispatch and add a witness selecting the changed branch when no direct assertion exists. For shared input, numeric or identity changes, broaden the selection beyond the file's primary group.
 
-<!-- 2026-12-21 14:08 +0800 | Kunpeng Zhong | create (Codex-assisted) -->
-<!-- 2026-12-21 14:22 +0800 | Kunpeng Zhong | edit (Codex-assisted) -->
 <!-- 2026-12-21 14:32 +0800 | Kunpeng Zhong | edit (Codex-assisted) -->

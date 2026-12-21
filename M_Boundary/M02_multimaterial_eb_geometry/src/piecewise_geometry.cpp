@@ -337,10 +337,4 @@ PiecewiseComponentAddress PiecewiseVolumeSupportRef::component_address()const no
 std::weak_ptr<const void> PiecewiseVolumeSupportRef::lifetime()const noexcept{return data_->component.lifetime();}
 } // namespace algoplasma::geometry::implicit
 
-// 2026-11-29 14:47 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-02 20:35 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-02 22:36 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
 // 2026-12-17 11:11 +0800 | Kunpeng Zhong | edit (Codex-assisted)

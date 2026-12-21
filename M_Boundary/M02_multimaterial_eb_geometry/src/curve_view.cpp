@@ -153,6 +153,4 @@ Result<BoundaryCurveLocation> CurveView::locate_chart_end(const CurveChartView& 
 Result<CurveView> BoundaryCurveRef::curve_view(const AnalysisBudget& b)const{return detail::curve_view_internal::make_view(key(),detail::CurveViewBackend{*this},b);}
 }
 
-// 2026-11-29 14:47 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
 // 2026-12-04 16:33 +08:00 | Kunpeng Zhong | edit (Codex-assisted)

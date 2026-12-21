@@ -24,5 +24,4 @@ Choose M01 for cut-cell metrics and local wall reconstruction on Cartesian meshe
 - Module documentation, numerical lessons, and API guides: [docs/source/rst_files/M_Boundary.rst](../docs/source/rst_files/M_Boundary.rst)
 - Automated regression tests and build commands: [tests/014_boundary](../tests/014_boundary/README.md) and [docs/source/tests/014_boundary/index.rst](../docs/source/tests/014_boundary/index.rst)
 
-<!-- 2026-12-20 17:34 +0800 | Kunpeng Zhong | edit (Codex-assisted) -->
 <!-- 2026-12-21 13:33 +0800 | Kunpeng Zhong | edit (Codex-assisted) -->

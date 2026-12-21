@@ -50,26 +50,4 @@ CylindricalLocation cylindrical_chord_edge_location(const CylindricalHeightProof
     std::size_t,const CylindricalPointAddress&,AnalysisWork&,const std::array<std::size_t,2>* limits=nullptr);
 }
 
-// 2026-12-03 01:02 +08:00 | Kunpeng Zhong | create (Codex-assisted)
-
-// 2026-12-03 12:31 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-03 13:05 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-03 14:12 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-04 21:36 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-04 21:52 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-04 22:01 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-13 15:06 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-13 15:46 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-13 16:12 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-13 18:06 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
 // 2026-12-16 14:30 +0800 | Kunpeng Zhong | edit (Codex-assisted)

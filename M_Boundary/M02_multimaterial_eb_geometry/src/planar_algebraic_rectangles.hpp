@@ -21,6 +21,4 @@ Result<AlgebraicRectangles> algebraic_rectangles_with_work(const CheckedDefiniti
 
 } // namespace algoplasma::geometry::implicit::detail
 
-// 2026-12-04 19:27 +08:00 | Kunpeng Zhong | create (Codex-assisted)
-
 // 2026-12-04 20:12 +08:00 | Kunpeng Zhong | edit (Codex-assisted)

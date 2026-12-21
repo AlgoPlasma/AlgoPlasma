@@ -173,6 +173,4 @@ void trace_boundaries(const Field& field,const Box& box,const Cell& cell,Layout&
 }
 } // namespace algoplasma::geometry::implicit::detail::convex
 
-// 2026-12-19 23:55 +0800 | Kunpeng Zhong | create (Codex-assisted)
-
 // 2026-12-20 00:28 +0800 | Kunpeng Zhong | edit (Codex-assisted)

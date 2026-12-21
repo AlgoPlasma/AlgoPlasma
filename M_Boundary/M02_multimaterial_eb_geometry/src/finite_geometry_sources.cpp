@@ -186,21 +186,4 @@ Result<FiniteSourceQuery> source_with_work(const SourceSupportRef& ref,const P3&
 }
 }
 
-// 2026-11-29 14:47 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-// 2026-12-01 21:02 +0800 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-01 21:31 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-01 22:11 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-01 22:30 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-03 13:22 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-04 18:25 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-04 18:38 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-06 16:40 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-// 2026-12-14 11:30 +0800 | Kunpeng Zhong | edit (Codex-assisted)
 // 2026-12-14 11:43 +0800 | Kunpeng Zhong | edit (Codex-assisted)

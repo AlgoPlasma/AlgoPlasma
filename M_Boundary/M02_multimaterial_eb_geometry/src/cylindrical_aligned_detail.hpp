@@ -40,7 +40,4 @@ Result<CylindricalGrid> build_cylindrical_support_grid_with_work(const Cylindric
     const std::vector<Rational>& radii,const std::vector<Rational>& heights,AnalysisWork&);
 }
 
-// 2026-12-02 23:13 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-// 2026-12-03 12:46 +0800 | Kunpeng Zhong | edit (Codex-assisted)
-
 // 2026-12-16 17:19 +0800 | Kunpeng Zhong | edit (Codex-assisted)

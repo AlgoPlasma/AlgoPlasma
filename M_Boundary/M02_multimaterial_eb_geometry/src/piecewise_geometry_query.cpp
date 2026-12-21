@@ -140,8 +140,4 @@ Result<GeometryPosition> PiecewiseFeatureRef::position(std::size_t segment,const
 }
 } // namespace algoplasma::geometry::implicit
 
-// 2026-11-29 14:47 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-02 22:36 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
 // 2026-12-02 22:49 +08:00 | Kunpeng Zhong | edit (Codex-assisted)

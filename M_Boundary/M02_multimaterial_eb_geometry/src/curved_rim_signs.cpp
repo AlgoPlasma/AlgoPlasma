@@ -990,32 +990,4 @@ std::string curved_rim_section_expression(const RimSignProof& proof,AnalysisWork
 }
 }
 
-// 2026-12-01 21:37 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-01 22:03 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-01 22:40 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-03 13:14 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-03 15:19 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-04 16:12 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-04 16:19 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-04 16:33 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-04 16:54 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-04 17:06 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-17 15:44 +0800 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-19 23:12 +0800 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-19 23:15 +0800 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-19 23:22 +0800 | Kunpeng Zhong | edit (Codex-assisted)
-
 // 2026-12-19 23:29 +0800 | Kunpeng Zhong | edit (Codex-assisted)

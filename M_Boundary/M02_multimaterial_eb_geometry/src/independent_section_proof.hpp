@@ -47,10 +47,4 @@ std::optional<Result<ImplicitTopologyOutcome>> independent_section_try_with_work
     const MaterialTopologyRequest&,AnalysisWork&,const AnalysisConsumption&);
 }
 
-// 2026-12-03 13:14 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-03 13:22 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-19 23:12 +0800 | Kunpeng Zhong | edit (Codex-assisted)
-
 // 2026-12-19 23:22 +0800 | Kunpeng Zhong | edit (Codex-assisted)

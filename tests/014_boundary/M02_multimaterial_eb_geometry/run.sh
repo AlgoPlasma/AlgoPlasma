@@ -104,10 +104,4 @@ for i in (0, 7):
 print("Hall 8^3 bottom corners: one wall fragment per cell")
 '
 
-# 2026-11-29 14:53 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-# 2026-12-01 22:38 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-# 2026-12-01 23:16 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-# 2026-12-17 13:24 +0800 | Kunpeng Zhong | edit (Codex-assisted)
-# 2026-12-17 13:59 +0800 | Kunpeng Zhong | edit (Codex-assisted)
-
 # 2026-12-20 17:30 +0800 | Kunpeng Zhong | edit (Codex-assisted)

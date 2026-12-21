@@ -448,6 +448,4 @@ Result<LocalCellAnalysisOutcome> build_local_cell_analysis_with_work(
 }
 }
 
-// 2026-11-29 14:47 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
 // 2026-12-14 13:55 +0800 | Kunpeng Zhong | edit (Codex-assisted)

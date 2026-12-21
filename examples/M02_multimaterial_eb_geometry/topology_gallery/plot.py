@@ -289,7 +289,4 @@ def main():
 if __name__ == "__main__":
     main()
 
-# 2026-12-07 12:20 +08:00 | Kunpeng Zhong | create (Codex-assisted)
-# 2026-12-07 12:26 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
 # 2026-12-20 17:30 +0800 | Kunpeng Zhong | edit (Codex-assisted)

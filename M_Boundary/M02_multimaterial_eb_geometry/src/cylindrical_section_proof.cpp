@@ -231,14 +231,4 @@ Result<CylindricalHeightLaw> cylindrical_height_law_with_work(
 }
 }
 
-// 2026-12-02 17:47 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-02 18:06 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-02 23:13 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-02 23:22 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-03 00:57 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
 // 2026-12-16 17:19 +0800 | Kunpeng Zhong | edit (Codex-assisted)

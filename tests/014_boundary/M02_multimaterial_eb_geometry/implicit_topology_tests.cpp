@@ -177,9 +177,4 @@ int main() try {
     return 1;
 }
 
-// 2026-11-29 14:47 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-// 2026-12-01 16:22 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-14 13:17 +0800 | Kunpeng Zhong | edit (Codex-assisted)
-
 // 2026-12-20 14:33 +0800 | Kunpeng Zhong | edit (Codex-assisted)

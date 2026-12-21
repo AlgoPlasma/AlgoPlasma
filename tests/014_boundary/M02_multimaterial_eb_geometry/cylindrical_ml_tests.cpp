@@ -600,15 +600,4 @@ int main() try {
     return 1;
 }
 
-// 2026-12-03 11:29 +08:00 | Kunpeng Zhong | create (Codex-assisted)
-
-// 2026-12-13 14:24 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-13 15:36 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-13 15:59 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-13 18:16 +0800 | Kunpeng Zhong | edit (Codex-assisted)
-// 2026-12-17 13:56 +0800 | Kunpeng Zhong | edit (Codex-assisted)
-
 // 2026-12-20 17:30 +0800 | Kunpeng Zhong | edit (Codex-assisted)

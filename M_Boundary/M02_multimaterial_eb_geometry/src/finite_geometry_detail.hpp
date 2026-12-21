@@ -60,12 +60,4 @@ template<class Out,class Function>Result<Out> public_query(const ExactPhysicalPo
 }
 }
 
-// 2026-11-29 14:47 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-01 21:27 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-02 20:35 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-06 16:40 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
 // 2026-12-14 13:24 +0800 | Kunpeng Zhong | edit (Codex-assisted)

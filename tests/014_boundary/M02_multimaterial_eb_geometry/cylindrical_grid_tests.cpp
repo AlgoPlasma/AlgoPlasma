@@ -362,16 +362,4 @@ int main()try{
         <<" records="<<work.used.records<<" microseconds="<<us<<'\n';
 }catch(const std::exception& error){std::cerr<<"checks="<<assertions<<' '<<error.what()<<'\n';return 1;}
 
-// 2026-12-02 00:18 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-02 00:20 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-02 00:21 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-02 00:22 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-02 00:26 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-02 00:29 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
 // 2026-12-02 17:28 +08:00 | Kunpeng Zhong | edit (Codex-assisted)

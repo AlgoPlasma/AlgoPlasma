@@ -40,15 +40,4 @@ The JSON files below moved without content changes. The first table uses current
 | `examples/normal.json` | `tests/fixtures/normal.json` | 2026-12-20 14:29 +0800 · Kunpeng Zhong |
 | `examples/implicit_w1.json` | `tests/fixtures/implicit_w1.json` | 2026-12-20 14:29 +0800 · Kunpeng Zhong |
 
-<!-- Contribution history (edit times include timezone).
-2026-11-29 14:53 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-2026-12-01 15:39 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
--->
-
-<!-- 2026-12-17 11:17 +0800 | Kunpeng Zhong | edit (Codex-assisted) -->
-
-<!-- 2026-12-20 14:40 +0800 | Kunpeng Zhong | edit (Codex-assisted) -->
-
-<!-- 2026-12-20 17:30 +0800 | Kunpeng Zhong | edit (Codex-assisted) -->
-
 <!-- 2026-12-20 17:42 +0800 | Kunpeng Zhong | edit (Codex-assisted) -->

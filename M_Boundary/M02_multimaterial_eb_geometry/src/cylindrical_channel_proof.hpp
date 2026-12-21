@@ -50,14 +50,4 @@ Result<std::array<Rational,2>> cylindrical_rz_axis_limits_with_work(const Cylind
     const CylindricalRZPoint& point,const CylindricalRZPoint& witness,std::size_t axis,AnalysisWork&);
 }
 
-// 2026-12-02 23:36 +08:00 | Kunpeng Zhong | create (Codex-assisted)
-
-// 2026-12-02 23:41 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-02 23:45 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-03 00:01 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-05 17:37 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
 // 2026-12-16 17:19 +0800 | Kunpeng Zhong | edit (Codex-assisted)

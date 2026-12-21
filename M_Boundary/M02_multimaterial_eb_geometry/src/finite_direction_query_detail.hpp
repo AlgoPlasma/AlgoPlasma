@@ -9,6 +9,4 @@ Result<OutwardNormalQuery> finite_outward_normals(const FiniteFaceDirectionRef&,
     const ExactPhysicalPoint&,NormalQueryRequest);
 }
 
-// 2026-12-03 11:23 +08:00 | Kunpeng Zhong | create (Codex-assisted)
-
 // 2026-12-04 23:39 +08:00 | Kunpeng Zhong | edit (Codex-assisted)

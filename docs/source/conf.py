@@ -389,9 +389,4 @@ def setup(app):
 # 2026-12-17 10:48 +08:00 | Zhijun Zhou | edit
 # 2026-12-18 16:57 +08:00 | Yingjie Chen | Codex-assisted
 
-# 2026-11-29 14:49 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-# 2026-12-01 16:34 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-# 2026-12-20 17:34 +0800 | Kunpeng Zhong | edit (Codex-assisted)
 # 2026-12-21 11:03 +0800 | Kunpeng Zhong | edit (Codex-assisted)

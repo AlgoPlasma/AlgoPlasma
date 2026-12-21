@@ -36,6 +36,4 @@ namespace algoplasma::geometry::implicit {
 Result<SharedOriginalNormalQuery> SharedFaceSupportRef::effective_normals(const ExactPhysicalPoint& p,NormalQueryRequest r)const{return detail::shared_geometry_internal::public_query<SharedOriginalNormalQuery>(p,r.budget,[&](const auto& q,auto& w){return detail::shared_geometry_internal::normals_with_work(*this,q,r,w);});}
 } // namespace algoplasma::geometry::implicit
 
-// 2026-11-29 14:47 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
 // 2026-12-17 11:00 +0800 | Kunpeng Zhong | edit (Codex-assisted)

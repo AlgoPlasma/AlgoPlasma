@@ -237,8 +237,4 @@ Result<Query> Workspace::query(const Box& box) {
 }
 } // namespace algoplasma::geometry::implicit
 
-// 2026-11-29 14:47 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-// 2026-12-01 20:18 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-// 2026-12-01 20:25 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
 // 2026-12-02 20:35 +08:00 | Kunpeng Zhong | edit (Codex-assisted)

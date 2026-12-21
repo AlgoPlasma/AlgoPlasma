@@ -368,10 +368,4 @@ Result<RestrictedSource> restrict_source(const CheckedDefinition& definition,con
 }
 } // namespace algoplasma::geometry::implicit
 
-// 2026-11-29 14:47 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-02 20:35 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-04 16:33 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-// 2026-12-14 11:30 +0800 | Kunpeng Zhong | edit (Codex-assisted)
 // 2026-12-14 11:43 +0800 | Kunpeng Zhong | edit (Codex-assisted)

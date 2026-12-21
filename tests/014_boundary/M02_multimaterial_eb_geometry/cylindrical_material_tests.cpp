@@ -927,34 +927,4 @@ int main()try{
         <<" occurrences="<<graph->grid.incidence_count<<" records="<<work.used.records<<" microseconds="<<microseconds<<'\n';
 }catch(const std::exception& e){std::cerr<<"checks="<<checks<<' '<<e.what()<<'\n';return 1;}
 
-// 2026-12-02 17:36 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-02 17:37 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-02 17:43 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-02 17:51 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-02 17:57 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-02 18:00 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-02 18:02 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-02 18:06 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-02 18:15 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-02 18:16 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-02 18:17 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-02 18:32 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-03 13:02 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-20 00:48 +0800 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-20 00:55 +0800 | Kunpeng Zhong | edit (Codex-assisted)
-
 // 2026-12-20 01:03 +0800 | Kunpeng Zhong | edit (Codex-assisted)

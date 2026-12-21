@@ -90,16 +90,4 @@ void assemble_connectivity(std::shared_ptr<const SeparableSectionProof>,SectionG
     std::optional<IndependentSectionAxis>,std::optional<SectionMaterials>,ConnectivityData&);
 } // namespace algoplasma::geometry::implicit::detail
 
-// 2026-12-17 15:44 +0800 | Kunpeng Zhong | create (Codex-assisted)
-// 2026-12-17 15:54 +0800 | Kunpeng Zhong | edit (Codex-assisted)
-// 2026-12-17 15:58 +0800 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-17 16:25 +0800 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-19 23:22 +0800 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-19 23:51 +0800 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-19 23:56 +0800 | Kunpeng Zhong | edit (Codex-assisted)
-
 // 2026-12-20 01:54 +0800 | Kunpeng Zhong | edit (Codex-assisted)

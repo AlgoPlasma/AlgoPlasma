@@ -481,25 +481,4 @@ Result<FunctionRange> cylindrical_pure_source_with_work(
 }
 }
 
-// 2026-12-02 17:34 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-02 17:38 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-02 17:42 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-02 17:50 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-02 17:55 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-02 20:35 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-02 23:14 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-// 2026-12-03 12:46 +0800 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-20 00:44 +0800 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-20 00:55 +0800 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-20 01:00 +0800 | Kunpeng Zhong | edit (Codex-assisted)
-
 // 2026-12-20 01:03 +0800 | Kunpeng Zhong | edit (Codex-assisted)

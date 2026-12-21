@@ -270,10 +270,4 @@ int main()try{
     return 1;
 }
 
-// 2026-12-02 23:55 +08:00 | Kunpeng Zhong | create (Codex-assisted)
-
-// 2026-12-03 00:01 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-// 2026-12-17 13:23 +0800 | Kunpeng Zhong | edit (Codex-assisted)
-// 2026-12-17 13:56 +0800 | Kunpeng Zhong | edit (Codex-assisted)
-
 // 2026-12-20 17:30 +0800 | Kunpeng Zhong | edit (Codex-assisted)

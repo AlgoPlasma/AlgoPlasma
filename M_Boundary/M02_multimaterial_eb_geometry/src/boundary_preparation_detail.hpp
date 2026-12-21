@@ -132,8 +132,4 @@ std::array<BoundaryPointRef,2> embedded_stratum_endpoints(BoundaryBuilder&,const
 BoundaryPointRef embedded_stratum_point(BoundaryBuilder&,const GeometricFaceRef&,const AreaBoundaryRef&,std::size_t);
 } // namespace algoplasma::geometry::implicit::detail
 
-// 2026-11-29 14:47 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-02 20:35 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
 // 2026-12-14 13:24 +0800 | Kunpeng Zhong | edit (Codex-assisted)

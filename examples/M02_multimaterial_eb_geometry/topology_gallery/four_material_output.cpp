@@ -71,6 +71,4 @@ void write_four(const eb::CheckedDefinition& definition, const eb::ImplicitTopol
 }
 }
 
-// 2026-12-07 12:20 +08:00 | Kunpeng Zhong | create (Codex-assisted)
-
 // 2026-12-20 17:30 +0800 | Kunpeng Zhong | edit (Codex-assisted)

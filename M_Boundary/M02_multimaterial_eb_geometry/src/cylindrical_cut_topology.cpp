@@ -268,14 +268,4 @@ Result<std::shared_ptr<const CylindricalCutTopology>> build_cylindrical_cut_with
 }
 }
 
-// 2026-12-02 17:54 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-02 17:55 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-02 17:57 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-02 17:59 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-02 18:01 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
 // 2026-12-02 18:02 +08:00 | Kunpeng Zhong | edit (Codex-assisted)

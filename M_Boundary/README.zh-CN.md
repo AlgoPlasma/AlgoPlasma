@@ -24,5 +24,4 @@ M01 提供笛卡尔切格度量和局部壁面重构。M02 在支持的笛卡尔
 - 模块文档、教学讲义与程序说明：[docs/source/rst_files/M_Boundary.rst](../docs/source/rst_files/M_Boundary.rst)
 - 自动化回归测试与运行命令：[tests/014_boundary](../tests/014_boundary/README.zh-CN.md) 及 [docs/source/tests/014_boundary/index.rst](../docs/source/tests/014_boundary/index.rst)
 
-<!-- 2026-12-20 17:34 +0800 | Kunpeng Zhong | edit (Codex-assisted) -->
 <!-- 2026-12-21 13:33 +0800 | Kunpeng Zhong | edit (Codex-assisted) -->

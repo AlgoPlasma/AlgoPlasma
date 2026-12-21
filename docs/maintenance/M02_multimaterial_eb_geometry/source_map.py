@@ -215,5 +215,4 @@ if __name__ == "__main__":
         sys.exit(str(exc))
 
 
-# 2026-12-21 14:09 +0800 | Kunpeng Zhong | create (Codex-assisted)
 # 2026-12-21 14:22 +0800 | Kunpeng Zhong | edit (Codex-assisted)

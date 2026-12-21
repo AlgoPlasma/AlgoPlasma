@@ -290,10 +290,4 @@ Result<SharedFaceOutcome> build_shared_face_window_with_work(const CheckedDefini
 }
 } // namespace algoplasma::geometry::implicit::detail
 
-// 2026-11-29 14:47 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-02 21:56 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-02 22:10 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
 // 2026-12-17 15:14 +0800 | Kunpeng Zhong | edit (Codex-assisted)

@@ -1,6 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="800" height="297" viewBox="0 0 800 297" role="img">
 <title>Interior paths in two cells, and two disjoint openings between one pair</title>
-<!-- 2026-12-21 11:07 +0800 | Kunpeng Zhong -->
 <defs><marker id="a" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 Z" fill="#45647a"/></marker></defs>
 <g font-family="DejaVu Sans, sans-serif" font-size="16" fill="#173550" text-anchor="middle" stroke-linecap="round" stroke-linejoin="round">
 <text x="135" y="28" font-size="18" fill="#173550" font-weight="700" text-anchor="middle">One connected region</text>

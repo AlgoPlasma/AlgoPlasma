@@ -150,8 +150,4 @@
 
    :doc:`Check expected results <validation>` · :doc:`Test guide </tests/014_boundary/M02_multimaterial_eb_geometry/index>` · :doc:`Select an API <reference>`.
 
-.. 2026-12-01 15:49 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-.. 2026-12-20 14:37 +0800 | Kunpeng Zhong | edit (Codex-assisted)
-.. 2026-12-20 17:30 +0800 | Kunpeng Zhong | edit (Codex-assisted)
-.. 2026-12-21 10:53 +0800 | Kunpeng Zhong | edit (Codex-assisted)
 .. 2026-12-21 13:20 +0800 | Kunpeng Zhong | edit (Codex-assisted)

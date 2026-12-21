@@ -127,12 +127,4 @@ std::array<std::string,3> lift_face(const FaceChart&,const std::array<std::strin
 Result<AreaPointQuery> rectangle_query(const FaceContext&,const std::array<std::string,3>&,AnalysisWork&);
 } // namespace algoplasma::geometry::implicit::detail
 
-// 2026-11-29 14:47 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-11 18:19 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-11 18:30 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-14 13:37 +0800 | Kunpeng Zhong | edit (Codex-assisted)
-
 // 2026-12-17 11:00 +0800 | Kunpeng Zhong | edit (Codex-assisted)

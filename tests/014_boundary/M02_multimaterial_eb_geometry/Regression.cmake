@@ -84,12 +84,4 @@ if(ALGOPLASMA_EB_EXTENDED_TESTS)
   m02_test(hierarchy_mg_stripes hierarchy_mg_tests 120)
 endif()
 
-# 2026-12-17 11:17 +0800 | Kunpeng Zhong | create (Codex-assisted)
-
-# 2026-12-17 15:44 +0800 | Kunpeng Zhong | edit (Codex-assisted)
-
-# 2026-12-20 14:29 +0800 | Kunpeng Zhong | edit (Codex-assisted)
-
-# 2026-12-20 14:42 +0800 | Kunpeng Zhong | edit (Codex-assisted)
-
 # 2026-12-20 17:30 +0800 | Kunpeng Zhong | edit (Codex-assisted)

@@ -545,12 +545,6 @@ GeometricFaceRef ml_coarse_support(const MLInterfaceJoin& joint,const std::vecto
 
 }
 
-// 2026-12-02 21:01 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-02 22:00 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-02 22:41 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
 namespace algoplasma::geometry::implicit {
 const HierarchyFaceSupport::Data* HierarchyFaceSupport::local()const noexcept{
     if(const auto* own=std::get_if<Data>(&data_))return own;
@@ -613,9 +607,5 @@ Result<FiniteFaceQuery> HierarchyFaceSupport::query(const ExactPhysicalPoint& po
     });
 }
 } // namespace algoplasma::geometry::implicit
-
-// 2026-12-06 16:27 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-06 16:32 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
 
 // 2026-12-13 12:21 +08:00 | Kunpeng Zhong | edit (Codex-assisted)

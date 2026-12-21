@@ -214,12 +214,4 @@ Result<ImplicitTopologyOutcome> material_topology_active_cells_with_work(const C
 }
 } // namespace algoplasma::geometry::implicit::detail
 
-// 2026-11-29 14:47 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-02 21:35 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-11 18:19 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-14 12:57 +0800 | Kunpeng Zhong | edit (Codex-assisted)
-
 // 2026-12-17 15:14 +0800 | Kunpeng Zhong | edit (Codex-assisted)

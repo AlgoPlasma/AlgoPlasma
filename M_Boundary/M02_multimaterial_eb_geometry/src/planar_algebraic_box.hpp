@@ -25,6 +25,4 @@ AlgebraicPartition finish_section_box(std::shared_ptr<AlgebraicData>,AnalysisWor
 bool certify_strict_box(AlgebraicData&,AnalysisWork&);
 }
 
-// 2026-12-17 15:14 +0800 | Kunpeng Zhong | create (Codex-assisted)
-// 2026-12-17 17:15 +0800 | Kunpeng Zhong | edit (Codex-assisted)
 // 2026-12-17 17:41 +0800 | Kunpeng Zhong | edit (Codex-assisted)

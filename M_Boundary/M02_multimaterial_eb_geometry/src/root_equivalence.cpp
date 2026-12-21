@@ -414,6 +414,4 @@ RootOrder RootEquivalence::compare(const BoundaryCoordinate& a,const BoundaryCoo
 }
 } // namespace algoplasma::geometry::implicit::detail
 
-// 2026-11-29 14:47 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-// 2026-12-14 11:35 +0800 | Kunpeng Zhong | edit (Codex-assisted)
 // 2026-12-14 11:41 +0800 | Kunpeng Zhong | edit (Codex-assisted)

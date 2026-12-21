@@ -141,8 +141,4 @@ Result<CurveQuery> detail::curve_query_with_work(const CurveSupport& curve,const
 Result<CurveQuery> CurveSupport::locate_at(const std::string& parameter,const std::string& width,const AnalysisBudget& budget) const {detail::AnalysisWork work{budget,{}};return detail::curve_query_with_work(*this,parameter,width,work);}
 } // namespace algoplasma::geometry::implicit
 
-// 2026-11-29 14:47 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
-// 2026-12-02 20:35 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
 // 2026-12-16 13:17 +0800 | Kunpeng Zhong | edit (Codex-assisted)

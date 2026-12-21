@@ -95,6 +95,4 @@ Result<SharedFaceQuery> shared_face_query_with_work(const SharedFaceGroupRef& r,
 }
 } // namespace algoplasma::geometry::implicit::detail
 
-// 2026-11-29 14:47 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
 // 2026-12-02 22:49 +08:00 | Kunpeng Zhong | edit (Codex-assisted)

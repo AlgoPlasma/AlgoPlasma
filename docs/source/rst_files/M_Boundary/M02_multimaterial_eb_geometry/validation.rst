@@ -180,5 +180,4 @@
 
    :doc:`Run default and extended tests </tests/014_boundary/M02_multimaterial_eb_geometry/index>` · :doc:`API reference <reference>`.
 
-.. 2026-12-21 10:54 +0800 | Kunpeng Zhong | edit (Codex-assisted)
 .. 2026-12-21 13:20 +0800 | Kunpeng Zhong | edit (Codex-assisted)

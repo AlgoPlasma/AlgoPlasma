@@ -164,6 +164,4 @@ Result<CellRootLocation> RootSurfaceSupport::locate(const std::array<std::string
 Result<CellGradient> RootSurfaceSupport::gradient(const std::array<std::string,3>& p,const AnalysisBudget& b)const{detail::AnalysisWork work{b,{}};return detail::cell_gradient_with_work(*this,p,work);}
 } // namespace algoplasma::geometry::implicit
 
-// 2026-11-29 14:47 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
 // 2026-12-14 15:59 +0800 | Kunpeng Zhong | edit (Codex-assisted)

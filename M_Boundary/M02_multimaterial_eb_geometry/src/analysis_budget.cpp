@@ -143,6 +143,4 @@ LineBudget remaining_line_budget(const AnalysisWork& w) {
 }
 } // namespace algoplasma::geometry::implicit::detail
 
-// 2026-11-29 14:47 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
 // 2026-12-17 16:25 +0800 | Kunpeng Zhong | edit (Codex-assisted)

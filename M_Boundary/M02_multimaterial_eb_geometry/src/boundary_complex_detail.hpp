@@ -221,6 +221,4 @@ Result<BoundaryCurveLocation> curve_query_with_work(const BoundaryCurveRef&,cons
     const std::string&,RootEquivalence&,AnalysisWork&);
 } // namespace algoplasma::geometry::implicit::detail
 
-// 2026-11-29 14:47 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
 // 2026-12-11 18:19 +08:00 | Kunpeng Zhong | edit (Codex-assisted)

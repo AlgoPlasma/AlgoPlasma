@@ -452,8 +452,4 @@ JointOperation<FaceRefinementOutcome> refine_face_boundaries_with_work(const std
 }
 } // namespace algoplasma::geometry::implicit::detail
 
-// 2026-11-29 14:47 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-// 2026-12-14 11:03 +0800 | Kunpeng Zhong | edit (Codex-assisted)
-// 2026-12-14 11:08 +0800 | Kunpeng Zhong | edit (Codex-assisted)
-// 2026-12-14 11:09 +0800 | Kunpeng Zhong | edit (Codex-assisted)
 // 2026-12-14 11:18 +0800 | Kunpeng Zhong | edit (Codex-assisted)

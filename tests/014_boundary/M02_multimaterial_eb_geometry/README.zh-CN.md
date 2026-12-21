@@ -42,17 +42,4 @@ cmake --build .build-m02-tests --config Release --parallel 2
 ctest --test-dir .build-m02-tests -C Release --parallel 4 --output-on-failure --no-tests=error
 ```
 
-<!-- Contribution history (edit times include timezone).
-2026-11-29 14:53 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-2026-11-29 14:57 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-2026-12-01 18:33 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-2026-12-01 18:39 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-2026-12-01 19:17 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-2026-12-01 22:38 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-2026-12-01 23:55 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-2026-12-17 13:24 +0800 | Kunpeng Zhong | edit (Codex-assisted)
--->
-
-<!-- 2026-12-20 17:30 +0800 | Kunpeng Zhong | edit (Codex-assisted) -->
-
 <!-- 2026-12-20 17:41 +0800 | Kunpeng Zhong | edit (Codex-assisted) -->

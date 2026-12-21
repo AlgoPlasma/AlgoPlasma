@@ -42,5 +42,4 @@ Result<AdaptiveSharedFaceOutcome> match_adaptive_shared_face_with_work(
     const ImplicitTopologySnapshot& low,const ImplicitTopologySnapshot& high,const GridFaceKey&,AnalysisWork&);
 }
 
-// 2026-11-29 14:47 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
 // 2026-12-01 20:08 +0800 | Kunpeng Zhong | edit (Codex-assisted)

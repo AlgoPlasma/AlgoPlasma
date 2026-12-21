@@ -39,8 +39,4 @@ void assemble(const CheckedDefinition&,const SourceId&,Field,const MaterialTopol
               ConnectivityData&,Work&,const StrictCellSign&);
 } // namespace algoplasma::geometry::implicit::detail::convex
 
-// 2026-12-19 23:50 +0800 | Kunpeng Zhong | create (Codex-assisted)
-
-// 2026-12-19 23:56 +0800 | Kunpeng Zhong | edit (Codex-assisted)
-
 // 2026-12-20 00:13 +0800 | Kunpeng Zhong | edit (Codex-assisted)

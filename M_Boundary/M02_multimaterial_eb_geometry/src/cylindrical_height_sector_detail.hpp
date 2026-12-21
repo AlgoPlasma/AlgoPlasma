@@ -16,8 +16,4 @@ CylindricalExactPosition cylindrical_native_parabolic_position(CylindricalTurn,s
     const Rational& coordinate_squared,const std::array<Rational,2>& radial,const Rational& z,const Rational& width,AnalysisWork&);
 }
 
-// 2026-12-13 18:06 +08:00 | Kunpeng Zhong | create (Codex-assisted)
-
-// 2026-12-13 18:18 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
 // 2026-12-13 18:22 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
