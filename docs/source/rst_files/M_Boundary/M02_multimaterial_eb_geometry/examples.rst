@@ -1,89 +1,157 @@
-M02 Geometry Examples
-=====================
+08. Getting Started
+===================
 
 .. raw:: html
 
-   <div class="ap-language-switch" role="group" aria-label="Language switch">
+   <div class="ap-language-switch" role="group" aria-label="Language">
      <button type="button" class="ap-lang-button" data-ap-set-lang="zh">中文</button>
      <button type="button" class="ap-lang-button" data-ap-set-lang="en">English</button>
    </div>
 
-.. container:: ap-lang ap-lang-zh
+.. container:: ap-lang ap-lang-zh m02-lesson
 
-   按 :download:`M02 构建说明 <../../../../../M_Boundary/M02_multimaterial_eb_geometry/README.zh-CN.md>` 安装依赖并配置 ``.build-m02``。以下命令在仓库根目录运行。
+   .. rubric:: 单格算例
 
-   .. rubric:: 先看一个格子
+   准备 C++17、CMake ≥ 3.20、CGAL 5.6（含 Core）、Boost、GMP/GMPXX、MPFR、nlohmann JSON ≥ 3.11 和 IBEX 2.9.1（验证配置使用 GAOL）。构建会核对特定 CGAL 头文件。版本与散列要求见 :download:`模块说明 <../../../../../M_Boundary/M02_multimaterial_eb_geometry/README.zh-CN.md>` 和 :doc:`依赖说明 <sources>`。
 
-   :download:`单格 C++ 示例 <../../../../../examples/M02_multimaterial_eb_geometry/material_topology_getting_started.cpp>`
-   用 ``f < 0`` 表示等离子体，``f > 0`` 表示壁面。只需修改函数和网格即可比较两种几何。
+   从仓库根目录执行下面两条命令中的一条。依赖可直接发现时用第一条。若分开安装，先将 ``GEOMETRY_DEPS`` 指向包含 ``include`` 和 ``lib`` 的依赖前缀，``IBEX_PREFIX`` 指向 IBEX 的安装前缀，再用第二条。脚本同时需要 Python 3 标准库。
 
    .. code-block:: bash
 
-      cmake --build .build-m02 --target material_topology_getting_started --parallel 2
+      bash tests/014_boundary/M02_multimaterial_eb_geometry/run.sh
+
+   .. code-block:: bash
+
+      bash tests/014_boundary/M02_multimaterial_eb_geometry/run.sh \
+          "-DCMAKE_PREFIX_PATH=$GEOMETRY_DEPS" \
+          "-DIBEX_DIR=$IBEX_PREFIX/share/ibex/cmake"
+
+   脚本配置 ``.build-m02``，运行双端面检查和霍尔核对。接着直接比较 :download:`单格 C++ 示例 <../../../../../examples/M02_multimaterial_eb_geometry/material_topology_getting_started.cpp>` 的两种模式。
+
+   .. code-block:: bash
+
       .build-m02/material_topology_getting_started
       .build-m02/material_topology_getting_started double-cap
 
-   * 默认曲面为 ``x*x+y*y+z*z-1/4=0``，网格是单位立方体。
-     对支持的单层 Cartesian3 输入，优先用 ``ConnectivityOnly{}``。
-     按格读出两个体，按体遍历得到 4 和 7 条关联。两体共用球面，总共 10 张面。
-   * ``double-cap`` 的曲面为 ``z+exp(x*x+y*y)-5/4=0``，高度范围为 0 至 1/8 m。
-     它穿过两个 z 端面，需要完整快照。结果是 2 个体、11 张面和 12 条关联。
-     运行 ``bash tests/014_boundary/M02_multimaterial_eb_geometry/run.sh`` 可核对该输出及霍尔构型的导出结果。
+   - 默认模式使用紧凑图。:doc:`八分之一球面 <overview>` 有 2 个体、1 张 EB、10 张面、11 条关联。
+   - ``double-cap`` 通过完整快照处理 :doc:`双端面切割 <analysis>`。下、上端面都被切开，因此有 10 张外面片、1 张 EB、12 条关联。
 
-   .. rubric:: 再看跨格、跨层和多材料
+   .. rubric:: 输入、建图与查询
 
-   :download:`霍尔通道 <../../../../../examples/M02_multimaterial_eb_geometry/hall_channel/hall_channel_case.cpp>`
-   接受 ``nx ny nz``，加 ``--connectivity`` 可只看紧凑图统计。
-   :download:`三层霍尔网格 <../../../../../examples/M02_multimaterial_eb_geometry/topology_gallery/hall_levels.cpp>` 展示跨层开口。
-   :download:`四材料分区 <../../../../../examples/M02_multimaterial_eb_geometry/topology_gallery/four_materials.cpp>` 展示交线两侧的材料片和面。
-   下面的绘图命令使用 NumPy 和 Matplotlib，只读取 C++ 生成的几何。
+   **第一步，检查定义并给出格边。** 以下摘录位于 ``algoplasma::geometry::implicit`` 命名空间的使用环境中。``caps`` 选择问题。格边是以米计的十进制字符串，三个方向各两个端点。
+
+   .. literalinclude:: ../../../../../examples/M02_multimaterial_eb_geometry/material_topology_getting_started.cpp
+      :language: cpp
+      :start-at: Input input;
+      :end-at: request.version =
+      :dedent: 4
+
+   **第二步，选择入口。** 示例随后设置深度和工作预算。默认分支只需要材料体和面。以下代码在 ``sphere`` 中执行，传入的 ``definition`` 已经通过检查。
+
+   .. literalinclude:: ../../../../../examples/M02_multimaterial_eb_geometry/material_topology_getting_started.cpp
+      :language: cpp
+      :start-at: const auto built = build_material_topology(definition, request, ConnectivityOnly{});
+      :end-at: const auto bodies =
+      :dedent: 4
+
+   **第三步，查询。** 对 ``bodies`` 中的每个地址调用 ``for_each_incident`` 可以得到各自的四条和七条关联。统计唯一面时用 ``for_each_face``。完整分支先检查外层结果，再检查 ``snapshot``。若快照为空，从 ``failures`` 读取阶段、物理格和诊断。两者的完整错误处理都在下载的源码内。
+
+   .. rubric:: 宿主接入与算例复现
+
+   在定义了 ``my_solver`` 的宿主 CMake 项目里链接模块，路径以仓库根目录为基准。
+
+   .. code-block:: cmake
+
+      add_subdirectory(M_Boundary/M02_multimaterial_eb_geometry)
+      target_link_libraries(my_solver PRIVATE AlgoPlasma::M02_EB_Geometry)
+
+   下面三个例子都使用仓库中的配套头文件。可分别阅读 :download:`霍尔 <../../../../../examples/M02_multimaterial_eb_geometry/hall_channel/hall_channel_case.cpp>`、:download:`三层网格 <../../../../../examples/M02_multimaterial_eb_geometry/topology_gallery/hall_levels.cpp>` 和 :download:`四材料 <../../../../../examples/M02_multimaterial_eb_geometry/topology_gallery/four_materials.cpp>`。在完整仓库中运行下列命令。绘图需要 Python 3.10+、NumPy 和 Matplotlib。
 
    .. code-block:: bash
 
-      cmake --build .build-m02 --parallel 2 --target hall_channel_case hall_levels_example four_materials_example
+      cmake --build .build-m02 --parallel 2 --target \
+          hall_channel_case hall_levels_example four_materials_example
       .build-m02/hall_channel_case 8 8 8 --connectivity
-      python examples/M02_multimaterial_eb_geometry/topology_gallery/plot.py .build-m02 ../algoplasma-figures
+      python3 examples/M02_multimaterial_eb_geometry/topology_gallery/plot.py \
+          .build-m02 ../algoplasma-figures
 
-.. container:: ap-lang ap-lang-en
+   C++ 负责生成拓扑。Python 调用示例、读取 JSON 并作图。三个格数依次为 nx、ny、nz。``--connectivity`` 只输出紧凑图统计，去掉该选项可读取此算例的完整导出。
 
-   Follow the :download:`M02 build instructions <../../../../../M_Boundary/M02_multimaterial_eb_geometry/README.md>` to configure ``.build-m02``.
-   Run these commands from the repository root.
+   :doc:`核对预期结果 <validation>` · :doc:`测试指南 </tests/014_boundary/M02_multimaterial_eb_geometry/index>` · :doc:`按任务选接口 <reference>`。
 
-   .. rubric:: Start with one cell
+.. container:: ap-lang ap-lang-en m02-lesson
 
-   The :download:`one-cell C++ example <../../../../../examples/M02_multimaterial_eb_geometry/material_topology_getting_started.cpp>`
-   uses ``f < 0`` for plasma and ``f > 0`` for the wall in both geometries.
+   .. rubric:: Single-cell examples
+
+   Use C++17, CMake ≥ 3.20, CGAL 5.6 with Core, Boost, GMP/GMPXX, MPFR, nlohmann JSON ≥ 3.11 and IBEX 2.9.1 (GAOL in the tested build). Configuration checks specific CGAL headers. See the :download:`module guide <../../../../../M_Boundary/M02_multimaterial_eb_geometry/README.md>` and :doc:`dependency notes <sources>` for versions and hash checks.
+
+   From the repository root run one of these alternatives. If the packages are discoverable, use the first command. For separate installations set ``GEOMETRY_DEPS`` to the prefix containing ``include`` and ``lib`` and ``IBEX_PREFIX`` to the IBEX install prefix, then use the second command. The script also uses the Python 3 standard library.
 
    .. code-block:: bash
 
-      cmake --build .build-m02 --target material_topology_getting_started --parallel 2
+      bash tests/014_boundary/M02_multimaterial_eb_geometry/run.sh
+
+   .. code-block:: bash
+
+      bash tests/014_boundary/M02_multimaterial_eb_geometry/run.sh \
+          "-DCMAKE_PREFIX_PATH=$GEOMETRY_DEPS" \
+          "-DIBEX_DIR=$IBEX_PREFIX/share/ibex/cmake"
+
+   The runner configures ``.build-m02`` and checks the two-cap case and Hall output. Compare both modes of the :download:`one-cell C++ example <../../../../../examples/M02_multimaterial_eb_geometry/material_topology_getting_started.cpp>`.
+
+   .. code-block:: bash
+
       .build-m02/material_topology_getting_started
       .build-m02/material_topology_getting_started double-cap
 
-   * The default surface is ``x*x+y*y+z*z-1/4=0`` in the unit cube.
-     Prefer ``ConnectivityOnly{}`` for supported single-level Cartesian3 inputs.
-     The two fragments have 4 and 7 incidences. Counting the spherical face once gives 10 faces.
-   * In ``double-cap`` the surface ``z+exp(x*x+y*y)-5/4=0`` cuts both z caps between
-     0 and 1/8 m. This input needs the full snapshot. Expect 2 fragments, 11 faces and
-     12 incidences. Run ``bash tests/014_boundary/M02_multimaterial_eb_geometry/run.sh`` to check the output and the Hall export.
+   - The default compact :doc:`octant <overview>` yields 2 fragments, 1 EB, 10 faces and 11 incidences.
+   - ``double-cap`` uses a full snapshot for :doc:`both cut caps <analysis>`. Cuts on both end faces give 10 exterior patches, 1 EB and 12 incidences.
 
-   .. rubric:: Explore a channel, multiple levels and multiple materials
+   .. rubric:: Input, construction and queries
 
-   The :download:`Hall channel <../../../../../examples/M02_multimaterial_eb_geometry/hall_channel/hall_channel_case.cpp>` takes
-   ``nx ny nz``. Add ``--connectivity`` for compact graph totals.
-   The :download:`three-level Hall mesh <../../../../../examples/M02_multimaterial_eb_geometry/topology_gallery/hall_levels.cpp>`
-   shows interlevel openings. The :download:`four-material partition <../../../../../examples/M02_multimaterial_eb_geometry/topology_gallery/four_materials.cpp>`
-   shows fragments and faces around a junction. The plotter uses NumPy and Matplotlib
-   to display geometry generated by the C++ executables.
+   **Check the definition and supply edges.** This excerpt uses the ``algoplasma::geometry::implicit`` namespace. ``caps`` selects the problem. Each direction has two decimal endpoints in metres.
+
+   .. literalinclude:: ../../../../../examples/M02_multimaterial_eb_geometry/material_topology_getting_started.cpp
+      :language: cpp
+      :start-at: Input input;
+      :end-at: request.version =
+      :dedent: 4
+
+   **Select an entry point.** The example then sets depth and work budgets. The default branch needs only fragments and faces. This excerpt runs inside ``sphere`` with a checked ``definition``.
+
+   .. literalinclude:: ../../../../../examples/M02_multimaterial_eb_geometry/material_topology_getting_started.cpp
+      :language: cpp
+      :start-at: const auto built = build_material_topology(definition, request, ConnectivityOnly{});
+      :end-at: const auto bodies =
+      :dedent: 4
+
+   **Query the result.** Call ``for_each_incident`` on each address in ``bodies`` to obtain four and seven incidences. Use ``for_each_face`` to count unique faces. In the full branch check the outer result and then ``snapshot``. An absent snapshot carries stage, cell and diagnostics in ``failures``. The complete source shows both error paths.
+
+   .. rubric:: Host integration and example runs
+
+   Link the module from a host project that defines ``my_solver``. Paths here are relative to the repository root.
+
+   .. code-block:: cmake
+
+      add_subdirectory(M_Boundary/M02_multimaterial_eb_geometry)
+      target_link_libraries(my_solver PRIVATE AlgoPlasma::M02_EB_Geometry)
+
+   Read the :download:`Hall <../../../../../examples/M02_multimaterial_eb_geometry/hall_channel/hall_channel_case.cpp>`, :download:`three-level <../../../../../examples/M02_multimaterial_eb_geometry/topology_gallery/hall_levels.cpp>` and :download:`four-material <../../../../../examples/M02_multimaterial_eb_geometry/topology_gallery/four_materials.cpp>` examples. Run the following in the full checkout with their companion headers. Plotting uses Python 3.10+, NumPy and Matplotlib.
 
    .. code-block:: bash
 
-      cmake --build .build-m02 --parallel 2 --target hall_channel_case hall_levels_example four_materials_example
+      cmake --build .build-m02 --parallel 2 --target \
+          hall_channel_case hall_levels_example four_materials_example
       .build-m02/hall_channel_case 8 8 8 --connectivity
-      python examples/M02_multimaterial_eb_geometry/topology_gallery/plot.py .build-m02 ../algoplasma-figures
+      python3 examples/M02_multimaterial_eb_geometry/topology_gallery/plot.py \
+          .build-m02 ../algoplasma-figures
+
+   C++ constructs the topology. Python runs the examples, reads JSON and draws the figures. Cell counts are nx, ny and nz in order. ``--connectivity`` prints only the compact counts. Omit it for this case's full export.
+
+   :doc:`Check expected results <validation>` · :doc:`Test guide </tests/014_boundary/M02_multimaterial_eb_geometry/index>` · :doc:`Select an API <reference>`.
 
 .. 2026-12-01 15:49 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
 .. 2026-12-20 14:37 +0800 | Kunpeng Zhong | edit (Codex-assisted)
-
 .. 2026-12-20 17:30 +0800 | Kunpeng Zhong | edit (Codex-assisted)
+.. 2026-12-21 10:53 +0800 | Kunpeng Zhong | edit (Codex-assisted)
+.. 2026-12-21 13:20 +0800 | Kunpeng Zhong | edit (Codex-assisted)

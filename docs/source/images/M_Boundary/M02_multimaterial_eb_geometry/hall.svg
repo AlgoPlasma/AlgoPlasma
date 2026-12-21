@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="350" viewBox="0 0 800 350" role="img">
+<title>The same wall seen from above and from the side</title>
+<!-- 2026-12-21 11:06 +0800 | Kunpeng Zhong -->
+<defs><marker id="a" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 Z" fill="#45647a"/></marker></defs>
+<g font-family="DejaVu Sans, sans-serif" font-size="16" fill="#173550" text-anchor="middle" stroke-linecap="round" stroke-linejoin="round">
+<text x="190" y="25" font-size="18" fill="#173550" font-weight="700" text-anchor="middle">Cross section   z = 12.5 mm</text>
+<text x="587" y="25" font-size="18" fill="#173550" font-weight="700" text-anchor="middle">Axial cut   y = 0</text>
+<rect x="60" y="50" width="260" height="260" rx="0" fill="#f6dbad" stroke="none" stroke-width="1"/>
+<circle cx="190" cy="180" r="92.85714285714286" fill="#91d7ed" stroke="#173550" stroke-width="2"/>
+<circle cx="190" cy="180" r="65" fill="#f6dbad" stroke="#173550" stroke-width="2"/>
+<path d="M60 50L60 310" fill="none" stroke="#7495a5" stroke-width="0.85" stroke-dasharray="3 5"/>
+<path d="M60 50L320 50" fill="none" stroke="#45647a" stroke-width="1" stroke-dasharray="3 5"/>
+<text x="60" y="328" font-size="14" fill="#173550" font-weight="400" text-anchor="middle">-70</text>
+<text x="52" y="55" font-size="14" fill="#45647a" font-weight="400" text-anchor="end">70</text>
+<path d="M125 50L125 310" fill="none" stroke="#7495a5" stroke-width="0.85" stroke-dasharray="3 5"/>
+<path d="M60 115L320 115" fill="none" stroke="#45647a" stroke-width="1" stroke-dasharray="3 5"/>
+<text x="125" y="328" font-size="14" fill="#173550" font-weight="400" text-anchor="middle">-35</text>
+<text x="52" y="120" font-size="14" fill="#45647a" font-weight="400" text-anchor="end">35</text>
+<path d="M190 50L190 310" fill="none" stroke="#7495a5" stroke-width="0.85" stroke-dasharray="3 5"/>
+<path d="M60 180L320 180" fill="none" stroke="#45647a" stroke-width="1" stroke-dasharray="3 5"/>
+<text x="190" y="328" font-size="14" fill="#173550" font-weight="400" text-anchor="middle">0</text>
+<text x="52" y="185" font-size="14" fill="#45647a" font-weight="400" text-anchor="end">0</text>
+<path d="M255 50L255 310" fill="none" stroke="#7495a5" stroke-width="0.85" stroke-dasharray="3 5"/>
+<path d="M60 245L320 245" fill="none" stroke="#45647a" stroke-width="1" stroke-dasharray="3 5"/>
+<text x="255" y="328" font-size="14" fill="#173550" font-weight="400" text-anchor="middle">35</text>
+<text x="52" y="250" font-size="14" fill="#45647a" font-weight="400" text-anchor="end">-35</text>
+<path d="M320 50L320 310" fill="none" stroke="#7495a5" stroke-width="0.85" stroke-dasharray="3 5"/>
+<path d="M60 310L320 310" fill="none" stroke="#45647a" stroke-width="1" stroke-dasharray="3 5"/>
+<text x="320" y="328" font-size="14" fill="#173550" font-weight="400" text-anchor="middle">70</text>
+<text x="52" y="315" font-size="14" fill="#45647a" font-weight="400" text-anchor="end">-70</text>
+<text x="190" y="346" font-size="15" fill="#173550" font-weight="400" text-anchor="middle">x (mm)</text>
+<text x="54" y="43" font-size="14" fill="#173550" font-weight="400" text-anchor="middle">y (mm)</text>
+<text x="190" y="162" font-size="16" fill="#173550" font-weight="700" text-anchor="middle">Wall</text>
+<text x="190" y="107" font-size="15" fill="#173550" font-weight="700" text-anchor="middle">Plasma</text>
+<rect x="394" y="99" width="392" height="196" rx="0" fill="#91d7ed" stroke="#7495a5" stroke-width="1"/>
+<rect x="394.0" y="225" width="56.0" height="70" rx="0" fill="#f6dbad" stroke="none" stroke-width="1"/>
+<path d="M394.0 295V225H450.0V295" fill="none" stroke="#173550" stroke-width="1.8"/>
+<rect x="492.0" y="225" width="196.0" height="70" rx="0" fill="#f6dbad" stroke="none" stroke-width="1"/>
+<path d="M492.0 295V225H688.0V295" fill="none" stroke="#173550" stroke-width="1.8"/>
+<rect x="730.0" y="225" width="56.0" height="70" rx="0" fill="#f6dbad" stroke="none" stroke-width="1"/>
+<path d="M730.0 295V225H786.0V295" fill="none" stroke="#173550" stroke-width="1.8"/>
+<text x="394.0" y="314" font-size="14" fill="#173550" font-weight="400" text-anchor="middle">-70</text>
+<text x="450.0" y="314" font-size="14" fill="#173550" font-weight="400" text-anchor="middle">-50</text>
+<text x="492.0" y="314" font-size="14" fill="#173550" font-weight="400" text-anchor="middle">-35</text>
+<text x="590.0" y="314" font-size="14" fill="#173550" font-weight="400" text-anchor="middle">0</text>
+<text x="688.0" y="314" font-size="14" fill="#173550" font-weight="400" text-anchor="middle">35</text>
+<text x="730.0" y="314" font-size="14" fill="#173550" font-weight="400" text-anchor="middle">50</text>
+<text x="786.0" y="314" font-size="14" fill="#173550" font-weight="400" text-anchor="middle">70</text>
+<text x="385" y="300.0" font-size="14" fill="#45647a" font-weight="400" text-anchor="end">0</text>
+<text x="385" y="230.0" font-size="14" fill="#45647a" font-weight="400" text-anchor="end">25</text>
+<text x="385" y="104.0" font-size="14" fill="#45647a" font-weight="400" text-anchor="end">70</text>
+<text x="391" y="83" font-size="15" fill="#173550" font-weight="400" text-anchor="middle">z (mm)</text>
+<text x="590" y="337" font-size="15" fill="#173550" font-weight="400" text-anchor="middle">x (mm)</text>
+<text x="590" y="146" font-size="17" fill="#173550" font-weight="700" text-anchor="middle">Plasma</text>
+<text x="590" y="250" font-size="17" fill="#173550" font-weight="700" text-anchor="middle">Wall</text>
+<path d="M394 260L786 260" fill="none" stroke="#1e5783" stroke-width="1.3" stroke-dasharray="4 5"/>
+<text x="590" y="214" font-size="15" fill="#173550" font-weight="400" text-anchor="middle">Exit at 25 mm</text>
+</g></svg>

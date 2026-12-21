@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="235" viewBox="0 0 800 235" role="img">
+<title>Negative regions from two overlapping disks</title>
+<!-- 2026-12-21 11:07 +0800 | Kunpeng Zhong -->
+<defs><marker id="a" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 Z" fill="#45647a"/></marker></defs>
+<g font-family="DejaVu Sans, sans-serif" font-size="16" fill="#173550" text-anchor="middle" stroke-linecap="round" stroke-linejoin="round">
+<text x="134" y="26" font-size="18" fill="#173550" font-weight="700" text-anchor="middle">Union</text>
+<path d="M134 55.670A71 71 0 1 0 134 180.330A71 71 0 1 0 134 55.670Z" fill="#91d7ed" stroke="none" stroke-width="0"/>
+<circle cx="100" cy="118" r="71" fill="none" stroke="#45647a" stroke-width="1.5"/>
+<text x="66" y="124" font-size="17" fill="#173550" font-weight="700" text-anchor="middle">f</text>
+<circle cx="168" cy="118" r="71" fill="none" stroke="#45647a" stroke-width="1.5"/>
+<text x="202" y="124" font-size="17" fill="#173550" font-weight="700" text-anchor="middle">g</text>
+<path d="M134 55.670A71 71 0 1 0 134 180.330A71 71 0 1 0 134 55.670Z" fill="none" stroke="#006d69" stroke-width="3"/>
+<circle cx="134" cy="55.67023183101031" r="3.6" fill="#ba4428" stroke="none" stroke-width="1"/>
+<circle cx="134" cy="180.3297681689897" r="3.6" fill="#ba4428" stroke="none" stroke-width="1"/>
+<text x="134" y="220" font-size="18" fill="#173550" font-weight="700" text-anchor="middle">min(f, g)</text>
+<text x="399" y="26" font-size="18" fill="#173550" font-weight="700" text-anchor="middle">Intersection</text>
+<path d="M399 55.670A71 71 0 0 0 399 180.330A71 71 0 0 0 399 55.670Z" fill="#91d7ed" stroke="none" stroke-width="0"/>
+<circle cx="365" cy="118" r="71" fill="none" stroke="#45647a" stroke-width="1.5"/>
+<text x="331" y="124" font-size="17" fill="#173550" font-weight="700" text-anchor="middle">f</text>
+<circle cx="433" cy="118" r="71" fill="none" stroke="#45647a" stroke-width="1.5"/>
+<text x="467" y="124" font-size="17" fill="#173550" font-weight="700" text-anchor="middle">g</text>
+<path d="M399 55.670A71 71 0 0 0 399 180.330A71 71 0 0 0 399 55.670Z" fill="none" stroke="#006d69" stroke-width="3"/>
+<circle cx="399" cy="55.67023183101031" r="3.6" fill="#ba4428" stroke="none" stroke-width="1"/>
+<circle cx="399" cy="180.3297681689897" r="3.6" fill="#ba4428" stroke="none" stroke-width="1"/>
+<text x="399" y="220" font-size="18" fill="#173550" font-weight="700" text-anchor="middle">max(f, g)</text>
+<text x="664" y="26" font-size="18" fill="#173550" font-weight="700" text-anchor="middle">Difference</text>
+<path d="M664 55.670A71 71 0 1 0 664 180.330A71 71 0 0 1 664 55.670Z" fill="#91d7ed" stroke="none" stroke-width="0"/>
+<circle cx="630" cy="118" r="71" fill="none" stroke="#45647a" stroke-width="1.5"/>
+<text x="596" y="124" font-size="17" fill="#173550" font-weight="700" text-anchor="middle">f</text>
+<circle cx="698" cy="118" r="71" fill="none" stroke="#45647a" stroke-width="1.5"/>
+<text x="732" y="124" font-size="17" fill="#173550" font-weight="700" text-anchor="middle">g</text>
+<path d="M664 55.670A71 71 0 1 0 664 180.330A71 71 0 0 1 664 55.670Z" fill="none" stroke="#006d69" stroke-width="3"/>
+<circle cx="664" cy="55.67023183101031" r="3.6" fill="#ba4428" stroke="none" stroke-width="1"/>
+<circle cx="664" cy="180.3297681689897" r="3.6" fill="#ba4428" stroke="none" stroke-width="1"/>
+<text x="664" y="220" font-size="18" fill="#173550" font-weight="700" text-anchor="middle">max(f, −g)</text>
+</g></svg>

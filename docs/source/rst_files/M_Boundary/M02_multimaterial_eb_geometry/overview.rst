@@ -1,72 +1,113 @@
-Material Sections
-=================
+01. Introduction and Overview
+=============================
 
 .. raw:: html
 
-   <div class="ap-language-switch" role="group" aria-label="Language switch">
+   <div class="ap-language-switch" role="group" aria-label="Language">
      <button type="button" class="ap-lang-button" data-ap-set-lang="zh">中文</button>
      <button type="button" class="ap-lang-button" data-ap-set-lang="en">English</button>
    </div>
 
-.. container:: ap-lang ap-lang-zh
+.. container:: ap-lang ap-lang-zh m02-lesson
 
-   .. rubric:: 在背景网格中划分材料
+   .. rubric:: 球面切割单格
 
-   嵌入边界（EB）让曲面穿过已有的背景网格。一个网格单元可以同时包含等离子体和壁面材料。
-   几何模块识别每种材料在格内占据的连通区域（fragment）以及它们共用的界面，
-   使场和粒子计算可以沿用原网格，并区分各自作用的区域。
-
-   .. rubric:: 一张曲面在两个高度的截面
-
-   取长度 :math:`L=1\,\mathrm{m}`，考虑底面为 :math:`[0,L]^2`、高度为 :math:`L/8` 的一个网格单元。
-   材料由以下无量纲水平集函数确定。
+   取边长 :math:`1\,\mathrm{m}` 的立方体，三个坐标都从 0 到 1。下文在表达式中使用以米为单位的坐标数值。在原点放置半径 :math:`0.5\,\mathrm{m}` 的球，球内是等离子体，球外是壁材。格子只容纳球的八分之一。
 
    .. math::
 
-      f(x,y,z) = \frac{z}{L} + \exp\!\left(\frac{x^2+y^2}{L^2}\right) - \frac{5}{4}.
+      f(x,y,z)=x^2+y^2+z^2-\tfrac14.
 
-   :math:`f<0` 是等离子体（蓝色），:math:`f>0` 是壁面材料（沙色），:math:`f=0` 是两种材料之间的曲面。图中的深色线是曲面与截面的交线。
-   左图是下端面，右图是上端面，两图使用相同的坐标和比例。沿 :math:`z` 升高时，
-   零线向原点收缩，因此上端面上的等离子体面积较小。
+   在原点，:math:`f=-1/4`。沿正 x 方向走到 :math:`x=1/2` 时碰到球面，继续走就进入壁材。这里约定 :math:`f<0` 表示等离子体，:math:`f>0` 表示壁材，双方共用的球面部分是嵌入边界（EB）。
 
-   .. plot:: images/M_Boundary/M02_multimaterial_eb_geometry/material_sections.py
-      :include-source: false
-      :alt: 同一网格单元上下端面的材料分布。蓝色等离子体位于左下角，沙色壁面材料在外侧，深色四分之一圆弧为界面。
-      :width: 680px
+   .. figure:: /images/M_Boundary/M02_multimaterial_eb_geometry/octant.svg
+      :align: center
+      :width: 800px
+      :alt: 八分之一球、六个格面的展开图和两种材料。
 
-   :doc:`查看 M02 几何接口 </rst_files/M_Boundary/M02_multimaterial_eb_geometry>` ·
-   :doc:`运行这个三维算例 </rst_files/M_Boundary/M02_multimaterial_eb_geometry/examples>`
+      解析示意。左边绿色曲面是 EB。中间上排三个过原点的格面各分成蓝色和沙色两片，下排三面全为壁材。右图的 P 表示等离子体，W 表示壁材。
 
-.. container:: ap-lang ap-lang-en
+   .. rubric:: 面数与关联数
 
-   .. rubric:: Partitioning materials on a background mesh
+   在一个网格单元（cell）内，同一种材料的每个连通区域称为一个 **材料体（fragment）**。这里等离子体和壁材各占一个连通区域，所以一格里有两个材料体。
 
-   An embedded boundary (EB) lets a curved surface pass through an existing mesh. One cell can contain both plasma and wall material.
-   The geometry module identifies each connected material region (fragment) within the cell and the interface it shares with a neighbor.
-   Field and particle calculations can then distinguish the regions while using the original mesh.
-
-   .. rubric:: Two sections of one surface
-
-   Let :math:`L=1\,\mathrm{m}`. Consider one cell with base :math:`[0,L]^2` and height :math:`L/8`.
-   Define the materials with the dimensionless level set
+   把每张面只数一次。经过原点的三个格面各被切成两片，另外三个格面各保留一整片。加上格内的一张球面，共有
 
    .. math::
 
-      f(x,y,z) = \frac{z}{L} + \exp\!\left(\frac{x^2+y^2}{L^2}\right) - \frac{5}{4}.
+      N_\mathrm{face}=3\times2+3+1=10.
 
-   Plasma occupies :math:`f<0` (blue) and wall material occupies :math:`f>0` (sand).
-   The dark curve is their interface, :math:`f=0`. The lower and upper faces are shown at the same scale.
-   As :math:`z` increases, the zero contour shrinks toward the origin, so plasma occupies a smaller area on the upper face.
+   从一个材料体看一张面，形成一条 **关联（incidence）**。从等离子体出发，能看到三片外边界和球面。从壁材出发，能看到六片外边界和同一张球面。于是
 
-   .. plot:: images/M_Boundary/M02_multimaterial_eb_geometry/material_sections.py
-      :include-source: false
-      :alt: Material distributions on the lower and upper faces of one cell. A quarter-circle separates blue plasma at the lower left from the surrounding sand-colored wall.
-      :width: 680px
+   .. math::
 
-   :doc:`M02 geometry interface </rst_files/M_Boundary/M02_multimaterial_eb_geometry>` ·
-   :doc:`Run this 3D example </rst_files/M_Boundary/M02_multimaterial_eb_geometry/examples>`
+      N_\mathrm{incidence}=(3+1)+(6+1)=11.
+
+   球面只算一张面，却同时属于两个材料体，因此有两条关联。
+
+   如果在右边再接一格壁材，原来的右侧外边界就成了两格壁材的共享面。相邻两格中，同种材料能通过共享面相连的每一片连通区域称为一个 **普通开口（opening）**。本例中，整个共享面就是一个开口。
+
+   .. rubric:: 建图流程
+
+   先验证函数和材料规则，再判断球面在哪些面上出现。随后在格内区分材料体，核对共享面的两侧，最后才给实体分配可查询的身份。图中保存几何与关联，调用者可以在图外按身份绑定密度和电势。
+
+   **小测**　把半径缩小到 :math:`0.3\,\mathrm{m}`，试着重新计算面数和关联数。
+
+   **答案**　仍有 10 张面、11 条关联。球面仍然只与经过原点的三个格面相交。球面面积和两种材料的体积都变了，连接关系保持不变。
+
+   下一步看 :doc:`两个隐函数与四种材料 <materials>`。
+
+.. container:: ap-lang ap-lang-en m02-lesson
+
+   .. rubric:: A sphere in one cell
+
+   Take the unit cube with coordinates from 0 to 1. Expressions use numerical coordinates in metres. Centre a sphere of radius :math:`0.5\,\mathrm{m}` at the origin, with plasma inside and wall material outside. One octant of the sphere lies in the cell.
+
+   .. math::
+
+      f(x,y,z)=x^2+y^2+z^2-\tfrac14.
+
+   At the origin :math:`f=-1/4`. Move along the positive x axis. At :math:`x=1/2` you meet the sphere and then enter the wall. Here :math:`f<0` means plasma and :math:`f>0` means wall. The shared spherical patch is the embedded boundary (EB).
+
+   .. figure:: /images/M_Boundary/M02_multimaterial_eb_geometry/octant.svg
+      :align: center
+      :width: 800px
+      :alt: A spherical octant, six box faces and two material regions.
+
+      Analytical sketch. Green marks the EB. Each of the three faces through the origin splits into blue and sand patches. The opposite faces are all wall. P denotes plasma and W denotes wall material.
+
+   .. rubric:: Faces and incidences
+
+   Each connected region of a single material inside a cell is a **fragment**. The plasma and the wall each form one connected region, giving two fragments in this cell.
+
+   Count each distinct face once. The three cell faces through the origin split into two patches each. The three opposite faces stay whole. Including the curved face inside the cell gives
+
+   .. math::
+
+      N_\mathrm{face}=3\times2+3+1=10.
+
+   An **incidence** records one use of a face by a fragment. Plasma sees three exterior patches and the sphere. The wall sees six exterior patches and the same sphere. Thus
+
+   .. math::
+
+      N_\mathrm{incidence}=(3+1)+(6+1)=11.
+
+   Visiting every fragment's faces counts the EB twice.
+
+   Adding a wall cell to the right turns the right exterior face into a shared face. Each connected patch through which the same material continues from one cell to the next is an **opening**. Here the entire shared face is one opening.
+
+   .. rubric:: Graph construction
+
+   Validate the functions and material rules, then find the box faces that meet the sphere. Identify fragments inside the cell, match both sides of shared faces and give the entities queryable identities. The graph stores geometry and incidences. Callers can associate density and potential with these identities in separate storage.
+
+   **Quick quiz.** Reduce the radius to :math:`0.3\,\mathrm{m}` and count the faces and incidences again.
+
+   **Answer.** There are still 10 faces and 11 incidences. The sphere still cuts only the three cell faces through the origin. The curved area and both volumes change while connectivity stays the same.
+
+   Next, :doc:`describe four materials with two functions <materials>`.
 
 .. 2026-11-29 14:49 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
 .. 2026-12-01 16:09 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
-
 .. 2026-12-20 17:30 +0800 | Kunpeng Zhong | edit (Codex-assisted)
+.. 2026-12-21 10:45 +0800 | Kunpeng Zhong | edit (Codex-assisted)
+.. 2026-12-21 13:22 +0800 | Kunpeng Zhong | edit (Codex-assisted)

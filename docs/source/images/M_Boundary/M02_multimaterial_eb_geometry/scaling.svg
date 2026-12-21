@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="293" viewBox="0 0 800 293" role="img">
+<title>Four-ball compact construction on the original mesh alignment</title>
+<!-- 2026-12-21 11:06 +0800 | Kunpeng Zhong -->
+<defs><marker id="a" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 Z" fill="#45647a"/></marker></defs>
+<g font-family="DejaVu Sans, sans-serif" font-size="16" fill="#173550" text-anchor="middle" stroke-linecap="round" stroke-linejoin="round">
+<text x="214" y="25" font-size="18" fill="#173550" font-weight="700" text-anchor="middle">Build time (s)</text>
+<path d="M68 210.0L356 210.0" fill="none" stroke="#dbe5ea" stroke-width="1.5"/>
+<text x="61" y="215.0" font-size="13" fill="#45647a" font-weight="400" text-anchor="end">0.01</text>
+<path d="M68 158.0L356 158.0" fill="none" stroke="#dbe5ea" stroke-width="1.5"/>
+<text x="61" y="163.0" font-size="13" fill="#45647a" font-weight="400" text-anchor="end">0.1</text>
+<path d="M68 106.0L356 106.0" fill="none" stroke="#dbe5ea" stroke-width="1.5"/>
+<text x="61" y="111.0" font-size="13" fill="#45647a" font-weight="400" text-anchor="end">1</text>
+<path d="M68 54.0L356 54.0" fill="none" stroke="#dbe5ea" stroke-width="1.5"/>
+<text x="61" y="59.0" font-size="13" fill="#45647a" font-weight="400" text-anchor="end">10</text>
+<text x="68" y="247" font-size="14" fill="#173550" font-weight="400" text-anchor="middle">128</text>
+<text x="140" y="247" font-size="14" fill="#173550" font-weight="400" text-anchor="middle">256</text>
+<text x="212" y="247" font-size="14" fill="#173550" font-weight="400" text-anchor="middle">512</text>
+<text x="284" y="247" font-size="14" fill="#173550" font-weight="400" text-anchor="middle">1024</text>
+<text x="356" y="247" font-size="14" fill="#173550" font-weight="400" text-anchor="middle">2048</text>
+<path d="M68.00,225.64 140.00,210.01 212.00,190.71 284.00,162.97 356.00,132.32" fill="none" stroke="#006d69" stroke-width="2.5"/>
+<circle cx="68" cy="225.64096180034812" r="4" fill="#006d69" stroke="none" stroke-width="1"/>
+<circle cx="140" cy="210.00903513237054" r="4" fill="#006d69" stroke="none" stroke-width="1"/>
+<circle cx="212" cy="190.70687376978293" r="4" fill="#006d69" stroke="none" stroke-width="1"/>
+<circle cx="284" cy="162.97448680547026" r="4" fill="#006d69" stroke="none" stroke-width="1"/>
+<circle cx="356" cy="132.32148445193434" r="4" fill="#006d69" stroke="none" stroke-width="1"/>
+<path d="M68.00,204.47 140.00,176.27 212.00,149.38 284.00,126.19 356.00,96.37" fill="none" stroke="#ba4428" stroke-width="2.5" stroke-dasharray="6 4"/>
+<circle cx="68" cy="204.4679953341388" r="4" fill="#ba4428" stroke="none" stroke-width="1"/>
+<circle cx="140" cy="176.26772709155927" r="4" fill="#ba4428" stroke="none" stroke-width="1"/>
+<circle cx="212" cy="149.38276464529156" r="4" fill="#ba4428" stroke="none" stroke-width="1"/>
+<circle cx="284" cy="126.19132667384054" r="4" fill="#ba4428" stroke="none" stroke-width="1"/>
+<circle cx="356" cy="96.36669161571832" r="4" fill="#ba4428" stroke="none" stroke-width="1"/>
+<text x="606" y="25" font-size="18" fill="#173550" font-weight="700" text-anchor="middle">Peak memory (MiB)</text>
+<path d="M460 200.0L748 200.0" fill="none" stroke="#dbe5ea" stroke-width="1.5"/>
+<text x="453" y="205.0" font-size="13" fill="#45647a" font-weight="400" text-anchor="end">10</text>
+<path d="M460 148.0L748 148.0" fill="none" stroke="#dbe5ea" stroke-width="1.5"/>
+<text x="453" y="153.0" font-size="13" fill="#45647a" font-weight="400" text-anchor="end">100</text>
+<path d="M460 96.0L748 96.0" fill="none" stroke="#dbe5ea" stroke-width="1.5"/>
+<text x="453" y="101.0" font-size="13" fill="#45647a" font-weight="400" text-anchor="end">1000</text>
+<path d="M460 44.0L748 44.0" fill="none" stroke="#dbe5ea" stroke-width="1.5"/>
+<text x="453" y="49.0" font-size="13" fill="#45647a" font-weight="400" text-anchor="end">10000</text>
+<text x="460" y="247" font-size="14" fill="#173550" font-weight="400" text-anchor="middle">128</text>
+<text x="532" y="247" font-size="14" fill="#173550" font-weight="400" text-anchor="middle">256</text>
+<text x="604" y="247" font-size="14" fill="#173550" font-weight="400" text-anchor="middle">512</text>
+<text x="676" y="247" font-size="14" fill="#173550" font-weight="400" text-anchor="middle">1024</text>
+<text x="748" y="247" font-size="14" fill="#173550" font-weight="400" text-anchor="middle">2048</text>
+<path d="M460.00,200.30 532.00,194.27 604.00,177.73 676.00,148.79 748.00,112.49" fill="none" stroke="#006d69" stroke-width="2.5"/>
+<circle cx="460" cy="200.29550806117888" r="4" fill="#006d69" stroke="none" stroke-width="1"/>
+<circle cx="532" cy="194.26684829762303" r="4" fill="#006d69" stroke="none" stroke-width="1"/>
+<circle cx="604" cy="177.72856567289026" r="4" fill="#006d69" stroke="none" stroke-width="1"/>
+<circle cx="676" cy="148.78586554465497" r="4" fill="#006d69" stroke="none" stroke-width="1"/>
+<circle cx="748" cy="112.48670846789179" r="4" fill="#006d69" stroke="none" stroke-width="1"/>
+<path d="M460.00,182.24 532.00,159.23 604.00,130.51 676.00,99.56 748.00,67.41" fill="none" stroke="#ba4428" stroke-width="2.5" stroke-dasharray="6 4"/>
+<circle cx="460" cy="182.23511853954116" r="4" fill="#ba4428" stroke="none" stroke-width="1"/>
+<circle cx="532" cy="159.2295863779781" r="4" fill="#ba4428" stroke="none" stroke-width="1"/>
+<circle cx="604" cy="130.51033893731932" r="4" fill="#ba4428" stroke="none" stroke-width="1"/>
+<circle cx="676" cy="99.56286855485203" r="4" fill="#ba4428" stroke="none" stroke-width="1"/>
+<circle cx="748" cy="67.41256700959667" r="4" fill="#ba4428" stroke="none" stroke-width="1"/>
+<text x="137" y="282" font-size="15" fill="#173550" font-weight="400" text-anchor="middle">Cells per axis</text>
+<path d="M285 276L323 276" fill="none" stroke="#006d69" stroke-width="3"/>
+<text x="394" y="282" font-size="16" fill="#006d69" font-weight="700" text-anchor="middle">Intersection</text>
+<path d="M503 276L541 276" fill="none" stroke="#ba4428" stroke-width="3" stroke-dasharray="6 4"/>
+<text x="589" y="282" font-size="16" fill="#ba4428" font-weight="700" text-anchor="middle">Union</text>
+</g></svg>

@@ -1,77 +1,48 @@
-# Numerical execution environment
+# Numerical Context
 
 <!-- SPDX-License-Identifier: GPL-3.0-only -->
 
-The current adapter is verified on Linux x86_64/SSE2 with GNU C++ 13.3,
-IBEX 2.9.1 and GAOL 4.2.3. Dynamic rounding is enabled and fast math is disabled.
-Other platforms or interval backend configurations return a
-`NUMERIC_ENVIRONMENT_UNSUPPORTED` diagnostic before numerical work.
-
-Each numerical entry saves the calling thread's floating-point environment.
-Inside the call, x87 uses 53-bit precision and upward rounding with all traps
-masked. SSE also rounds upward with masked traps; FTZ and DAZ are disabled so
-subnormal values remain available. Entry exception flags are saved and cleared
-for the operation. On return the caller's original flags, masks, precision,
-rounding and MXCSR control bits are restored. Internal exception flags are
-discarded, rather than merged into the caller's saved flags.
-
-```cpp
-// No application rounding-mode change is needed.
-auto prepared = prepare(checked_definition);
-if (!prepared) return;
-auto workspace = prepared.value->make_workspace();
-auto point = decimal_point({"0.1", "0", "0"});
-if (!point) return;
-auto range = workspace.evaluate({"temperature"}, *point.value);
-// The calling thread has the same floating-point environment it had on entry.
+```{raw} html
+<div class="ap-language-switch" role="group" aria-label="Language">
+  <button type="button" class="ap-lang-button" data-ap-set-lang="zh">中文</button>
+  <button type="button" class="ap-lang-button" data-ap-set-lang="en">English</button>
+</div>
 ```
 
-`check`, `prepare`, decimal conversions, public workspace evaluation/query,
-source restriction, line partitioning, root location and root comparison use
-the same private guard. The internal workspace evaluator is protected too,
-because static validation calls it directly. Root location keeps the guard
-through the interval Newton contraction after child evaluations return.
-Higher dimensional construction and queries inherit it through `AnalysisScope`.
-Each nested call saves and restores its immediate caller's environment.
+````{container} ap-lang ap-lang-zh m02-lesson
 
-The guard creates no analysis ledger and consumes no geometry budget. It does
-not change global GAOL initialization, precision or formatting. Independent
-workspaces remain necessary; the existing CORE protection remains in place.
-The numerical environment is local to each calling thread and does not make
-shared mutable workspaces safe to use concurrently.
+区间计算必须把真实值包在结果中。验证平台为 Linux x86_64/SSE2、GNU C++ 13.3、IBEX 2.9.1 和 GAOL 4.2.3，启用动态舍入，关闭 fast math。若环境不受支持，检查 `NUMERIC_ENVIRONMENT_UNSUPPORTED`；设置失败见 `NUMERIC_ENVIRONMENT_SETUP`。
 
-If saving, establishing or reading back the required environment fails, the
-operation stops with a `NUMERIC_ENVIRONMENT_SAVE` or
-`NUMERIC_ENVIRONMENT_SETUP` diagnostic. A partially established environment is
-rolled back before reporting failure. Result/Outcome boundaries catch that
-failure, including construction paths that previously bound their analysis
-scope before entering a `try` block. Analysis TLS binding changes only after
-the guard has been constructed successfully.
+```{rubric} 输入数值和可变状态
+```
 
-An inner `NUMERIC_ENVIRONMENT_*` diagnostic stops root, line and higher-level
-consumers before they use precision fallback, try another witness or publish a
-complete result. Its code, message and location are retained. Ordinary budget
-and capability fallback rules are unchanged. Some compatibility queries, such
-as scalar-root location, retain a reliable prior coarse enclosure together with
-explicit diagnostics; consumers must inspect those diagnostics and stop on an
-environment failure rather than treating that payload as a successful analysis.
+`decimal_point` 和 `decimal_box` 保留十进制输入的含义，例如 0.1 的二进制包围可以有宽度。`binary_point` 表示传入的二进制浮点数本身。MPFR 向外舍入生成包围。宽区间含零只能说明有可能为零。
 
-Destruction never throws. Restoration uses `fesetenv` with the environment
-captured by `fegetenv`, then explicitly restores the saved x87 control word and
-MXCSR. An unexpected libc failure to restore a captured environment terminates
-the process instead of continuing in an unknown numerical environment. No
-`feupdateenv` is used. Tests inspect semantic hardware fields and flags, rather
-than comparing padding bytes in `fenv_t`.
+`prepare` 的成功值共享只读定义和常数。每个线程单独调用 `make_workspace()`，同一工作区不可同时求值。数值调用期间保护浮点环境，并在返回时恢复调用者的舍入、精度、掩码及异常标志。调用者无须先修改舍入模式。
 
-The [numeric checks](../../../../../tests/014_boundary/M02_multimaterial_eb_geometry/numeric_execution_tests.cpp) exercise failed
-setup and restoration in `numeric_failures`. The extended suite includes
-`numeric_propagation` to check that the failure reaches the caller.
-The `cpu4` label identifies tests that reserve all four workers.
+可用 `numeric_failures` 核对设置失败与恢复，扩展回归的 `numeric_propagation` 检查上层能否收到失败。连续求值的耗时不能直接代表整图构造成本。
 
-<!-- Contribution history (edit times include timezone).
+````
+
+````{container} ap-lang ap-lang-en m02-lesson
+
+Interval computations must enclose the true value. The verified environment is Linux x86_64/SSE2, GNU C++ 13.3, IBEX 2.9.1 and GAOL 4.2.3, with dynamic rounding enabled and fast math disabled. Check `NUMERIC_ENVIRONMENT_UNSUPPORTED` for unsupported configurations and `NUMERIC_ENVIRONMENT_SETUP` for setup failure.
+
+```{rubric} Values and mutable state
+```
+
+`decimal_point` and `decimal_box` retain decimal meaning. The enclosure of 0.1 may have nonzero binary width. `binary_point` denotes the supplied binary value itself. MPFR rounds outwards to obtain bounds. A wide interval containing zero establishes only possibility.
+
+The returned value of `prepare` shares read-only definitions and constants. Give each thread its own `make_workspace()` result. Avoid concurrent evaluation on one workspace. Numerical calls guard the floating-point environment and restore the caller's rounding, precision, masks and exception flags on return. No caller rounding adjustment is needed.
+
+Use `numeric_failures` to check setup failure and restoration. The extended `numeric_propagation` test checks propagation to the caller. Continuous evaluation timings alone cannot predict graph construction time.
+
+````
+
+<!-- Contribution history
 2026-11-29 14:53 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
 2026-12-01 15:39 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
 2026-12-20 14:37 +0800 | Kunpeng Zhong | edit (Codex-assisted)
+2026-12-20 17:30 +0800 | Kunpeng Zhong | edit (Codex-assisted)
+2026-12-21 10:59 +0800 | Kunpeng Zhong | edit (Codex-assisted)
 -->
-
-<!-- 2026-12-20 17:30 +0800 | Kunpeng Zhong | edit (Codex-assisted) -->

@@ -1,0 +1,54 @@
+/* M02 lesson pages. Keep long C++ names readable on narrow screens. */
+.m02-lesson {
+    overflow-wrap: anywhere;
+}
+.rst-content .m02-lesson p.rubric {
+    color: #173550;
+    font-size: 1.23em;
+    line-height: 1.4;
+    margin: 1.45em 0 .6em;
+}
+.rst-content .m02-lesson code.literal {
+    white-space: normal;
+}
+.rst-content .m02-lesson figure,
+.rst-content .m02-lesson .figure {
+    margin: 1.6rem auto;
+    text-align: center;
+}
+.rst-content .m02-lesson figcaption,
+.rst-content .m02-lesson .figure .caption {
+    max-width: 800px;
+    margin: .55em auto 0;
+    text-align: left;
+    color: #43586a;
+}
+.rst-content .m02-lesson figcaption p,
+.rst-content .m02-lesson .figure .caption p {
+    font-style: normal;
+    font-size: .95rem;
+}
+.m02-lesson .math {
+    max-width: 100%;
+}
+.m02-lesson .katex {
+    font-size: 1.1em;
+}
+.m02-section-lab input[type="range"] {
+    min-height: 28px;
+}
+.m02-section-lab button:focus-visible,
+.m02-section-lab input:focus-visible {
+    outline: 2px solid #1e5783;
+    outline-offset: 3px;
+}
+@media screen and (max-width: 700px) {
+    .m02-lesson div.math {
+        padding-right: 0;
+    }
+    .rst-content .m02-lesson figure a.image-reference {
+        cursor: zoom-in;
+    }
+}
+
+/* 2026-12-21 11:06 +0800 | Kunpeng Zhong | edit (Codex-assisted) */

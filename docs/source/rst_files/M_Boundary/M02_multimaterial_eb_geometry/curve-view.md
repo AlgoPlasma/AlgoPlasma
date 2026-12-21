@@ -1,74 +1,51 @@
-# Complete owning curve views
+# Curves and Endpoints
 
 <!-- SPDX-License-Identifier: GPL-3.0-only -->
 
-Include `algoplasma/geometry/curve_view.hpp` together with the header exposing
-the original feature. Call `FeatureGeometryRef::curve_view(budget)`,
-`FiniteFeatureRef::curve_view(budget)`, or `BoundaryCurveRef::curve_view(budget)`.
-The explicit factory charges complete-chain discovery and source mapping once.
-Retain the returned `CurveView` for repeated queries of fixed geometry.
+```{raw} html
+<div class="ap-language-switch" role="group" aria-label="Language">
+  <button type="button" class="ap-lang-button" data-ap-set-lang="zh">中文</button>
+  <button type="button" class="ap-lang-button" data-ap-set-lang="en">English</button>
+</div>
+```
 
-`Complete` guarantees the entire curve is covered exactly once by the traversal.
-`Unavailable` identifies an object without curve capability, such as a point.
-`Unresolved` identifies an unproved or stopped construction. Neither latter
-state exposes a partial chart chain as a complete curve. Read the diagnostics
-and construction consumption separately from query results.
+````{container} ap-lang ap-lang-zh m02-lesson
 
-Discover every chart with `chart_count()` and `chart(i)`. A chart reports the
-actual source coordinate convention, a physical parameter axis, and direction
-`+1` or `-1` relative to the complete traversal. Parameter values have that
-coordinate's units; an affine segment's internal `[0,1]` parameter is converted
-exactly and is not presented as a physical coordinate. Direction does not
-replace a source gradient or a fragment's outward normal.
+一条圆周不能沿一个坐标轴单值表示。程序可把它分成几个局部参数段（chart）。段与段的接缝仍可以是光滑曲线的内部点。用户输入完整方程，程序处理适用范围内的分段。
 
-Each ascending domain contains two owning `CurveEndpointView` handles. An
-optional `rational_parameter()` is an exact value, never an approximation to an
-irrational limit. Use `locate()` or `locate_end()` to locate the actual endpoint
-support directly. The underlying preparation, grid carrier or original chart
-type is not a public prerequisite for an endpoint.
+```{rubric} 曲线参数段查询
+```
 
-The common query-token guarantee is a finite decimal, including exponent
-notation. PWA and ordered adapters additionally accept bounded canonical
-rationals. Legacy queries retain their original finite-decimal input gate and
-reject unsupported encodings; no rational is silently rounded or classified
-as Outside because its encoding is unavailable. Exact domain endpoints should
-be located directly, irrespective of whether a rational token is available.
+1. 引入 `algoplasma/geometry/curve_view.hpp` 和原实体的头文件。在 `FeatureGeometryRef`、`FiniteFeatureRef` 或 `BoundaryCurveRef` 上调用 `curve_view(budget)`。`Complete` 保证完整遍历且无重复。`Unavailable` 表示对象没有相应能力，`Unresolved` 表示未得到完整结论。
+2. 在同一 `CurveView` 中用 `chart_count()` 和 `chart(i)` 遍历。每段的参数域按升序保存，方向 ±1 指明它与整条曲线遍历顺序的关系。方向与体外法向无关。
+3. 必须区分局部段的上下限与整条曲线的端点。开曲线有两个正式端点记录，可以位于同一点。闭环没有正式端点。`rational_parameter()` 缺失时仍可用 `locate_end` 定位端点，避免把无理数近似成十进制再测试相等。
+4. 成员归属、位置包围 `exact_bounds` 和位置精度 `target_reached` 分开检查。公共参数支持有限十进制，部分路径还支持规范有理数。跨视图不能混用局部下标，即使数值相同。
 
-`CurveChartLocation::membership` distinguishes local Interior/LowerLimit/
-UpperLimit/Outside. `CurveView::query(chart,...)` and `locate_chart_end(chart,...)`
-add complete-curve membership. An artificial chart seam is Interior to the
-whole curve. Open curves have two formal end occurrences; these can be at the
-same geometric point. Closed curves have none. Membership evidence survives a
-positioning failure; inspect `target_reached` independently. When a position is
-present, `exact_bounds` contains reliable rational bounds on all three physical
-coordinates. The binary64 enclosure does not represent arbitrary precision.
+曲线、段和端点句柄持有各自所需的几何数据。重复查询时可以保留视图。某条边界只暴露局部记录时，不保证能恢复整条曲线。
 
-The legacy branch preserves its actual complete chart order and provenance.
-PWA and assembled branches verify a connected chain of the original exact
-segments. Ordered branches use the already-proved common feature identity,
-source and physical carrier; they preserve every original donor domain while
-traversing overlapping coverage once. A new chart's `backing_piece_count()`
-counts its retained original coverage, not extra curve visits. No Snapshot,
-mutable analysis ledger or thread state is stored by the view.
+````
 
-Curve, chart and endpoint handles can each survive destruction of all parent
-handles. `same_owner` refers to one view instance; separate factory calls need
-not share an instance. A whole-curve query rejects another view's chart even
-when its local ordinal happens to agree. New chart and backing indices are
-local to the new view; legacy APIs retain their original index domains.
+````{container} ap-lang ap-lang-en m02-lesson
 
-Use the [public curve view interface](../../../../../M_Boundary/M02_multimaterial_eb_geometry/include/algoplasma/geometry/curve_view.hpp) to traverse a complete curve. A chart boundary alone does not identify a physical corner.
+A circle cannot be a single-valued graph along one axis. The builder may use several local parameter segments (charts). Their seams can lie inside a smooth curve. Supply the entire equation and let supported builders manage the charts.
 
-Current adapters cover actual legacy complete curves, PWA features, assembled
-features, and ordered root features. A finite boundary occurrence that does not
-yet expose a complete feature retains that honest limitation. This view does
-not construct fiber-clipped topology, general space intersections, RZ–theta or
-ML/MG geometry, and does not alter existing formal graph identities.
+```{rubric} Querying curve segments
+```
 
-<!-- Contribution history (edit times include timezone).
+1. Include `algoplasma/geometry/curve_view.hpp` and the original feature header. Call `curve_view(budget)` on `FeatureGeometryRef`, `FiniteFeatureRef` or `BoundaryCurveRef`. `Complete` covers the entire curve once. `Unavailable` means the capability is absent. `Unresolved` lacks a complete conclusion.
+2. Traverse one `CurveView` with `chart_count()` and `chart(i)`. Each domain is ascending. Direction ±1 relates its order to traversal of the whole curve. This orientation is independent of outward normals.
+3. Distinguish local limits from whole-curve endpoints. An open curve has two end occurrences that may coincide geometrically. A loop has none. When `rational_parameter()` is absent, use `locate_end` directly to avoid comparing a decimal approximation with an irrational limit.
+4. Check membership, position enclosure `exact_bounds` and accuracy `target_reached` separately. Finite decimal parameters are common to all supported paths. Some accept canonical rationals. Local indices from another view cannot be substituted even if equal.
+
+Curve, chart and endpoint handles own the data they need. Keep the view for repeated queries. A local boundary occurrence alone may lack a complete curve.
+
+````
+
+<!-- Contribution history
 2026-11-29 14:53 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
 2026-12-01 15:39 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
 2026-12-20 14:37 +0800 | Kunpeng Zhong | edit (Codex-assisted)
+2026-12-20 17:30 +0800 | Kunpeng Zhong | edit (Codex-assisted)
+2026-12-21 10:59 +0800 | Kunpeng Zhong | edit (Codex-assisted)
+2026-12-21 13:22 +0800 | Kunpeng Zhong | edit (Codex-assisted)
 -->
-
-<!-- 2026-12-20 17:30 +0800 | Kunpeng Zhong | edit (Codex-assisted) -->

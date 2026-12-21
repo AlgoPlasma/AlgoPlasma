@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="312" viewBox="0 0 800 312" role="img">
+<title>Two disconnected B patches at x = 15/32 m</title>
+<!-- 2026-12-21 11:06 +0800 | Kunpeng Zhong -->
+<defs><marker id="a" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 Z" fill="#45647a"/></marker></defs>
+<g font-family="DejaVu Sans, sans-serif" font-size="16" fill="#173550" text-anchor="middle" stroke-linecap="round" stroke-linejoin="round">
+<text x="190" y="26" font-size="18" fill="#173550" font-weight="700" text-anchor="middle">Shared face   x = 15/32 m</text>
+<text x="607" y="26" font-size="18" fill="#173550" font-weight="700" text-anchor="middle">Openings across the face</text>
+<rect x="70" y="48" width="220" height="220" rx="0" fill="#f6dbad" stroke="none" stroke-width="1"/>
+<defs><clipPath id="area"><rect x="70" y="48" width="220" height="220"/></clipPath><clipPath id="low"><rect x="70" y="158" width="220" height="110"/></clipPath></defs>
+<g clip-path="url(#area)">
+<rect x="70" y="48" width="220" height="110.0" rx="0" fill="#cebff1" stroke="none" stroke-width="1"/>
+<path d="M70 213 Q180 -7 290 213V268H70Z" fill="#a4deca" stroke="none" stroke-width="0"/>
+<g clip-path="url(#low)">
+<path d="M70 213 Q180 -7 290 213V268H70Z" fill="#91d7ed" stroke="none" stroke-width="0"/>
+</g>
+<path d="M70 213 Q180 -7 290 213" fill="none" stroke="#006d69" stroke-width="2.5"/>
+<path d="M70 158L290 158" fill="none" stroke="#1e5783" stroke-width="2.5"/>
+</g>
+<text x="180" y="216" font-size="16" fill="#173550" font-weight="700" text-anchor="middle">A</text>
+<text x="85" y="176" font-size="16" fill="#173550" font-weight="700" text-anchor="middle">B</text>
+<text x="275" y="176" font-size="16" fill="#173550" font-weight="700" text-anchor="middle">B</text>
+<text x="180" y="142" font-size="16" fill="#173550" font-weight="700" text-anchor="middle">C</text>
+<text x="180" y="83" font-size="16" fill="#173550" font-weight="700" text-anchor="middle">D</text>
+<text x="70" y="288" font-size="14" fill="#173550" font-weight="400" text-anchor="middle">0</text>
+<text x="58" y="273" font-size="14" fill="#45647a" font-weight="400" text-anchor="end">0</text>
+<text x="180.0" y="288" font-size="14" fill="#173550" font-weight="400" text-anchor="middle">0.5</text>
+<text x="58" y="163.0" font-size="14" fill="#45647a" font-weight="400" text-anchor="end">0.5</text>
+<text x="290" y="288" font-size="14" fill="#173550" font-weight="400" text-anchor="middle">1</text>
+<text x="58" y="53" font-size="14" fill="#45647a" font-weight="400" text-anchor="end">1</text>
+<text x="180" y="307" font-size="16" fill="#173550" font-weight="400" text-anchor="middle">y (m)</text>
+<text x="23" y="135" font-size="15" fill="#173550" font-weight="400" text-anchor="middle">z (m)</text>
+<text x="312" y="152" font-size="14" fill="#1e5783" font-weight="400" text-anchor="start">p = 0</text>
+<path d="M290 158L307 158" fill="none" stroke="#1e5783" stroke-width="1"/>
+<text x="312" y="218" font-size="14" fill="#006d69" font-weight="400" text-anchor="start">q = 0</text>
+<path d="M290 213L307 213" fill="none" stroke="#006d69" stroke-width="1"/>
+<path d="M487 79L716 79" fill="none" stroke="#006d69" stroke-width="2.8"/>
+<text x="596" y="73.0" font-size="14" fill="#006d69" font-weight="400" text-anchor="middle">#12</text>
+<path d="M487 127L716 151" fill="none" stroke="#006d69" stroke-width="2.8"/>
+<text x="596" y="133.24" font-size="14" fill="#006d69" font-weight="400" text-anchor="middle">#13</text>
+<path d="M487 175L716 151" fill="none" stroke="#006d69" stroke-width="2.8"/>
+<text x="596" y="182" font-size="14" fill="#006d69" font-weight="400" text-anchor="middle">#14</text>
+<path d="M487 223L716 223" fill="none" stroke="#006d69" stroke-width="2.8"/>
+<text x="596" y="217.0" font-size="14" fill="#006d69" font-weight="400" text-anchor="middle">#15</text>
+<path d="M487 271L716 271" fill="none" stroke="#006d69" stroke-width="2.8"/>
+<text x="596" y="265.0" font-size="14" fill="#006d69" font-weight="400" text-anchor="middle">#16</text>
+<circle cx="487" cy="79" r="20" fill="#91d7ed" stroke="#173550" stroke-width="1.5"/>
+<text x="487" y="85" font-size="16" fill="#173550" font-weight="700" text-anchor="middle">A0</text>
+<circle cx="487" cy="127" r="20" fill="#f6dbad" stroke="#173550" stroke-width="1.5"/>
+<text x="487" y="133" font-size="16" fill="#173550" font-weight="700" text-anchor="middle">B1</text>
+<circle cx="487" cy="175" r="20" fill="#f6dbad" stroke="#173550" stroke-width="1.5"/>
+<text x="487" y="181" font-size="16" fill="#173550" font-weight="700" text-anchor="middle">B2</text>
+<circle cx="487" cy="223" r="20" fill="#a4deca" stroke="#173550" stroke-width="1.5"/>
+<text x="487" y="229" font-size="16" fill="#173550" font-weight="700" text-anchor="middle">C3</text>
+<circle cx="487" cy="271" r="20" fill="#cebff1" stroke="#173550" stroke-width="1.5"/>
+<text x="487" y="277" font-size="16" fill="#173550" font-weight="700" text-anchor="middle">D4</text>
+<circle cx="716" cy="79" r="20" fill="#91d7ed" stroke="#173550" stroke-width="1.5"/>
+<text x="716" y="85" font-size="16" fill="#173550" font-weight="700" text-anchor="middle">A5</text>
+<circle cx="716" cy="151" r="20" fill="#f6dbad" stroke="#173550" stroke-width="1.5"/>
+<text x="716" y="157" font-size="16" fill="#173550" font-weight="700" text-anchor="middle">B6</text>
+<circle cx="716" cy="223" r="20" fill="#a4deca" stroke="#173550" stroke-width="1.5"/>
+<text x="716" y="229" font-size="16" fill="#173550" font-weight="700" text-anchor="middle">C7</text>
+<circle cx="716" cy="271" r="20" fill="#cebff1" stroke="#173550" stroke-width="1.5"/>
+<text x="716" y="277" font-size="16" fill="#173550" font-weight="700" text-anchor="middle">D8</text>
+<text x="487" y="51" font-size="15" fill="#45647a" font-weight="400" text-anchor="middle">Left cell</text>
+<text x="716" y="51" font-size="15" fill="#45647a" font-weight="400" text-anchor="middle">Right cell</text>
+</g></svg>
