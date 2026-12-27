@@ -1,5 +1,9 @@
 // SPDX-License-Identifier: GPL-3.0-only
 #include "cylindrical_height_proof.hpp"
+#include "cylindrical_height_diagonal.hpp"
+#include "cylindrical_height_profile_detail.hpp"
+#include "cylindrical_section_proof.hpp"
+#include "cylindrical_height_meridian.hpp"
 #include "cylindrical_height_sector_order.hpp"
 #include "cylindrical_height_sector_detail.hpp"
 #include "cylindrical_numeric_detail.hpp"
@@ -28,6 +32,7 @@ using height_arithmetic::Exact;
 using height_arithmetic::quadratic_sign;
 
 Range transverse(const CylindricalHeightLaw& law,const XY& xy,const Rational& r2,const Exact& exact){
+    if(law.profile)return height_profile::term(law,xy,exact);
     auto out=point_range(exact.add(law.constant,exact.mul(law.radial_squared,r2)));
     out=exact.sum(out,exact.scale(law.x,xy[0]));
     out=exact.sum(out,exact.scale(law.y,xy[1]));
@@ -39,6 +44,7 @@ Range transverse(const CylindricalHeightLaw& law,const XY& xy,const Rational& r2
     return out;
 }
 std::array<Range,3> gradient(const CylindricalHeightLaw& law,const XY& xy,const Exact& exact){
+    if(law.profile)return height_profile::gradient(law,xy,exact);
     const auto xfactor=exact.mul(2,exact.add(law.radial_squared,law.anisotropy));
     const auto yfactor=exact.mul(2,exact.add(law.radial_squared,-law.anisotropy));
     return {exact.sum(point_range(law.x),exact.sum(exact.scale(xfactor,xy[0]),exact.scale(law.xy,xy[1]))),
@@ -53,6 +59,10 @@ Sign resolved_sign(const Range& value){
 }
 Range global_height(const CylindricalHeightLaw& law,const CylindricalGrid& grid,const Exact& exact,bool linear_bound=true){
     const auto& r=grid.radial_edges;
+    if(law.radial!=0){
+        const auto line=exact.sum(point_range(law.constant),exact.scale(law.radial,{r.front(),r.back()}));
+        return exact.scale(exact.div(-1,law.axial),line);
+    }
     const auto r0=exact.mul(r.front(),r.front()),r1=exact.mul(r.back(),r.back());
     // The annular radial term has exact extrema. Triangle inequalities supply
     // independent safe bounds for the non-radial terms on the complete turn.
@@ -79,12 +89,16 @@ std::optional<Range> strict_linear_bracket(const Range& base,const Rational& amp
     const auto bound=exact.div(exact.add(gap,exact.div(amplitude_squared,gap)),2);
     return Range{exact.add(base[0],-bound),exact.add(base[1],bound)};
 }
-std::optional<HeightSlab> strict_slab(const CylindricalHeightLaw& law,const CylindricalGrid& grid,const Exact& exact){
+std::optional<HeightSlab> strict_slab(const CylindricalHeightLaw& law,const CylindricalGrid& grid,const Exact& exact,
+                                     bool& interior){
     const auto height=global_height(law,grid,exact);
     const auto& z=grid.axial_edges;
     for(std::size_t slab=0;slab+1<z.size();++slab){
         charge_node();charge_comparison();charge_comparison();
-        if(z[slab]<height[0]&&height[1]<z[slab+1])return HeightSlab{slab,height};
+        const bool above=z[slab]<height[0],below=height[1]<z[slab+1];
+        if(!slab)interior=above;
+        if(slab+2==z.size())interior=interior&&below;
+        if(above&&below)return HeightSlab{slab,height};
     }
     if(law.x==0||law.y==0)return std::nullopt;
     const auto base=global_height(law,grid,exact,false);
@@ -108,7 +122,11 @@ CylindricalHeightRadialPartition radial_partition(const CylindricalHeightLaw& la
     for(std::size_t k=0;k<z.size();++k){
         charge_node();charge_comparison();
         if(z[k]<range[0]||z[k]>range[1])continue;
-        const auto square=exact.div(-exact.add(exact.mul(law.axial,z[k]),law.constant),law.radial_squared);
+        // Monotonicity makes each active cap a single physical circle.
+        // Store squared radii in both cases to share the projected carriers.
+        const auto offset=exact.add(exact.mul(law.axial,z[k]),law.constant);
+        const auto root=exact.div(-offset,law.radial!=0?law.radial:law.radial_squared);
+        const auto square=law.radial!=0?exact.mul(root,root):root;
         charge_record();
         squares.insert(square);
     }
@@ -117,7 +135,15 @@ CylindricalHeightRadialPartition radial_partition(const CylindricalHeightLaw& la
     const auto scale=exact.div(-1,law.axial);
     for(const auto& square:squares){
         charge_node();charge_record(3);
-        const auto height=exact.mul(scale,exact.add(law.constant,exact.mul(law.radial_squared,square)));
+        // A conical knot came either from the host radius or from the
+        // rational inverse of its meridian. It has an exact positive root.
+        auto radial=exact.mul(law.radial_squared,square);
+        if(law.radial!=0){
+            const auto radius=cylindrical_exact_sqrt(square);
+            if(!radius)fail("CYLINDRICAL_HEIGHT_VERTEX","missing rational cone intercept",location);
+            radial=exact.mul(law.radial,*radius);
+        }
+        const auto height=exact.mul(scale,exact.add(law.constant,radial));
         const auto level=std::lower_bound(z.begin(),z.end(),height,[](const auto& a,const auto& b){charge_comparison();return a<b;});
         std::optional<std::size_t> knot;
         if(level!=z.end()&&*level==height){
@@ -181,7 +207,8 @@ void angular_sectors(CylindricalHeightAngularPartition& out,const CylindricalGri
     }
 }
 bool linear_height(const CylindricalHeightLaw& law){
-    return law.axial!=0&&(law.x!=0||law.y!=0)&&law.radial_squared==0&&law.anisotropy==0&&law.xy==0;
+    return law.axial!=0&&law.axial_squared==0&&law.radial==0&&(law.x!=0||law.y!=0)&&
+        law.radial_squared==0&&law.anisotropy==0&&law.xy==0;
 }
 struct CenteredParabola {
     std::size_t coordinate;
@@ -430,7 +457,9 @@ CylindricalHeightChordTrace finish_chord_trace(CylindricalHeightChordTrace resul
             charge_record(4);result.segments.push_back({{i,i+1},{*radial,sector_after(event.parameter)}});
         }
     }
-    if(radial||result.segments.empty())
+    // An outer tangency publishes the contact vertex alone. There is no
+    // positive-length segment to split its native projected sector.
+    if(radial||(result.segments.empty()&&ordered.size()!=1))
         fail("CYLINDRICAL_HEIGHT_CHORD_BOUNDARY","the finite chord did not close on its physical radial carriers",scope);
     charge_record(ordered.size());
     for(auto& event:ordered)result.contacts.push_back(std::move(event.contact));
@@ -569,7 +598,7 @@ public:
             if(event.ray)sector=offset<0?*event.ray:previous_sector(*event.ray);
             previous=row;
         }
-        if(radial||out_.segments.empty())
+        if(radial||(out_.segments.empty()&&out_.contacts.size()!=1))
             fail("CYLINDRICAL_HEIGHT_CHORD_BOUNDARY","the physical secant did not close on its radial carriers",scope_);
         return std::move(out_);
     }
@@ -713,8 +742,34 @@ int compare_chord_rays(const CylindricalHeightChordPartition& first,std::size_t 
     const CylindricalHeightChordPartition& second,std::size_t b,const Exact& exact){
     charge_comparison();if(&first==&second&&a==b)return 0;
     const auto& u=first.points.at(a);const auto& v=second.points.at(b);
+    if(u.contact||v.contact){
+        if(u.ray&&v.ray)
+            return cylindrical_native_chord_order(u,first.discriminant_at(a),v,second.discriminant_at(b),exact);
+        if(u.ray||v.ray){
+            // A contact in an open circle carrier lies strictly between
+            // the two native directions. The native carrier binds the seam.
+            const auto& graph=u.ray?second:first;
+            const auto row=u.ray?b:a;
+            const auto& native=u.ray?*u.ray:*v.ray;
+            const auto n=graph.rings.front().size();
+            for(const auto& e:graph.edges){
+                charge_node();
+                if(e.kind!=ChordEdge::Circle||(e.endpoints[0]!=row&&e.endpoints[1]!=row))continue;
+                if(native.turn.periodic()==CylindricalTurn((e.carrier+1)%n,n))return u.ray?-1:1;
+                if(native.turn.periodic()==CylindricalTurn(e.carrier,n))return u.ray?1:-1;
+            }
+            fail("CYLINDRICAL_HEIGHT_PROFILE_RAY","native ray is outside the certified circle carrier",location);
+        }
+        const auto& x=u.contact->xy;
+        const auto& y=v.contact->xy;
+        const auto right=exact.multiply(x[1],y[0]);
+        const auto d=exact.sum(exact.multiply(x[0],y[1]),{-right[1],-right[0]});
+        if(d[0]>0)return 1;
+        if(d[1]<0)return -1;
+        fail("CYLINDRICAL_HEIGHT_PROFILE_RAY","cannot order finite projected trims in one sector",location);
+    }
     if(u.ray||v.ray)return cylindrical_native_chord_order(u,first.discriminant_at(a),v,second.discriminant_at(b),exact);
-    if(first.parabolic_coordinate){
+    if(u.squared_xy&&v.squared_xy){
         const auto& x=*u.squared_xy;
         const auto& y=*v.squared_xy;
         return compare_signed_roots(exact.mul(x.square[0],y.square[1]),x.sign[0]*y.sign[1],
@@ -995,6 +1050,16 @@ private:
         const auto direction=parabola_?CORE::sign(parabola_->curvature):native()?ray_sign(j,projection_[0],projection_[1],0):
             CORE::sign(projection_[j]);
         auto band=boundary_band(r,j,direction);
+        const auto last=*walls_[r+1].corners[j];
+        const auto level=result_.point_caps[first];
+        if(!parabola_&&direction==0&&level&&level==result_.point_caps[last]){
+            // The complete radial carrier lies on a cap diameter. Keep
+            // one shared physical ray. Each neighboring sector takes its
+            // own strict band from its circular boundary.
+            charge_record();
+            wall.ray_segments[j].push_back(edge(ChordEdge::Ray,r,j,{first,last},*level-result_.caps.front(),level));
+            return;
+        }
         const auto append=[&](std::size_t last){
             charge_record();wall.ray_segments[j].push_back(edge(ChordEdge::Ray,r,j,{first,last},band));
             first=last;
@@ -1060,7 +1125,7 @@ private:
                 require(endpoint(loop[i],true)==endpoint(loop[(i+1)%loop.size()]),
                     "an oriented physical chord region needs one complete closed boundary");
                 const auto& e=result_.edges[loop[i].edge];
-                if(e.kind!=ChordEdge::Chord){
+                if(!e.cap){
                     require(!band||*band==e.band,"one open projected region cannot cross a certified axial height");
                     band=e.band;
                 }
@@ -1255,6 +1320,107 @@ Result<CylindricalHeightChordPartition> cylindrical_height_chord_regions_with_wo
     }catch(const Failure& e){return failure<CylindricalHeightChordPartition>(e);}
 }
 
+namespace {
+// A cap diameter consists of two radial half-lines, which may coincide
+// with original angular faces. The axis is one shared physical vertex.
+CylindricalHeightChordTrace diameter_trace(const CylindricalHeightLaw& law,const CylindricalGrid& grid,
+    std::size_t cap,const ChordPlane& plane,const Exact& exact,AnalysisWork& work,const std::string& scope){
+    CylindricalHeightChordTrace trace{plane.height,cap,{},{},{}};
+    for(const auto& r:grid.radial_edges){
+        charge_node();charge_record();
+        trace.circle_discriminants.push_back(exact.mul(plane.norm,exact.mul(r,r)));
+    }
+    const bool solid=grid.radial_edges.front()==0;
+    if(solid){
+        charge_record(10);
+        trace.contacts.push_back({{{},{},Rational(0)},0,0,0});
+    }
+    for(int sign:{-1,1}){
+        AngularVector direction{exact.mul(-sign,law.y),exact.mul(sign,law.x)};
+        const auto crossing=angular_crossing(grid,direction,false,scope,work);
+        for(std::size_t r=solid;r<grid.radial_edges.size();++r){
+            charge_node();charge_record(10);
+            const auto index=trace.contacts.size();
+            const auto& radius=grid.radial_edges[r];
+            const auto square=exact.mul(radius,radius);
+            const auto sector=crossing.sector;
+            if(crossing.native&&grid.shape[1]==4){
+                AngularVector base{};
+                base[sector%2]=sector<2?radius:-radius;
+                trace.contacts.push_back({{base,{},square},0,r,sector});
+            }else if(crossing.native){
+                const CylindricalTurn turn(sector,grid.shape[1]);
+                trace.contacts.push_back({{{},{},square,{},CylindricalChordNativeRay{turn,{}}},0,r,sector});
+            }else{
+                AngularVector radical{exact.div(direction[0],plane.norm),exact.div(direction[1],plane.norm)};
+                trace.contacts.push_back({{{},std::move(radical),square},trace.circle_discriminants[r],r,{},sector});
+                if(r){
+                    charge_record(4);
+                    const auto inner=solid&&r==1?0:index-1;
+                    trace.segments.push_back({{inner,index},{r-1,sector}});
+                }
+            }
+        }
+    }
+    return trace;
+}
+
+// For F = a*x + b*y + w*z + d, the sign of
+// R²(a²+b²) - (w*z+d)² distinguishes a secant from a point or no contact.
+// Include both physical caps in the band numbering even if only one cuts.
+std::optional<CylindricalHeightChordPartition> clipped_plane(
+    const CylindricalHeightLaw& law,const CylindricalGrid& grid,const Exact& exact,AnalysisWork& work){
+    const auto& z=grid.axial_edges;
+    const auto& outer=grid.radial_edges.back();
+    const auto norm=exact.add(exact.mul(law.x,law.x),exact.mul(law.y,law.y));
+    const auto limit=exact.mul(exact.mul(outer,outer),norm);
+    const auto offset=[&](std::size_t cap){return exact.add(exact.mul(law.axial,z[cap]),law.constant);};
+    const auto distance=[&](std::size_t cap){
+        const auto v=offset(cap);
+        return exact.add(exact.mul(v,v),-limit);
+    };
+    const auto lower=distance(0),upper=distance(z.size()-1);
+    charge_comparison();charge_comparison();
+    if(lower>0&&upper>0){
+        // Keep the existing separated single-slab and diameter proofs.
+        // A diameter or an isolated outer contact among several knots
+        // needs the complete arrangement, including the empty bands.
+        if(z.size()<=3)return {};
+        const auto special_contact=[&](const Rational& level){
+            charge_node();charge_comparison();
+            const auto v=exact.add(exact.mul(law.axial,level),law.constant);
+            charge_comparison();
+            return v==0||exact.mul(v,v)==limit;
+        };
+        if(std::none_of(z.begin()+1,z.end()-1,special_contact))return {};
+    }
+    // Reject an isolated exterior kiss with no positive-area interface.
+    if((lower==0&&(offset(0)>0)==(law.axial>0))||
+       (upper==0&&(offset(z.size()-1)>0)!=(law.axial>0)))
+        fail("CYLINDRICAL_HEIGHT_CHORD_END","the plane has no positive area inside the actual physical ends",grid.request.id);
+    const auto height=global_height(law,grid,exact);
+    std::vector<CylindricalHeightChordTrace> traces;
+    for(std::size_t cap=0;cap<z.size();++cap){
+        charge_node();charge_comparison();
+        const auto delta=distance(cap);
+        if(delta>0)continue;
+        const auto scope=chord_scope(grid,cap,law.source);
+        const auto v=offset(cap);
+        charge_comparison();
+        charge_record(9);
+        ChordPlane plane{height,v,norm};
+        if(v==0)
+            traces.push_back(diameter_trace(law,grid,cap,plane,exact,work,scope));
+        else if(grid.shape[1]==4)
+            traces.push_back(ChordTraceBuilder({law.x,law.y},std::move(plane),grid,cap,exact,scope).build());
+        else
+            traces.push_back(NativeChordTrace({law.x,law.y},plane,grid,cap,exact,work,scope).build());
+    }
+    const auto scope=chord_scope(grid,traces.front().cap,law.source);
+    return ChordRegionBuilder(law,grid,traces,exact,work,scope,nullptr,true,true).build();
+}
+}
+
 Result<CylindricalHeightChordPartition> cylindrical_height_multiple_chords_with_work(
     const CylindricalHeightLaw& law,const CylindricalGrid& grid,AnalysisWork& work){
     try{
@@ -1386,15 +1552,59 @@ Result<CylindricalHeightProof> prove_cylindrical_height_with_work(
         if(!rules.complete)relay(rules.diagnostics.front());
         if(rules.sources.size()!=1)
             fail("CYLINDRICAL_HEIGHT_RULE","height proof requires one actual material rule source",grid.request.id);
-        auto law=take(cylindrical_height_law_with_work(definition,rules.sources.front(),grid.radial_edges.front()==0,work));
+        auto lowered=cylindrical_height_law_with_work(definition,rules.sources.front(),grid.radial_edges.front()==0,work);
+        if(!lowered&&!work.failure&&lowered.diagnostics.front().code=="CYLINDRICAL_HEIGHT_EXPRESSION"){
+            if(auto graph=height_profile::extract(definition,rules.sources.front(),work)){
+                auto labels=prove_materials(definition,graph->source,work);
+                auto atlas=height_profile::partition(*graph,grid,work);
+                auto range=atlas.height;
+                charge_record(9);
+                return success(CylindricalHeightProof{definition,std::move(*graph),std::move(labels),grid.shape[2],
+                    std::move(range),{},{},std::move(atlas)});
+            }
+            const auto plane=cylindrical_section_plane_with_work(definition,rules.sources.front(),work);
+            if(work.failure)relay(*work.failure);
+            if(plane&&plane.value->coefficients[2]!=0&&grid.shape[1]>=4){
+                const auto& [x,y,d]=plane.value->coefficients;
+                const Exact exact(work.budget.line.maximum_coefficient_bits);
+                const auto norm=exact.add(exact.mul(x,x),exact.mul(y,y));
+                const auto r=grid.radial_edges.back();
+                if(exact.mul(d,d)<exact.mul(norm,exact.mul(r,r))){
+                    // The XY cut is stationary along z. Build its one exact
+                    // planar trace at the lower end and extrude it over every
+                    // slab. There is no z(x,y) or artificial axial derivative.
+                    const auto& source=rules.sources.front();
+                    CylindricalHeightLaw law{source,0,d,x,y,0,0,0};
+                    const Range extent{grid.axial_edges.front(),grid.axial_edges.back()};
+                    const ChordPlane line{extent,d,norm};
+                    const auto scope=chord_scope(grid,0,source);
+                    std::vector<CylindricalHeightChordTrace> traces;
+                    charge_record(10);
+                    if(grid.shape[1]==4)
+                        traces.push_back(ChordTraceBuilder({x,y},line,grid,0,exact,scope).build());
+                    else
+                        traces.push_back(NativeChordTrace({x,y},line,grid,0,exact,work,scope).build());
+                    auto partition=ChordRegionBuilder(law,grid,traces,exact,work,scope).build();
+                    return success(CylindricalHeightProof{definition,std::move(law),prove_materials(definition,source,work),
+                        grid.shape[2],extent,{},{},std::move(partition)});
+                }
+            }
+        }
+        auto law=take(std::move(lowered));
         auto materials=prove_materials(definition,law.source,work);
         const Exact exact(work.budget.line.maximum_coefficient_bits);
-        if(auto certified=strict_slab(law,grid,exact)){
+        if(law.axial_squared!=0||law.harmonic!=0){
+            charge_record(10);
+            return success(CylindricalHeightProof{definition,std::move(law),std::move(materials),grid.shape[2],
+                {grid.axial_edges.front(),grid.axial_edges.back()}});
+        }
+        bool interior=false;
+        if(auto certified=strict_slab(law,grid,exact,interior)){
             charge_record(7);
             return success(CylindricalHeightProof{definition,std::move(law),std::move(materials),certified->index,
                 std::move(certified->height)});
         }
-        if(law.radial_squared!=0&&law.x==0&&law.y==0&&law.anisotropy==0&&law.xy==0){
+        if((law.radial_squared!=0||law.radial!=0)&&law.x==0&&law.y==0&&law.anisotropy==0&&law.xy==0){
             const auto range=global_height(law,grid,exact);
             const auto& z=grid.axial_edges;
             // Positive overlap gives a two-dimensional height surface in the
@@ -1402,12 +1612,26 @@ Result<CylindricalHeightProof> prove_cylindrical_height_with_work(
             // end that exactly touches a global radial extremum stays outside
             // this certificate.
             charge_comparison();charge_comparison();charge_comparison();charge_comparison();
-            if(z.front()<range[1]&&range[0]<z.back()&&z.front()!=range[0]&&z.back()!=range[1]){
+            if(z.front()<range[1]&&range[0]<z.back()&&
+                (law.radial!=0||(z.front()!=range[0]&&z.back()!=range[1]))){
                 auto partition=radial_partition(law,grid,exact,range);
                 charge_record(8);
                 return success(CylindricalHeightProof{definition,std::move(law),std::move(materials),grid.shape[2],range,
                     std::move(partition)});
             }
+        }
+        // The annular level set of a centred diagonal form has a rational
+        // polygon atlas in signed squared coordinates. Retain all physical
+        // end bands so contacts at either end share the actual axial key.
+        const auto n=grid.shape[1];
+        if(law.x==0&&law.y==0&&law.xy==0&&law.anisotropy!=0&&
+           law.radial_squared!=law.anisotropy&&law.radial_squared!=-law.anisotropy&&
+           (n==4||n==8||n==12)){
+            const auto interval=global_height(law,grid,exact);
+            auto proof=height_diagonal::Atlas(grid,law,exact,interval).build();
+            charge_record(9);
+            return success(CylindricalHeightProof{definition,std::move(law),std::move(materials),grid.shape[2],
+                interval,{},{},std::move(proof)});
         }
         if(const auto parabola=centered_parabola(law,exact)){
             const auto height=parabolic_height(*parabola,grid.radial_edges.back(),exact);
@@ -1427,6 +1651,16 @@ Result<CylindricalHeightProof> prove_cylindrical_height_with_work(
                 charge_record(9);
                 return success(CylindricalHeightProof{definition,std::move(law),std::move(materials),grid.shape[2],
                     height,{},{},std::move(partition)});
+            }
+        }
+        // The slab scan has already excluded both end caps for an
+        // interior law. With at most one inner knot the native diameter
+        // or chord proof is complete, including a through-axis cut.
+        if(grid.shape[1]>=3&&linear_height(law)&&(!interior||grid.axial_edges.size()>3)){
+            if(auto partition=clipped_plane(law,grid,exact,work)){
+                charge_record(9);
+                return success(CylindricalHeightProof{definition,std::move(law),std::move(materials),grid.shape[2],
+                    partition->height,{},{},std::move(partition)});
             }
         }
         if(grid.axial_edges.size()>2&&linear_height(law)){
@@ -1471,8 +1705,9 @@ Result<CylindricalHeightEvaluation> cylindrical_height_at_with_work(
         CylindricalMpfrEnvironment environment(location);
         const auto bits=work.budget.line.maximum_coefficient_bits;
         const Exact exact(bits);
-        const Rational scale=exact.div(-1,law.axial);
-        const Rational vertical=exact.mul(law.axial,point.height());
+        const Rational scale=law.axial!=0&&law.axial_squared==0?exact.div(-1,law.axial):Rational(0);
+        const auto dz=exact.mul(law.axial_squared,point.height());
+        const Rational vertical=exact.mul(exact.add(law.axial,dz),point.height());
         const auto refinement=refinement_limit(work.budget.line.maximum_refinement_steps);
         const auto maximum=std::max<std::size_t>(MPFR_PREC_MIN,std::min<std::size_t>(1024,bits/4));
         auto precision=std::min<std::size_t>(160,maximum);
@@ -1480,11 +1715,48 @@ Result<CylindricalHeightEvaluation> cylindrical_height_at_with_work(
         for(std::size_t i=0;;++i){
             charge_node();charge_record(12);
             const auto xy=physical_xy(point,precision,exact);
-            const auto base=transverse(law,xy,point.radius_squared,exact);
-            out.value=exact.sum(base,point_range(vertical));
-            out.height=exact.scale(scale,base);
+            auto base=transverse(law,xy,point.radius_squared,exact);
             out.gradient=gradient(law,xy,exact);
+            if(law.harmonic!=0){
+                const auto rational=cylindrical_exact_sqrt(point.radius_squared);
+                const auto radius=rational?point_range(*rational):cylindrical_sqrt_enclosure(point.radius_squared,precision,work);
+                const auto phase=exact.scale(law.frequency,radius);
+                const auto trig=[&](bool cosine){
+                    auto q=meridian_trigonometric(phase[0],cosine,precision,work);
+                    if(phase[0]!=phase[1]){
+                        // |sin'|, |cos'| <= pi < 4 on this normalized coordinate.
+                        const auto margin=exact.mul(4,exact.add(phase[1],-phase[0]));
+                        q={exact.add(q[0],-margin),exact.add(q[1],margin)};
+                    }
+                    return q;
+                };
+                base=exact.sum(base,exact.scale(law.harmonic,trig(true)));
+                if(!point.axis()&&radius[0]>0){
+                    const auto dr=exact.scale(-exact.mul(law.harmonic,law.frequency),
+                        exact.multiply(trig(false),meridian_pi_bounds(precision,work)));
+                    const auto weight=exact.multiply(dr,{exact.div(1,radius[1]),exact.div(1,radius[0])});
+                    for(unsigned k=0;k<2;++k)out.gradient[k]=exact.multiply(xy[k],weight);
+                }
+            }
+            if(law.radial!=0){
+                const auto root=cylindrical_exact_sqrt(point.radius_squared);
+                const auto radius=root?point_range(*root):cylindrical_sqrt_enclosure(point.radius_squared,precision,work);
+                base=exact.sum(base,exact.scale(law.radial,radius));
+                if(!point.axis()&&radius[0]>0){
+                    const auto inverse=exact.scale(law.radial,{exact.div(1,radius[1]),exact.div(1,radius[0])});
+                    for(unsigned k=0;k<2;++k)out.gradient[k]=exact.sum(out.gradient[k],exact.multiply(xy[k],inverse));
+                }else out.gradient={Range{-abs(law.radial),abs(law.radial)},
+                                    Range{-abs(law.radial),abs(law.radial)},point_range(law.axial)};
+            }
+            if(law.axial_squared!=0)out.gradient[2]=point_range(exact.add(law.axial,exact.mul(2,dz)));
+            out.value=exact.sum(base,point_range(vertical));
+            if(law.axial!=0&&law.axial_squared==0)out.height=exact.scale(scale,base);
             out.sign=resolved_sign(out.value);
+            if(law.radial!=0&&out.sign==Sign::Unresolved){
+                const auto sign=quadratic_sign(exact.add(exact.add(law.constant,vertical),exact.mul(law.radial_squared,point.radius_squared)),
+                    law.radial,point.radius_squared,exact);
+                out.sign=sign<0?Sign::Negative:sign>0?Sign::Positive:Sign::Zero;
+            }
             if(out.sign!=Sign::Unresolved)break;
             if(i==refinement||precision==maximum){
                 charge_record();
@@ -1517,6 +1789,14 @@ int cylindrical_compare_chord_coordinate_with_work(const CylindricalHeightChordP
     for(std::size_t step=0;;++step){
         charge_node();
         const auto range=physical_xy(point,precision,exact)[axis];
+        if(vertex.contact){
+            if(vertex.contact->law->coordinate==axis)return height_profile::order(*vertex.contact,range,exact);
+            const auto& retained=vertex.contact->xy[axis];
+            if(range[0]>retained[1])return 1;
+            if(range[1]<retained[0])return -1;
+            if(retained[0]==retained[1]&&range[0]==range[1]&&range[0]==retained[0])return 0;
+            fail("CYLINDRICAL_HEIGHT_PROFILE_RAY_UNRESOLVED","cannot separate the complementary Cartesian ordinate",location);
+        }
         const auto lo=compare(range[0]);
         if(range[0]==range[1]||lo>0)return lo;
         const auto hi=compare(range[1]);
@@ -1539,6 +1819,19 @@ int cylindrical_compare_chord_ray_with_work(const CylindricalHeightChordPoint& v
     auto precision=std::min<std::size_t>(160,maximum);
     const auto orient=[&](const Rational& x,const Rational& y){
         if(vertex.ray)return cylindrical_ray_affine_sign(vertex.ray->turn,y,-x,0,work,location);
+        if(vertex.contact){
+            const auto& c=*vertex.contact;
+            const auto active=c.law->coordinate;
+            const auto cross=exact.sum(exact.scale(y,c.xy[0]),exact.scale(-x,c.xy[1]));
+            if(cross[0]>0)return 1;
+            if(cross[1]<0)return -1;
+            const auto radius=exact.add(exact.mul(x,x),exact.mul(y,y));
+            if(c.circle&&*c.circle==radius){
+                const int cw=active?c.transverse_sign:-c.transverse_sign;
+                return cw*height_profile::order(c,point_range(active?y:x),exact);
+            }
+            fail("CYLINDRICAL_HEIGHT_PROFILE_RAY_UNRESOLVED","coordinate enclosure overlaps an original profile ray",location);
+        }
         if(const auto& xy=vertex.squared_xy)
             return compare_signed_roots(exact.mul(xy->square[0],exact.mul(y,y)),xy->sign[0]*CORE::sign(y),
                 exact.mul(xy->square[1],exact.mul(x,x)),xy->sign[1]*CORE::sign(x));
@@ -1569,6 +1862,28 @@ int cylindrical_compare_chord_rays_with_work(const CylindricalHeightChordPartiti
         fail("CYLINDRICAL_HEIGHT_CHORD_RAY_SCOPE","the two original rays need the same certified chord construction",location);
     return compare_chord_rays(first,a,second,b,Exact(work.budget.line.maximum_coefficient_bits));
 }
+int cylindrical_transverse_sign(const Rational& x,const Rational& y,
+    const CylindricalPointAddress& point,AnalysisWork& work){
+    AnalysisScope scope(work);
+    CylindricalMpfrEnvironment environment(location);
+    const auto bits=work.budget.line.maximum_coefficient_bits;
+    const Exact exact(bits);
+    const auto maximum=std::max<std::size_t>(MPFR_PREC_MIN,std::min<std::size_t>(1024,bits/4));
+    const auto limit=refinement_limit(work.budget.line.maximum_refinement_steps);
+    auto precision=std::min<std::size_t>(160,maximum);
+    for(std::size_t i=0;;++i){
+        charge_node();charge_record(6);
+        const auto p=physical_xy(point,precision,exact);
+        const auto range=exact.sum(exact.scale(x,p[0]),exact.scale(y,p[1]));
+        if(range[0]>0)return 1;
+        if(range[1]<0)return -1;
+        if(range[0]==0&&range[1]==0)return 0;
+        if(i==limit||precision==maximum)
+            fail("CYLINDRICAL_HEIGHT_POINT_UNRESOLVED","point cannot be ordered against a certified radial edge",location);
+        charge_refinement();precision=std::min(maximum,2*precision);
+    }
+}
+
 bool cylindrical_height_chord_has_radial_intervals(const CylindricalHeightProof& proof){
     if(!proof.chord)return false;
     const auto coordinate=proof.chord->parabolic_coordinate;
@@ -1582,9 +1897,15 @@ Result<CylindricalHeightInterval> cylindrical_height_root_with_work(const Cylind
         if(work.failure)relay(*work.failure);
         charge_node();charge_record(2);
         const Exact exact(work.budget.line.maximum_coefficient_bits);
-        return success(exact.scale(exact.div(-1,law.axial),transverse(law,xy,radius_squared,exact)));
+        auto base=transverse(law,xy,radius_squared,exact);
+        if(law.radial!=0){
+            const auto radius=cylindrical_exact_sqrt(radius_squared);
+            if(!radius)fail("CYLINDRICAL_HEIGHT_VERTEX","a conical knot needs its proved exact radius",location);
+            base=exact.sum(base,point_range(exact.mul(law.radial,*radius)));
+        }
+        return success(exact.scale(exact.div(-1,law.axial),base));
     }catch(const Failure& e){return failure<CylindricalHeightInterval>(e);}
 }
 }
 
-// 2026-12-13 18:22 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
+// 2026-12-26 19:28 +0800 | Kunpeng Zhong | edit (Codex-assisted)

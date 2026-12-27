@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-only
 #include "piecewise_affine_detail.hpp"
+#include "piecewise_envelope.hpp"
 #include "planar_affine_detail.hpp"
 #include "cartesian_cell_detail.hpp"
 #include <algorithm>
@@ -10,6 +11,7 @@ struct PiecewiseAffineData {
     std::array<std::string,3> lower,upper;
     std::vector<PiecewiseAffineCandidate> candidates;
     PiecewiseAffineStatistics statistics;
+    int envelope;
 };
 const CheckedDefinition& PiecewiseAffineRef::definition()const noexcept{return data_->definition;}
 const SourceId& PiecewiseAffineRef::source()const noexcept{return data_->request.source;}
@@ -70,7 +72,12 @@ Coeff scale(const Coeff& a,const Rational& q,std::size_t bits){
 Rational value(const Coeff& a,const std::array<Rational,3>& p,std::size_t bits){
     auto out=a[3];for(int i=0;i<3;++i){charge_node();out=affine_add(out,affine_mul(a[i],p[i],bits),bits);}return out;
 }
-struct Piece {Coeff coefficient;std::vector<PiecewiseConstraint> constraints;std::vector<PiecewiseChoice> choices;};
+struct Piece {
+    Coeff coefficient;
+    std::vector<PiecewiseConstraint> constraints;
+    std::vector<PiecewiseChoice> choices;
+    int envelope=0; // +1 upper, -1 lower, 0 no such certificate
+};
 }
 std::size_t piecewise_affine_product_bound(std::size_t a,std::size_t c,std::size_t cap){
     charge_node();return product_size(a,c,cap);
@@ -83,18 +90,158 @@ public:
          lower_(std::move(lo)),upper_(std::move(hi)){
         statistics_.ast_nodes=d_.nodes.size();
     }
+    static int envelope(const PiecewiseAffineRef& ref)noexcept{return ref.data_->envelope;}
     PiecewiseAffineRef run(std::size_t root){
         std::vector<unsigned> path;auto compiled=node(root,path);
         std::vector<PiecewiseAffineCandidate> out;reserve(out,compiled.size());
-        for(auto& p:compiled){charge_node();charge_record();out.push_back({saved(p.coefficient),std::move(p.constraints),std::move(p.choices)});}
+        const auto sense=compiled.empty()?0:compiled.front().envelope;
+        for(auto& p:compiled){
+            charge_node();
+            if(!retain(p))continue;
+            charge_record();
+            out.push_back({saved(p.coefficient),std::move(p.constraints),std::move(p.choices)});
+        }
+        if(out.empty())fail("PWA_COVERAGE_INVARIANT","closed box lost every affine candidate","piecewise affine");
         charge_record(3);auto data=std::make_shared<const PiecewiseAffineData>(PiecewiseAffineData{
-            definition_,request_,root,std::move(lower_),std::move(upper_),std::move(out),statistics_});
+            definition_,request_,root,std::move(lower_),std::move(upper_),std::move(out),statistics_,sense});
         return PiecewiseAffineRef(std::move(data));
     }
 private:
     const CheckedDefinition& definition_;const PiecewiseAffineRequest& request_;AnalysisWork& work_;const Definition& d_;
     std::array<std::string,3> lower_,upper_;PiecewiseAffineStatistics statistics_;
     std::map<std::size_t,Rational> constants_;
+    std::optional<std::array<std::array<Rational,3>,2>> box_;
+    // A weak guard may disappear only if its most favourable vertex
+    // violates it strictly. Keep all endpoint and whole-face ties.
+    bool impossible(const Coeff& guard,bool less){
+        if(!box_){
+            box_.emplace();
+            for(int i=0;i<3;++i){
+                (*box_)[0][i]=canonical_rational(lower_[i],bits());
+                (*box_)[1][i]=canonical_rational(upper_[i],bits());
+            }
+        }
+        Rational extreme=guard[3];
+        for(int i=0;i<3;++i){
+            charge_node();charge_comparison();
+            if(guard[i]==0)continue;
+            const auto& x=(*box_)[(guard[i]<0)==less][i];
+            if(affine_bits(guard[i])+affine_bits(x)+affine_bits(extreme)+2>bits())return false;
+            extreme=affine_add(extreme,affine_mul(guard[i],x,bits()),bits());
+        }
+        charge_comparison();
+        return less?extreme>0:extreme<0;
+    }
+    // Fourier-Motzkin projection of weak inequalities on this closed box.
+    // A positive constant certifies infeasibility. Stop the optional proof
+    // on growth or arithmetic limits and keep the original candidate.
+    bool excludes(const std::vector<Coeff>& guards,std::size_t reverse){
+        constexpr std::size_t limit=64;
+        charge_record(5*(guards.size()+6));
+        std::vector<Coeff> rows;
+        rows.reserve(guards.size()+6);
+        rows.insert(rows.end(),guards.begin(),guards.end());
+        if(reverse<guards.size())for(auto& x:rows[reverse])x=-x;
+        for(unsigned i=0;i<3;++i){
+            Coeff a{},b{};
+            a[i]=-1;a[3]=(*box_)[0][i];
+            b[i]=1;b[3]=-(*box_)[1][i];
+            rows.push_back(std::move(a));rows.push_back(std::move(b));
+        }
+        for(unsigned axis=0;axis<3;++axis){
+            std::size_t p=0,n=0;
+            for(const auto& r:rows){
+                charge_node();charge_comparison();charge_comparison();
+                p+=r[axis]>0;n+=r[axis]<0;
+            }
+            const auto size=rows.size()-p-n+p*n;
+            if(size>limit)return false;
+            charge_record(5*size);
+            std::vector<Coeff> out;
+            out.reserve(size);
+            for(const auto& a:rows){
+                charge_node();
+                if(a[axis]==0)out.push_back(a);
+                if(a[axis]<=0)continue;
+                for(const auto& b:rows){
+                    charge_node();
+                    if(b[axis]>=0)continue;
+                    Coeff c{};
+                    bool constant=true;
+                    for(unsigned i=axis+1;i<4;++i){
+                        if(affine_bits(a[axis])+affine_bits(b[i])+affine_bits(b[axis])+affine_bits(a[i])+4>bits())
+                            return false;
+                        c[i]=affine_add(affine_mul(a[axis],b[i],bits()),affine_mul(-b[axis],a[i],bits()),bits());
+                        if(i!=3&&c[i]!=0)constant=false;
+                    }
+                    if(constant){
+                        charge_comparison();
+                        if(c[3]>0)return true;
+                    }else out.push_back(std::move(c));
+                }
+            }
+            rows.swap(out);
+        }
+        return false;
+    }
+    bool retain(Piece& p){
+        auto& constraints=p.constraints;
+        if(!p.envelope||constraints.size()<3||constraints.size()>12||!box_)return true;
+        std::vector<Coeff> guards;
+        charge_record(5*constraints.size());
+        guards.reserve(constraints.size());
+        for(const auto& constraint:constraints){
+            Coeff c;
+            for(unsigned i=0;i<4;++i){
+                c[i]=canonical_rational(constraint.coefficients[i],bits());
+                if(constraint.relation==PiecewiseRelation::GreaterEqualZero)c[i]=-c[i];
+            }
+            guards.push_back(std::move(c));
+        }
+        if(excludes(guards,guards.size()))return false;
+        // Test the closed opposite of each guard against the remaining
+        // ones. Erase sequentially so two equivalent guards cannot each
+        // rely on the other. Any possible equality retains both origins.
+        for(std::size_t i=guards.size();i-->0;){
+            if(!excludes(guards,i))continue;
+            guards.erase(guards.begin()+i);
+            constraints.erase(constraints.begin()+i);
+        }
+        return true;
+    }
+    // For max(A,B), where A and B are upper envelopes, a winning A_i
+    // needs its own selection path and A_i >= B_j for every j. Choices
+    // internal to a losing subtree cannot influence this occurrence.
+    // The reversed inequalities prove the lower envelope in the same way.
+    std::vector<Piece> merge(std::size_t id,const Node& n,const std::vector<unsigned>& path,
+            const std::vector<Piece>& a,const std::vector<Piece>& b,int sense){
+        std::vector<Piece> out;
+        reserve(out,a.size()+b.size());
+        for(unsigned alt=0;alt<2;++alt)for(const auto& p:alt?b:a){
+            const auto& other=alt?a:b;
+            Piece x;
+            copy_piece(x,p,nullptr,other.size(),1);
+            x.coefficient=p.coefficient;
+            x.envelope=sense;
+            const bool less=(sense<0)==(alt==0);
+            const auto relation=less?PiecewiseRelation::LessEqualZero:PiecewiseRelation::GreaterEqualZero;
+            bool active=true;
+            for(const auto& q:other){
+                charge_node();
+                const auto g=alt?add(q.coefficient,p.coefficient,-1,bits()):add(p.coefficient,q.coefficient,-1,bits());
+                if(impossible(g,less)){active=false;break;}
+                charge_record(path.size());
+                x.constraints.push_back({saved(g),relation,id,path});
+                ++statistics_.constraints_created;
+            }
+            if(!active)continue;
+            charge_record(path.size());charge_record(3);
+            x.choices.push_back({id,alt?n.b:n.a,sense>0?"max":"min",n.location,1,alt,path});
+            ++statistics_.choices_created;
+            out.push_back(std::move(x));
+        }
+        return out;
+    }
     std::size_t bits()const{return request_.limits.coefficient_bits;}
     template<class T>void reserve(std::vector<T>& v,std::size_t n){
         room(0,n,request_.limits.candidates,"PWA_CANDIDATE_LIMIT");charge_record(n);v.reserve(n);
@@ -182,23 +329,41 @@ private:
         }
         auto a=child(n.a,path,0);
         if(n.op==Op::Reference)return a;
-        if(n.op==Op::Negate){for(auto& p:a)p.coefficient=scale(p.coefficient,Rational(-1),bits());return a;}
+        if(n.op==Op::Negate){
+            for(auto& p:a){p.coefficient=scale(p.coefficient,Rational(-1),bits());p.envelope=-p.envelope;}
+            return a;
+        }
         if(n.op==Op::Abs){
             std::vector<Piece> out;reserve(out,piecewise_affine_product_bound(a.size(),2,request_.limits.candidates));
             for(const auto& p:a)for(unsigned alt=0;alt<2;++alt){
+                if(impossible(p.coefficient,alt==0))continue;
                 Piece q;copy_piece(q,p,nullptr,1,1);q.coefficient=scale(p.coefficient,Rational(alt?1:-1),bits());
+                if(a.size()==1)q.envelope=1;
                 choice(q,id,n,path,p.coefficient,alt?PiecewiseRelation::GreaterEqualZero:PiecewiseRelation::LessEqualZero,alt,n.a,alt?1:-1);out.push_back(std::move(q));
             }return out;
         }
-        auto c=child(n.b,path,1);const auto count=piecewise_affine_product_bound(a.size(),c.size(),request_.limits.candidates);
+        auto c=child(n.b,path,1);
         const bool compare=n.op==Op::Min||n.op==Op::Max;
+        if(compare){
+            const int sense=n.op==Op::Max?1:-1;
+            if((a.size()==1||a.front().envelope==sense)&&(c.size()==1||c.front().envelope==sense))
+                return merge(id,n,path,a,c,sense);
+        }
+        const auto count=piecewise_affine_product_bound(a.size(),c.size(),request_.limits.candidates);
         std::vector<Piece> out;reserve(out,compare?piecewise_affine_product_bound(count,2,request_.limits.candidates):count);
         for(const auto& p:a)for(const auto& q:c){
             const unsigned alternatives=compare?2:1;
             for(unsigned alt=0;alt<alternatives;++alt){
                 Piece x;copy_piece(x,p,&q,compare?1:0,compare?1:0);
-                if(n.op==Op::Add||n.op==Op::Subtract)x.coefficient=add(p.coefficient,q.coefficient,n.op==Op::Add?1:-1,bits());
-                else if(n.op==Op::Multiply||n.op==Op::Divide)x.coefficient=scale(constant_left?q.coefficient:p.coefficient,*scalar,bits());
+                if(n.op==Op::Add||n.op==Op::Subtract){
+                    const int sign=n.op==Op::Add?1:-1;
+                    x.coefficient=add(p.coefficient,q.coefficient,sign,bits());
+                    if(c.size()==1)x.envelope=p.envelope;
+                    else if(a.size()==1)x.envelope=sign*q.envelope;
+                }else if(n.op==Op::Multiply||n.op==Op::Divide){
+                    x.coefficient=scale(constant_left?q.coefficient:p.coefficient,*scalar,bits());
+                    x.envelope=CORE::sign(*scalar)*(constant_left?q.envelope:p.envelope);
+                }
                 else if(n.op==Op::Power){
                     if(*exponent==1)x.coefficient=p.coefficient;
                     else{x.coefficient[3]=*exponent==0?Rational(1):power(exact_constant(n.a),*exponent,n);}
@@ -212,6 +377,9 @@ private:
         }return out;
     }
 };
+int envelope_sense(const PiecewiseAffineRef& proof)noexcept{
+    return PiecewiseAffineBuilder::envelope(proof);
+}
 PiecewiseAffineOutcome piecewise_affine_with_work(const CheckedDefinition& d,const PiecewiseAffineRequest& r,AnalysisWork& work){
     const auto before=work.used;PiecewiseAffineOutcome out;
     try{
@@ -270,4 +438,4 @@ PiecewiseAffinePointOutcome piecewise_affine_query_with_work(const PiecewiseAffi
 }
 } // namespace algoplasma::geometry::implicit::detail
 
-// 2026-11-29 14:47 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
+// 2026-12-26 19:28 +0800 | Kunpeng Zhong | edit (Codex-assisted)

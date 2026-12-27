@@ -183,6 +183,10 @@ void coalesce_features(MaterialGraphBuilder& b){
 }
 }
 void material_groups(MaterialGraphBuilder& b){
+    // C4 has finished its own finite proof under its local limits. This
+    // ledger now publishes G.T entities, keys and incidence records, as in
+    // MulticellBuilder. Charge the shared analysis ledger for every copy.
+    b.ledger.limits.proof_records=b.work.budget.maximum_records;
     auto& w=b.w();auto& context=*b.geometry;const auto& s=context.support;const auto& request=b.request;
     for(std::size_t ci=0;ci<s.cells().size();++ci){w.node();const auto& cell=s.cells()[ci];if(!support_internal::physical(cell))continue;
         support_internal::require(cell.two_sided.has_value(),"TOPOLOGY_SIDE_CERTIFICATE","physical finite cell has no complete two-sided certificate");
@@ -253,4 +257,4 @@ void material_groups(MaterialGraphBuilder& b){
 }
 } // namespace algoplasma::geometry::implicit::detail
 
-// 2026-12-17 11:11 +0800 | Kunpeng Zhong | edit (Codex-assisted)
+// 2026-12-26 19:01 +0800 | Kunpeng Zhong | edit (Codex-assisted)

@@ -48,7 +48,10 @@ private:
 class FiniteFaceSupportRef {
 public:
     const std::string& key()const noexcept;
-    const CheckedDefinition& definition()const noexcept;
+    /// Null on a sampled field. Use query() for both source kinds.
+    const CheckedDefinition* analytic_definition()const noexcept;
+    /// Throws std::logic_error on a sampled field.
+    const CheckedDefinition& definition()const;
     const GridFaceKey* grid_face()const noexcept;
     const CellKey* cell()const noexcept;
     std::size_t piece_count()const noexcept;
@@ -105,7 +108,10 @@ public:
     std::size_t index()const noexcept{return index_;}
     const SourceId& source()const noexcept;
     std::size_t declaration_index()const noexcept;
-    const CheckedDefinition& definition()const noexcept;
+    /// The original analytic input, if any. A nodal field has no AST.
+    const CheckedDefinition* analytic_definition()const noexcept;
+    /// Throws std::logic_error on a sampled field.
+    const CheckedDefinition& definition()const;
     bool effective()const noexcept;
     FiniteCapability provenance_capability()const noexcept;
     std::optional<PieceSourceFactRef> piecewise_fact()const;
@@ -113,7 +119,7 @@ public:
     const RootSurfaceSupport* root_surface()const noexcept;
     std::optional<FaceAnalysis> face_analysis()const;
     bool same_object(const SourceSupportRef&)const noexcept;
-    /// Evaluates the original checked source at this exact point. This proves
+    /// Evaluates the original analytic or sampled field at this exact point. This proves
     /// neither finite-face membership nor effective exposure there; those have
     /// their own finite-domain query. Original proof scopes remain readable.
     Result<FiniteSourceQuery> query(const ExactPhysicalPoint&,const AnalysisBudget& = {})const;
@@ -188,4 +194,4 @@ struct FiniteOriginalNormalQuery {
 };
 } // namespace algoplasma::geometry::implicit
 
-// 2026-12-14 13:24 +0800 | Kunpeng Zhong | edit (Codex-assisted)
+// 2026-12-26 21:41 +0800 | Kunpeng Zhong | edit (Codex-assisted)

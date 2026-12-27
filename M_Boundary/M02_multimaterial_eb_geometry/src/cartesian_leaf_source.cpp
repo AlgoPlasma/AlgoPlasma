@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-only
 #include "cartesian_faces_detail.hpp"
+#include "implicit_equivalence.hpp"
 #include <limits>
 namespace algoplasma::geometry::implicit::detail {
 struct CartesianLeafSourceData {
@@ -22,7 +23,7 @@ void require(bool value,const char* code,const char* message){if(!value)fail(cod
 void validate_partition(const CellPartition& p,const CheckedDefinition& definition,const FaceAssemblyRequest& request,
                         const std::array<std::size_t,3>& offset){
     charge_node();const auto& data=CellAccess::get(p);const auto& context=*data.context;
-    require(&SupportAccess::definition(context.definition)==&SupportAccess::definition(definition),"LEAF_SOURCE_DEFINITION","every cached leaf must own the actual checked-definition instance");
+    require(&SupportAccess::definition(field_owner(context.definition))==&SupportAccess::definition(field_owner(definition)),"LEAF_SOURCE_DEFINITION","every cached leaf must own the actual checked-definition instance");
     require(context.definition.input().coordinates==Coordinates::XYZ&&p.request().source==request.source,"LEAF_SOURCE_SOURCE","cached leaf source/coordinates differ from the request");
     require(p.completeness()==LineCompleteness::Complete,"LEAF_SOURCE_PARTIAL","a Partial partition cannot certify a complete tensor cover");
     for(int axis=0;axis<3;++axis){charge_node();require(compare_parameters(p.request().lower[axis],request.grid.edges[axis][offset[axis]])==0&&compare_parameters(p.request().upper[axis],request.grid.edges[axis][offset[axis]+1])==0,"LEAF_SOURCE_SCOPE","cached leaf bounds must equal its actual closed grid slot");}
@@ -103,4 +104,4 @@ const std::vector<FaceAssemblyCell>& CartesianLeafSourceRef::cells()const noexce
 const AnalysisConsumption& CartesianLeafSourceRef::historical_consumption()const noexcept{return data_->historical;}
 } // namespace algoplasma::geometry::implicit::detail
 
-// 2026-11-29 14:47 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
+// 2026-12-26 19:05 +0800 | Kunpeng Zhong | edit (Codex-assisted)

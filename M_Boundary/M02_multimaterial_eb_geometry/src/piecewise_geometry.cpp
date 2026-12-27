@@ -83,7 +83,27 @@ bool on_segment(const P3& p,const P3& a,const P3& b,Work& w,bool* endpoint){
     return true;
 }
 namespace {
-template<std::size_t N>std::array<std::string,N> coefficients(const std::array<Q,N>& a,Work& w){std::array<std::string,N> r;for(std::size_t i=0;i<N;++i)r[i]=w.text(a[i]);return r;}
+// Import copies a large number of exact values into owning public
+// records. Bound each signed decimal numerator and positive denominator
+// separately, and serialize directly into the prepaid result string.
+std::string encode(const Q& value,Work& w){
+    w.number(value);
+    const auto n=mpq_numref(value.mpq());
+    const auto d=mpq_denref(value.mpq());
+    const auto count=mpz_sizeinbase(n,10)+(mpz_sgn(n)<0)+
+        (mpz_cmp_ui(d,1)==0?0:1+mpz_sizeinbase(d,10));
+    w.record(count+1);
+    std::string out(count,'0');
+    mpz_get_str(out.data(),10,n);
+    if(mpz_cmp_ui(d,1)!=0){
+        const auto split=std::char_traits<char>::length(out.c_str());
+        out[split]='/';
+        mpz_get_str(out.data()+split+1,10,d);
+    }
+    out.resize(std::char_traits<char>::length(out.c_str()));
+    return out;
+}
+template<std::size_t N>std::array<std::string,N> coefficients(const std::array<Q,N>& a,Work& w){std::array<std::string,N> r;for(std::size_t i=0;i<N;++i)r[i]=encode(a[i],w);return r;}
 PiecewiseFiniteDomain domain(const PatchMembership& d,Work& w){
     PiecewiseFiniteDomain r;w.record(d.relative_interior_uses.size()+d.closure_uses.size()+d.native.size());
     r.relative_interior_uses=d.relative_interior_uses;r.closure_uses=d.closure_uses;
@@ -93,7 +113,7 @@ PiecewiseRootGuardOccurrence occurrence(const PiecewiseSupportRef& s,std::size_t
     const auto& b=s.root_guard_occurrences().at(i);PiecewiseRootGuardOccurrence r;
     r.support_ordinal=i;r.c1_source_index=b.c1_source_index;r.candidate=b.candidate;r.guard=b.guard;r.plane=b.plane;
     r.original_coefficients=coefficients(b.original_coefficients,w);if(b.original_relation)r.relation=*b.original_relation==PiecewiseRelation::LessEqualZero?PiecewiseGuardRelation::LessEqualZero:PiecewiseGuardRelation::GreaterEqualZero;
-    r.canonical_multiplier=w.text(b.canonical_multiplier);return r;
+    r.canonical_multiplier=encode(b.canonical_multiplier,w);return r;
 }
 }
 PiecewiseProofDomain proof_domain(const PiecewiseSupportRef& s,std::size_t ci,Work& w){
@@ -133,9 +153,9 @@ void import_facts(PiecewiseGeometryContext& c,Work& w){
         for(auto x:e.exclusions)f.exclusions.push_back(static_cast<PiecewiseSourceExclusion>(x));
         for(const auto& g:e.distinct_body_gradients)f.distinct_body_gradients.push_back(coefficients(g,w));
         for(const auto& g:e.positive_ray_keys)f.positive_ray_keys.push_back(coefficients(g,w));
-        for(const auto& b:e.branches){w.node();PiecewiseBranchFact p;p.candidate=b.candidate;p.face_active=b.face_active;p.minus_active=b.minus_active;p.plus_active=b.plus_active;p.minus_observed=b.minus_observed;p.plus_observed=b.plus_observed;p.exposure=static_cast<PiecewiseExposure>(b.exposure);p.original_gradient=coefficients(b.original_gradient,w);p.direction_state=static_cast<PiecewiseGradientState>(b.direction_state);if(b.root_to_chart_plane)p.root_to_chart_plane=w.text(*b.root_to_chart_plane);
-            w.record(b.restrictions.size()*2);for(auto ri:b.restrictions){w.node();const auto& old=s.restrictions().at(ri);PiecewiseAffineRestriction r;r.support_ordinal=ri;r.surface_cell=old.surface_cell;r.occurrence=occurrence(s,old.root_guard_occurrence,w);r.coefficients=coefficients(old.coefficients,w);r.kind=static_cast<PiecewiseRestrictionKind>(old.kind);r.seed_value=w.text(old.seed_value);if(old.constant_value)r.constant_value=w.text(*old.constant_value);
-                w.record(old.boundary_vertex_values.size());for(const auto& v:old.boundary_vertex_values){w.node();r.boundary_vertex_values.emplace_back(v.first,w.text(v.second));}p.restrictions.push_back(f.restrictions.size());f.restrictions.push_back(std::move(r));}
+        for(const auto& b:e.branches){w.node();PiecewiseBranchFact p;p.candidate=b.candidate;p.face_active=b.face_active;p.minus_active=b.minus_active;p.plus_active=b.plus_active;p.minus_observed=b.minus_observed;p.plus_observed=b.plus_observed;p.exposure=static_cast<PiecewiseExposure>(b.exposure);p.original_gradient=coefficients(b.original_gradient,w);p.direction_state=static_cast<PiecewiseGradientState>(b.direction_state);if(b.root_to_chart_plane)p.root_to_chart_plane=encode(*b.root_to_chart_plane,w);
+            w.record(b.restrictions.size()*2);for(auto ri:b.restrictions){w.node();const auto& old=s.restrictions().at(ri);PiecewiseAffineRestriction r;r.support_ordinal=ri;r.surface_cell=old.surface_cell;r.occurrence=occurrence(s,old.root_guard_occurrence,w);r.coefficients=coefficients(old.coefficients,w);r.kind=static_cast<PiecewiseRestrictionKind>(old.kind);r.seed_value=encode(old.seed_value,w);if(old.constant_value)r.constant_value=encode(*old.constant_value,w);
+                w.record(old.boundary_vertex_values.size());for(const auto& v:old.boundary_vertex_values){w.node();r.boundary_vertex_values.emplace_back(v.first,encode(v.second,w));}p.restrictions.push_back(f.restrictions.size());f.restrictions.push_back(std::move(r));}
             f.branches.push_back(std::move(p));
         }
         const auto& cell=s.cells().at(e.surface_cell);
@@ -337,4 +357,4 @@ PiecewiseComponentAddress PiecewiseVolumeSupportRef::component_address()const no
 std::weak_ptr<const void> PiecewiseVolumeSupportRef::lifetime()const noexcept{return data_->component.lifetime();}
 } // namespace algoplasma::geometry::implicit
 
-// 2026-12-17 11:11 +0800 | Kunpeng Zhong | edit (Codex-assisted)
+// 2026-12-26 19:01 +0800 | Kunpeng Zhong | edit (Codex-assisted)

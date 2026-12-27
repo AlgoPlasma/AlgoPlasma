@@ -4,6 +4,7 @@
 #include <algoplasma/geometry/cylindrical_ml.hpp>
 #include <stdexcept>
 #include <utility>
+#include <vector>
 
 namespace gallery {
 namespace eb = algoplasma::geometry::implicit;
@@ -17,11 +18,16 @@ T checked(algoplasma::geometry::Result<T> result) {
     return std::move(*result.value);
 }
 
-// Write native graph records and the display samples to standard output as JSON.
-void write_hall(const eb::CylindricalMLHierarchy& hierarchy, const std::vector<eb::CylindricalGridView>& grids,
-                const eb::HierarchyLevel& coarse);
+// Both Hall examples use the same grids, active interfaces and MG parent.
+struct HallLevels {
+    std::vector<eb::CylindricalGridView> grids;
+    eb::CylindricalMLHierarchy hierarchy;
+    eb::HierarchyLevel coarse;
+};
+HallLevels hall_levels();
+
 void write_four(const eb::CheckedDefinition& definition, const eb::ImplicitTopologySnapshot& graph,
                 const eb::AnalysisBudget& budget);
 }
 
-// 2026-12-07 12:26 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
+// 2026-12-27 14:57 +0800 | Kunpeng Zhong | edit (Codex-assisted)

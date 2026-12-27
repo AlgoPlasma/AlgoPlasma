@@ -4,6 +4,10 @@
 #include "cylindrical_angular.hpp"
 #include "cylindrical_channel_detail.hpp"
 #include "cylindrical_height_detail.hpp"
+#include "cylindrical_height_meridian.hpp"
+#include "cylindrical_quadric.hpp"
+#include "cylindrical_height_arithmetic.hpp"
+#include "cylindrical_height_profile_detail.hpp"
 #include "cylindrical_height_sector_detail.hpp"
 #include "cylindrical_numeric_detail.hpp"
 #include "planar_affine_detail.hpp"
@@ -139,6 +143,28 @@ public:
         if(owner.height&&owner.height->proof.chord)chord_partition_=&*owner.height->proof.chord;
     }
     void run(){
+        const auto& parent=*std::get<std::shared_ptr<const CylindricalPureTopology>>(out_.geometry);
+        if(parent.height&&parent.height->polar&&out_.ordinary_face_rows.empty()){
+            const auto& mesh=*parent.height->polar;
+            charge_record(mesh.faces.size());out_.faces.resize(mesh.faces.size());
+            for(std::size_t i=0;i<mesh.points.size();++i){
+                charge_record(3);out_.points.push_back({i,0,{}});
+            }
+            for(std::size_t i=0;i<mesh.curves.size();++i){
+                const auto& chain=mesh.curves[i];
+                charge_node();charge_record(7);
+                const bool source=chain.pieces.front().sign==0;
+                out_.curves.push_back({source?EdgeKind::HeightTrace:EdgeKind::Horizontal,
+                    i,0,chain.ends,{},{},source});
+                for(const auto& [face,direction]:chain.uses)lift_.use(face,i,direction,false);
+            }
+            for(std::size_t i=0;i<out_.faces.size();++i)lift_.close_face(i);
+            return;
+        }
+        if(parent.height&&parent.height->meridian&&out_.ordinary_face_rows.empty()){
+            meridian_faces(*parent.height->meridian);
+            return;
+        }
         if(chord_partition_)chord_projection();
         else if(angular_partition_)angular_projection();
         else projection();
@@ -190,6 +216,64 @@ private:
         case CylindricalAxis::Axial:cap(i,f.tangential_cells[0],f.tangential_cells[1],f.knot);break;
         }
     }
+    // Rotate the retained RZ incidence graph, sharing each physical seam
+    // and each axis point. With a full-turn host the seams are contacts
+    // inside the support and occur in both directions.
+    void meridian_faces(const CylindricalMeridian& m){
+        using Key=std::pair<std::size_t,std::size_t>;
+        std::map<Key,std::size_t> vertices,walls,rims;
+        const auto vertex=[&](std::size_t id,std::size_t j){
+            charge_node();const Key key{id,m.knots.at(id).axis()?0:j};
+            auto [pos,added]=vertices.emplace(key,out_.points.size());
+            if(added){charge_record(6);out_.points.push_back({id,key.second,{}});}
+            return pos->second;
+        };
+        const auto boundary=[&](bool rim,std::size_t row,std::size_t j){
+            auto& table=rim?rims:walls;
+            // Every sector has the same physical trace at r=0. Both the
+            // endpoints and the intervening open axial span are unique.
+            if(!rim&&m.curves.at(row).axis)j=0;
+            const auto [entry,added]=table.emplace(Key{row,j},out_.curves.size());
+            if(!added)return entry->second;
+            charge_node();charge_record(10);
+            CylindricalSkeletonCurve c{rim?EdgeKind::Horizontal:EdgeKind::Vertical,row,j,{},{},{},false};
+            if(rim){
+                if(angular_==1)c.contacts.push_back(vertex(row,j));
+                else c.endpoints={vertex(row,j),vertex(row,(j+1)%angular_)};
+                c.height_source=m.knots[row].source;
+            }else{
+                const auto& curve=m.curves[row];
+                if(curve.endpoints)for(std::size_t end=0;end<2;++end)
+                    c.endpoints[end]=vertex((*curve.endpoints)[end],j);
+                c.height_source=curve.kind==MeridianKind::Arc||curve.kind==MeridianKind::Wave||curve.kind==MeridianKind::Segment;
+            }
+            out_.curves.push_back(std::move(c));return entry->second;
+        };
+        charge_record(m.faces.size());out_.faces.resize(m.faces.size());
+        for(std::size_t i=0;i<m.faces.size();++i){
+            charge_node();
+            const auto& face=m.faces[i];
+            const auto j=face.sector,next=(j+1)%angular_;
+            if(!face.curve){
+                for(const auto& use:m.regions[face.region].boundary)
+                    lift_.use(i,boundary(false,use.curve,j),-use.direction,false);
+            }else{
+                const auto& edge=m.curves[*face.curve];
+                const auto orientation=edge.kind==MeridianKind::Vertical?1:
+                    edge.kind==MeridianKind::Horizontal?-1:edge.kind==MeridianKind::Wave?-m.orientation:m.orientation;
+                lift_.use(i,boundary(false,*face.curve,j),angular_==1?0:-orientation,false);
+                lift_.use(i,boundary(false,*face.curve,next),angular_==1?0:orientation,false);
+                if(edge.endpoints)for(std::size_t end=0;end<2;++end){
+                    const auto v=(*edge.endpoints)[end];
+                    if(!m.knots[v].axis())
+                        lift_.use(i,boundary(true,v,j),end?-orientation:orientation,false);
+                }
+            }
+            lift_.close_face(i);
+        }
+    }
+
+
     void height_faces(const CylindricalHeightSupport& support){
         charge_record(support.faces.size());out_.faces.resize(support.faces.size());
         const int orientation=support.proof.law.axial>0?1:-1;
@@ -386,6 +470,8 @@ private:
     void chord_projection(){
         using Projected=CylindricalHeightChordEdgeKind;
         const auto& chord=*chord_partition_;
+        const auto& owner=*std::get<std::shared_ptr<const CylindricalPureTopology>>(out_.geometry);
+        const auto& law=owner.height->proof.law;
         charge_record(chord.points.size());
         std::vector<bool> on_chord(chord.points.size(),false);
         for(const auto& edge:chord.edges){
@@ -395,7 +481,9 @@ private:
         for(std::size_t i=0;i<chord.points.size();++i){
             charge_node();charge_record(2);
             CylindricalProjectedPoint vertex;
-            if(!chord.point_caps.empty())vertex.height_cap=chord.point_caps[i];
+            if(law.axial==0){
+                if(on_chord[i]){charge_record();vertex.source_zero=law.source;}
+            }else if(!chord.point_caps.empty())vertex.height_cap=chord.point_caps[i];
             else if(on_chord[i])vertex.height_cap=chord.cap;
             const auto& square=chord.points[i].radius_squared;
             vertex.chord=CylindricalChordProjection{i,square?std::optional<Rational>{cylindrical_rational_value(*square)}:std::nullopt};
@@ -406,7 +494,9 @@ private:
             const auto& edge=chord.edges[i];
             const auto kind=edge.kind==Projected::Ray?Kind::Ray:edge.kind==Projected::Circle?Kind::Circle:Kind::Chord;
             CylindricalProjectedCurve curve{kind,edge.carrier,{edge.endpoints[0],edge.endpoints[1]},{},{},{},{}};
-            if(edge.kind==Projected::Chord)curve.height_cap=edge.cap.value_or(chord.cap);
+            if(law.axial==0){
+                if(edge.kind==Projected::Chord){charge_record();curve.source_zero=law.source;}
+            }else if(edge.cap||edge.kind==Projected::Chord)curve.height_cap=edge.cap.value_or(chord.cap);
             curve.chord_edge=i;
             projected(std::move(curve));
         }
@@ -474,6 +564,38 @@ private:
         }
     }
     void chord_height_face(std::size_t i,const CylindricalHeightSupport& support,const CylindricalHeightFace& face,int orientation){
+        if(support.proof.law.axial==0){
+            if(face.trim!=Trim::Surface&&grid_.faces[face.carrier].key.axis==static_cast<int>(CylindricalAxis::Axial)){
+                const auto& cap=grid_.faces[face.carrier];
+                chord_cap(i,cap.tangential_cells[0],cap.tangential_cells[1],cap.knot,1,{},face.chord_region);
+                return;
+            }
+            const auto id=*face.chord_edge;
+            const auto& edge=chord_partition_->edges[id];
+            std::size_t slab;
+            if(face.trim==Trim::Surface){
+                const auto& cell=grid_.cells[face.carrier].offset;
+                slab=cell[2];
+                // The negative region is on the left of its CCW boundary.
+                // Sweeping this oriented edge upward gives the EB normal.
+                orientation=0;
+                for(const auto& area:chord_partition_->rings[cell[0]][cell[1]])if(area.band==0)
+                    for(const auto& use:area.boundary){
+                        charge_node();
+                        if(use.edge==id)orientation=use.forward?1:-1;
+                    }
+                require(orientation!=0,"CYLINDRICAL_FACE_WALK","missing vertical plane orientation");
+            }else{
+                const auto& side=grid_.faces[face.carrier];
+                slab=side.tangential_cells[1];
+                orientation=side.key.axis==static_cast<int>(CylindricalAxis::Radial)?1:-1;
+            }
+            trace(i,id,slab,orientation);
+            trace(i,id,slab+1,-orientation);
+            lift_.edge(i,EdgeKind::Vertical,edge.endpoints[0],slab,-orientation);
+            lift_.edge(i,EdgeKind::Vertical,edge.endpoints[1],slab,orientation);
+            return;
+        }
         if(face.trim==Trim::Surface){
             const auto& cell=grid_.cells[face.carrier].offset;
             chord_cap(i,cell[0],cell[1],height_level(grid_),orientation,cell[2],face.chord_region);
@@ -863,7 +985,7 @@ private:
     }
 };
 }
-Result<std::shared_ptr<const CylindricalSkeleton>> build_cylindrical_skeleton_with_work(
+Result<CylindricalSkeleton> assemble_cylindrical_skeleton_with_work(
     CylindricalSkeletonOwner owner,AnalysisWork& work){
     try{
         AnalysisScope scope(work);
@@ -876,8 +998,14 @@ Result<std::shared_ptr<const CylindricalSkeleton>> build_cylindrical_skeleton_wi
         if(std::holds_alternative<std::shared_ptr<const CylindricalPureTopology>>(graph.geometry))
             PureSkeleton(graph).run();
         else CutSkeleton(graph,work).run();
-        return success(std::make_shared<const CylindricalSkeleton>(std::move(graph)));
-    }catch(const Failure& e){return failure<std::shared_ptr<const CylindricalSkeleton>>(e);}
+        return success(std::move(graph));
+    }catch(const Failure& e){return failure<CylindricalSkeleton>(e);}
+}
+Result<std::shared_ptr<const CylindricalSkeleton>> build_cylindrical_skeleton_with_work(
+    CylindricalSkeletonOwner owner,AnalysisWork& work){
+    auto graph=assemble_cylindrical_skeleton_with_work(std::move(owner),work);
+    if(!graph)return {std::nullopt,std::move(graph.diagnostics)};
+    return success(std::make_shared<const CylindricalSkeleton>(std::move(*graph.value)));
 }
 Result<std::shared_ptr<const CylindricalSkeleton>> build_cylindrical_ordinary_face_view_with_work(
     std::shared_ptr<const CylindricalPureTopology> owner,std::vector<std::size_t> native_faces,CylindricalAxis axis,AnalysisWork& work){
@@ -985,6 +1113,7 @@ Result<CylindricalExactPosition> chord_position(const CylindricalSkeleton& graph
     const Rational& z,const Rational& width,AnalysisWork& work){
     const auto& chord=*height_proof(graph).chord;
     const auto& v=chord.points[vertex];
+    if(v.contact)return success(height_profile::position(*v.contact,z,width,work));
     if(v.ray){
         if(v.radius_squared)return cylindrical_exact_squared_position_with_work(*v.radius_squared,v.ray->turn,z,width,work);
         const auto& g=grid(graph);
@@ -1002,7 +1131,8 @@ Result<CylindricalExactPosition> chord_position(const CylindricalSkeleton& graph
         const std::array<Rational,2> bounds{cylindrical_rational_value(g.radial_edges[r]),cylindrical_rational_value(g.radial_edges[r+1])};
         auto position=[&]{
             if(const auto k=chord.parabolic_coordinate){
-                const auto coefficient=affine_add(law.radial_squared,*k?-law.anisotropy:law.anisotropy,bits);
+                const auto signed_term=*k?-law.anisotropy:cylindrical_rational_value(law.anisotropy);
+                const auto coefficient=affine_add(law.radial_squared,signed_term,bits);
                 const auto square=affine_div(-offset,coefficient,bits);
                 return cylindrical_native_parabolic_position(v.ray->turn,*k,v.ray->quadratic_branch,square,bounds,z,width,work);
             }
@@ -1067,6 +1197,13 @@ bool same_point(const CylindricalSkeleton& skeleton,std::size_t id,const Cylindr
         if(physical.ray&&!ray(skeleton,point,physical.ray->turn))return false;
         if(cylindrical_chord_radius_order(proof,grid(skeleton),vertex.chord->vertex,point,work)!=0)return false;
         if(physical.ray)return true;
+        if(physical.contact&&physical.contact->circle){
+            // Radius, a projected coordinate and the sign of the other
+            // coordinate uniquely identify this finite circle contact.
+            const auto k=physical.contact->law->coordinate;
+            return cylindrical_compare_chord_coordinate_with_work(physical,0,k,point,work)==0&&
+                cylindrical_transverse_sign(k?1:0,k?0:1,point,work)==physical.contact->transverse_sign;
+        }
         for(std::size_t axis=0;axis<physical.base.size();++axis)
             if(cylindrical_compare_chord_coordinate_with_work(physical,partition.discriminant_at(vertex.chord->vertex),axis,point,work)!=0)return false;
         return true;
@@ -1145,10 +1282,31 @@ Location projected_curve(const CylindricalSkeleton& skeleton,const CylindricalPr
     fail("CYLINDRICAL_SKELETON_SCOPE","query needs the actual native curve projection",location);
 }
 }
+namespace {
+const CylindricalHeightSupport* polar_cover(const CylindricalSkeleton& graph){
+    const auto* owner=std::get_if<std::shared_ptr<const CylindricalPureTopology>>(&graph.geometry);
+    if(!owner||!(*owner)->height||!(*owner)->height->polar||!graph.ordinary_face_rows.empty())return nullptr;
+    return (*owner)->height.get();
+}
+const CylindricalMeridian* swept_meridian(const CylindricalSkeleton& graph){
+    const auto* owner=std::get_if<std::shared_ptr<const CylindricalPureTopology>>(&graph.geometry);
+    if(!owner||!(*owner)->height||!graph.ordinary_face_rows.empty())return nullptr;
+    return (*owner)->height->meridian.get();
+}
+bool meridian_match(const MeridianKnot& knot,const CylindricalPointAddress& p,AnalysisWork& work){
+    return !meridian_radius_order(p.radius_squared,knot.r,work)&&!meridian_height_order(p.height(),knot.z,work);
+}
+}
 Result<CylindricalPointLocation> cylindrical_skeleton_point_location_with_work(const CylindricalSkeleton& skeleton,
     std::size_t id,const CylindricalPointAddress& point,AnalysisWork& work){
     return locate(skeleton,point,work,[&]{
         const auto& vertex=at(skeleton.points,id);
+        if(const auto* h=polar_cover(skeleton))return polar::at_vertex(*h,id,point,work);
+        if(const auto* m=swept_meridian(skeleton)){
+            const auto& knot=m->knots.at(vertex.projected);
+            const bool same=meridian_match(knot,point,work)&&(point.axis()||ray(skeleton,point,grid(skeleton).turn(vertex.level)));
+            return same?Location::Interior:Location::Outside;
+        }
         charge_comparison();
         if(vertex.level==height_level(grid(skeleton))){
             if(!same_point(skeleton,vertex.projected,point,work))return Location::Outside;
@@ -1162,6 +1320,19 @@ Result<CylindricalPointLocation> cylindrical_skeleton_curve_location_with_work(c
     std::size_t id,const CylindricalPointAddress& point,AnalysisWork& work){
     return locate(skeleton,point,work,[&]{
         const auto& curve=at(skeleton.curves,id);
+        if(const auto* h=polar_cover(skeleton))return polar::on_curve(*h,id,point,work);
+        if(const auto* m=swept_meridian(skeleton)){
+            const auto j=curve.level;
+            const auto n=grid(skeleton).shape[1];
+            if(curve.kind!=EdgeKind::Horizontal){
+                if(!point.axis()&&(!point.angular_knot||point.angular!=j))return Location::Outside;
+                return meridian_curve_location(*m,curve.projected,point,work);
+            }
+            if(!meridian_match(m->knots.at(curve.projected),point,work))return Location::Outside;
+            if(n==1)return Location::Interior;
+            if(point.angular_knot)return point.angular==j||point.angular==(j+1)%n?Location::Boundary:Location::Outside;
+            return point.angular==j?Location::Interior:Location::Outside;
+        }
         const auto& z=grid(skeleton).axial_edges;charge_comparison();
         if(curve.kind==EdgeKind::Horizontal){
             if(point.height()!=z[curve.level])return Location::Outside;
@@ -1189,6 +1360,7 @@ const SourceId* cylindrical_skeleton_curve_source(const CylindricalSkeleton& ske
     if(id>=skeleton.curves.size())return nullptr;
     const auto& curve=skeleton.curves[id];
     if(curve.height_source)return &height_law(skeleton).source;
+    if(swept_meridian(skeleton)||polar_cover(skeleton))return nullptr;
     const auto& source=!projected_edge(curve.kind)?skeleton.projected_points[curve.projected].source_zero:
         skeleton.projected_curves[curve.projected].source_zero;
     return source?&*source:nullptr;
@@ -1202,7 +1374,45 @@ Result<CylindricalFeaturePosition> cylindrical_skeleton_point_position_with_work
         CylindricalMpfrEnvironment mpfr(location);charge_location();
         const auto width=original_rational(maximum_width,4096);
         require(width>0,"CYLINDRICAL_FEATURE_WIDTH","point location width must be a positive original decimal");
-        const auto& point=at(graph.points,id);const auto& projected=at(graph.projected_points,point.projected);
+        const auto& point=at(graph.points,id);
+        if(const auto* h=polar_cover(graph))return success(polar::position(*h->polar,id,width,work));
+        if(const auto* m=swept_meridian(graph)){
+            const auto& knot=m->knots.at(point.projected);
+            const auto bits=work.budget.line.maximum_coefficient_bits;
+            const auto maximum=std::max<std::size_t>(16,std::min<std::size_t>(1024,bits/4));
+            auto precision=std::min<std::size_t>(128,maximum);
+            const auto count=refinement_limit(work.budget.line.maximum_refinement_steps);
+            for(std::size_t step=0;;++step){
+                charge_node();charge_record(12);
+                const auto bound=[&](const MeridianLevel& event){
+                    if(event.event)return meridian_wave_bounds(*event.event,precision,work);
+                    const auto base=cylindrical_rational_value(event.base);
+                    std::array<Rational,2> out{base,base};
+                    if(event.branch){
+                        const auto root=cylindrical_sqrt_enclosure(event.radicand,precision,work);
+                        for(int k=0;k<2;++k)out[k]=affine_add(event.base,event.branch>0?root[k]:-root[1-k],bits);
+                    }
+                    return out;
+                };
+                const auto r=bound(knot.r),z=bound(knot.z);
+                const auto direction=cylindrical_turn_enclosure(grid(graph).turn(point.level),precision,work);
+                CylindricalFeaturePosition result{true,{},{},{}};
+                for(std::size_t i=0;i<3;++i){
+                    auto range=z;
+                    if(i<2)range=height_arithmetic::Exact(bits).multiply(r,direction[i]);
+                    charge_comparison();
+                    result.target_reached&=range[1]-range[0]<=width;
+                    result.lower[i]=text(range[0]);result.upper[i]=text(range[1]);
+                }
+                if(result.target_reached||step==count||precision==maximum){
+                    if(!result.target_reached)result.diagnostics.push_back({"CYLINDRICAL_FEATURE_PRECISION",
+                        "circular vertex enclosure exceeds the original width request",location});
+                    return success(std::move(result));
+                }
+                charge_refinement();precision=std::min(maximum,2*precision);
+            }
+        }
+        const auto& projected=at(graph.projected_points,point.projected);
         if(point.level==height_level(grid(graph))){
             const Rational square=projection_square(projected);
             auto horizontal_width=width;
@@ -1245,4 +1455,4 @@ Result<CylindricalFeaturePosition> cylindrical_skeleton_point_position_with_work
 
 }
 
-// 2026-12-20 00:55 +0800 | Kunpeng Zhong | edit (Codex-assisted)
+// 2026-12-27 14:24 +0800 | Kunpeng Zhong | edit (Codex-assisted)

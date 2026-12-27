@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 #include "adaptive_closed_box.hpp"
 #include "cartesian_cell_detail.hpp"
+#include "implicit_equivalence.hpp"
 #include "single_source_material_quota.hpp"
 #include "backend_failure_detail.hpp"
 #include "cartesian_backend_detail.hpp"
@@ -186,7 +187,9 @@ Result<CellPartition> cell_with_regular_caps(const CheckedDefinition& definition
     try {
         validate(definition,request);auto before=work.used;AnalysisScope scope(work);auto context=std::make_shared<CellContext>(CellContext{definition,std::move(request)});auto out=std::make_shared<CellData>();out->context=context;
         try {
-            charge_node();auto prepared=prepare(definition);if(!prepared){rethrow_numeric_environment_failure(prepared.diagnostics);fail(prepared.diagnostics.front().code,prepared.diagnostics.front().message,"cell prepare");}context->prepared=std::move(*prepared.value);
+            // Section geometry may use the sign-equivalent carrier. Range,
+            // axis monotonicity and public gradients always describe F.
+            charge_node();auto prepared=prepare(field_owner(definition));if(!prepared){rethrow_numeric_environment_failure(prepared.diagnostics);fail(prepared.diagnostics.front().code,prepared.diagnostics.front().message,"cell prepare");}context->prepared=std::move(*prepared.value);
             context->range=partition_cell_range(*context->prepared,context->request);const auto& range=*context->range;
             if(range.domain!=Domain::Valid)fail("CELL_ORIGINAL_DOMAIN","cannot prove original validity on entire closed cell","cell");
             if(range.sign==Sign::Negative||range.sign==Sign::Positive) {context->route=CellRoute::Pure;charge_record();context->regions.push_back({range.sign,{},{}});}
@@ -257,4 +260,4 @@ Result<CellPartition> partition_cartesian_cell(const CheckedDefinition& d,CellRe
 Result<CellPointQuery> CellPartition::query(const std::array<std::string,3>& p,const AnalysisBudget& b)const{detail::AnalysisWork work{b,{}};return detail::cell_query_with_work(*data_->context,p,work);}
 } // namespace algoplasma::geometry::implicit
 
-// 2026-12-16 13:17 +0800 | Kunpeng Zhong | edit (Codex-assisted)
+// 2026-12-26 18:43 +0800 | Kunpeng Zhong | edit (Codex-assisted)

@@ -296,7 +296,7 @@ void append_monotone_box(const Field& field,const Box& host,const Box& box,std::
         const auto q=polynomial_part(field,term,corners[i],w);
         const auto [it,fresh]=out.values.try_emplace(corners[i],q);
         if(!fresh)require(it->second.polynomial==q,"unequal restrictions at a common corner");
-        else if(field.profiles)it->second.sign=profile_sign(*field.profiles,q,corners[i],w);
+        else if(field.profiles)it->second.sign=profile_sign(*field.profiles,q,corners[i],w,&it->second.profile_distance);
     }
     std::array<unsigned,3> order{0,1,2};
     do{
@@ -398,4 +398,4 @@ Cell partition(const Field& field,const Box& box,Work& w){
 }
 } // namespace algoplasma::geometry::implicit::detail::convex
 
-// 2026-12-20 01:54 +0800 | Kunpeng Zhong | edit (Codex-assisted)
+// 2026-12-26 17:26 +0800 | Kunpeng Zhong | edit (Codex-assisted)

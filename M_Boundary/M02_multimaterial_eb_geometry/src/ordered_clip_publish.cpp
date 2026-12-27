@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-only
 #include "ordered_clip_detail.hpp"
+#include "implicit_equivalence.hpp"
 #include "independent_section_proof.hpp"
 #include "ordered_root_relation_algebra.hpp"
 #include "single_source_material_detail.hpp"
@@ -373,8 +374,25 @@ namespace algoplasma::geometry::implicit::detail {
                     return single_source_material_with_work(definition,request,actual.sources.front(),work,before,
                         nullptr,&single.proofs.front().candidates().front().coefficients);
                 }
-                if(single.state==PiecewiseCandidateState::NotApplicable&&!geometry_internal::stopped(work))
+                if(single.state==PiecewiseCandidateState::NotApplicable&&!geometry_internal::stopped(work)){
+                    // Publish the same exact physical rings for a smooth
+                    // signed multiple of an oblique plane. The multiplier
+                    // must separate on the whole grid, including its rim.
+                    if(standalone&&definition.input().coordinates==Coordinates::XYZ){
+                        const auto box=decimal_box(candidate.lower,candidate.upper);
+                        rethrow_numeric_environment_failure(box.diagnostics);
+                        if(box){
+                            const auto view=equivalent_field(definition,actual.sources.front(),*box.value,work);
+                            if(&view.input()!=&definition.input()){
+                                auto carrier=piecewise_candidates_with_work(view,local,work);
+                                if(carrier.state==PiecewiseCandidateState::Complete&&oblique_affine_pair(view,carrier))
+                                    return single_source_material_with_work(definition,request,actual.sources.front(),
+                                        work,before,nullptr,&carrier.proofs.front().candidates().front().coefficients);
+                            }
+                        }
+                    }
                     return single_source_material_with_work(definition,request,actual.sources.front(),work,before);
+                }
                 failure.diagnostics=std::move(single.diagnostics);
                 const auto* cause=work.failure?&*work.failure:
                     (failure.diagnostics.empty()?nullptr:&failure.diagnostics.front());
@@ -499,4 +517,4 @@ namespace algoplasma::geometry::implicit::detail {
     }
 }
 
-// 2026-12-17 15:14 +0800 | Kunpeng Zhong | edit (Codex-assisted)
+// 2026-12-26 18:22 +0800 | Kunpeng Zhong | edit (Codex-assisted)

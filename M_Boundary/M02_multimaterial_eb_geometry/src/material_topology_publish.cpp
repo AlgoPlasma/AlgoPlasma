@@ -14,7 +14,51 @@ std::map<std::pair<std::size_t,std::size_t>,std::vector<RegionTag>> component_re
     // Each nonempty bounded chamber has a facet. Its certified two-sided germ
     // therefore supplies an actual original C1 interpretation in that chamber.
     // This keeps restored same-material Regions local to their real component.
-    for(const auto& cell:s.cells()){w.node();if(!cell.two_sided)continue;for(const auto& side:cell.two_sided->sides){w.node();if(!side.component)continue;auto q=piecewise_material_query_with_work(s.material_owner(),w.codec(side.germ),b.work);support_internal::require(q.state==PiecewiseMaterialPointState::Interior&&q.original_interpretation.has_value(),"TOPOLOGY_REGION_GERM","certified body germ must retain its actual original interpretation");const auto& owner=s.component_owners().at(side.component->owner_slot);support_internal::require(q.material==owner.material_owner().material(owner.material_index()).id(),"TOPOLOGY_REGION_OWNER","original Region germ belongs to a different material component");auto key=std::make_pair(side.component->owner_slot,side.component->component);for(const auto& tag:q.original_interpretation->query.confirmed_regions){w.record();result[key].push_back(tag);}}}
+    // Uniform material labelling needs no additional point locations. Each
+    // full-dimensional sign chamber already owns a unique original region.
+    // Keep germ queries for materials whose region varies among chambers.
+    std::map<std::string,std::optional<RegionTag>> single;
+    for(const auto& chamber:s.material_owner().sign_cells()){
+        w.node();
+        if(!chamber.has_three_dimensional_interior)continue;
+        const auto& query=chamber.original_interpretation.query;
+        support_internal::require(query.material&&query.confirmed_regions.size()==1,
+            "TOPOLOGY_REGION_GERM","an interior sign chamber needs one original region");
+        const auto& tag=query.confirmed_regions.front();
+        w.record(2+query.material->value.size()+tag.value.size());
+        auto [i,inserted]=single.emplace(query.material->value,tag);
+        if(!inserted&&i->second&&i->second->value!=tag.value)i->second.reset();
+    }
+    for(const auto& cell:s.cells()){
+        w.node();
+        if(!cell.two_sided)continue;
+        for(const auto& side:cell.two_sided->sides){
+            w.node();
+            if(!side.component)continue;
+            const auto& component=*side.component;
+            const auto& owner=s.component_owners().at(component.owner_slot);
+            const auto support=owner.material_owner().material(owner.material_index());
+            const auto& material=support.id();
+            auto key=std::make_pair(component.owner_slot,component.component);
+            w.comparison();
+            const auto found=single.find(material.value);
+            if(found!=single.end()&&found->second){
+                if(!result.count(key)){
+                    w.record(1+found->second->value.size());
+                    result[key].push_back(*found->second);
+                }
+                continue;
+            }
+            auto q=piecewise_material_query_with_work(s.material_owner(),w.codec(side.germ),b.work);
+            support_internal::require(q.state==PiecewiseMaterialPointState::Interior&&q.original_interpretation.has_value(),
+                "TOPOLOGY_REGION_GERM","certified body germ must retain its actual original interpretation");
+            support_internal::require(q.material==material,"TOPOLOGY_REGION_OWNER",
+                "original Region germ belongs to a different material component");
+            for(const auto& tag:q.original_interpretation->query.confirmed_regions){
+                w.record();result[key].push_back(tag);
+            }
+        }
+    }
     for(auto& row:result){auto& a=row.second;std::sort(a.begin(),a.end(),[&](const auto& x,const auto& y){w.comparison();return x.value<y.value;});a.erase(std::unique(a.begin(),a.end()),a.end());}return result;
 }
 }
@@ -65,4 +109,4 @@ void material_publish(MaterialGraphBuilder& b,ImplicitTopologyData& out){
 }
 } // namespace algoplasma::geometry::implicit::detail
 
-// 2026-11-29 14:47 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
+// 2026-12-26 19:28 +0800 | Kunpeng Zhong | edit (Codex-assisted)

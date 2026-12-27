@@ -47,7 +47,19 @@ std::string material_entity_key(const MaterialGraphBuilder& b,const std::string&
     auto first=w.sum(b.identity->size(),w.sum(std::to_string(b.identity->size()).size(),1));
     auto second=w.sum(local.size(),w.sum(std::to_string(local.size()).size(),1));auto size=w.sum(first,second);
     support_internal::require(size<=b.request.limits.maximum_identity_characters,"TOPOLOGY_KEY_BUDGET","complete geometry key exceeds limit before copying namespace");
-    w.record(w.sum(w.product(2,size),4));return checked_key({*b.identity,local},b.request.limits.maximum_identity_characters);
+    // Emit the same length-prefixed key in one prepaid allocation. The
+    // namespace and local descriptor are already owned by the builder.
+    w.record(w.sum(size,1));
+    std::string result;
+    result.reserve(size);
+    const auto append=[&](const std::string& part){
+        result+=std::to_string(part.size());
+        result+=':';
+        result+=part;
+    };
+    append(*b.identity);
+    append(local);
+    return result;
 }
 Result<ImplicitTopologyOutcome> material_topology_with_work(const CheckedDefinition& definition,const MaterialTopologyRequest& request,AnalysisWork& work){
     return material_topology_with_work(definition,request,work,MaterialGridUse::Standalone);
@@ -99,4 +111,4 @@ namespace algoplasma::geometry::implicit {
 Result<ImplicitTopologyOutcome> build_material_topology(const CheckedDefinition& d,MaterialTopologyRequest r){detail::AnalysisWork work{r.budget,{}};try{return detail::material_topology_with_work(d,r,work);}catch(const detail::Failure& e){return detail::failure<ImplicitTopologyOutcome>(e);}}
 } // namespace algoplasma::geometry::implicit
 
-// 2026-12-14 12:57 +0800 | Kunpeng Zhong | edit (Codex-assisted)
+// 2026-12-26 19:01 +0800 | Kunpeng Zhong | edit (Codex-assisted)

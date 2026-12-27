@@ -1,4 +1,4 @@
-03. Geometric Analysis
+04. Geometric Analysis
 ======================
 
 .. raw:: html
@@ -20,6 +20,8 @@
       :alt: 中心圆、八乘八子块的范围判定及水平截线上的两根。
 
       解析示意。中图用每个子块到圆心的最近和最远距离分类。蓝色必在内部，沙色必在外部，白色仍需继续分析。右图横坐标沿虚线增大，红点是两个过零位置。
+
+   把图中的圆看作单位立方体中一个球的正中截面。八个顶点的函数值都是 :math:`3/4-0.275^2>0`，球心处却为 :math:`-0.275^2`。沿着球心把立方体八等分，球心就成了每个子块的一个顶点。于是每个子块都有异号顶点。这个构造说明局部细分为何有用。换成更小的偏心球，同样的一次细分仍可能漏过它。
 
    .. rubric:: 函数值区间与符号判定
 
@@ -69,7 +71,7 @@
 
    .. rubric:: 局部细分与识别限度
 
-   对支持局部分析的路径，先在棱上隔离根，再跟踪面内的曲线及其两侧，在体内检查能否连成一致的区域。困难部分可在允许的深度和工作量内细分。辅助分割线稍后会消去。这样保留的曲面可以通过原函数和裁剪范围查询，两个交点之间的直线只适合表达真正的直边。
+   对支持局部分析的路径，先在棱上隔离根，再跟踪面内的曲线及其两侧，在体内检查能否连成一致的区域。困难部分可在允许的深度和工作量内细分。这些子块只用于判定几何，宿主仍只有原来的格子。辅助分割线稍后会消去。这样保留的曲面可以通过原函数和裁剪范围查询，只有真正的直边才可以用两个交点之间的线段精确表示。
 
    完全藏在最细网格单元内部的小区域，程序未必都能识别。如果在允许的细分深度和计算量内仍无法确认连接关系，程序会报告未决结果。先根据诊断定位格子，再判断是需要加密网格、增加计算预算，还是调整隐函数表达式。
 
@@ -87,6 +89,8 @@
       :alt: Circle, eight by eight box classification and two roots on a line.
 
       Analytical sketch. Classify boxes by their nearest and farthest distances from the centre. Blue is inside, sand is outside and white needs further work. The plot follows the dashed line in increasing x. Red dots mark zeros.
+
+   Imagine the circle in the figure as a central section of a sphere in a unit cube. All eight corner values are :math:`3/4-0.275^2>0`, while the center gives :math:`-0.275^2`. Bisecting all three axes makes the center a vertex of each of eight sub-boxes. Each now has opposite signs at two vertices. A smaller off-center sphere could still evade this particular sampling.
 
    .. rubric:: Function bounds and sign tests
 
@@ -136,10 +140,10 @@
 
    .. rubric:: Local subdivision and detection limits
 
-   Paths supporting local analysis isolate edge roots, trace face curves and their sides, then check that the volume regions fit together. Difficult pieces can be subdivided within the depth and work limits. Auxiliary seams disappear later. Surface queries can use the original law and its clipping region. Joining two points with a chord only represents a straight edge exactly.
+   Paths supporting local analysis isolate edge roots, trace face curves and their sides, then check that the volume regions fit together. Difficult pieces can be subdivided within the depth and work limits. The host retains its original cells. Auxiliary seams disappear later. Surface queries can use the original law and its clipping region. Joining two points with a chord only represents a straight edge exactly.
 
    Tiny regions entirely inside a finest-level cell can escape detection. If connectivity remains uncertain within the subdivision and work limits, the program reports an unresolved result. Use the diagnostic to locate the cell and decide whether to refine the mesh, increase the work budget or revise the expression.
 
    Next, :doc:`assemble fragments from subregions <topology>`.
 
-.. 2026-12-21 13:22 +0800 | Kunpeng Zhong | edit (Codex-assisted)
+.. 2026-12-27 15:52 +0800 | Kunpeng Zhong | edit (Codex-assisted)

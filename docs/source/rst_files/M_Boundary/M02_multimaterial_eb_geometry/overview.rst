@@ -1,5 +1,5 @@
-01. Introduction and Overview
-=============================
+01. A Sphere in One Cell
+========================
 
 .. raw:: html
 
@@ -51,11 +51,26 @@
 
    先验证函数和材料规则，再判断球面在哪些面上出现。随后在格内区分材料体，核对共享面的两侧，最后才给实体分配可查询的身份。图中保存几何与关联，调用者可以在图外按身份绑定密度和电势。
 
+   .. rubric:: 拓扑不变时的体积与面积变化
+
+   把半径记为 :math:`R`。只要 :math:`0<R<1\,\mathrm m`，等离子体体积和球面片面积都等于整球相应量的八分之一。这里只算弯曲的 EB 面积，三个平面片另计。
+
+   .. math::
+
+      V=\frac{1}{8}\frac{4\pi R^3}{3}=\frac{\pi R^3}{6},\qquad
+      A_{\mathrm{EB}}=\frac{4\pi R^2}{8}=\frac{\pi R^2}{2}.
+
+   .. container:: m02-octant-lab
+
+      取 :math:`R=0.5\,\mathrm m`，得 :math:`V=\pi/48\,\mathrm{m^3}`、:math:`A_{\mathrm{EB}}=\pi/8\,\mathrm{m^2}`。
+
+   解析演示。拖动半径观察过球心的截面，读数按上式计算。半径减半，面积变为原来的四分之一，体积变为八分之一。
+
    **小测**　把半径缩小到 :math:`0.3\,\mathrm{m}`，试着重新计算面数和关联数。
 
    **答案**　仍有 10 张面、11 条关联。球面仍然只与经过原点的三个格面相交。球面面积和两种材料的体积都变了，连接关系保持不变。
 
-   下一步看 :doc:`两个隐函数与四种材料 <materials>`。
+   下一步看 :doc:`运行单格算例，核对这两个数 <examples>`。
 
 .. container:: ap-lang ap-lang-en m02-lesson
 
@@ -100,10 +115,25 @@
 
    Validate the functions and material rules, then find the box faces that meet the sphere. Identify fragments inside the cell, match both sides of shared faces and give the entities queryable identities. The graph stores geometry and incidences. Callers can associate density and potential with these identities in separate storage.
 
+   .. rubric:: Changes in volume and area at fixed connectivity
+
+   Let :math:`R` be the radius. For :math:`0<R<1\,\mathrm m`, the plasma volume and the curved area are one eighth of their full-sphere values. The three flat patches have their own areas.
+
+   .. math::
+
+      V=\frac{1}{8}\frac{4\pi R^3}{3}=\frac{\pi R^3}{6},\qquad
+      A_{\mathrm{EB}}=\frac{4\pi R^2}{8}=\frac{\pi R^2}{2}.
+
+   .. container:: m02-octant-lab
+
+      At :math:`R=0.5\,\mathrm m`, :math:`V=\pi/48\,\mathrm{m^3}` and :math:`A_{\mathrm{EB}}=\pi/8\,\mathrm{m^2}`.
+
+   Analytical illustration. Vary the radius in a section through the sphere center. The readings use the formulas above. Halving the radius divides area by four and volume by eight.
+
    **Quick quiz.** Reduce the radius to :math:`0.3\,\mathrm{m}` and count the faces and incidences again.
 
    **Answer.** There are still 10 faces and 11 incidences. The sphere still cuts only the three cell faces through the origin. The curved area and both volumes change while connectivity stays the same.
 
-   Next, :doc:`describe four materials with two functions <materials>`.
+   Next, :doc:`run the single-cell examples and check both values <examples>`.
 
-.. 2026-12-21 13:22 +0800 | Kunpeng Zhong | edit (Codex-assisted)
+.. 2026-12-27 16:36 +0800 | Kunpeng Zhong | edit (Codex-assisted)

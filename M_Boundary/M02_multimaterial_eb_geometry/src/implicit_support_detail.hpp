@@ -47,6 +47,7 @@ struct RootData {
 };
 struct SupportAccess {
     static const Definition& definition(const CheckedDefinition& d){return *d.data_;}
+    static CheckedDefinition geometry_view(std::shared_ptr<const Definition> d){return CheckedDefinition(std::move(d));}
     static const RestrictedData& get(const RestrictedSource& s){return *s.data_;}
     static std::shared_ptr<const RestrictedData> owned(const RestrictedSource& s){return s.data_;}
     static const RootData& get(const RootSupport& s){return *s.data_;}
@@ -80,4 +81,4 @@ Result<RootSupport> intersect_supports(const RootSupport&,const RootSupport&);
 RootLocation scoped_location(RootLocation,const RootScope&,const std::string& width);
 } // namespace algoplasma::geometry::implicit::detail
 
-// 2026-11-29 14:47 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
+// 2026-12-26 16:49 +0800 | Kunpeng Zhong | edit (Codex-assisted)

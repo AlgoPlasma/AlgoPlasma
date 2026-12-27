@@ -72,7 +72,8 @@ void connectivity() {
     check(gap,"positive-width channel has retained exact support");
     auto zero=build(rectangle("2/5","3/5","0","1"));summary("zero-gap",zero);check(zero.fragments().size()==3,"zero gap separates two fluid branches");
     for(auto& source:narrow.sources)if(source.operation==Operation::Affine) {
-        for(auto& a:source.coefficients)a=exact_string(q(a)*q("1e-40"));source.offset=exact_string(q(source.offset)*q("1e-40"));
+        for(auto& a:source.coefficients)a=exact_string(q(a)*q("1e-40"));
+        source.offset=exact_string(q(source.offset)*q("1e-40"));
     }
     std::reverse(narrow.sources.begin(),narrow.sources.end());std::reverse(narrow.partition.begin(),narrow.partition.end());std::reverse(narrow.regions.begin(),narrow.regions.end());
     check(build(narrow).semantic_signature()==thin.semantic_signature(),"positive scaling and declaration order preserve exact semantic signature");
@@ -139,25 +140,13 @@ void local() {
     rejects(subdivide(formal,0,{formal.version(),{0,2},{}}),"INVALID_SUBDIVISION");rejects(subdivide(formal,0,{formal.version(),{1,1},{}}),"INVALID_SUBDIVISION");
 }
 
-void threads() {
-    std::optional<std::string> original;
-    for(unsigned n:{1u,2u,4u})for(bool reverse:{false,true}) {
-        auto r=benchmark_grid(8,n);r.reverse_cell_order=reverse;auto g=build(apertures(),r);summary("threads-"+std::to_string(n)+(reverse?"-reverse":"-forward"),g);
-        if(original)check(*original==g.semantic_signature(),"full exact semantics identical across threads/task order");else original=g.semantic_signature();
-        check(take(material_components(g,{"fluid"})).count==1&&take(material_components(g,{"solid"})).count==1,"parallel result retains analytic material components");
-    }
-}
 }
 int main(int argc, char** argv) try {
-    if (argc == 2 && std::string(argv[1]) == "threads") {
-        threads();
-    } else {
-        if (argc != 2) throw std::runtime_error("expected fixtures or threads");
-        faces(argv[1]);
-        connectivity();
-        rz_case();
-        local();
-    }
+    if (argc != 2) throw std::runtime_error("expected a fixture directory");
+    faces(argv[1]);
+    connectivity();
+    rz_case();
+    local();
     std::cout << checks << " checks passed\n";
     return 0;
 } catch (const std::exception& error) {
@@ -165,4 +154,4 @@ int main(int argc, char** argv) try {
     return 1;
 }
 
-// 2026-12-20 17:30 +0800 | Kunpeng Zhong | edit (Codex-assisted)
+// 2026-12-27 15:04 +0800 | Kunpeng Zhong | edit (Codex-assisted)

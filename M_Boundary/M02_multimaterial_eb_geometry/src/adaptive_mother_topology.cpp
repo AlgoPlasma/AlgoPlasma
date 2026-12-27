@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-only
 #include "adaptive_mother_geometry.hpp"
+#include "quadratic_domain.hpp"
 #include "implicit_feature_contacts.hpp"
 #include "curved_rim_signs.hpp"
 #include "adaptive_curve_restrictions_detail.hpp"
@@ -176,6 +177,8 @@ public:
             entry_->policy.boundary.preparation.maximum_identity_characters:request_.limits.identity_bytes);
         geometry_->identity=identity(*input_,request_,work_,entry_,*geometry_->definition_identity);
         index_boxes(*input_,work_);
+        if(!geometry_->private_carrier())
+            input_->quadratic=certify_quadratic_domain(published_definition,accepted.request().faces.source,work_);
         fragments();
         support_faces();
         support_features();
@@ -898,4 +901,4 @@ Result<AdaptiveMotherOutcome> build_adaptive_mother_topology_with_work(
 }
 }
 
-// 2026-12-14 16:42 +0800 | Kunpeng Zhong | edit (Codex-assisted)
+// 2026-12-26 18:01 +0800 | Kunpeng Zhong | edit (Codex-assisted)

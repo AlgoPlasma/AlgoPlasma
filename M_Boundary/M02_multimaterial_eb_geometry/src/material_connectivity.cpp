@@ -2,6 +2,9 @@
 #include "material_connectivity_detail.hpp"
 #include "quadratic_connectivity.hpp"
 #include "convex_connectivity.hpp"
+#include "section_height.hpp"
+#include "rectilinear_geometry.hpp"
+#include "nodal_complex.hpp"
 #include <stdexcept>
 
 namespace algoplasma::geometry::implicit {
@@ -107,7 +110,10 @@ void MaterialConnectivity::walk(const FragmentAddress* body,void* context,Callba
                 for(unsigned s=0;s<2;++s)if(owners[s])owners[s]->local=stored.local[s];
                 const SourceId* source=nullptr;
                 if(stored.role==FaceRole::MaterialInterface){
-                    if(data.convex)source=&data.convex->source;
+                    if(data.height)source=&data.height->source;
+                    else if(data.nodal)source=&data.nodal->source;
+                    else if(data.rectilinear)source=&data.rectilinear->sources.at(stored.surface);
+                    else if(data.convex)source=&data.convex->source;
                     else{
                         const auto& g=*data.geometry;
                         source=&detail::sweep_patch_source(g,g.patches[stored.patches.front()]);
@@ -130,4 +136,4 @@ void MaterialConnectivity::walk(const FragmentAddress* body,void* context,Callba
 }
 } // namespace algoplasma::geometry::implicit
 
-// 2026-12-20 01:54 +0800 | Kunpeng Zhong | edit (Codex-assisted)
+// 2026-12-26 21:41 +0800 | Kunpeng Zhong | edit (Codex-assisted)

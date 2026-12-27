@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-only
 #include "mother_topology_detail.hpp"
+#include "mother_height_profile.hpp"
 #include "regular_double_cap_mother.hpp"
 #include <algorithm>
 #include <map>
@@ -114,7 +115,8 @@ void mother_faces(MotherBuilder& b){
         mother_require(c.source_use_face[use.id.value].has_value(),"MOTHER_USE_OWNER","retained occurrence needs its actual mother face");
         const auto curve=use.curve.id().value;mother_record(b.work,2);c.curve_faces[curve].push_back(*c.source_use_face[use.id.value]);c.curve_uses[curve].push_back(use.id);
     }
+    height_profile::retain(c);
 }
 }
 
-// 2026-12-01 20:08 +0800 | Kunpeng Zhong | edit (Codex-assisted)
+// 2026-12-25 16:35 +0800 | Kunpeng Zhong | edit (Codex-assisted)

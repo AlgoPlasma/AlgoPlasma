@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-only
 #include "adaptive_mother_skeleton.hpp"
+#include "quadratic_domain.hpp"
 #include "adaptive_curve_restrictions_detail.hpp"
 #include "boundary_preparation_detail.hpp"
 #include "local_cell_analysis_detail.hpp"
@@ -1360,6 +1361,36 @@ private:
         return true;
     }
 
+    // A definite quadratic with a nonempty regular surface is an affine
+    // image of a sphere. A connected piece with disjoint simple boundary
+    // cycles therefore has genus zero. Projecting from the complementary
+    // disk at any one cycle makes it the outer boundary. Prefer the one
+    // meeting box edges, preserving the actual oriented curve uses.
+    bool ellipsoid_cycles(std::vector<AdaptiveMotherCycle>& cycles){
+        if(!data_.isolated.empty())return false;
+        auto domain=certify_quadratic_domain(cover().definition(),cover().request().faces.source,work_);
+        if(!domain||!definite_quadratic(*domain))return false;
+        std::size_t outer=0;
+        std::set<std::size_t> seen;
+        for(std::size_t i=0;i<cycles.size();++i){
+            for(const auto& edge:cycles[i].edges){
+                charge_node();
+                const auto& curve=data_.curves[edge.first];
+                if(curve.ends.empty()){
+                    if(cycles[i].edges.size()!=1)return false;
+                    continue;
+                }
+                // A vertex may have only one outgoing use over all loops.
+                charge_record();
+                if(!seen.insert(end_pair(edge.first,edge.second).first).second)return false;
+            }
+            if(cycles[i].edges.size()>cycles[outer].edges.size())outer=i;
+        }
+        proof();
+        for(std::size_t i=0;i<cycles.size();++i)cycles[i].inner=i!=outer;
+        return true;
+    }
+
     void cycles(std::size_t face,const std::vector<std::pair<std::size_t,int>>& arcs){
         std::map<std::size_t,std::size_t> outgoing;
         for(std::size_t i=0;i<arcs.size();++i){
@@ -1391,7 +1422,7 @@ private:
             relation();result.push_back(std::move(cycle));
         }
         if(result.size()<=1)return;
-        if(!faces_.faces[face].physical_plane&&projected_holes(result))return;
+        if(!faces_.faces[face].physical_plane&&(projected_holes(result)||ellipsoid_cycles(result)))return;
         std::optional<std::size_t> outer;
         for(std::size_t i=0;i<result.size();++i){
             bool box_edge=false;
@@ -1448,4 +1479,4 @@ Result<AdaptiveMotherSkeletonOutcome> build_adaptive_mother_skeleton_with_work(
 }
 }
 
-// 2026-12-14 16:42 +0800 | Kunpeng Zhong | edit (Codex-assisted)
+// 2026-12-26 18:01 +0800 | Kunpeng Zhong | edit (Codex-assisted)

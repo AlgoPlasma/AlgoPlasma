@@ -5,6 +5,7 @@
 #include "mother_geometry_detail.hpp"
 
 namespace algoplasma::geometry::implicit::detail {
+struct QuadraticDomain;
 struct AdaptiveMotherGeometry {
     AdaptiveMotherFacesOutcome faces;
     AdaptiveCurveOutcome restrictions;
@@ -13,6 +14,7 @@ struct AdaptiveMotherGeometry {
     struct Box {MotherP3 lower,upper;};
     std::vector<Box> boxes;
     std::optional<std::variant<ImplicitTopologyRequest,MaterialTopologyRequest>> public_request;
+    std::shared_ptr<const QuadraticDomain> quadratic{};
 };
 
 const AdaptiveMotherCurve& adaptive_mother_curve(const MotherFeatureAddress&);
@@ -21,4 +23,4 @@ Result<CurveChartLocation> adaptive_mother_chart_location(const MotherFeatureAdd
     const std::string*,ChartEnd,const std::string&,AnalysisWork&);
 }
 
-// 2026-11-29 14:47 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
+// 2026-12-26 18:01 +0800 | Kunpeng Zhong | edit (Codex-assisted)

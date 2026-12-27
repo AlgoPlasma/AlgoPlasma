@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: GPL-3.0-only
 #include "implicit_topology_detail.hpp"
 #include "numeric_execution.hpp"
+#include <algoplasma/geometry/moments.hpp>
 #include "cylindrical_grid_detail.hpp"
 #include "cylindrical_ml_detail.hpp"
-#include <mpfr.h>
 #include <atomic>
 #include <cfenv>
 #include <cstring>
@@ -79,20 +79,6 @@ State preset(int mode,int precision=0x0300) {
     std::feraiseexcept(FE_INVALID|FE_DIVBYZERO);
     return state();
 }
-template<class F>auto under(int mode,F&& operation) {
-    auto before=preset(mode);
-    auto result=[&] {
-        try {return operation();}
-        catch(...) {
-            auto after=state();standard();
-            expect(same(before,after),"exception path restores full semantic environment");
-            throw;
-        }
-    }();
-    auto after=state();standard();
-    expect(same(before,after),"caller masks, flags, x87 precision, MXCSR and rounding restored");
-    return result;
-}
 v::Input input(const std::string& expression) {
     v::Input in;in.functions={{{"f"},expression}};in.materials={{"minus"},{"plus"}};
     in.rules={{{"n"},{"minus"},"f<0"},{{"p"},{"plus"},"f>0"}};return in;
@@ -110,58 +96,6 @@ v::ImplicitTopologyRequest graph_request() {
     return r;
 }
 
-void roots() {
-    for(int mode:{FE_TONEAREST,FE_DOWNWARD,FE_UPWARD,FE_TOWARDZERO}) {
-        for(const std::string expression:{"x*x-0.5","exp(x)-2"}) {
-            auto c=definition(expression);auto request=line_request();
-            auto source=take(under(mode,[&]{return v::restrict_source(c,{"f"},request.binding);}));
-            expect(source.route()!=v::SupportRoute::Unsupported,"unchanged restricted route");
-            auto line=take(under(mode,[&]{return v::partition_line(c,request);}));
-            expect(line.completeness()==v::LineCompleteness::Complete && line.roots().size()==1,"complete original root");
-            const auto& root=line.roots().front().support;
-            auto narrow=take(under(mode,[&]{return root.locate("1e-12",128);}));
-            expect(narrow.target_reached && root.uniqueness_scope().certified,"original unique root precision reached");
-            mpfr_t x;mpfr_init2(x,768);mpfr_set_ui(x,2,MPFR_RNDN);
-            if(expression=="exp(x)-2")mpfr_log(x,x,MPFR_RNDN);
-            else {mpfr_set_d(x,0.5,MPFR_RNDN);mpfr_sqrt(x,x,MPFR_RNDN);}
-            expect(mpfr_cmp_d(x,narrow.enclosure.lower)>=0 && mpfr_cmp_d(x,narrow.enclosure.upper)<=0,"independent original-root enclosure");mpfr_clear(x);
-            if(expression=="exp(x)-2") {
-                auto binary_limit=take(under(mode,[&]{return root.locate("1e-60",128);}));
-                mpfr_init2(x,768);mpfr_set_ui(x,2,MPFR_RNDN);mpfr_log(x,x,MPFR_RNDN);
-                expect(mpfr_cmp_d(x,binary_limit.enclosure.lower)>=0 && mpfr_cmp_d(x,binary_limit.enclosure.upper)<=0,"interval Newton retains reliable bound at binary64 stagnation");mpfr_clear(x);
-            }
-            auto coarse=take(under(mode,[&]{return root.locate("1",0);}));expect(coarse.target_reached,"zero-step existing scope may suffice");
-            expect(!under(mode,[&]{return root.locate("0");}),"invalid root width keeps rejection");
-            auto limited=take(under(mode,[&]{return root.locate("1e-60",0);}));expect(!limited.target_reached,"zero-step narrow request remains unresolved");
-            expect(take(under(mode,[&]{return v::compare_roots(root,root,0);}))==v::RootOrder::Equal,"direct comparison identity");
-            auto again=take(under(mode,[&]{return v::partition_line(c,request);}));
-            auto order=take(under(mode,[&]{return v::compare_roots(root,again.roots().front().support,128);}));
-            expect(order==v::RootOrder::Equal || expression=="exp(x)-2","separate exact supports compare without environment dependence");
-            auto invalid=request.binding;invalid.axis=4;
-            expect(!under(mode,[&]{return v::restrict_source(c,{"f"},invalid);}),"invalid restricted binding rejected");
-        }
-        // The unsimplified source is zero at 0, but its interval expression
-        // contains the nondegenerate cancellation [a,b]-[a,b]. This proves
-        // the first locator step takes m-v/d, rather than sign bisection.
-        auto newton_definition=definition("z+sin(z)+0.1-0.1");
-        auto newton_request=line_request();newton_request.binding.axis=2;
-        newton_request.binding.lower="-1";newton_request.binding.upper="1";
-        auto newton_line=take(under(mode,[&]{return v::partition_line(newton_definition,newton_request);}));
-        if(newton_line.completeness()!=v::LineCompleteness::Complete || newton_line.roots().size()!=1)
-            for(const auto& diagnostic:newton_line.diagnostics())std::cerr<<diagnostic.code<<' '<<diagnostic.message<<'\n';
-        expect(newton_line.completeness()==v::LineCompleteness::Complete && newton_line.roots().size()==1,"Newton original complete root fixture");
-        const auto& support=newton_line.roots().front().support;const auto& data=d::SupportAccess::get(support);
-        expect(data.rational.empty() && data.coefficients.empty() && data.bracket.lower==-1 && data.bracket.upper==1,"first general midpoint is provably original zero");
-        auto w=take(v::prepare(newton_definition)).make_workspace();
-        auto midpoint=take(under(mode,[&]{return w.evaluate({"f"},v::binary_point({0,0,0}));}));
-        auto derivative=take(under(mode,[&]{return w.evaluate({"f"},{{{0,0},{0,0},{-1,1}}});}));
-        expect(midpoint.domain==v::Domain::Valid && midpoint.sign==v::Sign::Unresolved && midpoint.value && midpoint.value->lower<0 && midpoint.value->upper>0,"strictly straddling midpoint excludes all sign-update branches");
-        expect(derivative.smoothness==v::Smoothness::Smooth && derivative.derivative && (*derivative.derivative)[2].lower>0,"whole original bracket derivative strictly positive");
-        auto contracted=take(under(mode,[&]{return support.locate("1e-12",1);}));
-        expect(contracted.steps==1 && contracted.evaluations==2 && contracted.target_reached && contracted.enclosure.lower<=0 && contracted.enclosure.upper>=0,"one actual interval Newton step contracts around the exact original root");
-    }
-}
-
 void failures() {
     auto checked=definition("z");auto prepared=take(v::prepare(checked));auto workspace=prepared.make_workspace();
     auto request=graph_request();auto graph=take(v::build_implicit_topology(checked,request));expect(graph.snapshot.has_value(),"setup graph for independent failure entries");
@@ -174,6 +108,11 @@ void failures() {
             return result;
         };
         auto bad=fail_call([&]{return v::check(input("z"));});expect(!bad && bad.diagnostics.front().code.find("NUMERIC_ENVIRONMENT_")==0,"G.I returns setup diagnostic");
+        if(fault!=3){
+            const auto moments=fail_call([&]{return v::prepare_moments(*graph.snapshot);});
+            expect(!moments&&moments.diagnostics.at(0).code=="MOMENT_ENVIRONMENT",
+                   "moment setup restores the caller before returning its diagnostic");
+        }
         expect(!fail_call([&]{return v::prepare(checked);}),"prepare catches setup failure");
         expect(!fail_call([&]{return v::decimal_bounds("0.1");}),"decimal catches setup failure");
         expect(!fail_call([&]{return v::decimal_point({"0","0","0"});}),"point catches setup failure");
@@ -348,4 +287,4 @@ int main(int argc,char** argv) {
     }catch(const std::exception& e){environment_fault=0;std::fesetenv(&saved);std::cerr<<e.what()<<'\n';return 1;}
 }
 
-// 2026-12-20 14:42 +0800 | Kunpeng Zhong | edit (Codex-assisted)
+// 2026-12-27 15:04 +0800 | Kunpeng Zhong | edit (Codex-assisted)

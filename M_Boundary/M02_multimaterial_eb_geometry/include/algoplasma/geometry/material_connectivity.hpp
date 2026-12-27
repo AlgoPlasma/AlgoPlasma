@@ -3,7 +3,11 @@
 #include <algoplasma/geometry/implicit_topology.hpp>
 
 namespace algoplasma::geometry::implicit {
-namespace detail { struct ConnectivityData; }
+struct NodalLevelSet;
+namespace detail {
+struct ConnectivityData;
+namespace integration { struct CompactAccess; }
+}
 
 /// Explicitly request material connectivity without the full edge/point inventory.
 struct ConnectivityOnly {};
@@ -101,8 +105,11 @@ public:
         walk(&body,&call,invoke<decltype(call)>);
     }
 private:
+    friend struct detail::integration::CompactAccess;
     friend Result<MaterialConnectivity> build_material_topology(
         const CheckedDefinition&,const MaterialTopologyRequest&,ConnectivityOnly);
+    friend Result<MaterialConnectivity> build_material_topology(
+        const NodalLevelSet&,const MaterialTopologyRequest&,ConnectivityOnly);
     explicit MaterialConnectivity(std::shared_ptr<const detail::ConnectivityData>);
     std::shared_ptr<const detail::ConnectivityData> data_;
     using Callback=void(*)(void*,const ConnectivityFace&,unsigned);
@@ -127,4 +134,4 @@ Result<MaterialConnectivity> build_material_topology(
     const CheckedDefinition&,const MaterialTopologyRequest&,ConnectivityOnly);
 } // namespace algoplasma::geometry::implicit
 
-// 2026-12-20 01:41 +0800 | Kunpeng Zhong | edit (Codex-assisted)
+// 2026-12-26 21:41 +0800 | Kunpeng Zhong | edit (Codex-assisted)

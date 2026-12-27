@@ -3,6 +3,7 @@
 #include "curved_rim_topology.hpp"
 #include "section_sweep_detail.hpp"
 #include "coupled_fiber_queries.hpp"
+#include "convex_queries.hpp"
 namespace algoplasma::geometry::implicit::detail {
 const MotherBoundaryOccurrence& mother_occurrence(const FiniteBoundaryOccurrenceRef& ref){
     const auto* address=ordered_face(FiniteAccess::geometry(ref.face()));mother_require(address&&address->mother(),"MOTHER_OCCURRENCE_OWNER","actual mother occurrence owner required");return address->mother()->owner->occurrences.at(ordered_occurrence_index(ref));
@@ -24,6 +25,11 @@ Result<FragmentPointQuery> mother_volume_query(const MotherVolumeAddress& addres
             return result;
         }
         const auto p=geometry_internal::parse_point(point,w);
+        if(c.envelope){
+            auto result=convex::volume_query(address,p,work);
+            if(result)result.value->consumption=difference(work.used,before);
+            return result;
+        }
         if(c.section_sweep){auto result=sweep_volume_query(address,p,work);if(result)result.value->consumption=difference(work.used,before);return result;}
         if(c.curved_rim){auto result=curved_rim_volume_with_work(address,p,work);if(result)result.value->consumption=difference(work.used,before);return result;}
         if(c.adaptive){auto result=adaptive_mother_volume_query(address,p,work);if(result)result.value->consumption=difference(work.used,before);return result;}
@@ -48,4 +54,4 @@ FiniteFacePieceRef mother_piece(const MotherFaceAddress& address,std::size_t pie
 }
 }
 
-// 2026-12-17 11:00 +0800 | Kunpeng Zhong | edit (Codex-assisted)
+// 2026-12-26 18:06 +0800 | Kunpeng Zhong | edit (Codex-assisted)

@@ -1,6 +1,9 @@
 // SPDX-License-Identifier: GPL-3.0-only
 #include "coupled_fiber_publish.hpp"
 #include "coupled_fiber_geometry.hpp"
+#include "convex_publish.hpp"
+#include "convex_charts.hpp"
+#include <type_traits>
 #include "curve_view_detail.hpp"
 #include "local_cell_analysis_detail.hpp"
 #include "material_topology_detail.hpp"
@@ -17,10 +20,87 @@ void require(bool condition,const char* message){
 void limit(std::size_t count,std::size_t cap,const char* code){
     if(count>cap)fail(code,"coupled fiber publication capacity exhausted","coupled fiber publication");
 }
+// The physical rows below live only for the duration of publication.
+// All finite addresses in the result refer to the immutable carrier.
+struct EnvelopeView {
+    struct Evidence {
+        const CheckedDefinition& definition;
+        const SourceId& source;
+        const std::vector<MaterialQuery>& materials;
+    };
+    struct Body {std::size_t host;unsigned phase;const MaterialId& material;};
+    struct Face {
+        FaceRole role;
+        std::optional<SourceId> source;
+        std::optional<GridFaceKey> grid_face;
+        std::array<std::optional<std::size_t>,2> bodies;
+    };
+    struct Incidence {std::size_t face,body;unsigned side;int sigma;};
+    struct Rows {
+        Evidence proof;
+        const ExactGridDescriptor& grid;
+        std::vector<CellKey> hosts;
+        std::vector<Body> bodies;
+        std::vector<Face> faces;
+        std::vector<Incidence> incidences;
+    };
+    std::shared_ptr<const convex::Atlas> atlas;
+    const std::vector<std::size_t>& vertices;
+    const std::vector<convex::ShellCurve>& curves;
+    const std::vector<std::vector<convex::ShellCycle>>& cycles;
+    Rows topology;
+
+    explicit EnvelopeView(std::shared_ptr<const convex::Atlas> owner,AnalysisWork& work)
+        :atlas(std::move(owner)),vertices(atlas->shell.vertices),curves(atlas->shell.curves),cycles(atlas->shell.cycles),
+         topology{{atlas->shell.data->convex->definition,atlas->shell.data->convex->source,atlas->shell.data->labels},
+                  atlas->shell.data->grid,{},{},{},{}}{
+        const auto& shell=atlas->shell;
+        const auto& layout=*shell.data;
+        const auto& grid=layout.grid.original;
+        for(std::size_t row=0;row<layout.grid.cell_count;++row){
+            charge_node();mother_record(work,6);mother_string(work,grid.id);mother_string(work,grid.version);
+            const auto local=layout.index(row);
+            auto index=grid.first_cell;
+            for(unsigned a=0;a<3;++a)index[a]+=local[a];
+            topology.hosts.push_back({grid.id,grid.version,grid.layer,index});
+        }
+        for(const auto& body:shell.bodies){
+            charge_node();mother_record(work,3);
+            topology.bodies.push_back({body.cell,body.phase,*layout.labels[body.phase].material});
+        }
+        for(const auto& face:shell.faces){
+            const auto& [index,axis]=face.key;
+            charge_node();mother_record(work,7);
+            auto role=FaceRole::MaterialInterface;
+            std::optional<SourceId> source;
+            std::optional<GridFaceKey> wall;
+            if(axis==3){
+                mother_string(work,topology.proof.source.value);source=topology.proof.source;
+            }else{
+                role=face.bodies[0]&&face.bodies[1]?FaceRole::OrdinaryChannel:FaceRole::PhysicalExterior;
+                mother_record(work,7);mother_string(work,grid.id);mother_string(work,grid.version);
+                std::array<std::int64_t,2> tangent{};
+                for(int a=0,t=0;a<3;++a)if(a!=axis)tangent[t++]=grid.first_cell[a]+index[a];
+                wall=GridFaceKey{grid.id,grid.version,grid.layer,axis,
+                                 grid.first_cell[axis]+static_cast<std::int64_t>(index[axis]),tangent};
+            }
+            for(unsigned side=0;side<2;++side)if(face.bodies[side]){
+                mother_record(work,4);
+                topology.incidences.push_back({topology.faces.size(),*face.bodies[side],side,side?-1:1});
+            }
+            topology.faces.push_back({role,std::move(source),std::move(wall),face.bodies});
+        }
+    }
+};
+
+// Both carriers provide physical rows, oriented incidences and finite
+// curve addresses. Formal IDs, keys, tags, use references and contacts
+// are built by the same publisher, independent of chart construction.
+template<class Geometry>
 class Publisher {
 public:
-    Publisher(CoupledFiberGeometry geometry,const MaterialTopologyRequest& request,AnalysisWork& work)
-        :request_(request),work_(work),policy_(material_mother_policy(request,geometry.topology.proof.source)){
+    Publisher(Geometry&& geometry,const MaterialTopologyRequest& request,AnalysisWork& work,SingleSourceMaterialQuota* quota=nullptr)
+        :request_(request),work_(work),policy_(material_mother_policy(request,geometry.topology.proof.source)),quota_(quota){
         const auto& topology=geometry.topology;
         auto root=scope(topology,0);
         for(unsigned axis=0;axis<3;++axis)root.upper[axis]=topology.grid.original.edges[axis].back();
@@ -28,7 +108,9 @@ public:
         for(const auto& edges:topology.grid.exact_edges)for(const auto& x:edges)mother_string(work,x);
         relation(7);
         owner_=std::make_shared<MotherGeometryContext>(topology.proof.definition,std::move(root),topology.grid,nullptr);
-        owner_->coupled_fiber=std::make_shared<const CoupledFiberGeometry>(std::move(geometry));
+        if constexpr(envelope){
+            envelope_=&geometry;owner_->envelope=geometry.atlas;
+        }else owner_->coupled_fiber=std::make_shared<const CoupledFiberGeometry>(std::move(geometry));
         output_=std::make_shared<ImplicitTopologyData>();
     }
 
@@ -38,7 +120,8 @@ public:
         relation();
         // Joining local strips changes the enumeration of a multi-strip
         // atlas. An earlier ordinal must never identify a different entity.
-        const char* version=topology().mosaic.strips.size()==1?"coupled-fiber-material-v1":"coupled-fiber-material-v2";
+        const char* version="quadratic-envelope-material-v1";
+        if constexpr(!envelope)version=topology().mosaic.strips.size()==1?"coupled-fiber-material-v1":"coupled-fiber-material-v2";
         owner_->identity=std::make_shared<const std::string>(geometry_internal::owned_key(
             {version,*base},request_.limits.maximum_identity_characters,ledger.w));
         volumes();features();faces();incidences();contacts();signature();
@@ -47,7 +130,7 @@ public:
         relation(8);
         using OriginalRequest=std::variant<ImplicitTopologyRequest,MaterialTopologyRequest>;
         MotherTopologyRequest provenance;
-        provenance.purpose=MotherPurpose::CompleteSourceRoot;provenance.version="coupled fiber material";
+        provenance.purpose=MotherPurpose::CompleteSourceRoot;provenance.version=envelope?"quadratic envelope material":"coupled fiber material";
         output_->input=std::make_shared<const ImplicitTopologyInput>(owner_->definition,
             MotherTopologyBackend{std::move(provenance),nullptr,std::make_shared<const OriginalRequest>(request_)},owner_->identity);
         mother_check(work_);
@@ -61,10 +144,16 @@ private:
     const ImplicitTopologyRequest policy_;
     std::shared_ptr<MotherGeometryContext> owner_;
     std::shared_ptr<ImplicitTopologyData> output_;
+    SingleSourceMaterialQuota* quota_;
     std::size_t relations_=0,uses_=0;
 
-    const CoupledFiberGeometry& geometry()const{return *owner_->coupled_fiber;}
-    const CoupledFiberTopology& topology()const{return geometry().topology;}
+    static constexpr bool envelope=std::is_same_v<Geometry,EnvelopeView>;
+    const Geometry* envelope_=nullptr;
+    const Geometry& geometry()const{
+        if constexpr(envelope)return *envelope_;
+        else return *owner_->coupled_fiber;
+    }
+    const auto& topology()const{return geometry().topology;}
     template<class Tag>auto id(std::size_t index)const{return ImplicitTopologyAccess::id<Tag>(owner_->identity,index);}
     void relation(std::size_t count=1){
         relations_=mother_sum(relations_,count);
@@ -75,7 +164,7 @@ private:
         for(const auto& old:values){charge_node();if(old==value)return;}
         relation();values.push_back(value);
     }
-    static FragmentCellScope scope(const CoupledFiberTopology& topology,std::size_t host){
+    static FragmentCellScope scope(const decltype(Geometry::topology)& topology,std::size_t host){
         FragmentCellScope result{Coordinates::XYZ,topology.hosts[host],{},{}};
         for(int axis=0;axis<3;++axis){
             const auto offset=result.cell.index[axis]-topology.grid.original.first_cell[axis];
@@ -130,7 +219,10 @@ private:
             std::vector<ImplicitFeatureId> bounds;
             if(curve){
                 const auto& geometry_curve=raw.curves[i-raw.vertices.size()];
-                charts=mother_sum(charts,geometry_curve.spans.size());
+                if constexpr(envelope){
+                    charts=mother_sum(charts,raw.atlas->charts[i-raw.vertices.size()].size());
+                    native.closed=geometry_curve.vertices.empty();
+                }else charts=mother_sum(charts,geometry_curve.spans.size());
                 limit(charts,policy_.boundary.maximum_charts,"COMPLEX_CHART_BUDGET");
                 for(auto end:geometry_curve.vertices){relation(2);native.finite.endpoints.push_back(end);bounds.push_back(id<ImplicitFeatureTag>(end));}
             }
@@ -147,25 +239,38 @@ private:
         return id;
     }
     void boundary(std::size_t row,ImplicitFaceRecord& face,MotherFaceGeometry& native){
+        const auto& raw=geometry();
+        if constexpr(envelope){
+            for(const auto& path:raw.cycles[row])walk(row,face,native,path.uses,path.inner);
+        }else walk(row,face,native,raw.cycles[row],false);
+    }
+    template<class Uses>
+    void walk(std::size_t row,ImplicitFaceRecord& face,MotherFaceGeometry& native,const Uses& walk,bool inner){
         auto& out=*output_;
         const auto& raw=geometry();
-        const auto& walk=raw.cycles[row];
+        const auto walk_index=native.finite.cycles.size(),first_edge=face.edge_uses.size();
         uses_=mother_sum(uses_,walk.size());
         limit(uses_,policy_.boundary.preparation.maximum_walk_uses,"BOUNDARY_WALK_USE_BUDGET");
         relation();auto& cycle=native.finite.cycles.emplace_back();
-        relation();native.finite.inner.push_back(false);
+        relation();native.finite.inner.push_back(inner);
         const auto support=face.geometry.finite_support();
         for(const auto& use:walk){
             charge_node();
             limit(out.edge_uses.size()+1,policy_.boundary.maximum_uses,"COMPLEX_USE_BUDGET");
             const auto feature=raw.vertices.size()+use.curve;
-            auto ends=raw.curves[use.curve].vertices;if(use.direction<0)std::swap(ends[0],ends[1]);
+            const auto& vertices=raw.curves[use.curve].vertices;
+            std::array<std::size_t,2> ends{};
+            if(!vertices.empty()){
+                ends={vertices[0],vertices[1]};
+                if(use.direction<0)std::swap(ends[0],ends[1]);
+            }
             const auto edge=id<ImplicitEdgeUseTag>(out.edge_uses.size());relation(8);
             cycle.push_back(occurrence(row,feature,use.direction,ends));
-            out.edge_uses.push_back({edge,face.id,id<ImplicitFeatureTag>(feature),{},{},{},support.cycle_use(0,cycle.size()-1)});
+            out.edge_uses.push_back({edge,face.id,id<ImplicitFeatureTag>(feature),{},{},{},support.cycle_use(walk_index,cycle.size()-1)});
             face.edge_uses.push_back(edge);out.features[feature].edge_uses.push_back(edge);
             append(out.features[feature].faces,face.id);
         }
+        if(cycle.size()==1&&owner_->features[owner_->occurrences[cycle[0]].feature].closed)return;
         for(std::size_t i=0;i<cycle.size();++i){
             charge_node();
             limit(out.point_uses.size()+1,policy_.boundary.maximum_point_uses,"COMPLEX_POINT_USE_BUDGET");
@@ -180,7 +285,7 @@ private:
             const auto use=id<ImplicitPointUseTag>(out.point_uses.size());relation(10);
             native.finite.point_uses.push_back({point,cycle[previous],cycle[i]});
             out.point_uses.push_back({use,face.id,id<ImplicitFeatureTag>(vertex),{},false,
-                {{face.edge_uses[previous],in_end},{face.edge_uses[i],out_end}},{},{},FiniteAccess::occurrence(support,3,0,point)});
+                {{face.edge_uses[first_edge+previous],in_end},{face.edge_uses[first_edge+i],out_end}},{},{},FiniteAccess::occurrence(support,3,0,point)});
             face.point_uses.push_back(use);out.features[vertex].point_uses.push_back(use);
             append(out.features[vertex].faces,face.id);
         }
@@ -197,7 +302,12 @@ private:
             const auto name=key("face",i);
             mother_string(work_,name);mother_string(work_,name);relation(16);
             auto& native=owner_->faces.emplace_back();
-            native.finite.key=name;native.children={i};native.source_zero=actual.source.has_value();
+            const auto make_piece=[&]{
+                native.finite.key=name;native.children={i};
+                return actual.source.has_value();
+            };
+            native.source_zero=quota_?quota_->create_piece(work_,make_piece):make_piece();
+            if(quota_)quota_->materialize_piece();
             ImplicitFaceDirection direction;
             std::optional<CellKey> cell;
             if(actual.role==FaceRole::PhysicalExterior||!actual.grid_face){
@@ -211,8 +321,13 @@ private:
             }
             if(actual.source){
                 limit(++bindings,request_.limits.maximum_source_bindings,"TOPOLOGY_SOURCE_BINDING_BUDGET");
-                direction.kind=ImplicitDirectionKind::SourceGradient;direction.source=actual.source;
-                mother_string(work_,actual.source->value);
+                const auto bind=[&]{
+                    mother_string(work_,actual.source->value);
+                    return actual.source;
+                };
+                direction.kind=ImplicitDirectionKind::SourceGradient;
+                direction.source=quota_?quota_->create_binding(work_,bind):bind();
+                if(quota_)quota_->materialize_binding();
             }else if(actual.grid_face)direction.axis=actual.grid_face->axis;
             auto geometry=BoundaryAccess::face(std::make_shared<const PreparationFaceData>(PreparationFaceData{
                 nullptr,{i},name,OrderedFaceRef(MotherFaceAddress{owner_,i}),actual.grid_face,std::move(cell),{},owner_->definition_identity}));
@@ -289,6 +404,13 @@ private:
 
 } // namespace
 
+ImplicitTopologySnapshot convex::publish(Atlas atlas,const MaterialTopologyRequest& request,
+    SingleSourceMaterialQuota& quota,AnalysisWork& work,const AnalysisConsumption& before){
+    mother_record(work,2);
+    EnvelopeView rows{std::make_shared<const Atlas>(std::move(atlas)),work};
+    return Publisher(std::move(rows),request,work,&quota).build(before);
+}
+
 Result<ImplicitTopologySnapshot> publish_coupled_fiber_with_work(CoupledSectionProof proof,ExactGridDescriptor grid,
     const MaterialTopologyRequest& request,AnalysisWork& work,const AnalysisConsumption& before){
     try{
@@ -301,4 +423,5 @@ Result<ImplicitTopologySnapshot> publish_coupled_fiber_with_work(CoupledSectionP
 
 } // namespace algoplasma::geometry::implicit::detail
 
-// 2026-12-04 20:00 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
+
+// 2026-12-26 18:09 +0800 | Kunpeng Zhong | edit (Codex-assisted)

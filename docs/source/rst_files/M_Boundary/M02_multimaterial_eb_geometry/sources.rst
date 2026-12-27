@@ -12,7 +12,8 @@ References and Acknowledgments
 
    .. rubric:: 方法来源与参考软件
 
-   - `M. S. Day, P. Colella, M. J. Lijewski, C. A. Rendleman & D. L. Marcus (1998), Embedded Boundary Algorithms for Solving the Poisson Equation on Complex Domains <https://escholarship.org/uc/item/7xq402q1>`__。第 4–6 章借鉴了通过局部连通图记录切格及从细图粗化的思路。本篇讨论其中的几何关系，未引入该报告的 Poisson 离散格式。
+   - `M. S. Day, P. Colella, M. J. Lijewski, C. A. Rendleman & D. L. Marcus (1998), Embedded Boundary Algorithms for Solving the Poisson Equation on Complex Domains <https://escholarship.org/uc/item/7xq402q1>`__。:doc:`连通图 <graph>` 和 :doc:`粗化 <hierarchy>` 借鉴了用局部图记录切格及从细图合并粗体的思路。
+   - `P. Schwartz et al. (2015), High-accuracy embedded boundary grid generation using the divergence theorem <https://doi.org/10.2140/camcos.2015.10.83>`__。:doc:`高阶矩计算 <integration>` 以文中的散度定理、矩递推和局部细分为起点。多材料面的共享方向和 :doc:`柱坐标物理矩 <cylindrical>` 采用 M02 的约定。
    - `Chombo 3.2 EBGraph <https://davis.lbl.gov/Manuals/CHOMBO-RELEASE-3.2/classEBGraph.html>`__。对照体、面、邻接和粗细对应的组织方式。M02 还按材料与实际几何范围区分开口、界面及低维接触。
    - `AMReX EB2 <https://amrex-codes.github.io/amrex/docs_html/EB.html>`__。参考隐函数组合、网格层级和几何数据组织。Chombo 和 AMReX 均为设计参考，可独立构建 M02。
 
@@ -31,7 +32,8 @@ References and Acknowledgments
 
    .. rubric:: Methods and reference implementations
 
-   - `M. S. Day, P. Colella, M. J. Lijewski, C. A. Rendleman & D. L. Marcus (1998), Embedded Boundary Algorithms for Solving the Poisson Equation on Complex Domains <https://escholarship.org/uc/item/7xq402q1>`__. Chapters 4–6 draw on its treatment of connectivity and coarsening from finer graphs. The geometric discussion is independent of that report's Poisson discretization.
+   - `M. S. Day, P. Colella, M. J. Lijewski, C. A. Rendleman & D. L. Marcus (1998), Embedded Boundary Algorithms for Solving the Poisson Equation on Complex Domains <https://escholarship.org/uc/item/7xq402q1>`__. The :doc:`graph <graph>` and :doc:`coarsening <hierarchy>` lessons draw on its representation of cut cells and aggregation from fine graphs.
+   - `P. Schwartz et al. (2015), High-accuracy embedded boundary grid generation using the divergence theorem <https://doi.org/10.2140/camcos.2015.10.83>`__. The :doc:`integration lesson <integration>` draws on its divergence identities, moment recurrence and local subdivision. Shared material faces and :doc:`cylindrical moments <cylindrical>` use M02 conventions.
    - `Chombo 3.2 EBGraph <https://davis.lbl.gov/Manuals/CHOMBO-RELEASE-3.2/classEBGraph.html>`__. Compare volume, face, neighbor and coarsening relationships. M02 also identifies material sides, separate openings, interfaces and lower-dimensional contacts by their actual extent.
    - `AMReX EB2 <https://amrex-codes.github.io/amrex/docs_html/EB.html>`__. Reference for implicit function composition, mesh levels and the organization of geometry data. M02 builds independently of both Chombo and AMReX.
 
@@ -46,4 +48,4 @@ References and Acknowledgments
 
    See the component :download:`LICENSE <../../../../../M_Boundary/M02_multimaterial_eb_geometry/LICENSE>` and accompanying dependency notices. Figures use equations in these lessons, repository examples and :doc:`historical measurements <implementation>`.
 
-.. 2026-12-21 10:57 +0800 | Kunpeng Zhong | edit (Codex-assisted)
+.. 2026-12-27 15:52 +0800 | Kunpeng Zhong | edit (Codex-assisted)

@@ -51,7 +51,8 @@ inline DefinitionInput point_contact() {
 }
 inline DefinitionInput rz(DefinitionInput d,bool full=true) {
     d.coordinates.kind=Coordinates::CylindricalRZ;d.coordinates.angle_unit="rad";d.coordinates.theta_start="0";d.coordinates.full_circle=full;
-    if(!full)d.coordinates.theta_width="1";return d;
+    if(!full)d.coordinates.theta_width="1";
+    return d;
 }
 inline BuildRequest grid(std::vector<std::string> x={"0","1"},std::vector<std::string> y={"0","1"}) {
     BuildRequest r;r.topology_version="topology-v1";r.grid.version="grid-v1";r.grid.x=std::move(x);r.grid.y=std::move(y);return r;
@@ -66,4 +67,4 @@ inline std::size_t roles(const TopologyView& g,FaceRole role) {
 }
 } // namespace topology_cases
 
-// 2026-11-29 14:47 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
+// 2026-12-27 15:04 +0800 | Kunpeng Zhong | edit (Codex-assisted)

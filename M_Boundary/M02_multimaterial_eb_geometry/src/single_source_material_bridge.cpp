@@ -2,6 +2,7 @@
 #include "implicit_feature_contacts.hpp"
 #include "oblique_affine_publish.hpp"
 #include "single_source_material_detail.hpp"
+#include "convex_publish.hpp"
 #include "signed_factor_plane.hpp"
 #include "curved_rim_topology.hpp"
 #include "material_topology_detail.hpp"
@@ -108,6 +109,17 @@ Result<ImplicitTopologyOutcome> single_source_material_with_work(const CheckedDe
                 if(auto rim=try_curved_rim_with_work(definition,policy,&request,*result.value,work,before,&quota))return std::move(*rim);
                 if(auto section=try_section_product_mother_with_work(definition,policy,&request,*result.value,work,before,&quota))
                     return std::move(*section);
+                const auto& initial=*result.value;
+                if(!quota.failure()&&initial.execution_report&&!initial.face_failures.empty()&&
+                   !geometry_internal::stopped(work)&&!initial.execution_report->face_stage().started_tasks){
+                    if(auto graph=convex::try_publish(definition,source,std::move(grid),request,quota,work,before)){
+                        out.execution_report=std::move(result.value->execution_report);
+                        execution(out,work,before);
+                        out.consumption=difference(work.used,before);
+                        out.snapshot.emplace(std::move(*graph));
+                        return success(std::move(out));
+                    }
+                }
                 if(auto adaptive=try_public_adaptive_mother_with_work(definition,policy,&request,*result.value,work,before,&quota))
                     return std::move(*adaptive);
             }
@@ -178,4 +190,4 @@ std::optional<Result<ImplicitTopologyOutcome>> single_source_material_try_with_w
 }
 }
 
-// 2026-12-17 11:00 +0800 | Kunpeng Zhong | edit (Codex-assisted)
+// 2026-12-26 18:10 +0800 | Kunpeng Zhong | edit (Codex-assisted)

@@ -9,12 +9,14 @@
 namespace algoplasma::geometry::implicit::detail {
 namespace {
 constexpr std::size_t coefficient_bits=512;
-enum Basis : std::size_t { One,Radius,Cosine,Sine,X,Y,Z,RadiusSquared,XSquared,YSquared,XY,XZ,YZ,ZSquared,TermCount };
+enum Basis : std::size_t { One,Radius,Cosine,Sine,X,Y,Z,RadiusSquared,XSquared,YSquared,XY,XZ,YZ,ZSquared,RadialCosine,TermCount };
 using Polynomial=std::array<Rational,TermCount>;
 using Phase=std::array<Rational,2>; // Exact linear combination of theta and pi.
 struct SourceForm {
     std::optional<Polynomial> polynomial;
     std::optional<Phase> phase;
+    Rational radial_frequency=0; // In the argument pi*q*r or its sole cosine basis.
+    bool radial_phase=false;
 };
 SourceForm monomial(Basis basis,const Rational& scale=Rational(1)){
     Polynomial p{};p[basis]=scale;
@@ -33,6 +35,8 @@ Rational multiply(const Rational& a,const Rational& b){return affine_mul(a,b,coe
 Rational reciprocal(const Rational& a){return affine_div(Rational(1),a,coefficient_bits);}
 SourceForm scale(const SourceForm& form,const Rational& factor){
     SourceForm out;
+    out.radial_frequency=form.radial_phase?multiply(form.radial_frequency,factor):form.radial_frequency;
+    out.radial_phase=form.radial_phase;
     if(form.polynomial){
         out.polynomial=*form.polynomial;
         for(auto& coefficient:*out.polynomial)coefficient=multiply(coefficient,factor);
@@ -41,11 +45,13 @@ SourceForm scale(const SourceForm& form,const Rational& factor){
         out.phase=*form.phase;
         for(auto& coefficient:*out.phase)coefficient=multiply(coefficient,factor);
     }
-    if(factor==0&&(form.polynomial||form.phase))return monomial(One,0);
+    if(factor==0&&(form.polynomial||form.phase||form.radial_phase))return monomial(One,0);
     return out;
 }
 SourceForm sum(const SourceForm& a,const SourceForm& b){
     SourceForm out;
+    if(a.radial_frequency!=0&&b.radial_frequency!=0&&a.radial_frequency!=b.radial_frequency)return {};
+    out.radial_frequency=a.radial_frequency!=0?a.radial_frequency:b.radial_frequency;
     if(a.polynomial&&b.polynomial){
         out.polynomial=*a.polynomial;
         for(std::size_t i=0;i<TermCount;++i)(*out.polynomial)[i]=add((*out.polynomial)[i],(*b.polynomial)[i]);
@@ -74,7 +80,16 @@ std::optional<std::size_t> product_term(std::size_t a,std::size_t b){
 SourceForm product(const SourceForm& a,const SourceForm& b){
     if(a.polynomial&&constant(*a.polynomial))return scale(b,(*a.polynomial)[One]);
     if(b.polynomial&&constant(*b.polynomial))return scale(a,(*b.polynomial)[One]);
-    if(!a.polynomial||!b.polynomial)return {};
+    if(!a.polynomial||!b.polynomial){
+        const auto& phase=a.phase?a:b;
+        const auto& linear=a.phase?b:a;
+        if(!phase.phase||(*phase.phase)[0]!=0||!linear.polynomial)return {};
+        Polynomial copy=*linear.polynomial;
+        const auto radial=copy[Radius];
+        copy[Radius]=0;
+        if(std::any_of(copy.begin(),copy.end(),[](const auto& v){return v!=0;}))return {};
+        return {std::nullopt,std::nullopt,multiply((*phase.phase)[1],radial),true};
+    }
     Polynomial p{};
     for(std::size_t i=0;i<TermCount;++i){
         if((*a.polynomial)[i]==0)continue;
@@ -88,6 +103,12 @@ SourceForm product(const SourceForm& a,const SourceForm& b){
     return {std::move(p),std::nullopt};
 }
 SourceForm trigonometric(Op operation,const SourceForm& a){
+    if(a.radial_phase&&a.radial_frequency==0)return monomial(One,operation==Op::Cos?1:0);
+    if(a.radial_phase&&operation==Op::Cos){
+        auto result=monomial(RadialCosine);
+        result.radial_frequency=abs(a.radial_frequency);
+        return result;
+    }
     if(!a.phase)return {};
     const auto& argument=*a.phase;
     if(argument[0]!=0&&argument[0]!=1&&argument[0]!=-1)return {};
@@ -101,7 +122,10 @@ SourceForm trigonometric(Op operation,const SourceForm& a){
     if(argument[0]==0)return monomial(One,cosine?rotated:0);
     return monomial(cosine?Cosine:Sine,cosine?rotated:argument[0]*rotated);
 }
-SourceForm reduce(const Node& n,Coordinates coordinate,const std::vector<SourceForm>& forms,bool constant_exponent){
+// Reachability and the reduced form share a single slot. The empty slot
+// distinguishes unrelated syntax from a reached, unsupported expression.
+using FormTable=std::vector<std::optional<SourceForm>>;
+SourceForm reduce(const Node& n,Coordinates coordinate,const FormTable& forms,bool constant_exponent){
     if(n.op==Op::Number)return monomial(One,original_rational(n.token,coefficient_bits));
     if(n.op==Op::Pi)return {std::nullopt,Phase{0,1}};
     if(n.op==Op::Coordinate){
@@ -110,13 +134,25 @@ SourceForm reduce(const Node& n,Coordinates coordinate,const std::vector<SourceF
         if(n.coordinate==0)return monomial(Radius);
         return {std::nullopt,Phase{1,0}};
     }
-    const auto& a=forms[n.a];const auto& b=binary(n.op)?forms[n.b]:a;
+    const auto& a=forms[n.a].value();const auto& b=binary(n.op)?forms[n.b].value():a;
     switch(n.op){
     case Op::Reference:return a;
     case Op::Negate:return scale(a,-1);
     case Op::Add:return sum(a,b);
     case Op::Subtract:return sum(a,scale(b,-1));
     case Op::Multiply:return product(a,b);
+    case Op::Sqrt:
+        // Cartesian radius has the same nonnegative representative as r.
+        // Only a physically complete square sum certifies its full domain.
+        if(a.polynomial){
+            Polynomial square{};
+            square[XSquared]=square[YSquared]=1;
+            if(*a.polynomial==square)return monomial(Radius);
+            square[XSquared]=square[YSquared]=0;
+            square[RadiusSquared]=1;
+            if(*a.polynomial==square)return monomial(Radius);
+        }
+        break;
     case Op::Divide:
         if(b.polynomial&&constant(*b.polynomial)&&(*b.polynomial)[One]!=0)
             return scale(a,reciprocal((*b.polynomial)[One]));
@@ -133,29 +169,32 @@ SourceForm reduce(const Node& n,Coordinates coordinate,const std::vector<SourceF
     }
     return {};
 }
-std::optional<Polynomial> original_polynomial(const CheckedDefinition& definition,const SourceId& source){
+std::optional<Polynomial> original_polynomial(const CheckedDefinition& definition,const SourceId& source,
+    Rational* radial_frequency=nullptr){
     const auto& ast=SupportAccess::definition(definition);
     const auto function=ast.functions.find(source.value);
     if(function==ast.functions.end())fail("UNDEFINED_SOURCE","unknown cylindrical source",source.value);
     const auto root=ast.roots[function->second];
-    charge_record(root+1);std::vector<bool> active(root+1,false);active[root]=true;
+    charge_record(root+1);FormTable forms(root+1);forms[root].emplace();
     for(std::size_t j=root+1;j>0;--j){
         charge_node();const auto i=j-1;const auto& n=ast.nodes[i];
-        if(!active[i]||leaf(n.op))continue;
-        active[n.a]=true;if(binary(n.op))active[n.b]=true;
+        if(!forms[i]||leaf(n.op))continue;
+        forms[n.a].emplace();
+        if(binary(n.op))forms[n.b].emplace();
     }
-    charge_record(root+1);std::vector<SourceForm> forms(root+1);
     for(std::size_t i=0;i<=root;++i){
         charge_node();
-        if(!active[i])continue;
+        if(!forms[i])continue;
         charge_record(TermCount+2);
         const auto& node=ast.nodes[i];
         // The checked original power admits nonpositive bases only for a
         // constant integer exponent. Algebraic cancellation by itself does
         // not grant that domain to a nonconstant checked exponent.
         forms[i]=reduce(node,ast.input.coordinates,forms,node.op==Op::Power&&ast.nodes[node.b].constant);
+        if(forms[i]->radial_phase||forms[i]->radial_frequency!=0)charge_record();
     }
-    return std::move(forms[root].polynomial);
+    if(radial_frequency)*radial_frequency=forms[root]->radial_frequency;
+    return std::move(forms[root]->polynomial);
 }
 bool only(const Polynomial& p,std::initializer_list<Basis> used){
     for(std::size_t i=1;i<TermCount;++i){
@@ -217,8 +256,25 @@ Result<CylindricalHeightLaw> cylindrical_height_law_with_work(
         AnalysisScope scope(work);
         if(work.failure)fail(work.failure->code,work.failure->message,work.failure->location);
         CylindricalMpfrEnvironment mpfr("cylindrical height law");
-        const auto p=original_polynomial(definition,source);
+        Rational frequency;
+        const auto p=original_polynomial(definition,source,&frequency);
         if(!p)fail("CYLINDRICAL_HEIGHT_EXPRESSION","source has no proved physical polynomial with a valid original domain",source.value);
+        // A radial height has a well-defined value at the axis. Its
+        // one-sided derivative certifies the meridian, while the tip has
+        // no unique Cartesian normal.
+        if((*p)[Radius]!=0&&(*p)[Z]!=0&&only(*p,{Radius,Z}))
+            return success(CylindricalHeightLaw{source,(*p)[Z],(*p)[One],0,0,0,0,0,(*p)[Radius]});
+        if((*p)[ZSquared]!=0&&((*p)[X]!=0||(*p)[Y]!=0)&&(*p)[XSquared]==(*p)[YSquared]&&
+           only(*p,{X,Y,Z,RadiusSquared,ZSquared,XSquared,YSquared})){
+            const auto q=add((*p)[RadiusSquared],(*p)[XSquared]);
+            if(q!=0&&CORE::sign(q)==CORE::sign((*p)[ZSquared]))
+                return success(CylindricalHeightLaw{source,(*p)[Z],(*p)[One],(*p)[X],(*p)[Y],q,0,0,0,(*p)[ZSquared]});
+        }
+        if((*p)[ZSquared]!=0&&only(*p,{Radius,Z,RadiusSquared,ZSquared,XSquared,YSquared})&&
+           (*p)[XSquared]==(*p)[YSquared]&&add((*p)[RadiusSquared],(*p)[XSquared])==(*p)[ZSquared])
+            return success(CylindricalHeightLaw{source,(*p)[Z],(*p)[One],0,0,(*p)[ZSquared],0,0,(*p)[Radius],(*p)[ZSquared]});
+        if((*p)[RadialCosine]!=0&&(*p)[Z]!=0&&frequency>0&&only(*p,{Z,RadialCosine}))
+            return success(CylindricalHeightLaw{source,(*p)[Z],(*p)[One],0,0,0,0,0,0,0,(*p)[RadialCosine],frequency});
         if(includes_axis&&((*p)[Radius]!=0||(*p)[Cosine]!=0||(*p)[Sine]!=0))
             fail("CYLINDRICAL_HEIGHT_AXIS","remaining radial or angular source terms have no single Cartesian first derivative on the axis",source.value);
         if(!only(*p,{Z,X,Y,RadiusSquared,XSquared,YSquared,XY})||(*p)[Z]==0)
@@ -231,4 +287,4 @@ Result<CylindricalHeightLaw> cylindrical_height_law_with_work(
 }
 }
 
-// 2026-12-16 17:19 +0800 | Kunpeng Zhong | edit (Codex-assisted)
+// 2026-12-26 19:08 +0800 | Kunpeng Zhong | edit (Codex-assisted)

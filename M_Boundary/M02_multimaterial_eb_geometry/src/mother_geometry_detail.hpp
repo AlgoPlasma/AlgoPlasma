@@ -87,6 +87,7 @@ struct RimSignProof;
 struct SeparableSectionProof;
 struct SectionSweepGeometry;
 struct CoupledFiberGeometry;
+namespace convex {struct Atlas;}
 struct RimVolumeSection {
     std::size_t body=0,face=0;
     bool lower_slab=false;
@@ -95,6 +96,7 @@ struct MotherFeatureTransport {
     MotherFeatureAddress target;
     int direction=1;
 };
+namespace height_profile {struct GraphProof;}
 struct MotherGeometryContext {
     MotherGeometryContext(CheckedDefinition d,BoundaryComplex c,FragmentCellScope r,ExactGridDescriptor grid_)
         :definition(std::move(d)),source(std::move(c)),root(std::move(r)),grid(std::move(grid_)){}
@@ -106,13 +108,15 @@ struct MotherGeometryContext {
     ExactGridDescriptor grid;
     std::shared_ptr<const AdaptiveMotherGeometry> adaptive;
     std::shared_ptr<const struct AdaptiveBankIndex> bank_index{};
+    std::shared_ptr<const height_profile::GraphProof> height_profile;
     std::shared_ptr<const SignedFactorPlane> signed_factor;
     std::shared_ptr<const RimSignProof> curved_rim;
     std::shared_ptr<const SeparableSectionProof> strict_section;
     std::shared_ptr<const SectionSweepGeometry> section_sweep;
     std::shared_ptr<const CoupledFiberGeometry> coupled_fiber;
+    std::shared_ptr<const convex::Atlas> envelope;
     std::vector<RimVolumeSection> rim_volume_sections;
-    bool private_carrier()const noexcept{return signed_factor||curved_rim||strict_section||section_sweep||coupled_fiber;}
+    bool private_carrier()const noexcept{return signed_factor||curved_rim||strict_section||section_sweep||coupled_fiber||envelope;}
     std::shared_ptr<const std::string> identity,definition_identity;
     std::vector<MotherLeafGeometry> leaves;
     std::vector<MotherVolumeGeometry> volumes;
@@ -158,4 +162,4 @@ Result<PiecewiseFeatureQuery> adaptive_mother_feature_query(const MotherFeatureA
 Result<BoundaryPosition> adaptive_mother_point_position(const MotherFeatureAddress&,const std::string&,AnalysisWork&);
 }
 
-// 2026-12-17 11:00 +0800 | Kunpeng Zhong | edit (Codex-assisted)
+// 2026-12-26 18:03 +0800 | Kunpeng Zhong | edit (Codex-assisted)

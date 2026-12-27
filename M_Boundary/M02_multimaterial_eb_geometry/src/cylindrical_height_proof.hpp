@@ -5,12 +5,18 @@
 namespace algoplasma::geometry::implicit::detail {
 
 using CylindricalHeightInterval=std::array<Rational,2>;
+struct CylindricalSectionProfile;
+struct CylindricalSectionContact;
 struct CylindricalHeightLaw {
     SourceId source;
     Rational axial;
     Rational constant,x,y,radial_squared,anisotropy,xy;
+    Rational radial=0; ///< A nonzero linear radial term is restricted to an affine RZ meridian.
+    Rational axial_squared=0; ///< A finite circular meridian or a shifted ellipsoid.
+    Rational harmonic=0,frequency=0; ///< Retained radial term harmonic*cos(pi*frequency*r).
     // F = axial*z + constant + x*X + y*Y + radial_squared*r²
-    //     + anisotropy*(X²-Y²) + xy*X*Y. Coefficients retain original magnitude.
+    //     + anisotropy*(X²-Y²) + xy*X*Y + radial*r. Original scaling is retained.
+    std::shared_ptr<const CylindricalSectionProfile> profile{};
 };
 struct CylindricalHeightMaterial {
     MaterialId material;
@@ -54,6 +60,7 @@ struct CylindricalHeightChordPoint {
     std::optional<Rational> radius_squared;
     std::optional<CylindricalChordSquaredXY> squared_xy{};
     std::optional<CylindricalChordNativeRay> ray{};
+    std::shared_ptr<const CylindricalSectionContact> contact{};
     bool axis()const noexcept{return radius_squared&&*radius_squared==0;}
 };
 enum class CylindricalHeightChordEdgeKind {Ray,Circle,Chord};
@@ -74,6 +81,7 @@ struct CylindricalHeightChordRegion {
     std::size_t band;
     std::vector<CylindricalHeightChordUse> boundary;
     std::array<std::size_t,2> angular_limits; ///< Points carrying the two extreme physical rays.
+    std::optional<std::array<std::size_t,2>> coordinate_limits{}; ///< Retained active-coordinate trim addresses on a bounded profile.
 };
 struct CylindricalHeightChordComponent {
     std::vector<std::size_t> regions;
@@ -140,6 +148,11 @@ struct CylindricalHeightProof {
     std::optional<CylindricalHeightRadialPartition> radial{};
     std::optional<CylindricalHeightAngularPartition> angular{};
     std::optional<CylindricalHeightChordPartition> chord{};
+    // A meridian circle can have two axial values at one physical radius.
+    // Its support is an oriented arrangement in the RZ host rectangle.
+    bool meridian_circle()const{return law.axial_squared!=0&&law.x==0&&law.y==0;}
+    bool eccentric()const{return law.axial_squared!=0&&(law.x!=0||law.y!=0);}
+    bool meridian_profile()const{return meridian_circle()||law.harmonic!=0;}
 };
 struct CylindricalHeightEvaluation {
     CylindricalHeightInterval value,height;
@@ -179,6 +192,8 @@ int cylindrical_compare_chord_rays_with_work(const CylindricalHeightChordPartiti
     const CylindricalHeightChordPartition&,std::size_t,AnalysisWork&);
 /// Each strict side intersects a positive radial ray in at most one interval.
 bool cylindrical_height_chord_has_radial_intervals(const CylindricalHeightProof&);
+/// Sign of a physical transverse linear form, including RPhiZ queries.
+int cylindrical_transverse_sign(const Rational&,const Rational&,const CylindricalPointAddress&,AnalysisWork&);
 Result<CylindricalHeightEvaluation> cylindrical_height_at_with_work(
     const CylindricalHeightLaw&,const CylindricalPointAddress&,AnalysisWork&);
 /// Root at a transverse physical position enclosure with known exact squared radius.
@@ -186,4 +201,4 @@ Result<CylindricalHeightInterval> cylindrical_height_root_with_work(
     const CylindricalHeightLaw&,const std::array<CylindricalHeightInterval,2>&,const Rational& radius_squared,AnalysisWork&);
 }
 
-// 2026-12-13 18:18 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
+// 2026-12-26 18:01 +0800 | Kunpeng Zhong | edit (Codex-assisted)

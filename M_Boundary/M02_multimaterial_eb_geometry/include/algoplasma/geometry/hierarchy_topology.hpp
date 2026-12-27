@@ -221,6 +221,8 @@ struct CartesianMLIntermediateSource {
 namespace detail {struct CartesianMLHierarchyData;struct CartesianMLHierarchyAccess;}
 class CartesianMLHierarchy {
 public:
+    /// Formal levels in host order, including layers with no direct window.
+    const std::vector<HierarchyLevel>& levels()const noexcept;
     Result<const HierarchyLevel*> level(unsigned ml)const;
     /// Original active snapshots in physical window order. An inherited-only level has none.
     Result<std::vector<ImplicitTopologySnapshot>> active_sources(unsigned ml)const;
@@ -259,4 +261,4 @@ Result<HierarchyLevel> coarsen_material_topology(const HierarchyLevel&,const Cyl
 
 } // namespace algoplasma::geometry::implicit
 
-// 2026-12-13 12:29 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
+// 2026-12-25 16:30 +0800 | Kunpeng Zhong | edit (Codex-assisted)

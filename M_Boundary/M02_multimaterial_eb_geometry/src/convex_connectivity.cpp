@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-only
 #include "convex_connectivity.hpp"
+#include "convex_profile.hpp"
 #include "mother_geometry_detail.hpp"
 #include <algorithm>
 #include <numeric>
@@ -90,7 +91,8 @@ struct Builder {
         for(std::size_t i=0;i<count;++i)data.multiple.push_back(i>=layout.negative);
         // Volume flags are charged by the partition ledger. Only actual
         // finite faces own pieces, and only EB pieces bind the source.
-        geometry.regions.emplace(row,Region{std::move(support),std::move(layout),first});
+        auto cover=geometry.field.profiles?profile_cover(geometry.field,support,layout,w):nullptr;
+        geometry.regions.emplace(row,Region{std::move(support),std::move(layout),first,std::move(cover)});
     }
     // Keep a paired wall once. If there is just one whole face and the
     // incident bodies use the default local address, derive it by index.
@@ -211,4 +213,4 @@ void assemble(const CheckedDefinition& definition,const SourceId& source,Field f
 }
 } // namespace algoplasma::geometry::implicit::detail::convex
 
-// 2026-12-20 00:28 +0800 | Kunpeng Zhong | edit (Codex-assisted)
+// 2026-12-26 17:26 +0800 | Kunpeng Zhong | edit (Codex-assisted)

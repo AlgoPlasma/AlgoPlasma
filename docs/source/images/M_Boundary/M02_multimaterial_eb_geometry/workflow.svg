@@ -1,35 +1,45 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="800" height="382" viewBox="0 0 800 382" role="img">
-<title>From a physical mesh and signed functions to material connectivity</title>
-<!-- 2026-12-21 11:07 +0800 | Kunpeng Zhong -->
-<defs><marker id="a" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 Z" fill="#45647a"/></marker></defs>
-<g font-family="DejaVu Sans, sans-serif" font-size="16" fill="#173550" text-anchor="middle" stroke-linecap="round" stroke-linejoin="round">
-<rect x="70" y="7" width="660" height="46" rx="8" fill="#173550" stroke="none" stroke-width="1"/>
-<text x="400" y="36" font-size="18" fill="#ffffff" font-weight="700" text-anchor="middle">Grid edges   +   implicit functions   +   material rules</text>
-<path d="M400 54L400 74" fill="none" stroke="#45647a" stroke-width="2" marker-end="url(#a)"/>
-<rect x="205" y="76" width="390" height="43" rx="7" fill="#eff5f8" stroke="none" stroke-width="1"/>
-<text x="400" y="103" font-size="18" fill="#173550" font-weight="700" text-anchor="middle">Check domains, rules and grid</text>
-<path d="M400 120V136H139V153" fill="none" stroke="#45647a" stroke-width="2" marker-end="url(#a)"/>
-<rect x="14" y="156" width="250" height="65" rx="8" fill="#e2f4f4" stroke="none" stroke-width="1"/>
-<text x="139" y="181" font-size="17" fill="#006d69" font-weight="700" text-anchor="middle">Uniform region</text>
-<text x="139" y="205" font-size="15" fill="#173550" font-weight="400" text-anchor="middle">Prove a single material</text>
-<path d="M139 222V239H400" fill="none" stroke="#45647a" stroke-width="2"/>
-<path d="M400 120L400 153" fill="none" stroke="#45647a" stroke-width="2" marker-end="url(#a)"/>
-<rect x="275" y="156" width="250" height="65" rx="8" fill="#e2f4f4" stroke="none" stroke-width="1"/>
-<text x="400" y="181" font-size="17" fill="#006d69" font-weight="700" text-anchor="middle">Function structure</text>
-<text x="400" y="205" font-size="15" fill="#173550" font-weight="400" text-anchor="middle">Sections · extrema · roots</text>
-<path d="M400 222V239H400" fill="none" stroke="#45647a" stroke-width="2"/>
-<path d="M400 120V136H661V153" fill="none" stroke="#45647a" stroke-width="2" marker-end="url(#a)"/>
-<rect x="536" y="156" width="250" height="65" rx="8" fill="#e2f4f4" stroke="none" stroke-width="1"/>
-<text x="661" y="181" font-size="17" fill="#006d69" font-weight="700" text-anchor="middle">Local analysis</text>
-<text x="661" y="205" font-size="15" fill="#173550" font-weight="400" text-anchor="middle">Trace cuts · refine locally</text>
-<path d="M661 222V239H400" fill="none" stroke="#45647a" stroke-width="2"/>
-<path d="M400 239L400 257" fill="none" stroke="#45647a" stroke-width="2" marker-end="url(#a)"/>
-<rect x="169" y="260" width="462" height="48" rx="8" fill="#eff5f8" stroke="none" stroke-width="1"/>
-<text x="400" y="290" font-size="18" fill="#173550" font-weight="700" text-anchor="middle">Identify fragments and match shared faces</text>
-<path d="M400 309L400 329" fill="none" stroke="#45647a" stroke-width="2" marker-end="url(#a)"/>
-<rect x="169" y="331" width="462" height="45" rx="7" fill="#006d69" stroke="none" stroke-width="1"/>
-<text x="400" y="359" font-size="17" fill="#ffffff" font-weight="700" text-anchor="middle">Read-only graph · optional hierarchy</text>
-<path d="M728 223V253" fill="none" stroke="#45647a" stroke-width="2" marker-end="url(#a)"/>
-<text x="721" y="274" font-size="15" fill="#ba4428" font-weight="700" text-anchor="middle">Unresolved?</text>
-<text x="721" y="296" font-size="15" fill="#ba4428" font-weight="400" text-anchor="middle">Report cause</text>
-</g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="256" viewBox="0 0 800 256" role="img">
+<title>A host mesh, a connected pair of fragments and a moment table</title>
+<!-- 2026-12-27 15:52 +0800 | Kunpeng Zhong -->
+<defs>
+  <marker id="arrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto-start-reverse"><path d="M0 0L6 3 0 6Z" fill="#176189"/></marker>
+  <style>
+    text { font: 17px 'DejaVu Sans', sans-serif; fill: #173550; text-anchor: middle }
+    .head { font-size: 18px; font-weight: bold }
+    .note { font-size: 15px }
+    .edge { stroke: #506e82; stroke-width: 1.7; fill: none }
+    .arrow { marker-end: url(#arrow); stroke: #176189; stroke-width: 2.4; fill: none }
+    .blue { stroke: #176189; stroke-width: 3; fill: none }
+  </style>
+</defs>
+<g stroke-linecap="round" stroke-linejoin="round">
+<text class="head" x="125" y="28">Mesh and materials</text>
+<text class="head" x="400" y="28">Topology</text>
+<text class="head" x="675" y="28">Physical moments</text>
+<g transform="translate(57 53)">
+  <rect width="136" height="136" fill="#f8e7d1"/>
+  <path d="M0 136V56A80 80 0 0 1 80 136Z" fill="#c7e8f7"/>
+  <path d="M0 56A80 80 0 0 1 80 136" fill="none" stroke="#00826b" stroke-width="3"/>
+  <rect class="edge" width="136" height="136"/>
+  <text x="29" y="112">P</text><text x="98" y="45">W</text>
+  <path d="M55 78L85 67" stroke="#00826b" stroke-width="1.5"/>
+  <text x="104" y="70" class="note">EB</text>
+</g>
+<path d="M209 121H278 " class="arrow"/><path d="M522 121H564" class="arrow"/>
+<path d="M356 121H444" class="arrow"/>
+<text x="400" y="101" class="note">EB</text>
+<circle cx="324" cy="121" r="30" stroke="#176189" stroke-width="2" fill="#c7e8f7"/>
+<circle cx="476" cy="121" r="30" stroke="#b66c2b" stroke-width="2" fill="#f8e7d1"/>
+<text x="324" y="127">P</text><text x="476" y="127">W</text>
+<text x="400" y="178" class="note">One shared face</text>
+<rect x="580" y="53" width="190" height="40" fill="#dbeff9" rx="4"/>
+<rect x="580" y="101" width="190" height="40" fill="#e0f4ed" rx="4"/>
+<rect x="580" y="149" width="190" height="40" fill="#e0f4ed" rx="4"/>
+<text x="675" y="79">M   ·   Volume</text>
+<text x="675" y="127">S   ·   Area</text>
+<text x="675" y="175">N   ·   Normal</text>
+<text x="125" y="229">f &lt; 0 or f &gt; 0</text>
+<text x="400" y="229">build_material_topology</text>
+<text x="675" y="229">prepare_moments</text>
+</g>
+</svg>

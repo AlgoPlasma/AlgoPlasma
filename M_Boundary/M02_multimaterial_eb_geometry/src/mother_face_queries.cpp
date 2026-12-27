@@ -4,6 +4,7 @@
 #include "curved_rim_topology.hpp"
 #include "section_sweep_detail.hpp"
 #include "coupled_fiber_queries.hpp"
+#include "convex_queries.hpp"
 #include <algorithm>
 namespace algoplasma::geometry::implicit::detail {
 namespace {
@@ -82,6 +83,7 @@ Result<bool> owns_zero_neighborhood(const MotherFaceAddress& address,const Mothe
 Result<FiniteFaceQuery> mother_face_query(const FiniteFaceSupportRef& support,const MotherFaceAddress& address,const MotherP3& point,AnalysisWork& work){
     if(address.owner->section_sweep)return sweep_face_query(support,address,point,work);
     if(address.owner->coupled_fiber)return fiber_face_query(support,address,point,work);
+    if(address.owner->envelope)return convex::face_query(support,address,point,work);
     if(address.owner->curved_rim)return curved_rim_face_with_work(support,address,point,work);
     const auto before=work.used;FiniteFaceQuery out;
     if(geometry_internal::stopped(work))return success(finite_internal::stopped<FiniteFaceQuery>(work,before));
@@ -237,4 +239,4 @@ Result<FiniteFaceQuery> mother_face_query(const FiniteFaceSupportRef& support,co
 }
 }
 
-// 2026-12-14 16:42 +0800 | Kunpeng Zhong | edit (Codex-assisted)
+// 2026-12-26 18:06 +0800 | Kunpeng Zhong | edit (Codex-assisted)

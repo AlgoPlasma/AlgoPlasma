@@ -2,6 +2,7 @@
 #include "separable_partition.hpp"
 #include "scoped_mpfr_detail.hpp"
 #include <algorithm>
+#include <cmath>
 
 namespace algoplasma::geometry::implicit::detail::convex {
 namespace {
@@ -28,7 +29,8 @@ struct Number {
 };
 // Fold the exact phase before rounding. On [0,pi/2] cosine is decreasing.
 // The rounded upper angle can exceed pi/2 slightly but remains below pi.
-int directed_sign(const Q& offset,const std::map<Q,Q>& waves,mpfr_prec_t prec,Work& w){
+int directed_sign(const Q& offset,const std::map<Q,Q>& waves,mpfr_prec_t prec,Work& w,
+                  long double* distance){
     Number lo(prec),hi(prec),a(prec),b(prec),left(prec),right(prec);
     mpfr_set_q(lo.n,offset.mpq(),MPFR_RNDD);
     mpfr_set_q(hi.n,offset.mpq(),MPFR_RNDU);
@@ -49,7 +51,15 @@ int directed_sign(const Q& offset,const std::map<Q,Q>& waves,mpfr_prec_t prec,Wo
     w.comparison();
     if(!mpfr_number_p(lo.n)||!mpfr_number_p(hi.n)||mpfr_cmp(lo.n,hi.n)>0)
         unresolved("invalid directed enclosure");
-    return mpfr_sgn(lo.n)>0?1:mpfr_sgn(hi.n)<0?-1:0;
+    const int sign=mpfr_sgn(lo.n)>0?1:mpfr_sgn(hi.n)<0?-1:0;
+    if(sign&&distance){
+        const auto lower=mpfr_get_ld(lo.n,MPFR_RNDD);
+        const auto upper=mpfr_get_ld(hi.n,MPFR_RNDU);
+        const auto scale=std::max(std::abs(lower),std::abs(upper));
+        if(std::isfinite(scale)&&upper-lower<=std::ldexp(scale,-56))
+            *distance=std::abs(lower/2+upper/2);
+    }
+    return sign;
 }
 std::optional<Q> turning_point(const Profiles& p,unsigned k,const Box& box,Work& w){
     const auto& lo=box.lower[k];const auto& hi=box.upper[k];
@@ -96,7 +106,7 @@ std::array<Q,2> harmonic_slope(const Harmonic& wave,const Q& x,std::size_t preci
 
 // The common trigonometric part is shared by all branches. Exact rational
 // values and identical reduced phases are combined before interval tests.
-int profile_sign(const Profiles& p,const Q& affine,const Point& x,Work& w){
+int profile_sign(const Profiles& p,const Q& affine,const Point& x,Work& w,long double* distance){
     Q offset=affine;
     std::map<Q,Q> waves;
     for(unsigned k=0;k<3;++k)if(p.wave[k]){
@@ -116,12 +126,13 @@ int profile_sign(const Profiles& p,const Q& affine,const Point& x,Work& w){
             if(factor==0)waves.erase(t);
         }
     }
-    if(waves.empty())return mpq_sgn(offset.mpq());
+    if(waves.empty()&&!distance)return mpq_sgn(offset.mpq());
     ScopedMpfrEnvironment scope("profile sign","directed cosine bounds require thread-local MPFR state");
     const auto retries=refinement_limit(w.work.budget.line.maximum_refinement_steps);
     std::size_t step=0;
     for(int precision=96;precision<=768;precision*=2){
-        const int sign=directed_sign(offset,waves,precision,w);
+        const int sign=directed_sign(offset,waves,precision,w,distance);
+        if(waves.empty())return sign;
         if(sign)return sign;
         if(precision==768||step==retries)break;
         charge_refinement();
@@ -181,4 +192,4 @@ Cell profile_partition(const Field& f,const Box& box,Work& w){
 }
 } // namespace algoplasma::geometry::implicit::detail::convex
 
-// 2026-12-20 01:42 +0800 | Kunpeng Zhong | edit (Codex-assisted)
+// 2026-12-26 17:26 +0800 | Kunpeng Zhong | edit (Codex-assisted)

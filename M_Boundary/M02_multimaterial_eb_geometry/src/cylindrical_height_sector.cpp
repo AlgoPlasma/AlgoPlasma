@@ -95,7 +95,10 @@ CylindricalExactPosition native_position(CylindricalTurn turn,const std::array<R
     const auto combine=[&](const auto& a,const auto& b){return affine_add(a,b,bits);};
     const auto& x=coefficients[0];const auto& y=coefficients[1];
     if(maximum>=16){
-        auto precision=std::min<std::size_t>(64,maximum);
+        // These enclosures are retained as physical endpoints. Subtracting
+        // close endpoints, or lifting a steep plane, can consume another
+        // mantissa even when a sign test succeeded at lower precision.
+        auto precision=std::min<std::size_t>(160,maximum);
         for(std::size_t step=0;;++step){
             try{
                 charge_node();
@@ -164,4 +167,4 @@ CylindricalExactPosition cylindrical_native_parabolic_position(CylindricalTurn t
 }
 }
 
-// 2026-12-13 18:22 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
+// 2026-12-26 18:01 +0800 | Kunpeng Zhong | edit (Codex-assisted)

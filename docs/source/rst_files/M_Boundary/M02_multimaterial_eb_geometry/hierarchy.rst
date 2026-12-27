@@ -1,5 +1,5 @@
-06. Coordinates and Grid Hierarchies
-====================================
+10. Grid Hierarchies
+====================
 
 .. raw:: html
 
@@ -10,15 +10,9 @@
 
 .. container:: ap-lang ap-lang-zh m02-lesson
 
-   .. rubric:: 周期接缝和轴线
-
-   Cartesian 网格用三个直角方向。柱坐标网格沿半径、方位角和高度排列，角度 :math:`\phi` 从正 x 朝正 y 增大。半径为常数的格面本身可以是曲面。对整周均匀的 :math:`N_\phi` 个扇区，最后一个的正向邻居是第一个。轴上的所有角度对应同一物理位置。:math:`r=0` 没有有限面积的径向开口，不能借轴线把所有扇区直接连起来。
-
-   例如给出四个扇区、径向和轴向各一格的单位圆柱。平面 :math:`x=0.25` 只切开正 x 一侧的两个扇区。故总计 :math:`2\times2+2=6` 个材料体。用 ``r*cos(phi)-0.25`` 重写平面，应得到相同的材料划分。
-
    .. rubric:: 局部细分、ML 加密与 MG 粗化
 
-   - **局部细分用于识别几何。** 例如一条格边上有两个相距很近的交点，可临时分段，分别确定交点的位置。分析完成后，结果仍归到原来的物理格。
+   - **局部细分用于识别几何。** 例如一条格边上有两个相距很近的交点，可临时分段，分别确定交点的位置。分析完成后，结果仍归到原来的物理格。求积时的局部细分也不增加物理格。
    - **ML（多层网格）用于提高局部分辨率。** 例如宿主可在通道出口附近放置更细的物理网格，以分辨变化较快的场。相邻层要声明整数加密比和覆盖范围，覆盖一个父格时须含齐它的直接子格。
    - **MG（多重网格）用于加速方程求解。** 求解器可以在更粗的网格上低成本地修正细网格上的长波误差。M02 在同一 ML 层内粗化连通图，保留粗体与粗面对应的细体和细面。物理网格保持不变。
 
@@ -48,19 +42,46 @@
 
    三层霍尔示例把 ML0 的 :math:`3\times4\times2` 个网格粗化到一个 MG 格。程序在原式求值预算为零的条件下得到三个体。这个检查直接验证了粗化使用已有图的来源。
 
-   下一步看 :doc:`建图工作花在哪里 <implementation>`。
+   .. rubric:: 粗细层之间的矩继承与汇总
+
+   将一个父体 :math:`P` 的直接子体记为 :math:`j`，体积分别为 :math:`V_j`，横向展开中心为 :math:`c_j`。父体中心为 :math:`c_P`。零次矩可以直接相加，一阶矩还要补上各子体相对父中心的偏移。
+
+   .. math::
+
+      \begin{aligned}
+      V_P &= \sum_j V_j,\\
+      M_P^{100} &= \sum_j \left[M_j^{100}+(c_j-c_P)V_j\right].
+      \end{aligned}
+
+   更高次按 :doc:`二项式平移 <moments>`。合并外表面时还要统一法向，父体内部的两侧关联相消。被覆盖的父体从直接子体继承，未覆盖的体在本层计算。于是可以遍历全部活动体，也可以在包含全部继承量的粗图上求和，两种计数方式任选其一。
+
+   .. container:: m02-level-lab
+
+      霍尔算例有 132 个活动格，ML0、ML1、ML2 各贡献 12、24、96 格。一个 MG 格中的等离子体来自 52 格，内外壁各来自 40 格。
+
+   按 ``hall_levels_example`` 的导出结果统计。切换层号查看各层仍在使用的格子，选择 MG 查看三个粗体各自的来源。图中数字是来源格数，物理体积还要读矩表。
+
+   .. rubric:: 霍尔通道的跨层矩查询
+
+   .. literalinclude:: ../../../../../examples/M02_multimaterial_eb_geometry/hall_channel/hall_moments.cpp
+      :language: cpp
+      :start-at: const auto ml =
+      :end-at: const auto mg =
+      :dedent: 4
+
+   - ``ml.level(0)`` 给出已接收细层贡献的正式层。第二次调用把它合到相应的 MG 目标图。遍历粗图，按材料筛选等离子体，再查 ``mg.rz_volume(body.id)``。
+   - 在 ``ml.topology().interface_pieces()`` 中选出出口的 16 个普通开口。用同一行号读取 ``ml.rz_interface_piece(i)``，得到出口面积矩。
+   - 对等离子体与壁材的活动界面，查 ``ml.rz_active_face(face.origin)``。乘等离子体侧的 ``sigma`` 得到外向法向矩。三类结果都先移到共同原点再累加。
+
+   **小测**　只看最细层能否得到全部等离子体体积？不能。出口以上由 ML0 直接提供，出口以下还包含未被 ML2 覆盖的 ML1 区域。
+
+   下一步看 :doc:`边界变化后怎样更新几何 <level-set>`。
 
 .. container:: ap-lang ap-lang-en m02-lesson
 
-   .. rubric:: Seam and axis
-
-   A Cartesian mesh uses three rectangular directions. A cylindrical mesh orders radius, azimuth and height. Angle :math:`\phi` increases from positive x towards positive y. A constant-radius grid face can itself be curved. For :math:`N_\phi` uniform sectors over a full turn, the positive neighbor of the last sector is the first. All angles at the axis describe the same physical position. At :math:`r=0` there is no finite-area radial opening through which all sectors could connect.
-
-   Consider a unit cylinder with one radial interval, one height interval and four sectors. The plane :math:`x=0.25` cuts just the two sectors on the positive x side. Count :math:`2\times2+2=6` fragments. Writing ``r*cos(phi)-0.25`` gives the same physical partition.
-
    .. rubric:: Local subdivision, ML refinement and MG coarsening
 
-   - **Local subdivision resolves geometry.** For example, splitting an edge temporarily can isolate two nearby crossings. The results still belong to the original physical cell.
+   - **Local subdivision resolves geometry.** For example, splitting an edge temporarily can isolate two nearby crossings. The results still belong to the original physical cell. Local subdivisions for quadrature also leave the physical mesh unchanged.
    - **ML (mesh levels) improves spatial resolution.** The host can place finer physical cells near a channel exit to resolve rapidly varying fields. Each adjacent pair declares integer refinement ratios and coverage. A covered parent must have all its immediate children.
    - **MG (multigrid) accelerates equation solves.** A solver can correct long-wavelength errors on a coarser grid at lower cost. M02 coarsens the graph within one ML level and keeps links from coarse fragments and faces to their fine sources. The physical mesh stays unchanged.
 
@@ -90,6 +111,39 @@
 
    The Hall example coarsens :math:`3\times4\times2` cells of ML0 into one MG cell. It obtains three fragments with an evaluation budget of zero for the original functions. This directly tests inheritance from the existing graph.
 
-   Next, :doc:`where construction spends time <implementation>`.
+   .. rubric:: Moment inheritance and aggregation across levels
 
-.. 2026-12-21 13:19 +0800 | Kunpeng Zhong | edit (Codex-assisted)
+   Let :math:`j` index the immediate children of a parent fragment :math:`P`. Write :math:`V_j` for their volumes, :math:`c_j` for their x centers and :math:`c_P` for the parent x center. Volumes add directly. First moments also require the displacement of each child center.
+
+   .. math::
+
+      \begin{aligned}
+      V_P &= \sum_j V_j,\\
+      M_P^{100} &= \sum_j \left[M_j^{100}+(c_j-c_P)V_j\right].
+      \end{aligned}
+
+   Use :doc:`binomial translation <moments>` for higher degrees. Align normal orientations when merging exterior faces. Incidences internal to a parent cancel. A covered fragment inherits from its immediate children. Uncovered fragments are computed locally. Sum either the active fragments or a coarse graph containing all inherited contributions. Use one accounting method throughout.
+
+   .. container:: m02-level-lab
+
+      The Hall example has 132 active cells, with 12, 24 and 96 from ML0, ML1 and ML2. The MG plasma fragment draws on 52 cells and each wall draws on 40.
+
+   Counts come from ``hall_levels_example``. Select a level to see which cells remain active or choose MG to trace the three coarse fragments. These numbers count source cells. Read the moment rows for physical volumes.
+
+   .. rubric:: Moment queries across the Hall channel hierarchy
+
+   .. literalinclude:: ../../../../../examples/M02_multimaterial_eb_geometry/hall_channel/hall_moments.cpp
+      :language: cpp
+      :start-at: const auto ml =
+      :end-at: const auto mg =
+      :dedent: 4
+
+   - ``ml.level(0)`` returns a formal level that includes contributions from finer levels. The second call aggregates it onto the matching MG target. Select plasma fragments on the coarse graph and read ``mg.rz_volume(body.id)``.
+   - Select the 16 open outlet pieces in ``ml.topology().interface_pieces()``. Read ``ml.rz_interface_piece(i)`` at the same indices for outlet area moments.
+   - For active plasma–wall interfaces read ``ml.rz_active_face(face.origin)``. Apply the plasma side's ``sigma`` to orient the normal moments outward. Translate all three families to a common origin before adding.
+
+   **Quick quiz.** Does the finest level contain all the plasma? ML0 supplies the region above the outlet. Below it, part of ML1 also remains uncovered by ML2.
+
+   Next, :doc:`update the geometry when a boundary changes <level-set>`.
+
+.. 2026-12-27 16:36 +0800 | Kunpeng Zhong | edit (Codex-assisted)

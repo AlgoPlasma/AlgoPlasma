@@ -21,6 +21,8 @@ struct CylindricalHeightFace {
     std::vector<std::size_t> chord_edges{}; ///< Complete lateral support for a native annular side.
     std::optional<std::size_t> chord_component{}; ///< Connected projection after eliminating internal band subdivisions.
 };
+struct CylindricalMeridian;
+namespace polar {struct Atlas;}
 struct CylindricalHeightSupport {
     CylindricalHeightProof proof;
     std::vector<CylindricalHeightTrim> volumes;
@@ -28,6 +30,8 @@ struct CylindricalHeightSupport {
     std::vector<std::optional<std::size_t>> volume_chord_regions{};
     std::vector<std::optional<std::size_t>> volume_chord_components{};
     std::vector<CylindricalHeightChordComponent> chord_components{};
+    std::shared_ptr<const CylindricalMeridian> meridian{};
+    std::shared_ptr<const polar::Atlas> polar{};
 };
 Result<std::shared_ptr<const CylindricalPureTopology>> build_cylindrical_height_with_work(
     const CheckedDefinition&,const CylindricalGridRequest&,AnalysisWork&);
@@ -50,4 +54,4 @@ CylindricalLocation cylindrical_chord_edge_location(const CylindricalHeightProof
     std::size_t,const CylindricalPointAddress&,AnalysisWork&,const std::array<std::size_t,2>* limits=nullptr);
 }
 
-// 2026-12-16 14:30 +0800 | Kunpeng Zhong | edit (Codex-assisted)
+// 2026-12-26 17:19 +0800 | Kunpeng Zhong | edit (Codex-assisted)

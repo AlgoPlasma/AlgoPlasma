@@ -124,21 +124,53 @@ void freeze_chart(Geometry& g,std::size_t ci,Work& w){
     ++w.progress.completed_charts;
 }
 SupportAtlasHit locate(const Geometry& g,std::size_t ci,const P3& p,Work& w){
-    const auto& r=g.runtime[ci];auto q=project(g.planes[ci],p,w);
-    auto bit_bound=std::max(g.coordinate_bits,std::max(w.number_bits(q[0]),w.number_bits(q[1])));
-    require(w.sum(w.product(32,bit_bound),64)<=w.limits.derived_bits,"SUPPORT_BITS","point-location exact-arithmetic forecast before entry");
+    const auto q=project(g.planes[ci],p,w);
     const auto& chart=g.charts[ci];
-    auto records=w.sum(chart.vertices.size(),w.sum(chart.halfedges.size(),w.sum(chart.faces.size(),1)));
-    // Each face can re-test the current innermost face's outer CCBs. Reserve
-    // the complete DCEL once per face as well as the initial vertex/edge scan;
-    // holes and nested CCBs must not be treated as a single linear traversal.
-    auto scan=w.product(w.product(64,records),w.sum(chart.faces.size(),1));
-    for(std::size_t k=0;k<scan;++k){w.node();w.comparison();}
-    w.location(false);CGAL::Arr_naive_point_location<Arr> locator(*r.arrangement);
-    auto hit=locator.locate(Kernel::Point_2(q[0],q[1]));
-    if(auto v=CGAL::Arr_point_location_result<Arr>::template assign<Arr::Vertex_const_handle>(&hit))return {ci,0,index(r.vertices,*v,w)};
-    if(auto e=CGAL::Arr_point_location_result<Arr>::template assign<Arr::Halfedge_const_handle>(&hit))return {ci,1,index(r.halfedges,*e,w)};
-    auto f=CGAL::Arr_point_location_result<Arr>::template assign<Arr::Face_const_handle>(&hit);require(bool(f),"SUPPORT_LOCATION","unexpected planar locator result");return {ci,2,index(r.faces,*f,w)};
+    w.location(false);
+    // Check the exact point before perturbing the ray. Isolated vertices
+    // and edges inside another boundary cycle have their own identities.
+    for(std::size_t i=0;i<chart.vertices.size();++i){
+        w.node();w.comparison();
+        if(q==chart.vertices[i].point2)return {ci,0,i};
+    }
+    // In an open face, (x,y+epsilon) belongs to that same face for all
+    // sufficiently small positive epsilon. Its first hit to the right is
+    // ordered by (x_cross,dx/dy), retaining y_low <= y < y_high. The DCEL
+    // face to the left of the upward halfedge is the face approached.
+    std::optional<std::size_t> first;
+    Q best_x,best_slope;
+    for(std::size_t i=0;i<chart.halfedges.size();++i){
+        w.node();
+        const auto& e=chart.halfedges[i];
+        const auto& a=chart.vertices[e.source].point2;
+        const auto& b=chart.vertices[e.target].point2;
+        w.comparison();
+        if(a[1]>b[1])continue;
+        w.comparison();w.comparison();
+        if(q[1]<a[1]||q[1]>b[1])continue;
+        w.comparison();
+        if(a[1]==b[1]){
+            w.comparison();w.comparison();
+            if(a[0]<q[0]&&q[0]<b[0])return {ci,1,i};
+            continue;
+        }
+        const auto slope=w.div(w.add(b[0],-a[0]),w.add(b[1],-a[1]));
+        const auto x=w.add(a[0],w.mul(w.add(q[1],-a[1]),slope));
+        w.comparison();
+        if(x==q[0])return {ci,1,i};
+        w.comparison();w.comparison();
+        if(x<q[0]||q[1]==b[1])continue;
+        w.comparison();
+        if(!first||x<best_x||(x==best_x&&slope<best_slope)){
+            first=i;best_x=x;best_slope=slope;
+        }
+    }
+    if(first)return {ci,2,chart.halfedges[*first].face};
+    for(std::size_t i=0;i<chart.faces.size();++i){
+        w.node();
+        if(chart.faces[i].unbounded)return {ci,2,i};
+    }
+    fail("SUPPORT_LOCATION","missing unbounded face","finite chart");
 }
 P3 face_seed(const Geometry& g,std::size_t ci,std::size_t fi,Work& w){
     const auto& c=g.charts[ci];const auto& face=c.faces[fi];require(!face.unbounded&&!face.outer_cycles.empty(),"SUPPORT_SEED","bounded face lacks outer cycle");
@@ -159,4 +191,4 @@ P3 face_seed(const Geometry& g,std::size_t ci,std::size_t fi,Work& w){
 }
 } // namespace algoplasma::geometry::implicit::detail::support_internal
 
-// 2026-11-29 14:47 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
+// 2026-12-26 19:01 +0800 | Kunpeng Zhong | edit (Codex-assisted)

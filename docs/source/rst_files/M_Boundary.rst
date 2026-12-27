@@ -42,7 +42,7 @@ M_Boundary
 
    .. rubric:: M02 多材料嵌入边界几何
 
-   一张弯曲的壁面可以穿过已有网格。M02 根据隐函数和材料规则划分每个格子，找出同种材料之间的开口、异种材料之间的界面，以及每张面的两侧。它可以独立使用。
+   一张弯曲的壁面可以穿过已有网格。M02 根据隐函数和材料规则划分每个格子，找出同种材料之间的开口、异种材料之间的界面，以及每张面的两侧。沿图还可以查询体积、面积、有向面积向量及高阶矩。M02 可以独立使用。
 
    .. figure:: /images/M_Boundary/M02_multimaterial_eb_geometry/paths.svg
       :align: center
@@ -57,6 +57,7 @@ M_Boundary
 
    :doc:`M02 原理与流程 <M_Boundary/M02_multimaterial_eb_geometry>` ·
    :doc:`C++ 入门 <M_Boundary/M02_multimaterial_eb_geometry/examples>` ·
+   :doc:`物理矩 <M_Boundary/M02_multimaterial_eb_geometry/moments>` ·
    :doc:`算例与验证 <M_Boundary/M02_multimaterial_eb_geometry/validation>`
 
 .. container:: ap-lang ap-lang-en
@@ -83,7 +84,7 @@ M_Boundary
 
    .. rubric:: M02 Multi-material Embedded Boundary Geometry
 
-   A curved wall can cross an existing mesh. M02 uses implicit functions and material rules to partition each cell, identify openings and interfaces, and record the regions on either side. It runs independently.
+   A curved wall can cross an existing mesh. M02 uses implicit functions and material rules to partition each cell, identify openings and interfaces, and record the regions on either side. Use the same graph to read volumes, areas, oriented area vectors and higher moments. M02 runs independently.
 
    .. figure:: /images/M_Boundary/M02_multimaterial_eb_geometry/paths.svg
       :align: center
@@ -98,6 +99,7 @@ M_Boundary
 
    :doc:`M02 overview <M_Boundary/M02_multimaterial_eb_geometry>` ·
    :doc:`C++ guide <M_Boundary/M02_multimaterial_eb_geometry/examples>` ·
+   :doc:`Physical moments <M_Boundary/M02_multimaterial_eb_geometry/moments>` ·
    :doc:`Examples and validation <M_Boundary/M02_multimaterial_eb_geometry/validation>`
 
 .. M01 contribution history (Git author dates; edit times include timezone).
@@ -107,4 +109,4 @@ M_Boundary
    2026-11-29 14:20 +08:00 | Zhe Liu | edit (Codex-assisted)
    2026-12-07 12:55 +08:00 | Zhe Liu | edit (AI-assisted)
 
-.. 2026-12-21 13:18 +0800 | Kunpeng Zhong | edit (Codex-assisted)
+.. 2026-12-27 15:52 +0800 | Kunpeng Zhong | edit (Codex-assisted)

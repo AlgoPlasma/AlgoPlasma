@@ -416,17 +416,12 @@ void domain_and_ordinary(){
 
 }
 
-int main(int argc, char** argv) try {
-    if (argc != 2) throw std::runtime_error("expected one test name");
-    const std::string name = argv[1];
-    if (name == "public") {
-        finite_arc_transport();
-        public_graph(false,1);
-        public_graph(true,2);
-    } else if (name == "limits") {
-        public_limits();
-        domain_and_ordinary();
-    } else throw std::runtime_error("unknown test: " + name);
+int main() try {
+    finite_arc_transport();
+    public_graph(false, 1);
+    public_graph(true, 2);
+    public_limits();
+    domain_and_ordinary();
     std::cout << checks << " checks passed\n";
     return 0;
 } catch (const std::exception& error) {
@@ -434,4 +429,4 @@ int main(int argc, char** argv) try {
     return 1;
 }
 
-// 2026-12-20 14:42 +0800 | Kunpeng Zhong | edit (Codex-assisted)
+// 2026-12-27 15:03 +0800 | Kunpeng Zhong | edit (Codex-assisted)

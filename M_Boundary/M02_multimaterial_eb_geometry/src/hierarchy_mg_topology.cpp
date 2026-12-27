@@ -202,7 +202,13 @@ bool fine_crop_contact(const Face& face,const HierarchyLevelData& level){
     const auto& raw=cylindrical_host_grid(*finite->owner);
     const auto physical=level.physical_layer();
     if(carrier->grid!=host.request.id||carrier->version!=host.request.version||carrier->layer.ml!=physical.ml||
-        raw.shape!=host.shape||raw.request.first_cell!=host.request.first_cell)return false;
+       raw.request.id!=host.request.id||raw.request.version!=host.request.version||
+       !ml_same_layer(raw.request.layer,host.request.layer))return false;
+    // A finite donor can be cut directly on the active band. Its local
+    // ordinal is relative to that band, whereas the grid key is absolute.
+    // Verify that the tangents still belong to the original host.
+    for(int axis=0;axis<3;++axis)if(axis!=carrier->axis&&
+        (raw.shape[axis]!=host.shape[axis]||raw.request.first_cell[axis]!=host.request.first_cell[axis]))return false;
     // A join with a real fine-host carrier may bound the effective fine
     // rectangle. Its already registered other occurrence stays in the coarser ML.
     const auto& sides=face.sides;
@@ -216,8 +222,17 @@ bool fine_crop_contact(const Face& face,const HierarchyLevelData& level){
     const auto first=host.request.first_cell[carrier->axis];
     if(carrier->fixed_index<=first||carrier->fixed_index>=first+static_cast<std::int64_t>(host.shape[carrier->axis]))return false;
     const auto knot=static_cast<std::size_t>(carrier->fixed_index-first);
+    const auto origin=raw.request.first_cell[carrier->axis];
+    if(origin<first||origin>carrier->fixed_index)return false;
+    const auto offset=static_cast<std::size_t>(origin-first);
+    if(offset>host.shape[carrier->axis]||raw.shape[carrier->axis]>host.shape[carrier->axis]-offset||
+       knot-offset>=native.size())return false;
+    if(origin!=first||native.size()!=bounds.size()){
+        charge_comparison();charge_comparison();
+        if(native.front()!=cut.front()||native.back()!=cut.back())return false;
+    }
     charge_comparison();charge_comparison();
-    return native[knot]==bounds[knot]&&((sides[local].sigma==1&&bounds[knot]==cut.back())||
+    return native[knot-offset]==bounds[knot]&&((sides[local].sigma==1&&bounds[knot]==cut.back())||
         (sides[local].sigma==-1&&bounds[knot]==cut.front()));
 }
 
@@ -746,4 +761,4 @@ Result<HierarchyLevel> coarsen_material_topology(const HierarchyLevel& previous,
 }
 }
 
-// 2026-12-13 15:06 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
+// 2026-12-26 19:08 +0800 | Kunpeng Zhong | edit (Codex-assisted)

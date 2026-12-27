@@ -2,7 +2,7 @@
 
 For agents changing [M02_multimaterial_eb_geometry](../../../M_Boundary/M02_multimaterial_eb_geometry/). Start with the caller and the failing observable. Read one route, then the implicated files. Loading the entire inventory or the public tutorial is usually unnecessary.
 
-**Scope.** Checked against `f7108a6` on `develop`. The geometry implementation matches `608f5e1`. The [source map](SourceMap.md) groups implementation files and headers by responsibility. Run the check below for current inventory totals. M02 builds static material topology on host grids. It provides finite geometry and selected read-only queries. General moment integration (G.M), WLS, field solves, particle coupling, moving interfaces and CAD are outside this implementation. M01 has its own types, build and sign convention.
+**Scope.** The topology baseline for the integration work is `feca995` on `develop`. The [source map](SourceMap.md) groups implementation files and headers by responsibility. Run the check below for current inventory totals. M02 builds static material topology on host grids. It provides finite geometry and selected read-only queries. The optional [moment stage](Contracts.md#consumers) prepares supported physical integrals. WLS, field solves, particle coupling, moving interfaces and CAD are separate. M01 has its own types, build and sign convention.
 
 ## First five minutes
 
@@ -24,7 +24,12 @@ The tool is read-only and uses the Python 3.7+ standard library. It locates the 
 
 | Task or symptom | Start here | Groups for the lookup tool |
 | --- | --- | --- |
+| Sampled field, motion, missed subgrid cuts, resources or a sign change | [Nodal geometry](Contracts.md#nodal-geometry) | `input`, `compact`, `cylindrical`, `moments` |
+
+| Area, moment, closure, origin, degree, work or lookup error | [Physical moments](Contracts.md#consumers) | `moments`, `queries`, `ml`, `mg` |
+| Rank loss, wall crossing or flux mismatch in a downstream stencil | [Consumer checks](Contracts.md#consumers) and [default tests](Testing.md#default-tests) | `moments`, `cylindrical`, `ml`, `mg` |
 | Unknown function, wrong sign, missing surface tag, domain error | [Input and evidence](Cartesian.md#input) | `input`, `logic` |
+| A shifted wall loses precision, a narrow sector loses an order or a budget changes | [Moment support](Cartesian.md#moment-support) and [consumers](Contracts.md#consumers) | `moments`, `compact`, `cylindrical` |
 | Compact construction fails or allocates too much | [Compact routing](Cartesian.md#compact) | `compact`, `quadratic`, `sweep` |
 | One-cell snapshot missing or unexpectedly different | [Material dispatch](Cartesian.md#snapshot) | `snapshot`, `piecewise`, `ordered`, `transverse` |
 | Shared opening duplicated, missing or bound to the wrong neighbor | [Multicell join](Cartesian.md#multicell) | `snapshot`, `piecewise`, `ordered` |
@@ -34,9 +39,8 @@ The tool is read-only and uses the Python 3.7+ standard library. It locates the 
 | Seam, axis, angular sector or cylindrical height error | [Cylindrical construction](Hierarchy.md#cylindrical) | `cylindrical` |
 | Incorrect active pair or ancestry at refinement boundaries | [Host mesh levels](Hierarchy.md#ml) | `ml`, `cylindrical` |
 | Coarsening connects two separated regions | [Parent aggregation](Hierarchy.md#mg) | `mg`, `ml` |
-| Failure depends on threads, budget or execution environment | [Work and execution](Contracts.md#execution) | `numeric`, then the producing group |
+| Startup changes rounding or failure depends on threads, budget or execution environment | [Work and execution](Contracts.md#execution) | `numeric`, then the producing group |
 | A planar v1 job or scoped affine input broke | [Legacy entry](Cartesian.md#legacy) | `legacy` |
-| Preparing a geometry consumer or G.M | [Consumer handoff](Contracts.md#consumers) | `queries`, `compact`, `mg` |
 
 ## The three kinds of change most likely to cross module boundaries
 
@@ -58,4 +62,4 @@ Run `python3 "$guide/source_map.py" check` from the repository root using the va
 
 For user-facing semantics use the [module README](../../../M_Boundary/M02_multimaterial_eb_geometry/README.md) and [API guide](../../source/rst_files/M_Boundary/M02_multimaterial_eb_geometry/reference.rst). This guide is separate from the Sphinx navigation. A handoff should name the tested revision, changed contract, decisive witness, actual commands, remaining risks and the next bounded task.
 
-<!-- 2026-12-21 14:32 +0800 | Kunpeng Zhong | edit (Codex-assisted) -->
+<!-- 2026-12-27 14:03 +0800 | Kunpeng Zhong | edit (Codex-assisted) -->

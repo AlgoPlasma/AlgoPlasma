@@ -36,6 +36,11 @@ struct RuleNode {
     std::size_t a=0,b=0,depth=1,offset=0;
     std::string location;
 };
+struct SignedFieldOwner {
+    CheckedDefinition original;
+    SourceId source;
+    Box domain;
+};
 struct Definition {
     Input input;
     std::vector<Node> nodes;
@@ -44,6 +49,9 @@ struct Definition {
     std::vector<std::vector<Token>> rule_tokens;
     std::map<std::string,std::size_t> functions;
     std::vector<SourceRecord> records;
+    // Only a private geometric view has a parent. The original checked
+    // definition owns no view, so this relation cannot form a cycle.
+    std::shared_ptr<const SignedFieldOwner> signed_field;
 };
 void compile(Definition& definition);
 void validate_static(const Definition& definition);
@@ -76,4 +84,4 @@ struct Workspace {
 };
 } // namespace algoplasma::geometry::implicit::detail
 
-// 2026-12-02 20:35 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
+// 2026-12-26 18:29 +0800 | Kunpeng Zhong | edit (Codex-assisted)

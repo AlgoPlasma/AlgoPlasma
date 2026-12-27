@@ -6,6 +6,7 @@
 #include "signed_factor_plane.hpp"
 #include "section_sweep_detail.hpp"
 #include "coupled_fiber_queries.hpp"
+#include "convex_queries.hpp"
 namespace algoplasma::geometry::implicit::detail {
 namespace {
 using geometry_internal::P3;using geometry_internal::Q;using geometry_internal::Work;
@@ -113,6 +114,7 @@ bool original_curve(const BoundaryCurveRef& curve,const P3& p,RootEquivalence& r
 Result<PiecewiseFeatureQuery> mother_feature_query(const MotherFeatureAddress& address,const P3& p,AnalysisWork& work){
     if(address.owner->section_sweep)return sweep_feature_query(address,p,work);
     if(address.owner->coupled_fiber)return fiber_feature_query(address,p,work);
+    if(address.owner->envelope)return convex::feature_query(address,p,work);
     if(address.owner->adaptive)return adaptive_mother_feature_query(address,p,work);
     const auto before=work.used;PiecewiseFeatureQuery out;
     if(geometry_internal::stopped(work))return success(finite_internal::stopped<PiecewiseFeatureQuery>(work,before));
@@ -136,6 +138,16 @@ Result<PiecewiseFeatureQuery> mother_feature_query(const MotherFeatureAddress& a
 Result<BoundaryPosition> mother_point_position(const MotherFeatureAddress& address,const std::string& width,AnalysisWork& work){
     if(address.owner->section_sweep)return sweep_point_position(address,width,work);
     if(address.owner->coupled_fiber)return fiber_vertex_position(address,width,work);
+    if(address.owner->envelope){
+        const auto before=work.used;
+        try{
+            mother_check(work);AnalysisScope scope(work);curve_view_internal::Ledger ledger(work);auto& w=ledger.w;
+            curve_view_internal::positive_width(width,w);
+            auto out=convex::locate_node(*address.owner->envelope,address.feature,curve_view_internal::parameter(width,w),w);
+            out.consumption=difference(work.used,before);return success(std::move(out));
+        }catch(const support_internal::InputError& e){return {std::nullopt,{e.diagnostic}};}
+        catch(const Failure& e){return failure<BoundaryPosition>(e);}
+    }
     if(address.owner->adaptive){
         auto result=adaptive_mother_point_position(address,width,work);
         if(result&&address.owner->private_carrier())forget_signed_factor_carrier(*result.value);
@@ -172,4 +184,4 @@ Result<BoundaryCurveLocation> mother_curve_position(const MotherFeatureAddress& 
 }
 }
 
-// 2026-12-04 18:25 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
+// 2026-12-26 18:06 +0800 | Kunpeng Zhong | edit (Codex-assisted)

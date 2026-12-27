@@ -1,5 +1,5 @@
-09. Examples and Validation
-===========================
+Examples and Validation
+=======================
 
 .. raw:: html
 
@@ -10,13 +10,15 @@
 
 .. container:: ap-lang ap-lang-zh m02-lesson
 
-   .. rubric:: 邻接关系验证
+   .. rubric:: 几何结果的验证方法
 
    在 :doc:`入门示例 <examples>` 的输出中，先核对物理格数，再分别核对材料体、面、关联和连通分量。两个图即使体数相同，也可能把错误的体连到一起。下面每个算例都提供一项可以独立判断的几何事实。
 
    .. rubric:: 1 · 单格球面
 
    对 :doc:`八分之一球 <overview>`，球只切三个过原点的格面。沿等离子体一侧数到 4 条关联，沿壁材一侧数到 7 条。**预期** 为 1 格、2 体、1 张 EB、10 张面、11 条关联。改变半径后，先看球是否触到新的格面，再决定是否还应得到相同计数。
+
+   用 :doc:`单格矩程序 <examples>` 进一步核对半径 :math:`0.5` m 时的体积、面积、:math:`x^2` 的体平均、球面积分和梯度通量。:doc:`五个解析值 <moments>` 依次是 :math:`\pi/48`、:math:`\pi/8`、:math:`1/20`、:math:`\pi/96`、:math:`\pi/24`，均取 SI 单位。
 
    .. rubric:: 2 · 双端面切割
 
@@ -64,6 +66,8 @@
 
    在 :doc:`出口 <hierarchy>` 上，三段半径各分成 16 片。在 :math:`z=12.5` mm 的另一交界处也有 48 片。共 96 片。出口的 48 片直接连接 ML0 和 ML2，其中 32 片是 EB，另 16 片是普通开口。示例还输出粗图的三个材料体及原式求值次数 0。
 
+   **继续核对物理矩。** 在同一层级上运行 ``bash examples/M02_multimaterial_eb_geometry/hall_channel/run.sh --moments``。对照 :doc:`霍尔解析公式与逐阶误差图 <cylindrical>`，检查 0–8 次的体矩、出口面积矩和壁面径向法向矩。27 项都要有限，且各项相对误差的绝对值不超过 :math:`5\times10^{-11}`。
+
    .. rubric:: 6 · 四球交集与并集
 
    在 :math:`[-1,1]^3` m 的盒内取四个球心 :math:`\mathbf c_i=(\pm1,\pm1,\pm1)/4` m，只选符号乘积为正的四组。点坐标用米的数值，令
@@ -96,13 +100,15 @@
 
 .. container:: ap-lang ap-lang-en m02-lesson
 
-   .. rubric:: Checking adjacency
+   .. rubric:: Geometry validation methods
 
    Start with the physical cell count from :doc:`Getting started <examples>`. Check fragments, faces, incidences and connected components separately. Two graphs can have the same node count and different neighbors. Each example below supplies a geometric prediction.
 
    .. rubric:: 1 · A spherical octant
 
    The :doc:`octant <overview>` cuts only the three faces through the origin. Count four incidences from plasma and seven from the wall. **Expect** one cell, two fragments, one EB, ten faces and eleven incidences. After changing radius, first check whether the sphere reaches a new face.
+
+   For a radius of :math:`0.5` m, the :doc:`single-cell moment example <examples>` checks the volume, area, volume mean of :math:`x^2`, surface integral and gradient flux. The :doc:`five analytical values <moments>` in SI units are :math:`\pi/48`, :math:`\pi/8`, :math:`1/20`, :math:`\pi/96` and :math:`\pi/24` respectively.
 
    .. rubric:: 2 · Curves on both end faces
 
@@ -150,6 +156,8 @@
 
    At the :doc:`exit <hierarchy>` three radial bands each have 16 pieces. The other join at :math:`z=12.5` mm also contributes 48 pieces. Of the 96 total pieces, all 48 at the exit connect ML0 directly to ML2, with 32 EB pieces and 16 openings. The example also returns three coarse fragments with zero evaluations of the original function.
 
+   **Check the physical moments.** Run ``bash examples/M02_multimaterial_eb_geometry/hall_channel/run.sh --moments`` on the same hierarchy. Compare the volume, outlet area and wall radial normal moments at degrees 0–8 with the :doc:`Hall integrals and error plot <cylindrical>`. All 27 results must be finite with absolute relative errors at most :math:`5\times10^{-11}`.
+
    .. rubric:: 6 · Intersection and union of four balls
 
    In a box :math:`[-1,1]^3` m take the four centres :math:`\mathbf c_i=(\pm1,\pm1,\pm1)/4` m whose sign products are positive. With coordinates in metres use
@@ -180,4 +188,4 @@
 
    :doc:`Run default and extended tests </tests/014_boundary/M02_multimaterial_eb_geometry/index>` · :doc:`API reference <reference>`.
 
-.. 2026-12-21 13:20 +0800 | Kunpeng Zhong | edit (Codex-assisted)
+.. 2026-12-27 16:36 +0800 | Kunpeng Zhong | edit (Codex-assisted)

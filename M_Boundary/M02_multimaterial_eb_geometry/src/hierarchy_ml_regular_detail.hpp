@@ -12,6 +12,11 @@ MLFineTiling ml_fine_tiling(const MLInterfaceJoin&,const MLGrid&,const MLInterfa
 MLInterfaceRectangle ml_fine_rectangle(const MLInterfaceJoin&,const MLGrid&,const MLFineTiling&,
     const MLInterfaceDonor&);
 bool ordered_ml_face(const GeometricFaceRef&)noexcept;
+bool envelope_ml_face(const GeometricFaceRef&)noexcept;
+std::vector<MLInterfacePiece> join_envelope_ml_interface(const CheckedDefinition&,const MLInterfaceJoin&,
+    const MLGrid&,geometry_internal::Work&,const MLInterfaceRectangle*);
+bool envelope_ml_contains_patch(const MLInterfaceJoin&,const MLInterfacePiece&,const MLInterfacePiece&,
+    geometry_internal::Work&);
 std::vector<MLInterfacePiece> join_ordered_ml_interface(const CheckedDefinition&,const MLInterfaceJoin&,
     const MLGrid&,geometry_internal::Work&,const MLInterfaceRectangle*);
 bool ordered_ml_contains_patch(const MLInterfaceJoin&,const MLInterfacePiece&,const MLInterfacePiece&,geometry_internal::Work&);
@@ -26,4 +31,4 @@ bool regular_ml_contains_patch(const MLInterfaceJoin&,const MLInterfacePiece& pa
     const MLInterfacePiece& child,RegularMLLocations&,geometry_internal::Work&);
 } // namespace algoplasma::geometry::implicit::detail
 
-// 2026-12-20 01:15 +0800 | Kunpeng Zhong | edit (Codex-assisted)
+// 2026-12-26 18:22 +0800 | Kunpeng Zhong | edit (Codex-assisted)

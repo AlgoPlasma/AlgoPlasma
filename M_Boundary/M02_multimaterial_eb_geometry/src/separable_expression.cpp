@@ -89,7 +89,7 @@ class Collector {
     }
 public:
     Collector(const Definition& d,Algebra& algebra):def(d),a(algebra){}
-    Field extract(const SourceId& source){
+    Field extract(const SourceId& source,bool height=false){
         const auto& sum=get(def.roots.at(def.functions.at(source.value)));
         if(sum.pi)reject();
         Field field;
@@ -99,10 +99,16 @@ public:
         for(unsigned k=0;k<3;++k){
             const auto& term=sum.terms[k];
             if(!term){
-                if(sum.affine.linear[k]==0)reject();
+                if(!height&&sum.affine.linear[k]==0)reject();
                 continue;
             }
-            if(term->weight==0||sum.affine.linear[k]!=0)reject();
+            if(term->weight==0)reject();
+            // The Cartesian height proof handles drift on one harmonic
+            // axis. Other consumers assume all profiles are independent.
+            if(sum.affine.linear[k]!=0){
+                if(!height||term->fold)reject();
+                for(unsigned j=0;j<3;++j)if(j!=k&&sum.terms[j])reject();
+            }
             if(!term->fold){
                 profiles.wave[k]=Harmonic{term->weight,term->rate,term->phase};
                 harmonic=true;
@@ -134,6 +140,11 @@ std::optional<Field> lower_profiles(const CheckedDefinition& def,const SourceId&
     try{return Collector(input,algebra).extract(source);}
     catch(const root_relation::NonCertificate&){return std::nullopt;}
 }
+std::optional<Field> lower_height_profile(const CheckedDefinition& def,const SourceId& source,
+                                          root_relation::Algebra& algebra){
+    try{return Collector(SupportAccess::definition(def),algebra).extract(source,true);}
+    catch(const root_relation::NonCertificate&){return std::nullopt;}
+}
 } // namespace algoplasma::geometry::implicit::detail::convex
 
-// 2026-12-20 00:35 +0800 | Kunpeng Zhong | edit (Codex-assisted)
+// 2026-12-26 21:41 +0800 | Kunpeng Zhong | edit (Codex-assisted)

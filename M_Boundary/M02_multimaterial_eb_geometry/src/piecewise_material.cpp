@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-only
 #include "piecewise_material_detail.hpp"
+#include "piecewise_envelope.hpp"
 #include "implicit_logic_detail.hpp"
 #include "planar_affine_detail.hpp"
 #include <algorithm>
@@ -168,6 +169,26 @@ private:
     const CheckedDefinition& definition_;const PiecewiseMaterialRequest& request_;
     AnalysisWork& work_;PiecewiseMaterialOutcome& out_;BoundedNefExecution& native_;
     static std::array<BoundedSet,3> source_sets(const BoundedSet& box,const PiecewiseAffineRef& proof,BoundedNefExecution& native){
+        // For an upper envelope, F<0 and F<=0 are intersections. Their
+        // difference retains exact ties even on the boundary of the box.
+        // For a lower envelope use -F and interchange the strict signs.
+        if(const int sense=envelope_sense(proof);sense&&proof.candidates().size()>2){
+            auto closed=bounded_nef_alias(box,native),strict=bounded_nef_alias(box,native);
+            for(const auto& q:proof.candidates()){
+                charge_node();
+                const auto clip=[&](const Affine3Coefficients& a){
+                    closed=bounded_nef_clip(closed,a,BoundedHalfspace::ClosedNegative,native);
+                    if(!empty(strict,native))strict=bounded_nef_clip(strict,a,BoundedHalfspace::OpenNegative,native);
+                };
+                if(sense>0)clip(q.coefficients);
+                else clip(negative(q.coefficients));
+                if(empty(closed,native))break;
+            }
+            auto zero=bounded_nef_difference(closed,strict,native);
+            auto other=bounded_nef_difference(box,closed,native);
+            if(sense<0)return {std::move(other),std::move(zero),std::move(strict)};
+            return {std::move(strict),std::move(zero),std::move(other)};
+        }
         std::array<BoundedSet,3> result={bounded_nef_empty(box,native),bounded_nef_empty(box,native),bounded_nef_empty(box,native)};
         for(const auto& candidate:proof.candidates()){
             charge_node();auto guard=bounded_nef_alias(box,native);
@@ -320,4 +341,4 @@ PiecewiseMaterialPointOutcome piecewise_material_query_with_work(const Piecewise
 }
 } // namespace algoplasma::geometry::implicit::detail
 
-// 2026-12-03 01:24 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
+// 2026-12-26 19:28 +0800 | Kunpeng Zhong | edit (Codex-assisted)

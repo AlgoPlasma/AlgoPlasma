@@ -15,6 +15,7 @@ CylindricalGridRequest read_cylindrical_grid(const CylindricalBinaryGridView&,co
 const CylindricalGrid& cylindrical_host_grid(const CylindricalSkeleton&) noexcept;
 FragmentCellScope cylindrical_host_cell_scope(const CylindricalGrid&,const CylindricalCell&);
 const CheckedDefinition& cylindrical_definition(const CylindricalSkeleton&) noexcept;
+bool cylindrical_nodal(const CylindricalSkeleton&) noexcept;
 bool cylindrical_material_axis(const CylindricalSkeleton&) noexcept;
 std::size_t cylindrical_face_piece_count(const CylindricalFaceRef&) noexcept;
 std::size_t cylindrical_face_source_count(const CylindricalFaceRef&,std::size_t piece) noexcept;
@@ -35,6 +36,8 @@ bool cylindrical_feature_closed(const CylindricalFeatureRef&) noexcept;
 std::string cylindrical_feature_key(const std::string& prefix,std::size_t index,int dimension);
 
 using geometry_internal::P3;
+/// An owned P1 trace can vanish along just a portion of the collapsed axis.
+bool cylindrical_nodal_axis_zero(const CylindricalSkeleton&,const P3&,Coordinates,AnalysisWork&);
 Result<FragmentPointQuery> cylindrical_volume_at(const CylindricalVolumeRef&,const P3&,Coordinates,AnalysisWork&);
 P3 cylindrical_query_coordinates(const PhysicalPoint&,geometry_internal::Work&);
 inline P3 cylindrical_query_coordinates(const ExactPhysicalPoint& point,geometry_internal::Work& w) {
@@ -77,4 +80,4 @@ Result<Out> cylindrical_public_query(const Point& p,const AnalysisBudget& budget
 }
 }
 
-// 2026-12-03 00:15 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
+// 2026-12-26 21:41 +0800 | Kunpeng Zhong | edit (Codex-assisted)

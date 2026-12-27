@@ -3,6 +3,9 @@
 #include "boundary_preparation_detail.hpp"
 #include "cylindrical_channel_detail.hpp"
 #include "cylindrical_height_detail.hpp"
+#include "cylindrical_height_profile_detail.hpp"
+#include "cylindrical_quadric.hpp"
+#include "cylindrical_height_arithmetic.hpp"
 #include "cylindrical_ml_detail.hpp"
 #include "cylindrical_ml_refinement_detail.hpp"
 #include "cylindrical_numeric_detail.hpp"
@@ -52,7 +55,7 @@ const CylindricalTopologyBackend& backend(const ImplicitTopologySnapshot& graph)
     require(result&&result->geometry,"CYLINDRICAL_ML_BACKEND","requires a published cylindrical source snapshot");
     return *result;
 }
-enum class HeightDonorShape {Axisymmetric,Diameter,Chord};
+enum class HeightDonorShape {Axisymmetric,Diameter,Chord,CompleteEnd};
 struct Level {
     const ImplicitTopologySnapshot& graph;
     const CylindricalTopologyBackend& topology;
@@ -95,7 +98,7 @@ struct Level {
             else if(shape==HeightDonorShape::Chord)
                 require(proof.chord&&!proof.angular&&!proof.radial,"CYLINDRICAL_ML_SUPPORT",
                     "offset cap donors require certified finite chord components",where);
-            else require(cylindrical_height_is_axisymmetric(proof),"CYLINDRICAL_ML_SUPPORT",
+            else if(shape!=HeightDonorShape::CompleteEnd)require(cylindrical_height_is_axisymmetric(proof),"CYLINDRICAL_ML_SUPPORT",
                 "cached height donors require a certified axisymmetric height law",where);
         }
         return *data;
@@ -283,7 +286,8 @@ std::array<AngularOpeningOrder,2> axial_opening_orders(const Level& coarse,const
     const auto& a=c.law;
     const auto& b=f.law;
     const auto linear=[](const CylindricalHeightLaw& law){
-        return law.axial!=0&&(law.x!=0||law.y!=0)&&law.radial_squared==0&&law.anisotropy==0&&law.xy==0;
+    return law.axial!=0&&law.axial_squared==0&&law.radial==0&&(law.x!=0||law.y!=0)&&
+        law.radial_squared==0&&law.anisotropy==0&&law.xy==0;
     };
     charge_comparison();
     require(linear(a)&&linear(b)&&a.source==b.source&&a.axial==b.axial&&a.constant==b.constant&&a.x==b.x&&a.y==b.y&&
@@ -453,7 +457,7 @@ void restrict_height(Rectangle& span,const CylindricalHeightSupport& height,cons
         const auto z=[&]{
             if(proof.radial)return proof.radial->knots.at(proof.radial->host_radial_knots.at(host.knot)).height;
             const auto r=edge(grid,radial,host.knot);
-            return -(law.constant+law.radial_squared*r*r)/law.axial;
+            return -(law.constant+r*(law.radial+law.radial_squared*r))/law.axial;
         }();
         const bool below=face.trim==CylindricalHeightTrim::Below;
         charge_comparison();
@@ -720,16 +724,25 @@ void match(CylindricalMLConnectionData& out,const Level& coarse,const Level& fin
     }
 }
 
+bool same_law(const CylindricalHeightLaw& x,const CylindricalHeightLaw& y){
+        charge_comparison();
+        if(bool(x.profile)!=bool(y.profile))return false;
+        if(x.profile){
+            const auto& u=*x.profile;
+            const auto& v=*y.profile;
+            if(u.coordinate!=v.coordinate||u.bias!=v.bias||u.amplitude!=v.amplitude||
+               u.shift!=v.shift||u.rate!=v.rate||u.phase!=v.phase)return false;
+        }
+        return x.source==y.source&&x.axial==y.axial&&x.constant==y.constant&&x.x==y.x&&x.y==y.y&&
+            x.radial_squared==y.radial_squared&&x.anisotropy==y.anisotropy&&x.xy==y.xy&&
+            x.axial_squared==y.axial_squared&&x.radial==y.radial&&
+            x.harmonic==y.harmonic&&x.frequency==y.frequency;
+}
 void verify_chord_law(const Level& coarse,const Level& fine,const std::string& where){
     require(coarse.has_chord_height()&&fine.has_chord_height(),"CYLINDRICAL_ML_SUPPORT",
         "both cached hosts need certified original chord openings",where);
     const auto& a=coarse.donors(where,true,HeightDonorShape::Chord).height->proof;
     const auto& b=fine.donors(where,true,HeightDonorShape::Chord).height->proof;
-    const auto same_law=[](const CylindricalHeightLaw& x,const CylindricalHeightLaw& y){
-        charge_comparison();
-        return x.source==y.source&&x.axial==y.axial&&x.constant==y.constant&&x.x==y.x&&x.y==y.y&&
-            x.radial_squared==y.radial_squared&&x.anisotropy==y.anisotropy&&x.xy==y.xy;
-    };
     require(a.chord->parabolic_coordinate==b.chord->parabolic_coordinate&&same_law(a.law,b.law)&&
         cylindrical_height_chord_has_radial_intervals(a)&&cylindrical_height_chord_has_radial_intervals(b),
         "CYLINDRICAL_ML_SUPPORT","cached chord openings need the same original radial-interval law on both physical hosts",where);
@@ -917,8 +930,9 @@ Rectangle window_donor_extent(const CylindricalPureTopology& data,const WindowDo
 }
 std::vector<WindowEnd> window_ends(const Level& level,std::size_t physical,std::size_t axis=axial,
     const std::array<CylindricalMLBand,2>* tangent=nullptr,std::optional<std::size_t> masked_knot={},bool height_support=false,
-    bool two_sided_witness=false,const AngularOpeningOrder* order=nullptr,bool chord=false){
-    const auto shape=chord?HeightDonorShape::Chord:(order?HeightDonorShape::Diameter:HeightDonorShape::Axisymmetric);
+    bool two_sided_witness=false,const AngularOpeningOrder* order=nullptr,bool chord=false,bool complete=false){
+    const auto shape=complete?HeightDonorShape::CompleteEnd:chord?HeightDonorShape::Chord:
+        (order?HeightDonorShape::Diameter:HeightDonorShape::Axisymmetric);
     const auto& data=level.donors(level.grid.request.id,height_support,shape);
     const auto* unsupported=axis==axial?"CYLINDRICAL_ML_AXIAL_SUPPORT":"CYLINDRICAL_ML_RADIAL_SUPPORT";
     const auto exterior=physical==0?level.grid.shape[axis]:0;
@@ -947,7 +961,7 @@ std::vector<WindowEnd> window_ends(const Level& level,std::size_t physical,std::
             require(!support.source(i).effective(),unsupported,"window end has an embedded source",where);
         }
         auto extent=rectangle(data.grid,raw,height_support,order);
-        if(data.height&&!chord)
+        if(data.height&&!chord&&!complete)
             restrict_height(extent,*data.height,data.height->faces.at(item.id.ordinal()),data.grid,raw,where,order);
         require(contains(rectangle(level.grid,host,height_support,order),extent),
             unsupported,"native window end exceeds its real host",where);
@@ -1062,6 +1076,82 @@ void store_height_window_opening(CylindricalMLConnectionData& out,const WindowEn
     store_piece(out,window_side(parent),window_side(tile),common.role,common.geometry,common.finite_direction(),limits,where);
 }
 
+// Both hosts cut at the same meridional extrema and the projections of
+// all their own rays. Under refinement the finer polar sub-boxes nest in
+// the coarse ones. The common sign then selects one connected patch in
+// each parent box without a second field evaluation.
+bool polar_contains(const polar::Atlas& outer,std::size_t parent,const polar::Atlas& inner,std::size_t child,
+                    AnalysisWork& work){
+    const height_arithmetic::Exact exact(work.budget.line.maximum_coefficient_bits);
+    const auto before=[&](const polar::Vector& a,const polar::Vector& b){
+        charge_comparison();
+        return exact.mul(a[0],b[1])>=exact.mul(a[1],b[0]);
+    };
+    for(const auto& tile:inner.faces.at(child)){
+        const auto& q=inner.boxes.at(tile.box).lower;
+        const auto covers=[&](const auto& patch){
+            charge_node();
+            const auto& p=outer.boxes.at(patch.box).lower;
+            if(patch.axis!=2||tile.axis!=2||patch.sign!=tile.sign||
+               outer.z[p[2]+patch.upper]!=inner.z[q[2]+tile.upper]||
+               outer.radius_squared[p[0]]>inner.radius_squared[q[0]]||
+               outer.radius_squared[p[0]+1]<inner.radius_squared[q[0]+1])return false;
+            for(int i=0;i<=1;++i){
+                const auto& ray=inner.rays[q[1]+i].direction;
+                if(!before(outer.rays[p[1]].direction,ray)||!before(ray,outer.rays[p[1]+1].direction))return false;
+            }
+            return true;
+        };
+        const auto& charts=outer.faces.at(parent);
+        if(std::none_of(charts.begin(),charts.end(),covers))return false;
+    }
+    return !inner.faces.at(child).empty();
+}
+// A quadrant sector has connected fibres at constant profile coordinate.
+// On the common cap each connected sign component thus projects onto an
+// interval. A nested connected child belongs to the unique parent with
+// positive overlap in that coordinate, even if several waves cross the cap.
+bool profile_overlap(const CylindricalHeightSupport& coarse,const WindowEnd& parent,
+                     const CylindricalHeightSupport& fine,const WindowEnd& child,AnalysisWork& work){
+    using Range=CylindricalHeightInterval;
+    const auto axis=coarse.proof.law.profile->coordinate;
+    const auto bounds=[&](const CylindricalHeightSupport& height,const WindowEnd& end){
+        const auto& proof=*height.proof.chord;
+        const auto& patch=height.faces.at(end.donor->id.ordinal());
+        const auto& ij=end.host->tangential_cells;
+        const auto& regions=proof.rings.at(ij[0]).at(ij[1]);
+        std::optional<Range> span;
+        const auto at=[&](std::size_t row)->Range{
+            const auto& point=proof.points.at(row);
+            if(point.contact)return point.contact->xy[axis];
+            if(point.axis())return {};
+            const auto& xyz=*point.squared_xy;
+            const auto bits=std::min<std::size_t>(160,work.budget.line.maximum_coefficient_bits/4);
+            const auto x=cylindrical_sqrt_enclosure(xyz.square[axis],bits,work);
+            return xyz.sign[axis]<0?Range{-x[1],-x[0]}:x;
+        };
+        const auto include=[&](std::size_t row){
+            charge_node();
+            const auto& extent=regions.at(row).coordinate_limits.value();
+            // Inward bounds witness an open overlap, including when a
+            // coarse endpoint and a fine endpoint are the same radical.
+            const Range part{at(extent[0])[1],at(extent[1])[0]};
+            require(part[0]<part[1],"CYLINDRICAL_ML_SUPPORT","profile limits cannot be separated",end.donor->geometry.key());
+            if(!span)span=part;
+            else{(*span)[0]=std::min((*span)[0],part[0]);(*span)[1]=std::max((*span)[1],part[1]);}
+        };
+        if(patch.chord_component)
+            for(auto row:height.chord_components.at(*patch.chord_component).regions)include(row);
+        else if(patch.chord_region)include(*patch.chord_region);
+        else if(patch.trim==CylindricalHeightTrim::Whole)
+            for(std::size_t row=0;row<regions.size();++row)include(row);
+        require(bool(span),"CYLINDRICAL_ML_SUPPORT","missing profile extent",end.donor->geometry.key());
+        return *span;
+    };
+    const auto a=bounds(coarse,parent),b=bounds(fine,child);
+    charge_comparison();charge_comparison();
+    return a[0]<b[1]&&b[0]<a[1];
+}
 void match_chord_tiles(CylindricalMLConnectionData& out,const Level& coarse,const Level& fine,
     const WindowClaims& c,const WindowClaims& f,const Offset& ratio,const MaterialTopologyLimits& limits,
     AnalysisWork& work,std::vector<bool>& bound){
@@ -1278,11 +1368,63 @@ CylindricalMLConnection height_windows(const ImplicitTopologySnapshot& coarse,
     const Level a(coarse),b(fine);
     const auto [tangents,near,ck,fk]=check_height_scope(a,b,ratio,axis,fine_high,limits,coarse_end,fine_end,witness);
     const auto& where=b.grid.request.id;
+    // A connected fine opening of the same original material on a nested
+    // tile belongs to exactly one coarse opening if that material has a
+    // single component there. No polygonal replacement or new point query
+    // is needed. The native rows are exhaustive on both *physical* ends.
+    if(!coarse_end&&axis==axial&&a.has_height()&&b.has_height()){
+        const auto& p=a.material()->height->proof;
+        const auto& q=b.material()->height->proof;
+        if((!cylindrical_height_is_axisymmetric(p)||!cylindrical_height_is_axisymmetric(q))&&
+           !(p.chord&&q.chord&&cylindrical_height_chord_has_radial_intervals(p)&&
+             cylindrical_height_chord_has_radial_intervals(q))){
+            require(same_law(p.law,q.law)&&p.materials[0].material==q.materials[0].material&&
+                    p.materials[1].material==q.materials[1].material&&p.materials[0].material!=p.materials[1].material,
+                    "CYLINDRICAL_ML_MATCH","physical ends need the same two distinct original sign materials",where);
+            WindowClaims c{window_ends(a,near,axis,nullptr,ck,true,false,nullptr,false,true),{},{}};
+            WindowClaims f{window_ends(b,1-near,axis,nullptr,fk,true,false,nullptr,false,true),{},{}};
+            c.index();f.index();
+            require_height_groups(c,a.grid,tangents,nullptr);
+            require_height_groups(f,b.grid,tangents,nullptr);
+            auto out=connection_data(coarse,fine,true);
+            charge_record(c.ends.size());
+            std::vector<bool> bound(c.ends.size());
+            for(const auto& child:f.ends){
+                const auto& ij=child.host->tangential_cells;
+                const auto group=c.groups.find({ij[0]/ratio[tangents[0]],ij[1]/ratio[tangents[1]]});
+                require(group!=c.groups.end(),"CYLINDRICAL_ML_COVERAGE","missing parent of an axial end",where);
+                std::optional<std::size_t> selected;
+                for(const auto row:group->second){
+                    charge_node();
+                    if(c.ends[row].end.fragment->material!=child.end.fragment->material)continue;
+                    const auto& outer=a.material()->height->polar;
+                    const auto& inner=b.material()->height->polar;
+                    if(outer&&inner&&!polar_contains(*outer,c.ends[row].donor->id.ordinal(),
+                            *inner,child.donor->id.ordinal(),work))continue;
+                    if(p.law.profile&&p.chord&&q.chord&&!profile_overlap(*a.material()->height,c.ends[row],
+                            *b.material()->height,child,work))continue;
+                    require(!selected,"CYLINDRICAL_ML_SUPPORT",
+                            "disconnected coarse material needs a component containment proof",where);
+                    selected=row;
+                }
+                require(bool(selected),"CYLINDRICAL_ML_COVERAGE","fine opening lacks a coarse sign component",where);
+                bound[*selected]=true;
+                store_height_window_opening(*out,c.ends[*selected],child,limits,face_address(child.host->key));
+            }
+            require_chord_coverage(a,bound);
+            out->used=difference(work.used,before);
+            return CylindricalMLAccess::connection(std::move(out));
+        }
+    }
     std::optional<std::array<AngularOpeningOrder,2>> angular_order;
     const auto chord=a.has_chord_height()||b.has_chord_height();
     if(chord){
-        require(coarse_end&&(witness==CylindricalMLHeightWitnessSide::None||
-                (axis==axial&&coverage==ChainCoverage::CompleteNativeRows)),
+        // A genuine exterior end of an active z window also has a finite
+        // chord trace. Both physical cap knots must still pass the same
+        // orientation, original-law and complete-coverage checks.
+        const bool end_cap=!coarse_end&&!fine_end&&axis==axial&&witness==CylindricalMLHeightWitnessSide::None;
+        require(end_cap||(coarse_end&&(witness==CylindricalMLHeightWitnessSide::None||
+                (axis==axial&&coverage==ChainCoverage::CompleteNativeRows))),
             "CYLINDRICAL_ML_SUPPORT","chord windows require active radial or axial sides",where);
         verify_chord_law(a,b,where);
         if(axis==axial)verify_chord_cap(a,b,ck,fk,where);
@@ -1875,4 +2017,4 @@ Result<OutwardNormalQuery> CylindricalMLInterfacePiece::outward_normals(std::siz
 
 }
 
-// 2026-12-20 00:55 +0800 | Kunpeng Zhong | edit (Codex-assisted)
+// 2026-12-26 18:43 +0800 | Kunpeng Zhong | edit (Codex-assisted)

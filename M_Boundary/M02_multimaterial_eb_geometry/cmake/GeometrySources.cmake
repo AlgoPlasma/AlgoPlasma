@@ -2,6 +2,38 @@
 # Explicit lists keep local probes out of the library. Preserve the per-file
 # floating-point settings used by the exact and interval kernels.
 set(_geometry_numeric_sources
+  # Read-only integration support, physical moments and lookups
+  src/integration_support.cpp
+  src/integration_compact.cpp
+  src/integration_nodal_cartesian.cpp
+  src/nodal_cartesian.cpp
+  src/nodal_location.cpp
+  src/topology_resources.cpp
+  src/level_set_projection.cpp
+  src/level_set_change.cpp
+  src/cylindrical_nodal.cpp
+  src/integration_envelope.cpp
+  src/integration_profile.cpp
+  src/convex_profile.cpp
+  src/convex_skeleton.cpp
+  src/convex_shell.cpp
+  src/convex_charts.cpp
+  src/convex_queries.cpp
+  src/convex_publish.cpp
+  src/cylindrical_quadric.cpp
+  src/cylindrical_quadric_queries.cpp
+  src/cylindrical_profile_section.cpp
+  src/integration_snapshot.cpp
+  src/integration_snapshot_caps.cpp
+  src/integration_cylinder.cpp
+  src/integration_polar.cpp
+  src/moment_integrals.cpp
+  src/moment_revolution.cpp
+  src/moment_preparation.cpp
+  src/moment_cartesian.cpp
+  src/moment_hierarchy.cpp
+  src/moment_queries.cpp
+
   # Adaptive covers and reassembly
   src/adaptive_curve_restrictions.cpp
   src/adaptive_curve_restrictions_geometry.cpp
@@ -32,6 +64,7 @@ set(_geometry_numeric_sources
   src/core_execution.cpp
   src/native_analysis_lifetime.cpp
   src/numeric_execution.cpp
+  src/gaol_lifetime.cpp
   src/parallel_tasks.cpp
   src/shared_analysis_budget.cpp
 
@@ -113,6 +146,12 @@ set(_geometry_numeric_sources
   src/implicit_cell.cpp
   src/implicit_expression.cpp
   src/implicit_input.cpp
+  src/implicit_equivalence.cpp
+  src/quadratic_domain.cpp
+  src/rectilinear_partition.cpp
+  src/rectilinear_connectivity.cpp
+  src/rectilinear_location.cpp
+  src/section_height.cpp
   src/implicit_logic.cpp
   src/implicit_numeric.cpp
   src/implicit_product.cpp
@@ -148,6 +187,7 @@ set(_geometry_numeric_sources
   src/cylindrical_cut_topology.cpp
   src/cylindrical_grid.cpp
   src/cylindrical_height_proof.cpp
+  src/cylindrical_height_meridian.cpp
   src/cylindrical_height_sector.cpp
   src/cylindrical_height_sector_order.cpp
   src/cylindrical_height_topology.cpp
@@ -193,6 +233,7 @@ set(_geometry_numeric_sources
   src/hierarchy_ml_interface.cpp
   src/hierarchy_ml_layout.cpp
   src/hierarchy_ml_regular.cpp
+  src/hierarchy_ml_envelope.cpp
   src/hierarchy_ml_ordered.cpp
   src/hierarchy_ml_topology.cpp
 
@@ -302,4 +343,4 @@ target_sources(algoplasma_geometry PRIVATE
 )
 unset(_geometry_numeric_sources)
 
-# 2026-12-20 01:50 +0800 | Kunpeng Zhong | edit (Codex-assisted)
+# 2026-12-27 13:51 +0800 | Kunpeng Zhong | edit (Codex-assisted)

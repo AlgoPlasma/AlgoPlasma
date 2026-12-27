@@ -1,4 +1,4 @@
-04. Topology Construction
+05. Topology Construction
 =========================
 
 .. raw:: html
@@ -48,7 +48,7 @@
       q(x,y,z)&=x-\tfrac12+\tfrac14(y-\tfrac12)^2+\tfrac18(z-\tfrac12).
       \end{aligned}
 
-   这里给第二章的 q 增加了最后一项，使曲面随 z 倾斜。按 :math:`(p,q)` 的符号顺序，A、B、C、D 分别对应 :math:`(-,-)`、:math:`(-,+)`、:math:`(+,-)`、:math:`(+,+)`。
+   这里给 :doc:`第三讲 <materials>` 中的 q 增加了最后一项，使曲面随 z 倾斜。按 :math:`(p,q)` 的符号顺序，A、B、C、D 分别对应 :math:`(-,-)`、:math:`(-,+)`、:math:`(+,-)`、:math:`(+,+)`。
 
    在共享面 :math:`x=15/32` 上，令两个函数分别为零，得到图中的水平线和抛物线。
 
@@ -107,7 +107,7 @@
       q(x,y,z)&=x-\tfrac12+\tfrac14(y-\tfrac12)^2+\tfrac18(z-\tfrac12).
       \end{aligned}
 
-   Compared with Chapter 2, q has an extra term that tilts the surface with z. In :math:`(p,q)` order, the sign pairs for A, B, C and D are :math:`(-,-)`, :math:`(-,+)`, :math:`(+,-)` and :math:`(+,+)`, respectively.
+   Compared with :doc:`the material rules <materials>`, q has an extra term that tilts the surface with z. In :math:`(p,q)` order, the sign pairs for A, B, C and D are :math:`(-,-)`, :math:`(-,+)`, :math:`(+,-)` and :math:`(+,+)`, respectively.
 
    On the shared face :math:`x=15/32`, setting each function to zero gives the horizontal line and parabola in the figure.
 
@@ -126,4 +126,4 @@
 
    Next, :doc:`represent these relations in a graph <graph>`.
 
-.. 2026-12-21 13:19 +0800 | Kunpeng Zhong | edit (Codex-assisted)
+.. 2026-12-27 15:49 +0800 | Kunpeng Zhong | edit (Codex-assisted)

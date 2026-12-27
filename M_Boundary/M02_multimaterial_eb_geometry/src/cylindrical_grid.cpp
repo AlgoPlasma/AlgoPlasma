@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-only
 #include "cylindrical_grid_detail.hpp"
+#include "analysis_preflight.hpp"
 #include "cylindrical_angular.hpp"
 #include "cylindrical_numeric_detail.hpp"
 #include "cylindrical_point_detail.hpp"
@@ -332,11 +333,15 @@ static Result<CylindricalGrid> build_grid(const CylindricalGridRequest& request,
                 charge_node();
                 edge_records=add(edge_records,add(2,add(mpz_size(mpq_numref(value.get_mp())),mpz_size(mpq_denref(value.get_mp())))));
             }
-        const auto cell_records=mul(cells,add(16,names));
-        const auto face_records=mul(faces,add(10,names));
-        const auto table_records=add(add(cell_records,face_records),add(mul(2,incidences),add(mul(6,n[1]),mul(2,axes))));
-        require(add(edge_records,table_records)<=remaining_resource(work,AnalysisResource::Records),
-            "FACE_GRID_RECORD_BUDGET","complete cylindrical skeleton exceeds the remaining records before allocation");
+        const auto table=cylindrical_table_records(names,cells,faces,incidences,n[1],axes);
+        require(table.has_value(),"FACE_GRID_SIZE","cylindrical grid count overflows size_t");
+        const auto table_records=*table;
+        const auto required=add(edge_records,table_records);
+        const auto available=remaining_resource(work,AnalysisResource::Records);
+        if(required>available)
+            fail("FACE_GRID_RECORD_BUDGET","complete cylindrical skeleton exceeds the remaining records before allocation"
+                " (axes="+std::to_string(edge_records)+", tables="+std::to_string(table_records)+
+                ", remaining="+std::to_string(available)+")","cylindrical grid");
         charge_record(edge_records);
         CylindricalGrid out{request,n,{},{},{},{},{},{},incidences};
         if(knots){
@@ -735,4 +740,4 @@ Result<Vector> cylindrical_face_normal_with_work(const CylindricalGrid& grid,std
 }
 }
 
-// 2026-12-20 00:55 +0800 | Kunpeng Zhong | edit (Codex-assisted)
+// 2026-12-26 16:49 +0800 | Kunpeng Zhong | edit (Codex-assisted)

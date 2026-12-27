@@ -1,11 +1,18 @@
 // SPDX-License-Identifier: GPL-3.0-only
 #include "cylindrical_height_detail.hpp"
+#include "cylindrical_height_profile_detail.hpp"
+#include "implicit_equivalence.hpp"
+#include "implicit_logic_detail.hpp"
+#include "cylindrical_height_meridian.hpp"
+#include "cylindrical_nodal.hpp"
+#include "cylindrical_quadric.hpp"
 #include "cylindrical_numeric_detail.hpp"
 #include <algorithm>
 #include <map>
 #include <set>
 
 namespace algoplasma::geometry::implicit::detail {
+std::shared_ptr<const Prepared> numerical(std::shared_ptr<const Definition>);
 namespace {
 using Trim=CylindricalHeightTrim;
 using Span=CylindricalHeightSpan;
@@ -31,7 +38,8 @@ public:
         if(height.proof.radial){crossed();return;}
         if(height.proof.angular){angular_crossed();return;}
         if(height.proof.chord){
-            if(height.proof.chord->rings.empty())chord_crossed();
+            if(height.proof.law.axial==0)extrude_regions();
+            else if(height.proof.chord->rings.empty())chord_crossed();
             else if(height.proof.chord->joined_regions())chord_multiple();
             else chord_regions();
             return;
@@ -221,6 +229,80 @@ private:
                 const bool cut=!partition.knots[sector.first].on_interface&&sector.bands[slab]==sector.first;
                 opening(cut?trims[slab]:Trim::Whole,i,slab);
                 if(cut)opening(trims[1-slab],i,1-slab);
+            }
+        }
+    }
+    // A horizontal projection can contain disjoint components of one sign.
+    // Glue the two cells on an opening by the same finite edge or region.
+    // A sign alone cannot address a component in an annulus.
+    void extrude_regions(){
+        const auto& cut=*height.proof.chord;
+        using Owners=std::map<std::size_t,std::size_t>;
+        struct Cell {std::vector<std::size_t> bodies;Owners lateral;};
+        charge_record(2*out.grid.cells.size());
+        std::vector<Cell> cells(out.grid.cells.size());
+        for(std::size_t i=0;i<cells.size();++i){
+            charge_node();
+            if(!active_cell(i))continue;
+            const auto& index=out.grid.cells[i].offset;
+            const auto& areas=cut.rings[index[radial]][index[angular]];
+            std::map<std::size_t,Sides> interfaces;
+            for(std::size_t a=0;a<areas.size();++a){
+                charge_node();charge_record();
+                // For an extrusion, band 0 has F<0 and band 1 has F>0.
+                const auto sign=areas[a].band;
+                const auto body=fragment(i,1-sign,trims[1-sign],a);
+                cells[i].bodies.push_back(body);
+                for(const auto& use:areas[a].boundary){
+                    charge_node();charge_record(3);
+                    if(cut.edges[use.edge].kind==CylindricalHeightChordEdgeKind::Chord){
+                        auto& slot=interfaces[use.edge][sign];
+                        if(slot)fail("CYLINDRICAL_HEIGHT_INCIDENCE","duplicate chord owner",location);
+                        slot=body;
+                    }else if(!cells[i].lateral.emplace(use.edge,body).second){
+                        fail("CYLINDRICAL_HEIGHT_INCIDENCE","ambiguous lateral owner",location);
+                    }
+                }
+            }
+            for(const auto& [edge,sides]:interfaces){
+                charge_node();
+                if(!sides[0]||!sides[1])
+                    fail("CYLINDRICAL_HEIGHT_INCIDENCE","a vertical interface needs both clipped bodies",location);
+                publish(Trim::Surface,i,sides,{},{},edge);
+            }
+        }
+        for(std::size_t i=0;i<out.grid.faces.size();++i){
+            charge_node();
+            const auto& face=out.grid.faces[i];
+            if(!active_face(face))continue;
+            std::optional<std::size_t> host;
+            const auto sides=[&](const auto& owner){
+                Sides slots;
+                for(unsigned side=0;side<2;++side)if(const auto& occurrence=face.occurrences[side]){
+                    if(active_cell(occurrence->cell))slots[side]=owner(cells[occurrence->cell]);
+                }
+                return slots;
+            };
+            for(const auto& occurrence:face.occurrences)
+                if(occurrence&&active_cell(occurrence->cell))host=occurrence->cell;
+            if(!host)fail("CYLINDRICAL_HEIGHT_INCIDENCE","no cell on projected opening",location);
+            if(face.key.axis==axial){
+                const auto& areas=cut.rings[face.tangential_cells[0]][face.tangential_cells[1]];
+                for(std::size_t a=0;a<areas.size();++a){
+                    charge_node();
+                    publish(trims[1-areas[a].band],i,sides([&](const Cell& c){return c.bodies.at(a);}),{},{},{},a);
+                }
+            }else for(const auto& entry:cells[*host].lateral){
+                charge_node();
+                const auto edge=entry.first;
+                if(!cylindrical_chord_lateral_edge(cut.edges[edge],face))continue;
+                const auto pair=sides([&](const Cell& c){
+                    const auto owner=c.lateral.find(edge);
+                    if(owner==c.lateral.end())
+                        fail("CYLINDRICAL_HEIGHT_INCIDENCE","a shared lateral edge is missing its owner",location);
+                    return owner->second;
+                });
+                publish(trims[1-cut.edges[edge].band],i,pair,{},{},edge);
             }
         }
     }
@@ -495,6 +577,7 @@ private:
             require(from==starts.end()&&ordered.size()==starts.size(),"the projected lateral chain does not cover its native face");
             for(std::size_t phase=0;phase<2;++phase){
                 const auto eligible=[&](std::size_t edge){
+                    if(const auto cap=proof.edges[edge].cap)return phase?slab>=*cap:slab<*cap;
                     const auto height_band=proof.edges[edge].band;
                     return phase?height_band<=band:height_band>=band;
                 };
@@ -531,15 +614,36 @@ bool chord_angles_contain(const CylindricalHeightChordPartition& chord,const std
     };
     return compare(limits[0])>=0&&compare(limits[1])<=0;
 }
-bool chord_region_contains(const CylindricalHeightChordPartition& chord,std::size_t ring,std::size_t sector,
+bool chord_region_contains(const CylindricalHeightProof& proof,std::size_t ring,std::size_t sector,
     std::size_t region,const CylindricalPointAddress& point,AnalysisWork& work){
-    return chord_angles_contain(chord,chord.rings[ring][sector][region].angular_limits,point,work);
+    const auto& chord=*proof.chord;
+    const auto& area=chord.rings[ring][sector][region];
+    if(area.coordinate_limits){
+        const auto compare=[&](std::size_t end){
+            const auto row=(*area.coordinate_limits)[end];
+            const auto& v=chord.points[row];
+            const auto x=proof.law.profile->coordinate;
+            return cylindrical_compare_chord_coordinate_with_work(v,chord.discriminant_at(row),x,point,work);
+        };
+        return compare(0)>=0&&compare(1)<=0;
+    }
+    return chord_angles_contain(chord,area.angular_limits,point,work);
+}
+bool component_contains(const CylindricalHeightProof& proof,std::size_t ring,std::size_t sector,
+    const CylindricalHeightChordComponent& component,const CylindricalPointAddress& point,AnalysisWork& work){
+    const auto& mesh=*proof.chord;
+    if(!proof.law.profile)return chord_angles_contain(mesh,component.angular_limits,point,work);
+    // A periodic profile can have several disconnected portions of the
+    // same strict sign on one ray. Follow the actual signed u-runs.
+    return std::any_of(component.regions.begin(),component.regions.end(),[&](auto row){
+        charge_node();return chord_region_contains(proof,ring,sector,row,point,work);
+    });
 }
 }
 
 bool cylindrical_height_is_axisymmetric(const CylindricalHeightProof& proof){
     const auto& law=proof.law;
-    return !proof.angular&&!proof.chord&&law.axial!=0&&law.x==0&&law.y==0&&law.anisotropy==0&&law.xy==0;
+    return !proof.meridian_profile()&&!proof.angular&&!proof.chord&&law.axial!=0&&law.x==0&&law.y==0&&law.anisotropy==0&&law.xy==0;
 }
 namespace {
 Result<std::shared_ptr<const CylindricalPureTopology>> build_height(
@@ -551,7 +655,30 @@ Result<std::shared_ptr<const CylindricalPureTopology>> build_height(
         auto grid=take(build_cylindrical_grid_with_work(request,work));
         if(active&&active->size()!=grid.cells.size())
             fail("CYLINDRICAL_HEIGHT_ACTIVE_CELLS","the activity mask must cover the actual height host lattice",request.id);
-        auto proof=take(prove_cylindrical_height_with_work(definition,grid,work));
+        auto candidate=prove_cylindrical_height_with_work(definition,grid,work);
+        std::shared_ptr<const Prepared> original;
+        if(!candidate&&!work.failure&&candidate.diagnostics.front().code=="CYLINDRICAL_HEIGHT_EXPRESSION"&&
+           definition.input().coordinates==Coordinates::XYZ){
+            // An equivalent implicit function certifies support and orientation
+            // only. Source values and unconstrained derivatives belong to F.
+            const auto sources=take(rule_sources_with_work(definition,work));
+            const auto& radius=grid.radial_edges.back();
+            charge_evaluation();charge_evaluation();
+            const auto xy=outward(-radius,radius);
+            const auto z=outward(grid.axial_edges.front(),grid.axial_edges.back());
+            auto view=equivalent_field(definition,sources.sources.at(0),{xy,xy,z},work);
+            const auto& ast=SupportAccess::definition(definition);
+            if(&SupportAccess::definition(view)!=&ast){
+                candidate=prove_cylindrical_height_with_work(view,grid,work);
+                if(candidate){
+                    candidate.value->definition=definition;
+                    charge_record(3*ast.nodes.size());
+                    auto owner=std::make_shared<CheckedDefinition>(definition);
+                    original=numerical(std::shared_ptr<const Definition>(std::move(owner),&ast));
+                }
+            }
+        }
+        auto proof=take(std::move(candidate));
         const auto source=SupportAccess::definition(definition).functions.at(proof.law.source.value);
         if(active){
             if(mode==HeightContact::CompleteCaps){
@@ -568,8 +695,10 @@ Result<std::shared_ptr<const CylindricalPureTopology>> build_height(
         }
         charge_record(3);
         auto height=std::make_shared<CylindricalHeightSupport>(CylindricalHeightSupport{std::move(proof),{},{}});
-        CylindricalPureTopology out{definition,std::move(grid),{},{source},{},{},{},0};
-        Layout(out,*height,work,active).run();
+        CylindricalPureTopology out{definition,std::move(grid),std::move(original),{source},{},{},{},0};
+        if(height->proof.eccentric())height->polar=polar::build(out,*height,work);
+        else if(height->proof.meridian_profile())height->meridian=build_meridian(out,*height,work);
+        else Layout(out,*height,work,active).run();
         out.height=std::move(height);
         return success(std::make_shared<const CylindricalPureTopology>(std::move(out)));
     }catch(const Failure& e){return failure<std::shared_ptr<const CylindricalPureTopology>>(e);}
@@ -608,6 +737,11 @@ int cylindrical_chord_radius_order(const CylindricalHeightProof& proof,const Cyl
     const auto& vertex=partition.points.at(row);
     charge_comparison();
     if(vertex.radius_squared)return point.radius_squared<*vertex.radius_squared?-1:point.radius_squared>*vertex.radius_squared?1:0;
+    if(vertex.contact){
+        const auto k=vertex.contact->law->coordinate;
+        const auto order=cylindrical_compare_chord_coordinate_with_work(vertex,0,k,point,work);
+        return order*CORE::sign(vertex.contact->u[0]);
+    }
     const auto& cap=grid.axial_edges.at(*partition.point_caps.at(row));
     auto on_cap=point;
     on_cap.original.values[axial]=cylindrical_rational_value(cap);
@@ -634,7 +768,12 @@ CylindricalLocation cylindrical_chord_edge_location(const CylindricalHeightProof
         if(hi>0)return Location::Outside;
         return lo==0||hi==0?Location::Boundary:Location::Interior;
     }
-    if(point.axis()||(point.angular!=j&&!(point.angular_knot&&point.angular==(j+1)%point.sectors)))return Location::Outside;
+    if(point.axis()){
+        if(edge.kind==Kind::Chord&&(partition.points[endpoints[0]].axis()||partition.points[endpoints[1]].axis()))
+            return Location::Boundary;
+        return Location::Outside;
+    }
+    if(point.angular!=j&&!(point.angular_knot&&point.angular==(j+1)%point.sectors))return Location::Outside;
     const auto angular_location=[&](bool forward){
         const auto compare=[&](std::size_t id){
             return cylindrical_compare_chord_ray_with_work(partition.points[id],partition.discriminant_at(id),point,work);
@@ -650,14 +789,45 @@ CylindricalLocation cylindrical_chord_edge_location(const CylindricalHeightProof
         const Rational hi2=outer*outer;
         charge_comparison();
         if(point.radius_squared>hi2)return Location::Outside;
+        Rational lo2=0;
         if(edge.radial){
             const auto& inner=grid.radial_edges[*edge.radial];
             charge_comparison();
-            if(point.radius_squared<inner*inner)return Location::Outside;
+            lo2=inner*inner;
+            if(point.radius_squared<lo2)return Location::Outside;
         }
         auto cap_point=point;
         cap_point.original.values[axial]=cylindrical_rational_value(grid.axial_edges[edge.cap.value_or(partition.cap)]);
         if(cylindrical_height_sign(proof.law,cap_point,work)!=Sign::Zero)return Location::Outside;
+        if(proof.law.profile){
+            // Equal cap levels can belong to distinct cosine half-periods.
+            // Once the transverse address agrees, the fixed chord in this
+            // host quadrant is monotone in physical radius.
+            const auto i=endpoints[0];
+            if(cylindrical_compare_chord_coordinate_with_work(partition.points[i],partition.discriminant_at(i),
+                proof.law.profile->coordinate,point,work)!=0)return Location::Outside;
+            // The active coordinate is constant along the chord. A
+            // nonzero chord in one quadrant is strictly ordered by angle.
+            // A chord on the coordinate axis has two fixed-radius ends.
+            const bool radial_ends=partition.points[i].radius_squared&&partition.points[endpoints[1]].radius_squared;
+            const auto compare=[&](std::size_t k){
+                return radial_ends?cylindrical_chord_radius_order(proof,grid,k,point,work):
+                    cylindrical_compare_chord_ray_with_work(partition.points[k],partition.discriminant_at(k),point,work);
+            };
+            const auto lo=compare(i);
+            const auto hi=compare(endpoints[1]);
+            if(lo*hi>0)return Location::Outside;
+            return !lo||!hi?Location::Boundary:Location::Interior;
+        }
+        if(proof.law.anisotropy!=0&&!partition.parabolic_coordinate)return angular_location(true);
+        if(proof.law.axial*cap_point.height()+proof.law.constant==0&&!partition.parabolic_coordinate){
+            charge_comparison();charge_comparison();
+            const auto& end=partition.points[endpoints[1]];
+            if(cylindrical_compare_chord_ray_with_work(end,partition.discriminant_at(endpoints[1]),point,work))
+                return Location::Outside;
+            return point.radius_squared==hi2||point.radius_squared==lo2?
+                Location::Boundary:Location::Interior;
+        }
         if(grid.shape[1]!=4){
             if(partition.parabolic_coordinate){
                 const auto& end=partition.points[endpoints[0]];
@@ -680,7 +850,7 @@ CylindricalLocation cylindrical_chord_edge_location(const CylindricalHeightProof
     const auto& radius=edge.radial?grid.radial_edges[*edge.radial]:grid.radial_edges.back();
     charge_comparison();
     if(point.radius_squared!=radius*radius)return Location::Outside;
-    if(grid.shape[1]!=4)return angular_location(true);
+    if(proof.law.profile||grid.shape[1]!=4)return angular_location(true);
     const auto low=endpoints[j<2?1:0],high=endpoints[j<2?0:1];
     const auto lo=cylindrical_compare_chord_coordinate_with_work(partition.points[low],partition.discriminant_at(low),0,point,work);
     if(lo<0)return Location::Outside;
@@ -694,14 +864,35 @@ Result<CylindricalPointLocation> cylindrical_height_volume_with_work(const Cylin
         const auto& body=topology.fragments.at(fragment);
         const auto loc=take(cylindrical_cell_location_with_work(topology.grid,body.cell,point,work));
         const auto& height=*topology.height;
+        if(height.polar)return success(polar::in_body(height,fragment,point,loc,work));
+        if(height.meridian&&height.meridian->nodal){
+            auto selected=loc;
+            if(loc.location!=Location::Outside){
+                const auto& m=*height.meridian;
+                const auto part=nodal_location(m,m.bodies.at(fragment),point,work);
+                if(part==Location::Outside)selected={};
+                else if(part==Location::Boundary){
+                    // A full-turn axis is interior except where a true
+                    // interface endpoint sweeps through that point.
+                    if(!point.axis()||topology.grid.shape[1]!=1||
+                       cylindrical_height_sign(nodal_trace(topology,point,work).plane,point,work)==Sign::Zero)
+                        selected.location=Location::Boundary;
+                }
+            }
+            return success(std::move(selected));
+        }
         auto selected=trim_location(loc,height.proof.law,height.volumes.at(fragment),point,work);
+        if(selected.location!=Location::Outside&&height.meridian&&
+            !meridian_region_contains(*height.meridian,height.meridian->bodies.at(fragment),point,work))
+            return success(CylindricalPointLocation{});
         if(selected.location!=Location::Outside&&!height.volume_chord_regions.empty())if(const auto region=height.volume_chord_regions[fragment]){
             const auto& native=topology.grid.cells[body.cell].offset;
-            if(!chord_region_contains(*height.proof.chord,native[radial],native[angular],*region,point,work))selected={};
+            if(!chord_region_contains(height.proof,native[radial],native[angular],*region,point,work))selected={};
         }
         if(selected.location!=Location::Outside&&!height.volume_chord_components.empty()){
             const auto component=*height.volume_chord_components[fragment];
-            if(!chord_angles_contain(*height.proof.chord,height.chord_components[component].angular_limits,point,work))selected={};
+            const auto& p=topology.grid.cells[body.cell].offset;
+            if(!component_contains(height.proof,p[radial],p[angular],height.chord_components[component],point,work))selected={};
         }
         return success(std::move(selected));
     }catch(const Failure& e){return failure<CylindricalPointLocation>(e);}
@@ -711,9 +902,32 @@ Result<CylindricalPointLocation> cylindrical_height_face_with_work(const Cylindr
     try{
         const auto& height=*topology.height;
         const auto& support=height.faces.at(face);
-        const auto loc=support.trim==Trim::Surface?
+        // An interface can coincide with a physical RZ wall. In that
+        // case both adjacent cells participate and carrier indexes a face.
+        const bool aligned=height.meridian&&height.meridian->nodal&&support.trim==Trim::Surface&&
+            topology.fragments[*support.fragments[0]].cell!=topology.fragments[*support.fragments[1]].cell;
+        const auto loc=support.trim==Trim::Surface&&!aligned?
             take(cylindrical_cell_location_with_work(topology.grid,support.carrier,point,work)):
             take(cylindrical_face_location_with_work(topology.grid,support.carrier,point,work));
+        if(height.polar)return success(polar::on_face(height,face,point,loc,work));
+        if(loc.location!=Location::Outside&&height.meridian){
+            const auto& m=*height.meridian;
+            const auto& patch=m.faces.at(face);
+            auto selected=loc;
+            if(patch.curve){
+                const auto part=meridian_curve_location(m,*patch.curve,point,work);
+                if(part==Location::Outside)selected={};
+                else if(part==Location::Boundary&&!(point.axis()&&topology.grid.shape[1]==1))
+                    selected.location=Location::Boundary;
+            }else if(m.nodal){
+                const auto part=nodal_location(m,patch.region,point,work);
+                if(part==Location::Outside)selected={};
+                else if(part==Location::Boundary)selected.location=Location::Boundary;
+            }else if(!meridian_region_contains(m,patch.region,point,work))selected={};
+            else if(cylindrical_height_sign(height.proof.law,point,work)==Sign::Zero)
+                selected.location=Location::Boundary;
+            return success(std::move(selected));
+        }
         if(loc.location!=Location::Outside&&support.chord_edge&&
             cylindrical_chord_edge_location(height.proof,topology.grid,*support.chord_edge,point,work)==Location::Outside)
             return success(CylindricalPointLocation{});
@@ -722,10 +936,13 @@ Result<CylindricalPointLocation> cylindrical_height_face_with_work(const Cylindr
             const auto hosts=support.trim==Trim::Surface?
                 std::array<std::size_t,2>{topology.grid.cells[support.carrier].offset[radial],topology.grid.cells[support.carrier].offset[angular]}:
                 topology.grid.faces[support.carrier].tangential_cells;
-            if(!chord_region_contains(*height.proof.chord,hosts[0],hosts[1],*support.chord_region,point,work))selected={};
+            if(!chord_region_contains(height.proof,hosts[0],hosts[1],*support.chord_region,point,work))selected={};
         }
-        if(selected.location!=Location::Outside&&support.chord_component&&
-            !chord_angles_contain(*height.proof.chord,height.chord_components[*support.chord_component].angular_limits,point,work))selected={};
+        if(selected.location!=Location::Outside&&support.chord_component){
+            const auto& p=topology.grid.faces[support.carrier].tangential_cells;
+            if(!component_contains(height.proof,p[0],p[1],height.chord_components[*support.chord_component],point,work))
+                selected={};
+        }
         if(selected.location!=Location::Outside&&!support.chord_edges.empty()&&height.proof.chord->joined_regions()&&
             std::none_of(support.chord_edges.begin(),support.chord_edges.end(),[&](std::size_t edge){
                 return cylindrical_chord_edge_location(height.proof,topology.grid,edge,point,work)!=Location::Outside;
@@ -735,4 +952,4 @@ Result<CylindricalPointLocation> cylindrical_height_face_with_work(const Cylindr
 }
 }
 
-// 2026-12-16 14:30 +0800 | Kunpeng Zhong | edit (Codex-assisted)
+// 2026-12-26 21:41 +0800 | Kunpeng Zhong | edit (Codex-assisted)

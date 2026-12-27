@@ -1,5 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-only
 #include "connectivity_location.hpp"
+#include "nodal_complex.hpp"
+#include "section_height.hpp"
+#include "rectilinear_geometry.hpp"
 #include "scoped_mpfr_detail.hpp"
 #include <stdexcept>
 
@@ -58,6 +61,9 @@ FiniteNormalValue ConnectivityLocation::normal(const geometry_internal::P3& ray)
 }
 void ConnectivityLocation::resolve(){
     if(data.uniform)whole();
+    else if(data.nodal)locate_nodal(*this);
+    else if(data.height)height::locate(*this);
+    else if(data.rectilinear)locate_rectilinear(*this);
     else if(data.convex)locate_convex(*this);
     else if(data.quadratic)locate_quadratic(*this);
     else locate_section(*this);
@@ -95,4 +101,4 @@ Result<ConnectivityPoint> MaterialConnectivity::locate(ConnectivityIndex cell,co
 }
 } // namespace algoplasma::geometry::implicit
 
-// 2026-12-20 01:59 +0800 | Kunpeng Zhong | edit (Codex-assisted)
+// 2026-12-26 21:41 +0800 | Kunpeng Zhong | edit (Codex-assisted)

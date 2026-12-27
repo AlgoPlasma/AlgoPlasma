@@ -25,6 +25,11 @@ void charge(AnalysisWork& work,AnalysisResource resource,std::size_t count) {
     }
     if(code) {
         work.failure=analysis_failure_diagnostic(code);
+        // A shared phase latches one canonical diagnostic for every worker.
+        // Only a serial ledger knows the exact rejected increment here.
+        if(!work.shared)
+            work.failure->message+=" (used="+std::to_string(used)+", requested="+std::to_string(count)+
+                ", limit="+std::to_string(resource_limit(work.budget,resource))+")";
         fail(work.failure->code,work.failure->message,work.failure->location);
     }
     if(local_overflow)fail("ANALYSIS_PHASE_ACCOUNTING","local counter exceeds its shared total","analysis");
@@ -143,4 +148,4 @@ LineBudget remaining_line_budget(const AnalysisWork& w) {
 }
 } // namespace algoplasma::geometry::implicit::detail
 
-// 2026-12-17 16:25 +0800 | Kunpeng Zhong | edit (Codex-assisted)
+// 2026-12-26 16:49 +0800 | Kunpeng Zhong | edit (Codex-assisted)

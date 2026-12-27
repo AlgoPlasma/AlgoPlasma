@@ -11,7 +11,7 @@ fi
 
 cmake -S "$source_dir" -B "$build_dir" -DCMAKE_BUILD_TYPE=Release "$@" -DBUILD_TESTING=ON
 cmake --build "$build_dir" --config Release --parallel 2 \
-    --target regular_cell_section_tests material_topology_getting_started hall_channel_case
+    --target regular_cell_section_tests material_topology_getting_started hall_channel_case hall_moments
 
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1
 for check in graph controls; do
@@ -23,12 +23,8 @@ example="$build_dir/material_topology_getting_started"
 if grep -q '^CMAKE_CONFIGURATION_TYPES:' "$build_dir/CMakeCache.txt"; then
     example="$build_dir/Release/material_topology_getting_started"
 fi
-status=0
-output=$("$example" double-cap) || status=$?
+output=$("$example" double-cap)
 printf '%s\n' "$output"
-if (( status != 0 )); then
-    exit "$status"
-fi
 
 expected='physical_cells=1 fragments=2 eb_faces=1 faces=11 incidences=12'
 if [[ "$output" != "$expected" ]]; then
@@ -36,8 +32,14 @@ if [[ "$output" != "$expected" ]]; then
     exit 1
 fi
 
-# At 35 mm the circle touches a grid boundary. Check the actual C++ mesh and
-# the two distinct plasma neighbours of the corner wall in the exported graph.
+# Reuse the example's independent SI integrals. This path needs no plotting library.
+csv=$(mktemp --suffix=.csv "$build_dir/.hall_moments.XXXXXXXX")
+trap 'rm -f -- "$csv"' EXIT
+"$(dirname -- "$example")/hall_moments" > "$csv"
+python3 "$repo_dir/examples/M02_multimaterial_eb_geometry/hall_channel/moments.py" "$csv"
+
+# At 35 mm the inner cylinder touches a grid boundary. Check the corner sliver
+# and trace all components through the actual exported openings.
 "$(dirname -- "$example")/hall_channel_case" 4 4 4 3 3 0 | python3 -c '
 import json, sys
 from collections import Counter
@@ -104,4 +106,4 @@ for i in (0, 7):
 print("Hall 8^3 bottom corners: one wall fragment per cell")
 '
 
-# 2026-12-20 17:30 +0800 | Kunpeng Zhong | edit (Codex-assisted)
+# 2026-12-27 15:05 +0800 | Kunpeng Zhong | edit (Codex-assisted)

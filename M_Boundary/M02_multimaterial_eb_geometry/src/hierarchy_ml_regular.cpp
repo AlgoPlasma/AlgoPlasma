@@ -2,6 +2,11 @@
 #include "hierarchy_ml_regular_detail.hpp"
 #include "cartesian_cell_detail.hpp"
 #include "implicit_logic_detail.hpp"
+#include "implicit_equivalence.hpp"
+#include "adaptive_mother_geometry.hpp"
+#include "quadratic_domain.hpp"
+#include "section_height.hpp"
+#include "implicit_topology_detail.hpp"
 #include <algorithm>
 #include <type_traits>
 
@@ -115,8 +120,10 @@ Sign check_native_components(const std::array<const FiniteFacePieceRef*,2>& repr
             (whole!=partition.sign||partition.selection->components.size()!=1)){
             // A nonconstant affine cut divides a rectangle into one convex strict
             // component per present sign. The actual selection still owns each one.
-            require(present[0]&&present[1]&&supplied[0]==1&&supplied[1]==1&&verify_affine_cut(),regular_unsupported,
-                "product and affine donors need a strict closed rectangle or a certified nonconstant affine split with one component per sign",join);
+            const height::Atlas* profile=nullptr;
+            const auto* binding=height::binding(FiniteAccess::geometry(primary.face()),profile);
+            require(binding||(present[0]&&present[1]&&supplied[0]==1&&supplied[1]==1&&verify_affine_cut()),
+                regular_unsupported,"product and affine donors need a strict rectangle, an affine cut or a complete signed height partition",join);
         }
         for(std::size_t sign=0;sign<2;++sign)if(representatives[sign]){
             const auto selected=native_planar_component(join,*representatives[sign]);
@@ -242,7 +249,7 @@ RegularDonor regular_donor(const CheckedDefinition& definition,const MLInterface
     require(patch,regular_unsupported,"regular opening must retain its actual native grid patch",join);
     const auto native=native_planar_component(join,donor.side.donor);
     const auto& area=native.area;
-    require(&SupportAccess::definition(native.definition)==&SupportAccess::definition(definition),
+    require(&SupportAccess::definition(field_owner(native.definition))==&SupportAccess::definition(definition),
         "ML_INTERFACE_MATERIAL","native planar donor must retain the same original checked definition",join);
     const auto axes=axes_of(join.axis);
     const std::array<int,2> chart_axes{static_cast<int>(axes[0]),static_cast<int>(axes[1])};
@@ -270,7 +277,7 @@ RegularDonor regular_donor(const CheckedDefinition& definition,const MLInterface
         patch->sides()[1-slot].kind==FaceSideKind::Exterior&&region.grid_sigma==sigma&&region.sign==sign&&
         original->sign()==sign&&original->id()==*region.region&&region.volume->id()==*region.region&&
         volume==CellAccess::owned(*region.volume)&&original->request().source==native.source()&&
-        &SupportAccess::definition(volume->definition)==&SupportAccess::definition(definition),
+        &SupportAccess::definition(field_owner(volume->definition))==&SupportAccess::definition(definition),
         "ML_INTERFACE_FRAGMENT","native regular region must be bound to the exact inward volume and sign",join);
     const auto& scope=donor.original_volume->scope();
     const auto& cell=scope.cell;
@@ -295,7 +302,69 @@ struct RegularTile {
     const void* owner=nullptr;
     std::array<Point,2> bounds;
     Sign whole_sign=Sign::Unresolved;
+    const MotherGeometryContext* adaptive=nullptr;
+    std::array<std::size_t,2> seen{};
 };
+
+// A reassembled physical opening can own many finite leaf patches. The
+// formal donor is the entire face. Its first occurrence is the index anchor,
+// and donor.face() retains the full ordered cover. Verify every occurrence
+// before publishing that one common face.
+void register_adaptive_donor(RegularTile& tile,const MLInterfaceDonor& donor,
+        const MotherFaceAddress& address,const CheckedDefinition& definition,const SourceId& source,
+        const std::array<MaterialId,2>& materials,const MLInterfaceJoin& join,Work& w){
+    const auto& ref=donor.side.donor;
+    const auto& owner=*address.owner;
+    const auto& wall=owner.faces.at(address.face);
+    const int sigma=donor.side.sigma;
+    const auto side=sigma>0?0u:1u;
+    const auto* body=donor.original_volume?
+        std::get_if<OrderedVolumeRef>(&ImplicitTopologyAccess::get(*donor.original_volume).support):nullptr;
+    const auto* mother=body?body->mother():nullptr;
+    require(owner.adaptive&&owner.adaptive->quadratic&&!owner.private_carrier()&&
+            &SupportAccess::definition(owner.definition)==&SupportAccess::definition(definition)&&
+            owner.adaptive->faces.regions.cover().request().faces.source==source,
+            regular_unsupported,"adaptive opening needs the same certified original source",join);
+    require((sigma==1||sigma==-1)&&donor.side.donor_grid_sigma==sigma&&
+            wall.root_plane==std::size_t(2*join.axis+(sigma>0))&&mother&&mother->owner==address.owner&&
+            wall.finite.layers[side]==mother->volume&&!wall.finite.layers[1-side],
+            "ML_INTERFACE_FRAGMENT","adaptive occurrence must bound its original inward volume",join);
+    const auto* key=ref.face().grid_face();
+    const auto& scope=owner.root;
+    const auto& cell=scope.cell;
+    require(scope.coordinates==Coordinates::XYZ&&key&&key->axis==join.axis&&key->grid==cell.grid&&
+            key->version==cell.version&&ml_same_layer(key->layer,cell.layer)&&
+            key->fixed_index==cell.index[join.axis]+(sigma>0)&&
+            w.parse((sigma>0?owner.grid.exact_edges[join.axis].back():owner.grid.exact_edges[join.axis].front()))==join.plane,
+            "ML_INTERFACE_PLANE","adaptive face must lie on the declared grid plane",join);
+    const auto axes=axes_of(join.axis);
+    for(int i=0;i<2;++i){
+        const auto a=axes[i];
+        require(key->tangent_index[i]==cell.index[a]&&
+                w.parse(owner.grid.exact_edges[a].front())==tile.bounds[0][i]&&
+                w.parse(owner.grid.exact_edges[a].back())==tile.bounds[1][i],
+                "ML_INTERFACE_BOUNDS","adaptive tile must match both native tangent edges",join);
+    }
+    require(!tile.owner&&(!tile.adaptive||tile.adaptive==&owner)&&ref.index()<wall.children.size()&&
+            wall.children.size()==ref.face().piece_count(),
+            regular_unsupported,"one reassembled tile must use a single complete native cover",join);
+    tile.adaptive=&owner;
+    const auto* child=owner.source_faces.at(wall.children[ref.index()]).grid_patch();
+    require(child,regular_unsupported,"adaptive donor lacks a signed finite leaf",join);
+    const auto sign=strict_sign(child->sign(),join);
+    require(materials[sign]==donor.material,"ML_INTERFACE_MATERIAL","adaptive leaf has a different inward material",join);
+    auto& first=tile.donors[sign];
+    if(!first){
+        const auto proof=quadratic_patch(FiniteAccess::geometry(ref.face()));
+        require(proof&&proof->axis==join.axis&&proof->positive==bool(sign),regular_unsupported,
+                "each adaptive sign must be one complete connected quadratic opening",join);
+        first=&donor;
+    }
+    require(first->side.donor.face().same_owner(ref.face())&&first->side.original_face==donor.side.original_face&&
+            first->original_volume==donor.original_volume&&ref.index()==tile.seen[sign],
+            "ML_INTERFACE_OVERLAP","adaptive pieces must cover the same original opening exactly once",join);
+    ++tile.seen[sign];
+}
 
 void register_regular_donor(RegularTile& tile,const MLInterfaceDonor& donor,const RegularDonor& native,
     const std::array<MaterialId,2>& materials,const SourceId& source,const MLInterfaceJoin& join,Work& w){
@@ -328,6 +397,18 @@ const MLInterfaceDonor* component_donor(const RegularTile& tile,std::size_t sign
 
 template<class VerifyAffine>
 void complete_regular_tile(RegularTile& tile,VerifyAffine&& verify_affine_cut,const MLInterfaceJoin& join,Work& w){
+    if(tile.adaptive){
+        const auto* anchor=tile.donors[0]?tile.donors[0]:tile.donors[1];
+        const auto plane=std::size_t(2*join.axis+(anchor->side.sigma>0));
+        std::size_t expected=0;
+        for(const auto& wall:tile.adaptive->faces){
+            w.node();
+            if(wall.root_plane==plane)expected=w.sum(expected,wall.children.size());
+        }
+        require(w.sum(tile.seen[0],tile.seen[1])==expected,"ML_INTERFACE_COVERAGE",
+                "adaptive donor inventory omits real finite faces",join);
+        return;
+    }
     std::array<const FiniteFacePieceRef*,2> representatives{};
     std::array<std::size_t,2> supplied{};
     for(std::size_t sign=0;sign<2;++sign)if(tile.donors[sign]){
@@ -395,13 +476,18 @@ MLInterfaceRectangle ml_fine_rectangle(const MLInterfaceJoin& join,const MLGrid&
 bool has_regular_ml_donors(const MLInterfaceJoin& join)noexcept{
     if(join.coarse.empty())return false;
     const auto geometry=join.coarse.front().side.donor.face().original_geometry();
-    return geometry.grid_patch()||ordered_ml_face(geometry);
+    const auto* ordered=ordered_face(geometry);
+    const auto* mother=ordered?ordered->mother():nullptr;
+    return geometry.grid_patch()||ordered_ml_face(geometry)||envelope_ml_face(geometry)||
+        (mother&&mother->owner->adaptive&&mother->owner->adaptive->quadratic);
 }
 
 bool regular_ml_contains_patch(const MLInterfaceJoin& joint,const MLInterfacePiece& parent,
     const MLInterfacePiece& child,RegularMLLocations& locations,Work& w){
     if(ordered_ml_face(FiniteAccess::geometry(parent.sides[1].donor.face())))
         return ordered_ml_contains_patch(joint,parent,child,w);
+    if(envelope_ml_face(FiniteAccess::geometry(parent.sides[1].donor.face())))
+        return envelope_ml_contains_patch(joint,parent,child,w);
     const auto partition=[&](const MLInterfacePiece& piece){
         const auto& donor=piece.sides[1].donor;
         const auto* native=piece.geometry.native_support();
@@ -411,7 +497,7 @@ bool regular_ml_contains_patch(const MLInterfaceJoin& joint,const MLInterfacePie
     };
     const auto p=partition(parent),c=partition(child);
     if(p.sign!=c.sign)return false;
-    require(&SupportAccess::definition(p.definition)==&SupportAccess::definition(c.definition)&&
+    require(&SupportAccess::definition(field_owner(p.definition))==&SupportAccess::definition(field_owner(c.definition))&&
         p.source()==c.source()&&p.area.axes()==c.area.axes()&&p.has_axis(joint.axis)&&c.has_axis(joint.axis)&&
         finite_internal::native_decimal(p.fixed(),w)==joint.plane&&finite_internal::native_decimal(c.fixed(),w)==joint.plane,
         "ML_INTERFACE_COVERAGE","a regular ancestor must use the same original planar restriction",joint);
@@ -434,9 +520,18 @@ std::vector<MLInterfacePiece> join_regular_ml_interface(const CheckedDefinition&
         "complete fine regular openings exceed the available common piece quota",join);
     if(ordered_ml_face(FiniteAccess::geometry(join.coarse.front().side.donor.face())))
         return join_ordered_ml_interface(definition,join,fine,w,fine_rectangle);
+    if(envelope_ml_face(FiniteAccess::geometry(join.coarse.front().side.donor.face())))
+        return join_envelope_ml_interface(definition,join,fine,w,fine_rectangle);
     RegularTile coarse;
-    const auto first=regular_donor(definition,join,join.coarse.front(),join.rectangle,w);
-    const auto& source=first.partition.source();
+    const auto* ordered=ordered_face(FiniteAccess::geometry(join.coarse.front().side.donor.face()));
+    const auto* mother=ordered?ordered->mother():nullptr;
+    std::optional<RegularDonor> first;
+    if(mother){
+        require(mother->owner->adaptive&&mother->owner->adaptive->quadratic,
+                regular_unsupported,"missing adaptive coarse source",join);
+        coarse.bounds=join.rectangle;
+    }else first.emplace(regular_donor(definition,join,join.coarse.front(),join.rectangle,w));
+    const auto& source=first?first->partition.source():mother->owner->adaptive->faces.regions.cover().request().faces.source;
     const auto material_for=[&](Sign sign){
         const auto material=interpret_with_work(definition,{{source,sign,Domain::Valid,{}}},w.work);
         if(w.work.failure){
@@ -454,12 +549,19 @@ std::vector<MLInterfacePiece> join_regular_ml_interface(const CheckedDefinition&
     const std::array<MaterialId,2> materials{material_for(Sign::Negative),material_for(Sign::Positive)};
     require(materials[0]!=materials[1],regular_unsupported,
         "a regular ordinary interface needs distinct sign regions and unique original materials",join);
-    register_regular_donor(coarse,join.coarse.front(),first,materials,source,join,w);
-    for(std::size_t i=1;i<join.coarse.size();++i){
+    if(first)register_regular_donor(coarse,join.coarse.front(),*first,materials,source,join,w);
+    for(std::size_t i=first?1:0;i<join.coarse.size();++i){
         const auto& donor=join.coarse[i];
+        if(!first){
+            const auto* face=ordered_face(FiniteAccess::geometry(donor.side.donor.face()));
+            require(face&&face->mother()&&donor.side.sigma==join.coarse.front().side.sigma,
+                    regular_unsupported,"one physical end needs a common coarse partition and orientation",join);
+            register_adaptive_donor(coarse,donor,*face->mother(),definition,source,materials,join,w);
+            continue;
+        }
         auto current=regular_donor(definition,join,donor,join.rectangle,w);
-        require(current.cell->grid==first.cell->grid&&current.cell->version==first.cell->version&&
-            ml_same_layer(current.cell->layer,first.cell->layer)&&current.cell->index==first.cell->index&&
+        require(current.cell->grid==first->cell->grid&&current.cell->version==first->cell->version&&
+            ml_same_layer(current.cell->layer,first->cell->layer)&&current.cell->index==first->cell->index&&
             donor.side.sigma==join.coarse.front().side.sigma,
             "ML_INTERFACE_DIRECTION","one regular coarse host cell must own all actual coarse openings",join);
         register_regular_donor(coarse,donor,current,materials,source,join,w);
@@ -468,7 +570,7 @@ std::vector<MLInterfacePiece> join_regular_ml_interface(const CheckedDefinition&
     bool affine_checked=false;
     const auto verify_affine=[&]{
         if(affine_checked)return;
-        affine=regular_affine(first.partition,w);
+        if(first)affine=regular_affine(first->partition,w);
         affine_checked=true;
     };
     const auto verify_affine_cut=[&]{
@@ -482,16 +584,22 @@ std::vector<MLInterfacePiece> join_regular_ml_interface(const CheckedDefinition&
         w.node();
         const auto* key=donor.side.donor.face().grid_face();
         auto rectangle=ml_fine_rectangle(join,fine,tiling,donor);
-        const auto native=regular_donor(definition,join,donor,rectangle,w);
         auto tile=tiles.find(key->tangent_index);
         if(tile==tiles.end()){
             w.record();
             tile=tiles.emplace(key->tangent_index,RegularTile{{},{},nullptr,std::move(rectangle)}).first;
         }
-        register_regular_donor(tile->second,donor,native,materials,source,join,w);
+        const auto* ordered=ordered_face(FiniteAccess::geometry(donor.side.donor.face()));
+        if(ordered&&ordered->mother()){
+            register_adaptive_donor(tile->second,donor,*ordered->mother(),definition,source,materials,join,w);
+        }else{
+            require(!tile->second.adaptive,regular_unsupported,"mixed partitions on one physical rectangle",join);
+            const auto native=regular_donor(definition,join,donor,tile->second.bounds,w);
+            register_regular_donor(tile->second,donor,native,materials,source,join,w);
+        }
     }
     require(tiles.size()==tiling.count,"ML_INTERFACE_COVERAGE","actual fine grid rectangles must tile the whole coarse face once",join);
-    if(first.partition.ordinary)verify_affine();
+    if(first&&first->partition.ordinary)verify_affine();
     // A fine tile can require the parent affine proof. Resolve admission for
     // every tile before choosing the representation of any published support.
     for(auto& entry:tiles)complete_regular_tile(entry.second,verify_affine_cut,join,w);
@@ -516,7 +624,7 @@ std::vector<MLInterfacePiece> join_regular_ml_interface(const CheckedDefinition&
         const auto native=right.side.donor.face().original_geometry();
         w.record();
         const bool whole=tile.whole_sign==polarity;
-        auto support=whole||coefficients?ml_regular_polygon_support(join,native,tile.bounds,whole?std::nullopt:coefficients,sign==1,w):
+        auto support=!tile.adaptive&&(whole||coefficients)?ml_regular_polygon_support(join,native,tile.bounds,whole?std::nullopt:coefficients,sign==1,w):
             HierarchyFaceSupportAccess::native(native);
         result.push_back({{left->side,right.side},std::move(support)});
     };
@@ -546,4 +654,4 @@ std::vector<MLInterfacePiece> join_regular_ml_interface(const CheckedDefinition&
 
 } // namespace algoplasma::geometry::implicit::detail
 
-// 2026-12-20 01:15 +0800 | Kunpeng Zhong | edit (Codex-assisted)
+// 2026-12-26 18:43 +0800 | Kunpeng Zhong | edit (Codex-assisted)

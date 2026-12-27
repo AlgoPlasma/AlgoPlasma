@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 #include "finite_geometry_detail.hpp"
 #include "coupled_fiber_queries.hpp"
+#include "convex_queries.hpp"
 #include "finite_normal_interval_detail.hpp"
 #include "ordered_root_support_detail.hpp"
 #include "transverse_union_detail.hpp"
@@ -77,6 +78,8 @@ Result<FiniteOriginalNormalQuery> normals_with_work(const FiniteFaceSupportRef& 
     auto before=work.used;if(geometry_internal::stopped(work))return success(stopped<FiniteOriginalNormalQuery>(work,before));FiniteOriginalNormalQuery out;
     try{
         AnalysisScope scope(work);geometry_internal::Ledger ledger(work);auto& w=ledger.w;auto g=ref.original_geometry();
+        if(const auto* ordered=ordered_face(g);ordered&&ordered->mother()&&ordered->mother()->owner->envelope)
+            return convex::patch_normals(ref,*ordered->mother(),point,request,work);
         if(const auto* ordered=ordered_face(g);ordered&&ordered->mother()&&ordered->mother()->owner->coupled_fiber)
             return fiber_original_normals(ref,*ordered->mother(),point,request,1,work);
         geometry_internal::validate_normal_request(request,w);
@@ -237,4 +240,4 @@ Result<FiniteOriginalNormalQuery> normals_with_work(const FiniteFaceSupportRef& 
 }
 }
 
-// 2026-12-04 19:16 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
+// 2026-12-26 18:06 +0800 | Kunpeng Zhong | edit (Codex-assisted)

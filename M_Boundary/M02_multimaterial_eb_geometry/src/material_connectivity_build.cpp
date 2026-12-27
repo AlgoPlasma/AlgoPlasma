@@ -1,10 +1,12 @@
 // SPDX-License-Identifier: GPL-3.0-only
 #include "material_connectivity_detail.hpp"
+#include "rectilinear_geometry.hpp"
 #include "quadratic_connectivity.hpp"
 #include "implicit_logic_detail.hpp"
 #include "local_cell_analysis_detail.hpp"
 #include "material_shared_face_detail.hpp"
 #include "single_source_material_detail.hpp"
+#include "section_height.hpp"
 #include <algorithm>
 #include <cmath>
 
@@ -424,7 +426,14 @@ std::shared_ptr<const ConnectivityData> build_connectivity(const CheckedDefiniti
         if(!fit&&box!=BoxProof::UnresolvedDomain&&try_quadratic_connectivity(definition,source,request,*data,work)){
             mother_check(work);data->stats.work=work.used;return data;
         }
-    }else if(sources.sources.size()==2){
+        if(!fit&&box==BoxProof::NotStrict&&height::assemble(definition,source,request,*data,work)){
+            mother_check(work);data->stats.work=work.used;return data;
+        }
+    }
+    if(!fit&&box==BoxProof::NotStrict&&try_rectilinear_connectivity(definition,sources.sources,request,*data,work)){
+        mother_check(work);data->stats.work=work.used;return data;
+    }
+    if(sources.sources.size()==2){
         reserve_label_table(definition.input(),4,work);
         auto proof=checked(prove_independent_section_with_work(definition,lower,upper,work));
         fit=std::move(proof.transverse);
@@ -461,4 +470,4 @@ Result<MaterialConnectivity> build_material_topology(const CheckedDefinition& de
 }
 }
 
-// 2026-12-19 23:51 +0800 | Kunpeng Zhong | edit (Codex-assisted)
+// 2026-12-26 17:21 +0800 | Kunpeng Zhong | edit (Codex-assisted)

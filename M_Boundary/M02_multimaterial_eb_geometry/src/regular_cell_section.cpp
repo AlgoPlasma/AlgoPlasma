@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-only
 #include "regular_cell_section.hpp"
+#include "implicit_equivalence.hpp"
 #include "cartesian_backend_detail.hpp"
 #include <algoplasma/geometry/cartesian_faces.hpp>
 #include <algorithm>
@@ -9,7 +10,7 @@ namespace {
 bool strict(Sign sign) { return sign==Sign::Negative||sign==Sign::Positive; }
 
 bool prepared_owner(const CellContext& cell) {
-    return cell.prepared && &cell.prepared->input()==&cell.definition.input();
+    return cell.prepared && &cell.prepared->input()==&field_owner(cell.definition).input();
 }
 
 bool certified_fiber(const CellContext& cell) {
@@ -346,4 +347,4 @@ std::optional<RootSupport> regular_cell_side_root_with_work(const CellContext& c
 }
 } // namespace algoplasma::geometry::implicit::detail
 
-// 2026-11-29 14:47 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
+// 2026-12-26 19:08 +0800 | Kunpeng Zhong | edit (Codex-assisted)

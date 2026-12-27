@@ -4,7 +4,7 @@ Paths are relative to [the module](../../../M_Boundary/M02_multimaterial_eb_geom
 
 Run `python3 source_map.py file material_connectivity_build.cpp` here to see the live line number, local includes, reverse includes and candidate checks.
 
-[Groups](INDEX.md) · [input](#input) · [logic](#logic) · [numeric](#numeric) · [planar](#planar) · [cartesian](#cartesian) · [boundary](#boundary) · [adaptive](#adaptive) · [mother](#mother) · [piecewise](#piecewise) · [snapshot](#snapshot) · [ordered](#ordered) · [transverse](#transverse) · [sweep](#sweep) · [compact](#compact) · [quadratic](#quadratic) · [queries](#queries) · [cylindrical](#cylindrical) · [ml](#ml) · [mg](#mg) · [legacy](#legacy)
+[Groups](INDEX.md) · [input](#input) · [logic](#logic) · [numeric](#numeric) · [planar](#planar) · [cartesian](#cartesian) · [boundary](#boundary) · [adaptive](#adaptive) · [mother](#mother) · [piecewise](#piecewise) · [snapshot](#snapshot) · [ordered](#ordered) · [transverse](#transverse) · [sweep](#sweep) · [compact](#compact) · [quadratic](#quadratic) · [queries](#queries) · [cylindrical](#cylindrical) · [ml](#ml) · [mg](#mg) · [moments](#moments) · [legacy](#legacy)
 
 ## input
 
@@ -15,6 +15,11 @@ Expression input and evaluation.
 | `include/algoplasma/geometry/implicit.hpp` | `CheckedDefinition` | Public v2 expressions, rules, check, preparation and queries. |
 | `src/exact_quarter_turn.hpp` | `QuarterTurn` | Detect exact quarter turns before enclosing sine and cosine. |
 | `src/implicit_cell.cpp` | `partition_cell_range` | Enclose expression values over a physical cell. |
+| `include/algoplasma/geometry/level_set.hpp` | `NodalLevelSet` | Declared nodal scalar fields and topology overloads. |
+| `include/algoplasma/geometry/level_set_projection.hpp` | `project_level_set` | Explicit conversion, quality thresholds and per-cell evidence. |
+| `src/level_set_projection.cpp` | `project_level_set` | Bind a sampled field to the lattice, open phases and source tags. |
+| `src/level_set_projection_proof.hpp` | `Evidence` | Outward field error bounds and recursive trace checks. |
+| `src/nodal_contract.hpp` | `validate_nodal` | Check sample shape, ownership, grid, versions and labels. |
 | `src/implicit_detail.hpp` | `Op` | Internal expression DAG, rule nodes, prepared state and jets. |
 | `src/implicit_expression.cpp` | `compile` | Compile arithmetic and rule expressions to indexed nodes. |
 | `src/implicit_input.cpp` | `check` | Decode v2 JSON and reject invalid names, coordinates and dependencies. |
@@ -31,6 +36,8 @@ Material rules and one-dimensional evidence.
 | `include/algoplasma/geometry/line_partition.hpp` | `LineCompleteness` | Public partition of a line into intervals, events and unresolved spans. |
 | `include/algoplasma/geometry/material_logic.hpp` | `interpret_material` | Public interpretation of signs, contributing sources and surface sides. |
 | `src/implicit_logic.cpp` | `rule_sources_with_work` | Determine which sources can affect a rule and evaluate material claims. |
+| `src/implicit_equivalence.hpp` | `equivalent_field` | Private support of an oriented field on a certified closed box. |
+| `src/implicit_equivalence.cpp` | `strict_sign` | Prove the original domain, smoothness and strict sign before cancelling a factor. |
 | `src/implicit_logic_detail.hpp` | `RuleTruth` | Internal truth and evidence records, including zero cases. |
 | `src/implicit_roots.cpp` | `isolate_known` | Isolate and order roots and compare certified positions. |
 | `src/implicit_support.cpp` | `restrict_source` | Restrict a source to a line and retain its original evaluation domain. |
@@ -56,6 +63,9 @@ Numerical execution and resource accounting.
 | `src/analysis_batch.hpp` | `charge_analysis_batch` | Charge repeated work as a batch with overflow and stop handling. |
 | `src/analysis_budget.cpp` | `AnalysisScope` | Install a work scope, charge operations and report consumption deltas. |
 | `src/analysis_budget_detail.hpp` | `AnalysisWork` | Carry per-operation counters, latched failure and shared resources. |
+| `src/analysis_preflight.hpp` | `estimate_analysis` | Separate the mandatory grid records from a starting analysis budget. |
+| `include/algoplasma/geometry/topology_resources.hpp` | `make_topology_request` | Public resource factories for complete physical grids. |
+| `src/topology_resources.cpp` | `make_topology_options` | Validate axis data and estimate shape-dependent work limits. |
 | `src/backend_failure_detail.hpp` | `backend_resource_failure` | Distinguish resource failure from unsupported capability. |
 | `src/cartesian_backend_detail.hpp` | `rethrow_numeric_environment_failure` | Propagate backend and environment failures during Cartesian retries. |
 | `src/core_execution.cpp` | `CoreKernelScope` | Protect execution of the shared CORE kernel. |
@@ -63,6 +73,7 @@ Numerical execution and resource accounting.
 | `src/grid_storage.hpp` | `require_grid_storage` | Bound storage implied by input grid metadata. |
 | `src/native_analysis_lifetime.cpp` | `NativeAnalysisLifetime` | Keep native analysis objects alive within scoped kernel epochs. |
 | `src/native_analysis_lifetime.hpp` | `NativeLifetimeProfile` | Keeper counts, lifetime hooks and profile access. |
+| `src/gaol_lifetime.cpp` | `HostEnvironment` | Preserve host controls across static GAOL initialization and cleanup at the final link. |
 | `src/numeric_execution.cpp` | `NumericExecutionScope` | Enter and restore the floating-point environment and surface failures. |
 | `src/numeric_execution.hpp` | `NumericExecutionScope` | Numeric scope guard and environment failure classification. |
 | `src/parallel_tasks.cpp` | `run_parallel_tasks` | Run bounded task sets and cell batches with per-task results. |
@@ -266,9 +277,10 @@ Piecewise material partitions and finite support.
 | `include/algoplasma/geometry/piecewise_geometry.hpp` | `PiecewiseChartAddress` | Public chart, volume and feature references for piecewise geometry. |
 | `src/piecewise_affine.cpp` | `piecewise_affine_with_work` | Reduce admissible piecewise expressions to bounded affine regions. |
 | `src/piecewise_affine_detail.hpp` | `PiecewiseAffineRequest` | Affine decomposition input, limits and results. |
+| `src/piecewise_envelope.hpp` | `envelope_sense` | Closed-box upper or lower envelope certificate shared with the material builder. |
 | `src/piecewise_components.cpp` | `piecewise_components_with_work` | Join same-material regions and query component membership. |
 | `src/piecewise_components_detail.hpp` | `PiecewiseComponentRecord` | Component addresses, work limits and region membership. |
-| `src/piecewise_finite_chart.cpp` | `freeze_chart` | Construct and freeze arrangements on finite charts. |
+| `src/piecewise_finite_chart.cpp` | `freeze_chart` | Freeze finite arrangements and locate points with exact directed halfedges. |
 | `src/piecewise_finite_chart_detail.hpp` | `freeze_chart` | Chart origins, finite cuts and arrangement operations. |
 | `src/piecewise_geometry.cpp` | `PiecewiseFeatureRef` | Bind immutable feature, source and volume references. |
 | `src/piecewise_geometry_detail.hpp` | `PiecewiseGeometryContext` | Raw cycles, piece geometry records and retained context. |
@@ -431,6 +443,11 @@ Compact graph and traversal.
 | File | Search key | Responsibility |
 | --- | --- | --- |
 | `include/algoplasma/geometry/material_connectivity.hpp` | `MaterialConnectivity` | Compact graph, graph-local addresses, visitors and statistics. |
+| `include/algoplasma/geometry/level_set_change.hpp` | `LevelSetChange` | Cross-version evidence for two accepted discrete interfaces. |
+| `src/level_set_change.cpp` | `compare_level_sets` | Pair retained crossings and bound physical displacement from above. |
+| `src/nodal_complex.hpp` | `NodalComplex` | Own oriented triangles, simplex memberships and crossing references. |
+| `src/nodal_cartesian.cpp` | `Assembly` | Clip continuous nodal fields and join connected openings. |
+| `src/nodal_location.cpp` | `locate_nodal` | Resolve closed volumes, finite faces and crease directions. |
 | `src/connectivity_location.cpp` | `ConnectivityLocation` | Prepare point hits and route location and normal queries. |
 | `src/connectivity_location.hpp` | `ConnectivityLocation` | Common state passed into backend-specific location routines. |
 | `src/material_connectivity.cpp` | `fragments_at` | Resolve cell addresses and enumerate faces globally or from one body. |
@@ -454,6 +471,29 @@ Compact quadratic and convex geometry.
 | `src/convex_support.cpp` | `locate_convex` | Expose convex hits and supporting directions to compact location. |
 | `src/convex_traces.cpp` | `trace_boundaries` | Trace boundary loops of convex partition pieces. |
 | `src/quadratic_connectivity.cpp` | `try_quadratic_connectivity` | Choose envelope, additive or convex proofs and walk compact cells. |
+| `src/quadratic_domain.hpp` | `QuadraticPatch` | Bound a complete signed opening or one connected quadratic sheet to its exact host. |
+| `src/snapshot_charts.hpp` | `SnapshotCharts` | Bind certified native or adaptive faces to their retained integration data. |
+| `src/quadratic_domain.cpp` | `certify_quadratic_domain` | Retain separable coefficients and exact extrema for native and adaptive faces. |
+| `src/section_height.hpp` | `Atlas` | Own the graph, trim events and connected runs of an explicit height. |
+| `src/convex_profile.hpp` | `ProfileCover` | Keep branch-oriented increment coordinates and finite value-space triangles. |
+| `src/convex_profile.cpp` | `Cover` | Clip certified monotone value boxes with physical-owner checks. |
+| `src/convex_skeleton.hpp` | `EdgeCrossing` | Retain strict brackets for quadratic envelope crossings. |
+| `src/convex_shell.hpp` | `Shell` | Store bounded bodies, faces, oriented cycles and physical arcs. |
+| `src/convex_charts.hpp` | `Atlas` | Address exact vertices and finite parameter ranges in a common shell. |
+| `src/convex_skeleton.cpp` | `Builder` | Certify finite branch arcs and their shared endpoints. |
+| `src/convex_shell.cpp` | `build_shell` | Form true grid openings, orient cycles and check volume incidence. |
+| `src/convex_charts.cpp` | `parameterize` | Separate physical extrema and retain bounded algebraic charts. |
+| `src/convex_queries.hpp` | `face_query` | Dispatch finite-domain queries through the original shell. |
+| `src/convex_queries.cpp` | `volume_query` | Locate connected volumes, trimmed faces and features. |
+| `src/convex_publish.hpp` | `try_publish` | Declare the full Cartesian envelope route. |
+| `src/convex_publish.cpp` | `try_publish` | Validate labels and prepare a finite carrier for the common publisher. |
+| `src/integration_profile.cpp` | `profile_surface` | Recover finite volume and face charts from retained monotone inverse profiles. |
+| `src/section_height.cpp` | `assemble` | Order events for mixed and harmonic heights and locate material occurrences. |
+| `src/rectilinear_geometry.hpp` | `RectilinearGeometry` | Bind rectilinear knots and finite tiles to source occurrences. |
+| `src/rectilinear_partition.hpp` | `Partition` | Keep Boolean branches, sign evidence and the exact event grid. |
+| `src/rectilinear_partition.cpp` | `Partition::interior` | Prove axis carriers and interpret strict source signs per open region. |
+| `src/rectilinear_connectivity.cpp` | `try_rectilinear_connectivity` | Reassemble material components and finite openings inside the caller's grid. |
+| `src/rectilinear_location.cpp` | `locate_rectilinear` | Resolve exact point membership and incident finite tiles. |
 | `src/quadratic_connectivity.hpp` | `QuadraticCellView` | Contract for quadratic cell views and enumeration. |
 | `src/quadratic_envelope.cpp` | `lower_envelope` | Extract a common quadratic part and intersecting branch cuts. |
 | `src/quadratic_envelope.hpp` | `Envelope` | Bounded range, envelope, cut and leaf representations. |
@@ -517,6 +557,17 @@ Cylindrical host grids and physical support.
 | `src/cylindrical_grid_detail.hpp` | `CylindricalTurn` | Exact turn representation and grid-internal coordinate state. |
 | `src/cylindrical_height_arithmetic.hpp` | `quadratic_sign` | Perform bounded arithmetic and sign checks for height cuts. |
 | `src/cylindrical_height_detail.hpp` | `CylindricalHeightTrim` | Store trimmed heights and spans for the retained graph. |
+| `src/cylindrical_height_meridian.cpp` | `build_meridian` | Clip oriented circular meridians, bind open sectors and locate real arc occurrences. |
+| `src/cylindrical_height_meridian.hpp` | `CylindricalMeridian` | Own the finite meridian loops, source orientation and interval endpoints. |
+| `src/cylindrical_nodal.hpp` | `NodalMeridian` | Retain physical affine traces and cut witnesses in the meridian. |
+| `src/cylindrical_nodal.cpp` | `nodal_meridian` | Own sampled provenance and resolve the RZ source on incident simplices. |
+| `src/cylindrical_height_diagonal.hpp` | `Atlas` | Clip centred diagonal quadratic heights in squared Cartesian coordinates. |
+| `src/cylindrical_height_profile_detail.hpp` | `CylindricalSectionContact` | Retain active coordinates, monotone branches and finite trim enclosures. |
+| `src/cylindrical_profile_section.cpp` | `Sweep` | Construct and locate cubic and harmonic profiles in annular sectors. |
+| `src/cylindrical_height_wave.hpp` | `WaveRange` | Enclose radial phase events, allocate monotonic arcs and bind revolved openings. |
+| `src/cylindrical_quadric.hpp` | `Panel` | Store signed subdomains and edge events of a shifted polar quadric. |
+| `src/cylindrical_quadric.cpp` | `Builder` | Certify polar sections, join components and remove internal construction edges. |
+| `src/cylindrical_quadric_queries.cpp` | `at_vertex` | Locate finite polar supports and enclose physical coordinates of their vertices. |
 | `src/cylindrical_height_proof.cpp` | `prove_cylindrical_height_with_work` | Certify height laws, roots and cap chord partitions. |
 | `src/cylindrical_height_proof.hpp` | `CylindricalHeightLaw` | Height intervals, law and chord proof data. |
 | `src/cylindrical_height_sector.cpp` | `cylindrical_ray_affine_sign` | Evaluate affine signs and ray geometry within a sector. |
@@ -531,11 +582,11 @@ Cylindrical host grids and physical support.
 | `src/cylindrical_point_detail.hpp` | `CylindricalPointAddress` | Represent physical points and cell-local cylindrical addresses. |
 | `src/cylindrical_public_detail.hpp` | `read_cylindrical_grid` | Internal host adapters and window publication contracts. |
 | `src/cylindrical_public_queries.cpp` | `cylindrical_face_query` | Dispatch cylindrical volume, face, source and feature lookups. |
-| `src/cylindrical_public_topology.cpp` | `build_material_topology` | Adapt host views, route cylindrical builds and publish snapshots. |
+| `src/cylindrical_public_topology.cpp` | `build_material_topology` | Route cylindrical builds, size the public tables and transfer native endpoint walks. |
 | `src/cylindrical_section_proof.cpp` | `cylindrical_section_plane_with_work` | Recognize cuts, aligned laws and admissible height functions. |
 | `src/cylindrical_section_proof.hpp` | `CylindricalSectionPlane` | Represent plane evidence and section law checks. |
-| `src/cylindrical_skeleton.cpp` | `build_cylindrical_skeleton_with_work` | Construct curve and point features and query native supports. |
-| `src/cylindrical_skeleton_detail.hpp` | `CylindricalNativeVertex` | Native vertices and projections for the cylindrical skeleton. |
+| `src/cylindrical_skeleton.cpp` | `assemble_cylindrical_skeleton_with_work` | Construct the incidence draft for snapshot publication or an immutable native graph. |
+| `src/cylindrical_skeleton_detail.hpp` | `CylindricalNativeVertex` | Native vertices, projections and draft ownership for the cylindrical skeleton. |
 | `src/cylindrical_support_refs.hpp` | `CylindricalFaceRef` | Retain typed references to cylindrical support and features. |
 
 ## ml
@@ -562,6 +613,7 @@ Mesh levels and active interfaces.
 | `src/hierarchy_ml_layout.cpp` | `validate_ml_layout` | Check Cartesian layouts, nesting, integer ratios and crop addresses. |
 | `src/hierarchy_ml_ordered.cpp` | `join_ordered_ml_interface` | Match ordered profiles across a Cartesian level boundary. |
 | `src/hierarchy_ml_regular.cpp` | `ml_fine_tiling` | Recover fine tilings and rectangles on regular level transitions. |
+| `src/hierarchy_ml_envelope.cpp` | `join_envelope_ml_interface` | Check child covers and match connected openings on certified envelope walls. |
 | `src/hierarchy_ml_regular_detail.hpp` | `MLFineTiling` | Fine tiling descriptors and regular interface locations. |
 | `src/hierarchy_ml_topology.cpp` | `publish_cartesian_ml_pair` | Construct the two-host Cartesian block and publish joined levels. |
 
@@ -577,6 +629,39 @@ Parent aggregation and multigrid.
 | `src/hierarchy_components.hpp` | `HierarchyComponents` | Track connected groups during parent construction. |
 | `src/hierarchy_level_queries.cpp` | `immediate_face_sources` | Read levels, fragment mappings, face ancestry and internalized faces. |
 | `src/hierarchy_mg_topology.cpp` | `coarsen_material_topology` | Check target and ratios and derive an MG graph from a level. |
+
+## moments
+
+Read-only integration of finite G.T supports, followed by material and hierarchy lookups.
+
+| File | Search key | Responsibility |
+| --- | --- | --- |
+| `include/algoplasma/geometry/moments.hpp` | `prepare_moments` | Owning results, requested families, budgets and public overloads. |
+| `src/integration_support.hpp` | `Surface` | Bounded maps, area densities, rotations and local coordinates. |
+| `src/integration_planar.hpp` | `recorded_polygon` | Planar support interface for exact vertex strings in snapshots and ML tiles. |
+| `src/integration_support.cpp` | `recorded_polygon` | Exact differences, area vectors, bounded algebraic addresses, rectangles and signed planar fans. |
+| `src/integration_compact.cpp` | `compact_surface` | Sparse exceptions, monotone quadratic atoms and bounded section arcs. |
+| `src/integration_nodal_cartesian.cpp` | `nodal_surface` | Create translated polynomial charts on the stored triangles. |
+| `src/section_harmonic_metric.hpp` | `Wave` | Reduce harmonic phase exactly and enclose translated chart metrics. |
+| `src/integration_section_fiber.hpp` | `Fiber` | Translate certified trims and decode ordered conic roots and pairs of levels. |
+| `src/integration_section_height.hpp` | `height_surface` | Map certified mixed and periodic height intervals into oriented strips. |
+| `src/quadratic_envelope_support.hpp` | `EnvelopeSupport` | Restrict G.T corner masks, branch coefficients and the proved simplex diagonal. |
+| `src/integration_envelope.hpp` | `envelope_surface` | Finite simplex chart adapter boundary. |
+| `src/integration_envelope.cpp` | `crossing` | Use the envelope diagonal or retained convex flags for curved surfaces and split openings. |
+| `src/moment_cartesian.cpp` | `prepare_regular` | Precomputed component tables, sparse cut shells, preflight and local retries. |
+| `src/integration_snapshot.cpp` | `cartesian_surface` | Finite snapshot faces, planar rings and selected grid strata. |
+| `src/mother_height_profile.hpp` | `graph_proof` | Optional exact height coefficients retained during G.T construction. |
+| `src/integration_snapshot_caps.hpp` | `mother_surface` | Private physical mother export boundary. |
+| `src/integration_snapshot_caps.cpp` | `export_map` | Bounded elliptic height charts, caps and corresponding side patches. |
+| `src/integration_chord.hpp` | `lateral` | Use stored rays and higher precision to map nearly tangent chord caps and side strips. |
+| `src/integration_cylinder.cpp` | `cylindrical_surface` | Cylindrical angular limits, meridians, height, chord and vertical section patches. |
+| `src/integration_polar.cpp` | `polar_surface` | Parametrize off-axis polar quadric panels, including equators crossing the axis. |
+| `src/moments_detail.hpp` | `MomentWork` | Internal rows, assembly scope, failures and work accounting. |
+| `src/moment_preparation.cpp` | `prepare_moments` | Single-graph row preparation and complete shells. |
+| `src/moment_queries.cpp` | `MomentAccess` | Guarded lookup, total degree and identity checks. |
+| `src/moment_integrals.cpp` | `ChartIntegral` | Adaptive quadrature, graph recurrence, translation, divergence and closure. |
+| `src/moment_revolution.cpp` | `meridian` | Descending scalar moments, independent length checks and angular factors. |
+| `src/moment_hierarchy.cpp` | `formal_face` | Shared ranges, fine-first construction and reuse on MG levels. |
 
 ## legacy
 
@@ -600,4 +685,4 @@ Schema v1 geometry and planar topology.
 | `src/topology_partition.cpp` | `partition_cell` | Partition a planar cell and connect compatible fragments. |
 | `src/topology_validate.cpp` | `validate_storage` | Validate the stored planar geometry and its associations. |
 
-<!-- 2026-12-21 14:07 +0800 | Kunpeng Zhong | create (Codex-assisted) -->
+<!-- 2026-12-27 14:11 +0800 | Kunpeng Zhong | create (Codex-assisted) -->

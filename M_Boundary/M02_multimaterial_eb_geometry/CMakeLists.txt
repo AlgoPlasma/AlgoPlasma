@@ -32,6 +32,25 @@ target_link_libraries(algoplasma_geometry PUBLIC CGAL::CGAL PRIVATE nlohmann_jso
 target_link_libraries(algoplasma_geometry PRIVATE Boost::headers Threads::Threads)
 target_include_directories(algoplasma_geometry PRIVATE ${IMPLICIT_MPFR_INCLUDE_DIR} ${GMP_INCLUDE_DIR})
 target_link_libraries(algoplasma_geometry PRIVATE Ibex::ibex ${IMPLICIT_MPFR_LIBRARY})
+# The supported IBEX/GAOL backend initializes before main. Restrict the
+# interposition to GAOL's two lifecycle calls. The archive is scanned
+# before IBEX, so pull its adapter in at the final link explicitly.
+get_target_property(_m02_gaol_type Ibex::gaol TYPE)
+get_target_property(_m02_ibex_type Ibex::ibex TYPE)
+if(NOT _m02_gaol_type STREQUAL "STATIC_LIBRARY" OR NOT _m02_ibex_type STREQUAL "STATIC_LIBRARY")
+  message(FATAL_ERROR "M02 requires static IBEX and GAOL for floating-point environment isolation")
+endif()
+get_target_property(_m02_geometry_type algoplasma_geometry TYPE)
+if(_m02_geometry_type STREQUAL "STATIC_LIBRARY")
+  set(_m02_link_scope INTERFACE)
+  target_link_options(algoplasma_geometry INTERFACE "LINKER:--undefined=__wrap__ZN4gaol4initEi")
+else()
+  set(_m02_link_scope PRIVATE)
+endif()
+target_link_options(algoplasma_geometry ${_m02_link_scope}
+  "LINKER:--wrap=_ZN4gaol4initEi"
+  "LINKER:--wrap=_ZN4gaol7cleanupEv")
+unset(_m02_link_scope)
 target_link_libraries(algoplasma_geometry PRIVATE CGAL::CGAL_Core)
 target_compile_options(algoplasma_geometry PRIVATE -Wall -Wextra -Wpedantic)
 m02_use_algebraic_headers(algoplasma_geometry)
@@ -50,4 +69,4 @@ if(CMAKE_SOURCE_DIR STREQUAL CMAKE_CURRENT_SOURCE_DIR OR m02_test_driver)
   endif()
 endif()
 
-# 2026-12-20 17:30 +0800 | Kunpeng Zhong | edit (Codex-assisted)
+# 2026-12-27 13:59 +0800 | Kunpeng Zhong | edit (Codex-assisted)

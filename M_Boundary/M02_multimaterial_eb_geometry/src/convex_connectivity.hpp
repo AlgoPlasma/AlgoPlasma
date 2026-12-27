@@ -5,10 +5,12 @@
 #include <functional>
 
 namespace algoplasma::geometry::implicit::detail::convex {
+struct ProfileCover;
 struct Region {
     Cell support;
     Layout layout;
     std::size_t first=0;
+    std::shared_ptr<const ProfileCover> profiles;
 };
 // Original functions and exact parameter domains survive the construction
 // workspace. Regular boxes are described by the host grid alone.
@@ -39,4 +41,4 @@ void assemble(const CheckedDefinition&,const SourceId&,Field,const MaterialTopol
               ConnectivityData&,Work&,const StrictCellSign&);
 } // namespace algoplasma::geometry::implicit::detail::convex
 
-// 2026-12-20 00:13 +0800 | Kunpeng Zhong | edit (Codex-assisted)
+// 2026-12-26 17:26 +0800 | Kunpeng Zhong | edit (Codex-assisted)

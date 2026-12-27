@@ -1,12 +1,11 @@
 // SPDX-License-Identifier: GPL-3.0-only
 #include "../hall_channel/hall_geometry.hpp"
 #include "gallery_output.hpp"
-#include <iostream>
 
 namespace eb = algoplasma::geometry::implicit;
 using gallery::checked;
 
-int main() try {
+gallery::HallLevels gallery::hall_levels() {
     // Original Hall channel in SI units. The whole cylindrical domain is r <= 70 mm.
     eb::Input input;
     input.coordinates = eb::Coordinates::RPhiZ;
@@ -16,11 +15,11 @@ int main() try {
     input.rules = {{{"gas"}, {"plasma"}, "f<0"}, {{"solid"}, {"wall"}, "f>0"}};
     const auto definition = checked(eb::check(input));
 
-    // The host owns these edges. Each level halves the angular and axial step inside a parent cell.
-    const std::vector<std::string> r{"0", ".035", ".050", ".070"};
-    const std::vector<std::string> z0{"0", ".025", ".070"};
-    const std::vector<std::string> z1{"0", ".0125", ".025", ".0475", ".070"};
-    const std::vector<std::string> z2{"0", ".00625", ".0125", ".01875", ".025", ".03625", ".0475", ".05875", ".070"};
+    // Grid views borrow the edge arrays. Keep these fixed demonstration grids alive.
+    static const std::vector<std::string> r{"0", ".035", ".050", ".070"};
+    static const std::vector<std::string> z0{"0", ".025", ".070"};
+    static const std::vector<std::string> z1{"0", ".0125", ".025", ".0475", ".070"};
+    static const std::vector<std::string> z2{"0", ".00625", ".0125", ".01875", ".025", ".03625", ".0475", ".05875", ".070"};
     const std::vector<eb::CylindricalGridView> grids{
         {"Hall", "0", {0,0}, r, z0, eb::FullTurnUniformSectors{4}},
         {"Hall", "1", {1,0}, r, z1, eb::FullTurnUniformSectors{8}},
@@ -41,15 +40,15 @@ int main() try {
     options.budget.maximum_nodes = options.budget.maximum_comparisons = 1u << 21;
     options.budget.maximum_records = 1u << 24;
     options.budget.maximum_evaluations = 12000;
-    const auto hierarchy = checked(eb::build_ml_material_topology(definition, grids, coverage, options));
+    auto hierarchy = checked(eb::build_ml_material_topology(definition, grids, coverage, options));
 
     // Coarsen ML0 into one MG cell using the already built graph.
     const std::vector<std::string> extent{"0", ".070"};
     const eb::CylindricalGridView target{"Hall MG", "1", {0,1}, extent, extent, eb::FullTurnUniformSectors{1}};
     eb::MGCoarseningOptions step{{3,4,2}, "one cell", options.budget, options.limits};
     step.budget.maximum_evaluations = 0;
-    const auto coarse = checked(eb::coarsen_material_topology(*checked(hierarchy.level(0)), target, step));
-    gallery::write_hall(hierarchy, grids, coarse);
-} catch (const std::exception& e) { std::cerr << e.what() << '\n'; return 1; }
+    auto coarse = checked(eb::coarsen_material_topology(*checked(hierarchy.level(0)), target, step));
+    return {grids, std::move(hierarchy), std::move(coarse)};
+}
 
-// 2026-12-17 13:56 +0800 | Kunpeng Zhong | edit (Codex-assisted)
+// 2026-12-27 14:58 +0800 | Kunpeng Zhong | edit (Codex-assisted)

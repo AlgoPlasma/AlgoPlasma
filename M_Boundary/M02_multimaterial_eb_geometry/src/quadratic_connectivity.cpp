@@ -6,6 +6,7 @@
 #include "convex_connectivity.hpp"
 #include "separable_partition.hpp"
 #include "implicit_logic_detail.hpp"
+#include "implicit_equivalence.hpp"
 #include "ordered_root_relation_algebra.hpp"
 #include "parallel_tasks.hpp"
 #include <algorithm>
@@ -551,15 +552,22 @@ bool try_quadratic_connectivity(const CheckedDefinition& def,const SourceId& sou
     std::optional<quad::Quadratic> p;
     std::optional<quad::Envelope> envelope;
     std::vector<quad::Quadratic> forms;
+    std::array<std::string,3> lower,upper;
+    for(unsigned axis=0;axis<3;++axis){
+        const auto& edges=request.grid.edges[axis];
+        lower[axis]=edges.front();
+        upper[axis]=edges.back();
+    }
+    const auto view=equivalent_field(def,source,quad::checked(decimal_box(lower,upper)),work);
     try{
-        envelope=quad::lower_envelope(def,source,data.grid,math,forms);
-        if(!envelope)p=quad::lower(def,source,math);
+        envelope=quad::lower_envelope(view,source,data.grid,math,forms);
+        if(!envelope)p=quad::lower(view,source,math);
     }catch(const root_relation::NonCertificate&){mother_check(work);}
     std::optional<convex::Field> partition;
     if(!p&&!envelope){
-        partition=convex::lower(def,source,math);
+        partition=convex::lower(view,source,math);
         mother_check(work);
-        if(!partition)partition=convex::lower_profiles(def,source,math);
+        if(!partition)partition=convex::lower_profiles(view,source,math);
         mother_check(work);
         if(!partition)return false;
     }
@@ -585,7 +593,7 @@ bool try_quadratic_connectivity(const CheckedDefinition& def,const SourceId& sou
             // Nothing has been published. Retain the work charges and
             // the strict sign certificates until exact clipping finishes.
             envelope.reset();
-            partition=convex::lower(def,source,math);
+            partition=convex::lower(view,source,math);
             mother_check(work);
             if(!partition){
                 const auto& first=data.grid.original.first_cell;
@@ -713,4 +721,4 @@ void walk_quadratic(const ConnectivityData& data,const FragmentAddress* body,voi
 }
 } // namespace algoplasma::geometry::implicit::detail
 
-// 2026-12-20 01:46 +0800 | Kunpeng Zhong | edit (Codex-assisted)
+// 2026-12-26 16:49 +0800 | Kunpeng Zhong | edit (Codex-assisted)

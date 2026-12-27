@@ -117,6 +117,8 @@ struct CylindricalMLHierarchyPiece {
 /// Owned formal layers and one list of the physical interfaces in the active domain.
 class CylindricalMLHierarchy {
 public:
+    /// Formal levels in host order, including layers with no direct window.
+    const std::vector<HierarchyLevel>& levels()const noexcept;
     Result<const HierarchyLevel*> level(unsigned ml)const;
     /// One original active window. A layer with multiple windows reports CYLINDRICAL_ML_MULTIPLE_ACTIVE_SOURCES.
     Result<const ImplicitTopologySnapshot*> active_source(unsigned ml)const;
@@ -162,4 +164,4 @@ Result<CylindricalMLHierarchy> build_ml_material_topology(const CheckedDefinitio
 
 }
 
-// 2026-12-13 18:28 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
+// 2026-12-25 16:30 +0800 | Kunpeng Zhong | edit (Codex-assisted)

@@ -8,7 +8,13 @@
 #include <map>
 #include <tuple>
 namespace algoplasma::geometry::implicit::detail {
-struct PreparationInput {BoundaryPreparationRequest request;CartesianFaceAssembly assembly;std::shared_ptr<const std::string> identity;};
+struct SnapshotCharts;
+struct PreparationInput {
+    BoundaryPreparationRequest request;
+    CartesianFaceAssembly assembly;
+    std::shared_ptr<const std::string> identity;
+    std::shared_ptr<const SnapshotCharts> charts{};
+};
 struct ScalarAnalysisData {ScalarAnalysisKey key;LinePartition partition;std::array<std::string,3> fixed;std::string lower,upper;};
 using PreparationFaceSupport=std::variant<FacePatchSupport,WholeZeroFaceSupport,RootSurfaceSupport,PiecewiseFaceSupportRef,SharedFaceSupportRef,OrderedFaceRef,CylindricalFaceRef>;
 inline const CylindricalFaceRef* cylindrical_face(const GeometricFaceRef&) noexcept;
@@ -132,4 +138,4 @@ std::array<BoundaryPointRef,2> embedded_stratum_endpoints(BoundaryBuilder&,const
 BoundaryPointRef embedded_stratum_point(BoundaryBuilder&,const GeometricFaceRef&,const AreaBoundaryRef&,std::size_t);
 } // namespace algoplasma::geometry::implicit::detail
 
-// 2026-12-14 13:24 +0800 | Kunpeng Zhong | edit (Codex-assisted)
+// 2026-12-26 18:01 +0800 | Kunpeng Zhong | edit (Codex-assisted)

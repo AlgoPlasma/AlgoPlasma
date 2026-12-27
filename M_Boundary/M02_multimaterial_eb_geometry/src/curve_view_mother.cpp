@@ -4,6 +4,7 @@
 #include "signed_factor_plane.hpp"
 #include "section_sweep_detail.hpp"
 #include "coupled_fiber_queries.hpp"
+#include "convex_queries.hpp"
 namespace algoplasma::geometry::implicit::detail {
 std::size_t mother_chart_count(const MotherFeatureAddress& address){
     const auto& context=*address.owner;
@@ -11,6 +12,7 @@ std::size_t mother_chart_count(const MotherFeatureAddress& address){
     if(feature.finite.dimension!=1)return 0;
     if(context.section_sweep)return context.section_sweep->features.at(address.feature).spans.size();
     if(context.coupled_fiber)return context.coupled_fiber->curves.at(address.feature-context.coupled_fiber->vertices.size()).spans.size();
+    if(context.envelope)return context.envelope->charts.at(address.feature-context.envelope->shell.vertices.size()).size();
     if(context.adaptive)return adaptive_mother_curve(address).charts.size();
     std::size_t count=0;
     for(const auto& span:feature.spans)
@@ -51,6 +53,7 @@ void build_mother(CurveViewData& out,const MotherFeatureAddress& ref,AnalysisWor
     if(feature.finite.dimension!=1){out.capability=CurveViewCapability::Unavailable;return;}
     if(c.section_sweep){sweep_build_curve_view(out,ref,work);return;}
     if(c.coupled_fiber){fiber_build_curve_view(out,ref,work);return;}
+    if(c.envelope){convex::curve_view(out,*c.envelope,ref.feature-c.envelope->shell.vertices.size(),w);return;}
     if(c.adaptive){build_adaptive(out,ref,w);return;}
     require(*out.coordinates==Coordinates::XYZ&&!feature.spans.empty(),"mother curve owns actual complete XYZ source spans");
     for(std::size_t span=0;span<feature.spans.size();++span){
@@ -77,6 +80,11 @@ void mother_query(CurveChartLocation& out,const CurveViewData& data,std::size_t 
     const auto& ref=*std::get<OrderedFeatureRef>(*data.backend).mother();
     if(ref.owner->section_sweep){sweep_chart_location(out,ref,index,parameter,end,width,work);return;}
     if(ref.owner->coupled_fiber){fiber_chart_location(out,ref,index,parameter,end,width,work);return;}
+    if(const auto& atlas=ref.owner->envelope){
+        Ledger ledger(work);
+        convex::chart_location(out,*atlas,ref.feature-atlas->shell.vertices.size(),index,parameter,end,width,ledger.w);
+        return;
+    }
     if(ref.owner->adaptive){
         out=accept(adaptive_mother_chart_location(ref,index,parameter,end,width,work));
         if(ref.owner->private_carrier()&&out.position)forget_signed_factor_carrier(*out.position);
@@ -102,4 +110,4 @@ void mother_query(CurveChartLocation& out,const CurveViewData& data,std::size_t 
 }
 }
 
-// 2026-12-04 18:25 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
+// 2026-12-26 18:06 +0800 | Kunpeng Zhong | edit (Codex-assisted)

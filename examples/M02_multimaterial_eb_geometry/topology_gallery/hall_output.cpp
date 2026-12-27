@@ -82,4 +82,9 @@ void write_hall(const eb::CylindricalMLHierarchy& h, const std::vector<eb::Cylin
 }
 }
 
-// 2026-12-07 12:26 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
+int main() try {
+    const auto hall = gallery::hall_levels();
+    gallery::write_hall(hall.hierarchy, hall.grids, hall.coarse);
+} catch (const std::exception& e) { std::cerr << e.what() << '\n'; return 1; }
+
+// 2026-12-27 14:57 +0800 | Kunpeng Zhong | edit (Codex-assisted)

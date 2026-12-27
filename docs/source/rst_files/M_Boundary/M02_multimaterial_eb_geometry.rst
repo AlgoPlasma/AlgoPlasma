@@ -7,13 +7,17 @@ M02 Multi-material Embedded Boundary Geometry
    :titlesonly:
 
    M02_multimaterial_eb_geometry/overview
+   M02_multimaterial_eb_geometry/examples
    M02_multimaterial_eb_geometry/materials
    M02_multimaterial_eb_geometry/analysis
    M02_multimaterial_eb_geometry/topology
    M02_multimaterial_eb_geometry/graph
+   M02_multimaterial_eb_geometry/moments
+   M02_multimaterial_eb_geometry/integration
+   M02_multimaterial_eb_geometry/cylindrical
    M02_multimaterial_eb_geometry/hierarchy
+   M02_multimaterial_eb_geometry/level-set
    M02_multimaterial_eb_geometry/implementation
-   M02_multimaterial_eb_geometry/examples
    M02_multimaterial_eb_geometry/validation
    M02_multimaterial_eb_geometry/reference
    M02_multimaterial_eb_geometry/sources
@@ -27,54 +31,50 @@ M02 Multi-material Embedded Boundary Geometry
 
 .. container:: ap-lang ap-lang-zh m02-lesson
 
-   .. rubric:: 从一张曲面到一张连通图
+   .. rubric:: 网格中的材料分区与物理矩
 
-   一张壁面穿过背景网格时，相邻格中的等离子体能从哪里通过？同一格中的两块等离子体能否绕过壁面相遇？M02 接收已有网格、隐函数和材料规则，给出每格的连通区域、普通开口、材料界面及各面的两侧。它与 M01 独立。
+   想象一个格子里有两团等离子体，中间是一片弯曲的壁材。两团等离子体在格内相通吗？每一团占了多大体积，接触了多少壁面？M02 先用 **拓扑图** 记录材料体、面和它们的连接关系，再为图中的体和面准备 **物理矩**。体积和面积就是其中的零次矩。
 
    .. figure:: /images/M_Boundary/M02_multimaterial_eb_geometry/workflow.svg
       :align: center
       :width: 800px
-      :alt: 从网格和材料规则到只读图的流程。
+      :alt: 从已有网格和材料定义到拓扑图，再沿图查询物理矩。
 
-      中间三列展示可利用的几何信息。程序按入口和已确认的条件选取方法。建图后可查询相邻面，未决时报告原因。
+      调用流程示意。P 是等离子体，W 是壁材。只查邻接时，建图即可。需要积分时，把原图交给 ``prepare_moments``，继续使用图上的体和面标识。
 
-   **第一次接触 EB**，从 :doc:`单格球面算例 <M02_multimaterial_eb_geometry/overview>` 开始。**已有网格**，直接 :doc:`运行 C++ 示例 <M02_multimaterial_eb_geometry/examples>`。**想核对结果**，查看 :doc:`六组算例 <M02_multimaterial_eb_geometry/validation>`。
+   .. rubric:: 三个教学算例
 
-   .. rubric:: 阅读路线
+   1. **一个格子里的球面。** :doc:`01 数体和面 <M02_multimaterial_eb_geometry/overview>`，再 :doc:`02 跑通 C++ 示例 <M02_multimaterial_eb_geometry/examples>`，用八分之一球的体积和面积检查输出。
+   2. **两个格子里的四种材料。** :doc:`03 写材料规则 <M02_multimaterial_eb_geometry/materials>`，:doc:`04 找出格内的曲面 <M02_multimaterial_eb_geometry/analysis>`，:doc:`05 拼接共享面 <M02_multimaterial_eb_geometry/topology>`，再 :doc:`06 从任意一个体出发查邻居 <M02_multimaterial_eb_geometry/graph>`。
+   3. **从球面到霍尔通道。** :doc:`07 用矩积分多项式 <M02_multimaterial_eb_geometry/moments>`，:doc:`08 从边界恢复体矩 <M02_multimaterial_eb_geometry/integration>`，:doc:`09 在柱坐标下核对八次矩 <M02_multimaterial_eb_geometry/cylindrical>`，:doc:`10 沿多层网格汇总 <M02_multimaterial_eb_geometry/hierarchy>`。
 
-   1. :doc:`单格与总体框架 <M02_multimaterial_eb_geometry/overview>` · :doc:`隐函数与材料 <M02_multimaterial_eb_geometry/materials>`。从球面切割单格的例子入手，学习如何用函数符号区分材料。
-   2. :doc:`几何分析 <M02_multimaterial_eb_geometry/analysis>` · :doc:`拓扑构建 <M02_multimaterial_eb_geometry/topology>` · :doc:`连通图 <M02_multimaterial_eb_geometry/graph>`。理解整块排除、精确求交和局部细分如何帮助确定真实邻接。
-   3. :doc:`坐标与网格层级 <M02_multimaterial_eb_geometry/hierarchy>` · :doc:`实现与性能 <M02_multimaterial_eb_geometry/implementation>`。处理轴线、粗细层交接和大网格存储。
-   4. :doc:`编译与调用 <M02_multimaterial_eb_geometry/examples>` · :doc:`算例与验证 <M02_multimaterial_eb_geometry/validation>`。用 C++ 查询，按可独立核对的几何关系检验结果。
+   .. rubric:: 算例接入与参考资料
 
-   :doc:`接口参考 <M02_multimaterial_eb_geometry/reference>` 汇总入口、条件和诊断。:doc:`文献与致谢 <M02_multimaterial_eb_geometry/sources>` 列出方法和软件来源。
-
-   本篇覆盖静态几何。网格由宿主提供，几何矩积分、场方程、粒子更新及表面演化另行处理。
+   - 网格由宿主提供，M02 可独立于 M01 使用。换一份边界数据时，先看 :doc:`11 更新几何快照 <M02_multimaterial_eb_geometry/level-set>`。构建未完成或结果有疑问时，查 :doc:`12 精度、开销与诊断 <M02_multimaterial_eb_geometry/implementation>`。
+   - :doc:`算例与验证 <M02_multimaterial_eb_geometry/validation>` 给出可复核的结果。:doc:`接口速查 <M02_multimaterial_eb_geometry/reference>` 汇总入口和适用条件。:doc:`文献与致谢 <M02_multimaterial_eb_geometry/sources>` 列出方法和软件来源。
 
 .. container:: ap-lang ap-lang-en m02-lesson
 
-   .. rubric:: From a surface to a connectivity graph
+   .. rubric:: Material regions and physical moments
 
-   Where can plasma cross a cell face? Can two pockets of plasma in the same cell reach one another around a wall? Given an existing mesh, implicit functions and material rules, M02 identifies connected regions within cells, openings, material interfaces and the regions on either side. It works independently of M01.
+   A curved wall separates two pockets of plasma in a cell. Can they meet inside the cell? How much volume does each occupy, and how much wall does it touch? M02 records fragments, faces and their connections in a **topology graph**. It can then prepare **physical moments** for those entities. Volume and area are the zeroth moments.
 
    .. figure:: /images/M_Boundary/M02_multimaterial_eb_geometry/workflow.svg
       :align: center
       :width: 800px
-      :alt: From a host grid and material rules to a read-only graph.
+      :alt: From a host mesh and material definitions to a graph and its physical moments.
 
-      The middle row shows different sources of geometric information. Available methods depend on the entry point and the conditions that can be established. An unresolved case reports a cause. A successful graph lets you start at a region and visit its incident faces.
+      API flow. P denotes plasma and W denotes wall material. Stop at the graph for connectivity. For integrals, pass the graph to ``prepare_moments`` and keep using its fragment and face identifiers.
 
-   **Introduction.** Start with :doc:`a sphere in one cell <M02_multimaterial_eb_geometry/overview>`. **With an existing mesh.** :doc:`Run the C++ example <M02_multimaterial_eb_geometry/examples>`. **Validation.** Compare :doc:`six worked cases <M02_multimaterial_eb_geometry/validation>`.
+   .. rubric:: Three worked examples
 
-   .. rubric:: Reading guide
+   1. **A sphere in one cell.** :doc:`01 Count fragments and faces <M02_multimaterial_eb_geometry/overview>` and :doc:`02 run the C++ examples <M02_multimaterial_eb_geometry/examples>`. Compare the output with the volume and area of one octant.
+   2. **Four materials in two cells.** :doc:`03 Write the material rules <M02_multimaterial_eb_geometry/materials>`, :doc:`04 find surfaces inside a cell <M02_multimaterial_eb_geometry/analysis>`, :doc:`05 match shared faces <M02_multimaterial_eb_geometry/topology>` and :doc:`06 visit the neighbors of a fragment <M02_multimaterial_eb_geometry/graph>`.
+   3. **From the sphere to a Hall channel.** :doc:`07 Integrate a polynomial <M02_multimaterial_eb_geometry/moments>`, :doc:`08 recover volume moments from the boundary <M02_multimaterial_eb_geometry/integration>`, :doc:`09 check eighth-degree moments on a cylindrical mesh <M02_multimaterial_eb_geometry/cylindrical>` and :doc:`10 combine results across levels <M02_multimaterial_eb_geometry/hierarchy>`.
 
-   1. :doc:`One cell and the big picture <M02_multimaterial_eb_geometry/overview>` · :doc:`Implicit geometry and materials <M02_multimaterial_eb_geometry/materials>`. Read signs and count the pieces of a cell cut by a sphere.
-   2. :doc:`Geometric analysis <M02_multimaterial_eb_geometry/analysis>` · :doc:`Topology construction <M02_multimaterial_eb_geometry/topology>` · :doc:`Connectivity graph <M02_multimaterial_eb_geometry/graph>`. See how range exclusion, exact intersections and local subdivision establish adjacency.
-   3. :doc:`Coordinates and hierarchies <M02_multimaterial_eb_geometry/hierarchy>` · :doc:`Implementation and performance <M02_multimaterial_eb_geometry/implementation>`. Follow the axis, coarse–fine boundaries and large meshes.
-   4. :doc:`Getting started <M02_multimaterial_eb_geometry/examples>` · :doc:`Examples and validation <M02_multimaterial_eb_geometry/validation>`. Query C++ results and check them against independently derived geometry.
+   .. rubric:: Mesh integration and reference material
 
-   Use the :doc:`API reference <M02_multimaterial_eb_geometry/reference>` for contracts and diagnostics. See :doc:`references and acknowledgments <M02_multimaterial_eb_geometry/sources>` for methods and software.
+   - The host supplies the mesh. M02 works independently of M01. See :doc:`11 Update a geometry snapshot <M02_multimaterial_eb_geometry/level-set>` when the boundary changes and :doc:`12 Accuracy, cost and diagnostics <M02_multimaterial_eb_geometry/implementation>` to investigate a result or an incomplete build.
+   - :doc:`Examples and validation <M02_multimaterial_eb_geometry/validation>` gives reference results. The :doc:`API guide <M02_multimaterial_eb_geometry/reference>` lists entry points and conditions. See :doc:`References and acknowledgments <M02_multimaterial_eb_geometry/sources>` for methods and software.
 
-   This guide covers static geometry on a host mesh. Moment integration, field equations, particle updates and surface evolution are separate tasks.
-
-.. 2026-12-21 13:18 +0800 | Kunpeng Zhong | edit (Codex-assisted)
+.. 2026-12-27 16:36 +0800 | Kunpeng Zhong | edit (Codex-assisted)

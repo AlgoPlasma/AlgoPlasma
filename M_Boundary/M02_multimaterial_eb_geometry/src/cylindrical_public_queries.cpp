@@ -5,6 +5,8 @@
 #include "cylindrical_angular.hpp"
 #include "cylindrical_channel_detail.hpp"
 #include "cylindrical_height_detail.hpp"
+#include "cylindrical_nodal.hpp"
+#include "cylindrical_height_arithmetic.hpp"
 #include "cylindrical_numeric_detail.hpp"
 #include "finite_normal_interval_detail.hpp"
 #include "scoped_mpfr_detail.hpp"
@@ -140,12 +142,25 @@ CylindricalFeatureRelation relation(const CylindricalFaceRef& ref,std::size_t in
     if(index<face.edges.size())return ref.owner->edge_uses[face.edges[index]].relation;
     return ref.owner->point_uses[face.points[index-face.edges.size()]].relation;
 }
+// The two chart banks on a full turn share the same physical curve.
+// Keep both uses, but enumerate a face's interior geometry only once.
+// Lift::close_face already groups point uses by physical point.
+bool first_interior_curve(const CylindricalFaceRef& ref,std::size_t ordinal)noexcept{
+    const auto& graph=*ref.owner;
+    const auto& edge=graph.edge_uses[ordinal];
+    for(const auto prior:graph.curves[edge.curve].uses){
+        if(prior==ordinal)break;
+        const auto& use=graph.edge_uses[prior];
+        if(use.face==ref.face&&use.relation==CylindricalFeatureRelation::Interior)return false;
+    }
+    return true;
+}
 template<class F>
 void for_internal(const CylindricalFaceRef& ref,F visit) {
     const auto& face=skeleton_face(ref);
     for(auto i:face.edges){
         const auto& use=ref.owner->edge_uses[i];
-        if(use.relation==CylindricalFeatureRelation::Interior)visit(use.curve,1);
+        if(use.relation==CylindricalFeatureRelation::Interior&&first_interior_curve(ref,i))visit(use.curve,1);
     }
     for(auto i:face.points){
         const auto& use=ref.owner->point_uses[i];
@@ -178,7 +193,8 @@ void add_features(FiniteFaceQuery& result,const FiniteFaceSupportRef& support,co
         if(relation(ref,i)==CylindricalFeatureRelation::Boundary)
             result.boundary_occurrences.push_back(cylindrical_native_use(support,i));
         else{
-            result.internal_features.push_back(FiniteAccess::feature(f));
+            if(i>=face.edges.size()||first_interior_curve(ref,face.edges[i]))
+                result.internal_features.push_back(FiniteAccess::feature(f));
             if(i<face.edges.size()&&ref.owner->edge_uses[face.edges[i]].crease)result.crease=true;
         }
     }
@@ -282,6 +298,8 @@ Box physical_gradient(const CylindricalHeightEvaluation& eval){
 }
 FiniteNormalValue height_normal(const CylindricalHeightLaw& law,const CylindricalPointAddress& point,
     const NormalQueryRequest& request,geometry_internal::Work& w) {
+    if(law.radial!=0&&point.axis())
+        fail("CYLINDRICAL_CONE_TIP_UNRESOLVED","the cone tip has no single physical normal",law.source.value);
     ScopedMpfrEnvironment numeric("cylindrical height normal");
     const auto original=checked(cylindrical_height_at_with_work(law,point,w.work));
     if(const auto g=exact_gradient(original))return unit({common((*g)[0]),common((*g)[1]),common((*g)[2])},request,w);
@@ -294,7 +312,24 @@ FiniteNormalValue height_normal(const CylindricalHeightLaw& law,const Cylindrica
 FiniteNormalValue original_normal(const CylindricalFaceRef& ref,const CylindricalPointAddress& point,
     const NormalQueryRequest& request,geometry_internal::Work& w){
     if(const auto* c=cut(*ref.owner))return unit(gradient(*c),request,w);
-    if(const auto* data=height(*ref.owner))return height_normal(data->proof.law,point,request,w);
+    if(const auto* data=height(*ref.owner)){
+        if(data->meridian&&data->meridian->nodal){
+            // Even at a kink there is one limiting normal per incident
+            // segment. Its negative boundary runs CCW in (r,z).
+            const auto& m=*data->meridian;
+            const auto ends=*m.curves[*m.faces[ref.face].curve].endpoints;
+            const auto& a=m.knots[ends[0]];
+            const auto& b=m.knots[ends[1]];
+            const height_arithmetic::Exact exact(w.work.budget.line.maximum_coefficient_bits);
+            CylindricalHeightLaw plane{};
+            plane.source=data->proof.law.source;
+            plane.radial=exact.add(b.z.base,-a.z.base);
+            plane.axial=exact.add(a.r.base,-b.r.base);
+            plane.constant=exact.add(-exact.mul(plane.radial,a.r.base),-exact.mul(plane.axial,a.z.base));
+            return height_normal(plane,point,request,w);
+        }
+        return height_normal(data->proof.law,point,request,w);
+    }
     if(const auto& data=pure(*ref.owner).angular){
         const auto& a=data->planes.at(data->faces.at(ref.face).source.value()).coefficients;
         return unit({common(a[0]),common(a[1]),0},request,w);
@@ -321,7 +356,12 @@ void height_source(FiniteSourceQuery& result,const CylindricalPureTopology& topo
     const CylindricalPointAddress& point,AnalysisWork& work){
     ScopedMpfrEnvironment numeric("cylindrical height source");
     const auto& grid=topology.grid;
-    const auto& law=topology.height->proof.law;
+    const auto& m=topology.height->meridian;
+    // Never copy a published height law. Its CORE coefficients use
+    // intrusive reference counts. Only P1 queries need a local plane.
+    std::optional<NodalTrace> trace;
+    if(m&&m->nodal)trace.emplace(nodal_trace(topology,point,work));
+    const auto& law=trace?trace->plane:topology.height->proof.law;
     const auto& low=grid.radial_edges.front();
     const auto& high=grid.radial_edges.back();
     if(point.radius_squared<low*low||point.radius_squared>high*high||
@@ -336,6 +376,10 @@ void height_source(FiniteSourceQuery& result,const CylindricalPureTopology& topo
     result.diagnostics=std::move(original.diagnostics);
     result.value=outward(original.value[0],original.value[1]);
     if(original.value[0]==original.value[1])result.exact_value=w.text(common(original.value[0]));
+    if((trace&&!trace->smooth)||(law.radial!=0&&point.axis())){
+        result.smoothness=Smoothness::NonsmoothCandidate;
+        return;
+    }
     if(const auto g=exact_gradient(original))exact_original_gradient(result,*g,w);
     else result.gradient=physical_gradient(original);
 }
@@ -601,6 +645,17 @@ void finish_normal(GeometryQueryState& state,std::vector<Diagnostic>& diagnostic
 }
 }
 
+bool cylindrical_nodal(const CylindricalSkeleton& graph) noexcept {
+    const auto* data=height(graph);
+    return data&&data->meridian&&data->meridian->nodal;
+}
+bool cylindrical_nodal_axis_zero(const CylindricalSkeleton& graph,const P3& p,Coordinates coordinates,AnalysisWork& work){
+    if(!cylindrical_nodal(graph))return false;
+    const auto point=point_address(graph,p,coordinates,work);
+    const auto trace=nodal_trace(pure(graph),point,work);
+    const height_arithmetic::Exact exact(work.budget.line.maximum_coefficient_bits);
+    return exact.add(trace.plane.constant,exact.mul(trace.plane.axial,point.height()))==0;
+}
 const CheckedDefinition& cylindrical_definition(const CylindricalSkeleton& graph) noexcept {
     return std::visit([](const auto& owner)->const CheckedDefinition&{return owner->definition;},graph.geometry);
 }
@@ -817,7 +872,9 @@ Result<FiniteSourceQuery> cylindrical_source_query(const SourceSupportRef& ref,c
             channel_source(result,ref,face,point,work);
             return success(std::move(result));
         }
-        if(height(*face.owner)){
+        // Reduced supports preserve the sign and the unit normal on F=0.
+        // Original scalar and gradient queries need the full expression.
+        if(height(*face.owner)&&!pure(*face.owner).prepared){
             height_source(result,pure(*face.owner),point,work);
             return success(std::move(result));
         }
@@ -892,8 +949,27 @@ Result<FiniteOriginalNormalQuery> cylindrical_original_normals(const FiniteFaceS
             return success(std::move(result));
         }
         const auto piece=support.piece(0);
-        auto normal=cut(*ref.owner)?unit(gradient(*cut(*ref.owner)),request,ledger.w):
-            original_normal(ref,point_address(*ref.owner,coordinates,kind,work),request,ledger.w);
+        const auto point=point_address(*ref.owner,coordinates,kind,work);
+        if(const auto* data=height(*ref.owner);data&&data->meridian&&data->meridian->nodal){
+            const auto trace=nodal_trace(pure(*ref.owner),point,work);
+            if(!trace.smooth||(point.axis()&&trace.plane.radial!=0)){
+                charge_record(2);
+                result.state=GeometryQueryState::Unresolved;
+                result.diagnostics.push_back({"CYLINDRICAL_NODAL_GRADIENT_UNRESOLVED",
+                    "the interpolant has no unique Cartesian gradient here",trace.plane.source.value});
+                result.uses.push_back({piece,piece.source(0),{},PiecewiseDifferentiability::NotDifferentiable});
+                return success(std::move(result));
+            }
+        }
+        if(const auto* data=height(*ref.owner);data&&data->proof.law.radial!=0&&point.axis()){
+            charge_record(2);
+            result.state=GeometryQueryState::Unresolved;
+            result.diagnostics.push_back({"CYLINDRICAL_CONE_TIP_UNRESOLVED",
+                "the cone tip has no single Cartesian gradient",data->proof.law.source.value});
+            result.uses.push_back({piece,piece.source(0),{},PiecewiseDifferentiability::NotDifferentiable});
+            return success(std::move(result));
+        }
+        auto normal=original_normal(ref,point,request,ledger.w);
         finish_normal(result.state,result.diagnostics,normal);
         charge_record();
         result.uses.push_back({piece,piece.source(0),std::move(normal),PiecewiseDifferentiability::Differentiable});
@@ -943,4 +1019,4 @@ Result<FaceNormalQuery> cylindrical_reference_normals(const FiniteFaceDirectionR
 }
 }
 
-// 2026-12-20 01:00 +0800 | Kunpeng Zhong | edit (Codex-assisted)
+// 2026-12-27 14:17 +0800 | Kunpeng Zhong | edit (Codex-assisted)

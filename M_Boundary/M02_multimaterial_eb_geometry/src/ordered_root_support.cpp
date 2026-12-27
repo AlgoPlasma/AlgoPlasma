@@ -7,6 +7,7 @@
 #include "curved_rim_topology.hpp"
 #include "section_sweep_detail.hpp"
 #include "coupled_fiber_queries.hpp"
+#include "convex_queries.hpp"
 namespace algoplasma::geometry::implicit::detail {
 namespace {
 using geometry_internal::P3;using geometry_internal::Q;
@@ -55,6 +56,7 @@ Result<FragmentPointQuery> ordered_volume_query(const OrderedVolumeRef& address,
     if(auto mother=address.mother()){
         if(mother->owner->section_sweep)return sweep_volume_query(*mother,p,work);
         if(mother->owner->coupled_fiber)return fiber_volume_query(*mother,p,work);
+        if(mother->owner->envelope)return convex::volume_query(*mother,p,work);
         if(mother->owner->curved_rim)return curved_rim_volume_with_work(*mother,p,work);
         if(mother->owner->adaptive)return adaptive_mother_volume_query(*mother,p,work);
         return {std::nullopt,{{"TOPOLOGY_EXACT_UNSUPPORTED","mother volume preserves the original finite-decimal source query contract","mother volume"}}};
@@ -190,4 +192,4 @@ Result<BoundaryCurveLocation> ordered_curve_position(const OrderedFeatureRef& ad
 }
 }
 
-// 2026-12-04 18:25 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
+// 2026-12-26 18:06 +0800 | Kunpeng Zhong | edit (Codex-assisted)

@@ -92,6 +92,10 @@ struct CylindricalSkeleton {
     std::vector<std::size_t> ordinary_face_rows{}; ///< Selected true native grid faces in a finite geometry-only view.
     bool joined_horizontal_intervals=false;
 };
+/// Unpublished incidence draft. The formal publisher transfers completed
+/// endpoint walks before freezing the shared finite support.
+Result<CylindricalSkeleton> assemble_cylindrical_skeleton_with_work(
+    CylindricalSkeletonOwner,AnalysisWork&);
 Result<std::shared_ptr<const CylindricalSkeleton>> build_cylindrical_skeleton_with_work(
     CylindricalSkeletonOwner,AnalysisWork&);
 Result<std::shared_ptr<const CylindricalSkeleton>> build_cylindrical_ordinary_face_view_with_work(
@@ -112,4 +116,4 @@ Result<CylindricalFeaturePosition> cylindrical_skeleton_point_position_with_work
 
 }
 
-// 2026-12-13 18:06 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
+// 2026-12-27 13:56 +0800 | Kunpeng Zhong | edit (Codex-assisted)

@@ -4,6 +4,25 @@
 
 Use filenames relative to [src](../../../M_Boundary/M02_multimaterial_eb_geometry/src/). The public v2 namespace is `algoplasma::geometry::implicit`. The following is a decision tree. Branches are conditional, and internal functions can be called by multiple builders.
 
+## Moment support
+
+Check the [integration files](SourceMap.md#moments) only after identifying the published finite owner. For a regular box or wall, `fill_axis` subtracts the public binary64 centre over the rationals. `prepare_regular` groups equal one-dimensional factors separately for each power and stores the final products. During lookup the factor indices select one stored value. No factor multiplication, geometry query or quadrature occurs there.
+
+`compact_exceptions` skips strict blocks and expands only split representatives and exceptional walls. In a repeated section choose the cell map for volumes and lateral faces, the knot map for transverse faces. On quadrics the left event owns a shared opening when present. `compact_minimum` counts mandatory charts once from the same event inventory. Keep its estimate below the actual initial quadrature work whenever the rules change.
+
+- On a monotone quadratic atom choose a projection with derivative separated from zero. Transform the two physical coordinates using endpoint speeds. When every direction has a stationary end the atom retains the graded form-space chart. The incident labels supply signs.
+- `EnvelopeSupport` reads an existing common-quadratic envelope proof. The stored diagonal, owner masks and affine differences between the retained forms identify bounded patches. A positive-definite shared part alone does not establish these conditions. For the convex backend, `convex_surface` uses the grouped tetrahedra and wall triangles of the actual connected component. The certified vertex signs, polynomial values, branch index and symmetric matrix determine the restriction including cross terms. For a folded harmonic height, follow `convex_profile.cpp` and `integration_profile.cpp` from the retained branch and its bounded intervals. A shared implicit expression alone cannot supply the missing trims. A mixed triangle has an affine density along each straight fibre. The column rule integrates the moment polynomial and this extra factor exactly. Refine only transversely.
+- A section arc uses the existing trims and branch ordinal. `Trim` distinguishes exact zero from a narrow nonzero root. `Fiber` checks the carrier identity before using a quadratic root or a pair of conic levels. An angle on a circular or hyperbolic arc avoids inverse-root endpoint layers. Signed caps preserve holes. A sweep stays in a local Cartesian frame until centring.
+- The snapshot adapter consumes planar loops, oriented affine pieces, ordinary untrimmed walls and product ranges with exact endpoints.
+
+A mother with a single source may retain an exact height profile during `mother_faces.cpp` assembly. `mother_height_profile.hpp` accepts a bounded symbolic coefficient reduction. An unsupported form leaves this optional pointer empty. The current double-cap adapter requires a linear height coordinate and an exponential of a diagonal quadratic whose elliptic sections are centred at a box corner. Both cap arcs must fit the finite lateral domain. The adapter checks face ownership and trim conditions before using those coefficients. For other ordered roots, transverse intersections or incomplete boundary evidence return a missing-support diagnostic. The topology remains usable independently.
+
+For a certified upper or lower envelope, follow `envelope_sense` in `piecewise_affine.cpp`. Each selected affine piece is compared with the losing subtree's coefficients. An optional Fourier–Motzkin projection on the closed box removes a branch only after proving infeasibility. A guard is redundant only if its closed opposite is impossible with the remaining guards. Erase such guards sequentially, retaining ties. The projection stops at its row or arithmetic threshold and leaves unproved constraints intact. Work limits still apply.
+
+For an upper envelope, `piecewise_material.cpp` intersects the open negative half-spaces to get the strict negative set and the closed ones to get the nonpositive set. Their difference is the zero set. The complement of the closed set is positive. Negate coefficients and exchange signs for a lower envelope. Other expressions keep the bounded candidate-by-candidate construction. Check equality strata explicitly even when the two volume labels agree.
+
+The chart locator in `piecewise_finite_chart.cpp` first checks all exact vertices and edges. In the complement, intersect a positive horizontal ray at height y + ε, with ε positive and infinitesimal. Sort the eligible upward halfedges by the exact intercept at y, breaking ties by dx/dy. The first hit has the requested DCEL face on its left. This also works for holes and disconnected cycles. Charge the actual visits and rational arithmetic. Exact ties at the query point were already resolved before testing the ray.
+
 ## Input
 
 ```text
@@ -88,4 +107,4 @@ Start with `adaptive_leaf_cover.cpp` → `adaptive_leaf_faces.cpp` → `adaptive
 
 `algoplasma::geometry::load_geometry_file` and `build_topology` use `input.cpp`, `geometry.cpp`, `exact.cpp` and `topology.cpp` with the planar partition, assembly and validation files. `topology_local.cpp` supports local subdivisions. Check the [v1 contract](../../source/rst_files/M_Boundary/M02_multimaterial_eb_geometry/affine-v1.md) before changing units, scoped splits, Cartesian2 or full-turn RZ. A name starting with `topology_` is not sufficient to identify this route. Check the namespace and request type.
 
-<!-- 2026-12-21 14:24 +0800 | Kunpeng Zhong | edit (Codex-assisted) -->
+<!-- 2026-12-26 19:42 +0800 | Kunpeng Zhong | edit (Codex-assisted) -->

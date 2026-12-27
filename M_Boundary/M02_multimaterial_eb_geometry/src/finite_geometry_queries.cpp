@@ -2,6 +2,7 @@
 #include "oblique_affine_support.hpp"
 #include "ordered_root_support_detail.hpp"
 #include "area_support_detail.hpp"
+#include "implicit_equivalence.hpp"
 namespace algoplasma::geometry::implicit::detail {
 Rational recorded_original_rational(const std::string&,std::size_t);
 }
@@ -218,7 +219,8 @@ Result<AreaPointQuery> area_exact(const PlanarAreaSupport& area,const std::array
     if(source&&physical)if(auto ordinary=std::get_if<std::shared_ptr<const PlanarData>>(&data->owner)){
         const auto& owner=**ordinary;const auto& context=*owner.context;
         support_internal::require(owner.completeness==LineCompleteness::Complete&&source->source()==context.request.source&&
-            &SupportAccess::definition(source->definition())==&SupportAccess::definition(context.definition),"FINITE_AREA_SOURCE","exact point sign must belong to this actual original area owner");
+            &SupportAccess::definition(source->definition())==&SupportAccess::definition(field_owner(context.definition)),
+            "FINITE_AREA_SOURCE","exact point sign must belong to this actual original area owner");
         const auto& axes=context.request.axes;int third=3-axes[0]-axes[1];
         support_internal::require((*physical)[axes[0]]==p[0]&&(*physical)[axes[1]]==p[1]&&(*physical)[third]==native_decimal(context.request.fixed,w),"FINITE_AREA_BINDING","exact sign uses the actual fixed plane and projection");
         std::vector<RectangleEdge> edges;
@@ -339,4 +341,4 @@ Result<FiniteFaceQuery> query_with_work(const FiniteFaceSupportRef& ref,const P3
 }
 }
 
-// 2026-12-14 13:24 +0800 | Kunpeng Zhong | edit (Codex-assisted)
+// 2026-12-26 18:43 +0800 | Kunpeng Zhong | edit (Codex-assisted)

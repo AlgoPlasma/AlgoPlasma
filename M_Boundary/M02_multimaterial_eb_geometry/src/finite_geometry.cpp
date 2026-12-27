@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 #include "oblique_affine_support.hpp"
 #include "cartesian_faces_detail.hpp"
+#include "implicit_equivalence.hpp"
 #include "ordered_root_support_detail.hpp"
 #include "ordered_clip_detail.hpp"
 #include "transverse_detail.hpp"
@@ -10,6 +11,7 @@
 #include "curved_rim_signs.hpp"
 #include "section_sweep_detail.hpp"
 #include "coupled_fiber_geometry.hpp"
+#include "convex_charts.hpp"
 #include "cylindrical_public_detail.hpp"
 #include <stdexcept>
 namespace algoplasma::geometry::implicit::detail::finite_internal {
@@ -19,8 +21,8 @@ const CheckedDefinition& definition(const GeometricFaceRef& g)noexcept{
     if(auto p=g.piecewise_support())return p->definition();
     if(auto p=g.shared_support())return p->definition();
     const auto& d=BoundaryAccess::get(g);
-    if(!d.input&&d.owner)return CellAccess::get(*d.owner).context->definition;
-    return FacesAccess::get(d.input->assembly).input->definition;
+    if(!d.input&&d.owner)return field_owner(CellAccess::get(*d.owner).context->definition);
+    return field_owner(FacesAccess::get(d.input->assembly).input->definition);
 }
 std::size_t piece_position(const FiniteFaceSupportRef& f,std::size_t ordinal,Work& w){
     auto g=f.original_geometry();
@@ -38,7 +40,15 @@ namespace algoplasma::geometry::implicit {
 FiniteFaceSupportRef GeometricFaceRef::finite_support()const{return FiniteFaceSupportRef(*this);}
 Result<FiniteFaceQuery> GeometricFaceRef::query(const ExactPhysicalPoint& p,const AnalysisBudget& b)const{return finite_support().query(p,b);}
 const std::string& FiniteFaceSupportRef::key()const noexcept{return geometry_.key();}
-const CheckedDefinition& FiniteFaceSupportRef::definition()const noexcept{return detail::finite_internal::definition(geometry_);}
+const CheckedDefinition* FiniteFaceSupportRef::analytic_definition()const noexcept{
+    const auto* p=detail::cylindrical_face(geometry_);
+    if(p&&detail::cylindrical_nodal(*p->owner))return nullptr;
+    return &detail::finite_internal::definition(geometry_);
+}
+const CheckedDefinition& FiniteFaceSupportRef::definition()const{
+    if(const auto* d=analytic_definition())return *d;
+    throw std::logic_error("a nodal field has no analytic definition");
+}
 const GridFaceKey* FiniteFaceSupportRef::grid_face()const noexcept{return geometry_.grid_face();}
 const CellKey* FiniteFaceSupportRef::cell()const noexcept{return geometry_.cell();}
 std::size_t FiniteFaceSupportRef::piece_count()const noexcept{
@@ -76,6 +86,7 @@ std::size_t FiniteFacePieceRef::source_count()const noexcept{
     if(auto p=detail::cylindrical_face(face_.original_geometry()))return detail::cylindrical_face_source_count(*p,index_);
     if(auto p=detail::ordered_face(detail::FiniteAccess::geometry(face_)))if(auto m=p->mother()){
         if(m->owner->coupled_fiber)return m->owner->coupled_fiber->topology.faces[m->face].source.has_value();
+        if(m->owner->envelope)return m->owner->faces[m->face].source_zero;
         return m->owner->section_sweep?1:detail::mother_piece(*m,index_).source_count();
     }
     if(auto p=detail::ordered_face(detail::FiniteAccess::geometry(face_))){auto original=detail::ordered_piece_face(*p,index_);p=&original;if(auto transverse=p->transverse())return transverse->owner->faces[transverse->face].source_slots.size();if(auto clipped=p->clipped())return clipped->owner->faces[clipped->piece].source_slots.size();const auto& slots=detail::ordered_face_record(*p).source_indices;return slots.empty()?2:slots.size();}
@@ -105,6 +116,7 @@ const SourceId& SourceSupportRef::source()const noexcept{
             return detail::sweep_patch_source(*sweep,sweep->patches[patch]);
         }
         if(const auto& fiber=m->owner->coupled_fiber)return *fiber->topology.faces[m->face].source;
+        if(const auto& atlas=m->owner->envelope)return atlas->shell.data->convex->source;
         return m->owner->strict_section?m->owner->strict_section->source:m->owner->curved_rim?m->owner->curved_rim->source:
             m->owner->signed_factor?m->owner->signed_factor->source:detail::mother_piece(*m,piece_.index()).source(index_).source();
     }
@@ -116,11 +128,14 @@ const SourceId& SourceSupportRef::source()const noexcept{
     if(const auto& d=detail::BoundaryAccess::get(g);!d.input&&d.owner)return d.owner->request().source;
     return detail::BoundaryAccess::get(g).input->request.faces.source;
 }
-const CheckedDefinition& SourceSupportRef::definition()const noexcept{return piece_.face().definition();}
+const CheckedDefinition* SourceSupportRef::analytic_definition()const noexcept{return piece_.face().analytic_definition();}
+const CheckedDefinition& SourceSupportRef::definition()const{return piece_.face().definition();}
 std::size_t SourceSupportRef::declaration_index()const noexcept{
     if(auto p=piecewise_fact())return p->record().declaration_index;
     if(auto p=shared_fact())return p->record().declaration_index;
-    return detail::SupportAccess::definition(definition()).functions.find(source().value)->second;
+    const auto* d=analytic_definition();
+    if(!d)return 0; // The unique P1 source of this owner.
+    return detail::SupportAccess::definition(*d).functions.find(source().value)->second;
 }
 bool SourceSupportRef::effective()const noexcept{
     if(auto p=detail::cylindrical_face(piece_.face().original_geometry()))return detail::cylindrical_face_embedded(*p);
@@ -169,4 +184,4 @@ Result<FiniteOriginalNormalQuery> FiniteFaceSupportRef::effective_normals(const 
 }
 }
 
-// 2026-12-14 13:37 +0800 | Kunpeng Zhong | edit (Codex-assisted)
+// 2026-12-26 21:41 +0800 | Kunpeng Zhong | edit (Codex-assisted)

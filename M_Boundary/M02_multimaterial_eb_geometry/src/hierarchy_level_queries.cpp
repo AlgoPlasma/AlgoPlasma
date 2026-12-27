@@ -159,9 +159,19 @@ Result<FragmentPointQuery> level_query(const HierarchyLevelData& level,std::size
         const auto point=level.cylindrical?geometry_internal::parse_physical_coordinates(p,ledger.w):
             geometry_internal::parse_point(p,ledger.w);
         auto result=level_point(level,fragment,point,p.coordinates,ledger.w);
-        if(result.state==FragmentPointState::Interior&&level.cylindrical_material_axis&&point[0]==0&&
-            (p.coordinates!=Coordinates::XYZ||point[1]==0))
-            result.state=FragmentPointState::Boundary;
+        if(result.state==FragmentPointState::Interior&&level.cylindrical&&point[0]==0&&
+            (p.coordinates!=Coordinates::XYZ||point[1]==0)){
+            // Internalizing the angular openings fills artificial seams.
+            // A source zero on the axis has no positive-area face to retain.
+            // All roots of a nodal MG component own the same complete RZ
+            // carrier, including the physical heights removed by coarsening.
+            const auto& root=level.fragments.at(fragment).roots.front();
+            const auto& support=ImplicitTopologyAccess::get(root.volume).support;
+            const auto* native=std::get_if<CylindricalVolumeRef>(&support);
+            if(level.cylindrical_material_axis||
+               (native&&cylindrical_nodal_axis_zero(*native->owner,point,p.coordinates,work)))
+                result.state=FragmentPointState::Boundary;
+        }
         result.consumption=work.used;
         return success(std::move(result));
     }catch(const support_internal::InputError& e){return {std::nullopt,{e.diagnostic}};}
@@ -265,4 +275,4 @@ Result<const HierarchyFaceRecord*> MLMaterialTopology::formal_face(std::size_t p
 }
 }
 
-// 2026-12-14 13:24 +0800 | Kunpeng Zhong | edit (Codex-assisted)
+// 2026-12-26 21:41 +0800 | Kunpeng Zhong | edit (Codex-assisted)

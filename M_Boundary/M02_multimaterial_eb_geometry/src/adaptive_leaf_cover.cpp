@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-only
 #include "adaptive_leaf_cover.hpp"
+#include "implicit_equivalence.hpp"
 #include "local_cell_analysis_detail.hpp"
 #include "implicit_logic_detail.hpp"
 #include <algorithm>
@@ -104,7 +105,7 @@ void account_address(const LocalCellAnalysisAddress& address){
 
 void verify_binding(const CoverData& data,const LocalCellAnalysisAttempt& attempt,const CellPartition& part){
     const auto& owner=CellAccess::get(part).context;
-    require(&SupportAccess::definition(owner->definition)==&SupportAccess::definition(data.definition)&&part.request().source==data.request.faces.source,
+    require(&SupportAccess::definition(field_owner(owner->definition))==&SupportAccess::definition(field_owner(data.definition))&&part.request().source==data.request.faces.source,
         "ADAPTIVE_LEAF_OWNER","leaf partition must come from this original checked definition instance and source");
     for(std::size_t axis=0;axis<3;++axis){
         charge_node();
@@ -302,4 +303,4 @@ Result<AdaptiveLeafCoverOutcome> make_adaptive_leaf_cover_with_work(
 }
 }
 
-// 2026-11-29 14:47 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
+// 2026-12-26 19:05 +0800 | Kunpeng Zhong | edit (Codex-assisted)

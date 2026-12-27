@@ -1057,6 +1057,7 @@ Result<CylindricalMLHierarchy> build_cylindrical_ml_band_hierarchy_with_work(con
 } // namespace algoplasma::geometry::implicit::detail
 
 namespace algoplasma::geometry::implicit {
+const std::vector<HierarchyLevel>& CylindricalMLHierarchy::levels()const noexcept{return data_->levels;}
 Result<const HierarchyLevel*> CylindricalMLHierarchy::level(unsigned ml)const {
     for(const auto& level:data_->levels)if(level.layer().ml==ml)return detail::success(&level);
     return {std::nullopt,{{"CYLINDRICAL_ML_LAYER","requested physical layer is outside this hierarchy",std::to_string(ml)}}};
@@ -1119,4 +1120,4 @@ Result<CylindricalMLHierarchy> build_ml_material_topology(const CheckedDefinitio
     const MaterialTopologyOptions& options){return detail::build_list(definition,grids,coverage,options);}
 }
 
-// 2026-12-13 15:23 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
+// 2026-12-25 16:30 +0800 | Kunpeng Zhong | edit (Codex-assisted)

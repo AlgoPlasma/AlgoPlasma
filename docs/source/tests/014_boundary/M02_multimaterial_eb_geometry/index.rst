@@ -10,8 +10,10 @@ M02 Embedded Boundary Geometry
 
 .. container:: ap-lang ap-lang-zh
 
-   这里的独立脚本检查双端面和霍尔算例。整组回归含 21 项默认检查和 33 项扩展检查。
+   这里的独立脚本检查双端面和霍尔算例。整组回归含 14 项默认检查和 25 项扩展检查。
    见 :download:`测试配置与运行命令 <../../../../../tests/014_boundary/M02_multimaterial_eb_geometry/README.zh-CN.md>`。
+
+   脚本还将三层柱坐标网格的 27 个霍尔积分与解析式逐项比较。每个值必须有限，相对误差不超过 :math:`5\times10^{-11}`。见 :doc:`霍尔矩与误差图 </rst_files/M_Boundary/M02_multimaterial_eb_geometry/cylindrical>`。
 
    .. rubric:: 双端切割
 
@@ -48,7 +50,9 @@ M02 Embedded Boundary Geometry
 .. container:: ap-lang ap-lang-en
 
    The standalone runner checks the double-cap and Hall cases. The full suite has
-   21 default tests and 33 extended checks. See the :download:`build commands <../../../../../tests/014_boundary/M02_multimaterial_eb_geometry/README.md>`.
+   14 default tests and 25 extended checks. See the :download:`build commands <../../../../../tests/014_boundary/M02_multimaterial_eb_geometry/README.md>`.
+
+   The runner also compares 27 integrals on the cylindrical Hall hierarchy to analytic values. Each must be finite with relative error at most :math:`5\times10^{-11}`. See the :doc:`Hall moment and error plot </rst_files/M_Boundary/M02_multimaterial_eb_geometry/cylindrical>`.
 
    .. rubric:: Double-cap cut
 
@@ -88,4 +92,4 @@ M02 Embedded Boundary Geometry
    :doc:`Embedded boundary module </rst_files/M_Boundary>` ·
    :download:`Local runner guide <../../../../../tests/014_boundary/M02_multimaterial_eb_geometry/README.md>`
 
-.. 2026-12-20 17:41 +0800 | Kunpeng Zhong | edit (Codex-assisted)
+.. 2026-12-27 15:49 +0800 | Kunpeng Zhong | edit (Codex-assisted)

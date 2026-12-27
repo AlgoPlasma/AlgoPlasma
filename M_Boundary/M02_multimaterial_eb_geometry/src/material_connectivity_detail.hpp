@@ -7,7 +7,10 @@
 namespace algoplasma::geometry::implicit::detail {
 using LocalIndex=std::array<std::size_t,3>;
 struct QuadraticConnectivity;
+struct RectilinearGeometry;
+struct NodalComplex;
 namespace convex {struct Geometry;}
+namespace height {struct Atlas;}
 struct ConnectivityCell {
     // Single-body cells address the material dictionary directly.
     std::size_t first=0,count=0;
@@ -48,6 +51,9 @@ struct ConnectivityData {
     std::shared_ptr<const SectionSweepGeometry> geometry;
     std::shared_ptr<const QuadraticConnectivity> quadratic;
     std::shared_ptr<const convex::Geometry> convex;
+    std::shared_ptr<const height::Atlas> height;
+    std::shared_ptr<const RectilinearGeometry> rectilinear;
+    std::shared_ptr<const NodalComplex> nodal;
     std::size_t row(LocalIndex)const;
     LocalIndex index(std::size_t)const;
     LocalIndex checked(ConnectivityIndex)const;
@@ -90,4 +96,4 @@ void assemble_connectivity(std::shared_ptr<const SeparableSectionProof>,SectionG
     std::optional<IndependentSectionAxis>,std::optional<SectionMaterials>,ConnectivityData&);
 } // namespace algoplasma::geometry::implicit::detail
 
-// 2026-12-20 01:54 +0800 | Kunpeng Zhong | edit (Codex-assisted)
+// 2026-12-26 21:41 +0800 | Kunpeng Zhong | edit (Codex-assisted)

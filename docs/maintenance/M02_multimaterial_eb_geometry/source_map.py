@@ -57,13 +57,15 @@ def tables(errors):
 
 
 def registrations():
-    # Resolve target names against both CMake lists. The public example is a CTest too.
+    # Resolve explicit sources and the same-name test helper in Targets.cmake.
     targets = {}
     for folder, prefix in [(TESTS, "m02_tests"), (EXAMPLES, "m02_examples")]:
         cmake = text(folder / "Targets.cmake")
         pattern = r'(?m)^\s*add_executable\((\w+)\s+(?:EXCLUDE_FROM_ALL\s+)?"\$\{' + prefix + r'\}/([^"]+)"'
         for target, path in re.findall(pattern, cmake):
             targets[target] = folder / path
+    for target in re.findall(r"(?m)^\s*m02_executable\((\w+)\)", text(TESTS / "Targets.cmake")):
+        targets[target] = TESTS / (target + ".cpp")
     suite = "Default tests"
     for line in text(TESTS / "Regression.cmake").splitlines():
         line = line.strip()
@@ -129,6 +131,9 @@ def validate():
         registered[name] = (target, src)
         if name not in tests or tests[name].suite != suite:
             errors.append(f"{name}: missing or misplaced Testing row, expected {suite}")
+    used = {src for _, src in registered.values()}
+    for path in sorted(set(TESTS.glob("*.cpp")) - used):
+        errors.append(f"{path.name}: unregistered test source")
     for name, test in tests.items():
         if name not in registered:
             errors.append(f"{name}: absent from Regression.cmake")
@@ -215,4 +220,4 @@ if __name__ == "__main__":
         sys.exit(str(exc))
 
 
-# 2026-12-21 14:22 +0800 | Kunpeng Zhong | edit (Codex-assisted)
+# 2026-12-27 15:03 +0800 | Kunpeng Zhong | edit (Codex-assisted)

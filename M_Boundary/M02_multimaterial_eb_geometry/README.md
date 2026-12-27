@@ -27,6 +27,30 @@ physical_cells=1 fragments=2 eb_faces=1 faces=10 incidences=11
 
 Nine exterior patches and one internal spherical surface give 10 faces. Each fragment contributes one incidence for every face on its boundary. Both fragments share the sphere, so the graph has 11 incidences.
 
+## Read physical moments
+
+For a supported graph, include [moments.hpp](include/algoplasma/geometry/moments.hpp) and call `prepare_moments(graph, request)` once. The result owns a read-only graph and tables indexed by the original bodies and faces. For the default XYZ degrees (3, 3, 2), `volume(id)` provides integrals through degree three, `face(id)` provides scalar area moments through degree three and oriented normal moments through degree two. Each row supplies its own expansion centre. Compact regular cells share precomputed values by power. For a trimmed section or a quadratic envelope, check that the graph retained a supported finite partition. The [moment guide](../../docs/source/rst_files/M_Boundary/M02_multimaterial_eb_geometry/moments.rst) lists the available finite surfaces, cylindrical coordinates and hierarchy rules.
+
+Build and run the [sphere consumer](../../examples/M02_multimaterial_eb_geometry/material_moments_getting_started.cpp) after configuring M02. It checks the plasma average of `x²` (1/20), its spherical surface integral (π/96) and its outward gradient flux (π/24).
+
+```bash
+cmake --build .build-m02 --target material_moments_getting_started
+.build-m02/material_moments_getting_started
+```
+
+## Prepare a moving boundary
+
+Choose the representation once per physical step. For a complete Cartesian grid, [topology_resources.hpp](include/algoplasma/geometry/topology_resources.hpp) supplies `make_topology_request(grid, geometry_version, version, def, TopologyRoute::Connectivity)`. The full-turn cylindrical counterpart is `make_topology_options(grid, geometry_version, version, def)`. Both return ordinary editable requests with estimates for the grid and expression. Explicit limits remain in effect. Estimates do not guarantee a successful proof.
+
+Keep the analytic graph active while [projecting](include/algoplasma/geometry/level_set_projection.hpp) one sign source with two open phases. `project_level_set` checks the domain, signs and local interpolation quality. Rejecting an unresolved cell is the default. A [nodal field](include/algoplasma/geometry/level_set.hpp) describes a continuous piecewise linear interface. The Cartesian compact graph takes XYZ nodes with z fastest. The full-turn snapshot rotates a single axisymmetric RZ field with z fastest. Build the next graph under a new geometry version and [compare its retained crossings](include/algoplasma/geometry/level_set_change.hpp) with the last nodal graph. An absent displacement bound indicates a change in nodal signs. Prepare new moments even when all signs are unchanged.
+
+The [one-step example](../../examples/M02_multimaterial_eb_geometry/level_set_step.cpp) advances a plane at a prescribed speed. It checks the conversion before switching tables. The host owns time integration, physical error tolerances, state transfer and publication. The [user guide](../../docs/source/rst_files/M_Boundary/M02_multimaterial_eb_geometry/level-set.rst) covers the guarantees and API changes.
+
+```bash
+cmake --build .build-m02 --target level_set_step
+.build-m02/level_set_step
+```
+
 ## Input and API selection
 
 For new cases, use [schema v2](../../docs/source/rst_files/M_Boundary/M02_multimaterial_eb_geometry/implicit-input.md). Fill an `Input` in C++ or use `read_json_file` to load the [JSON example](../../tests/014_boundary/M02_multimaterial_eb_geometry/fixtures/implicit_three_materials.json). Validate the definition with `check` before passing it to a graph builder with your mesh.
@@ -63,6 +87,12 @@ Run `.build-m02/material_topology_getting_started double-cap` for the full snaps
 
 ### Hall thruster channel
 
+The [Hall moment example](../../examples/M02_multimaterial_eb_geometry/README.md) plots plasma volume, outlet area and wall normal moments through degree eight and checks each integral analytically.
+
+```bash
+bash examples/M02_multimaterial_eb_geometry/hall_channel/run.sh --moments
+```
+
 The [Cartesian example](../../examples/M02_multimaterial_eb_geometry/hall_channel/hall_channel_case.cpp) and the [full-turn cylindrical example](../../examples/M02_multimaterial_eb_geometry/topology_gallery/hall_levels.cpp) share the [channel function](../../examples/M02_multimaterial_eb_geometry/hall_channel/hall_geometry.hpp). The inner and outer radii are 35 and 50 mm. The exit is at `z = 25 mm`. Print compact graph statistics for an 8³ Cartesian mesh with this command.
 
 ```bash
@@ -81,7 +111,9 @@ The [four-material example](../../examples/M02_multimaterial_eb_geometry/topolog
 
 Use C++17, CMake ≥ 3.20, CGAL 5.6 with Core, Boost, GMP/GMPXX, MPFR, nlohmann JSON ≥ 3.11 and IBEX 2.9.1. The test script also uses the Python 3 standard library. CMake checks the CGAL version and [specific header hashes](notices/THIRD_PARTY_NOTICES.md).
 
-The tested configuration used GCC 13.3, CMake 3.28.3, Ubuntu CGAL `5.6-1build3`, Boost 1.83, GMP 6.3, MPFR 4.2.1, nlohmann JSON 3.11.3 and IBEX with GAOL (`-DINTERVAL_LIB=gaol -DLP_LIB=none`).
+The tested configuration used GCC 13.3, CMake 3.28.3, Ubuntu CGAL `5.6-1build3`, Boost 1.83, GMP 6.3, MPFR 4.2.1, nlohmann JSON 3.11.3 and static IBEX with static GAOL (`-DINTERVAL_LIB=gaol -DLP_LIB=none`).
+
+Use the CMake target below on Linux x86-64 with SSE2 and a GNU-compatible linker. For static M02 the final executable link protects the host rounding mode across GAOL initialization and cleanup. Linking the bare M02 archive omits these options. The protection applies to all unresolved calls to those GAOL symbols at this link, including direct calls from the host. Calls already bound inside another object or shared library are outside this scope. Set up the arithmetic environment explicitly for independent interval work.
 
 For nonstandard installations, set `GEOMETRY_DEPS` and `IBEX_PREFIX` to the general dependency prefix and the IBEX installation prefix respectively. Use this invocation of the script.
 
@@ -91,14 +123,14 @@ bash tests/014_boundary/M02_multimaterial_eb_geometry/run.sh \
     "-DIBEX_DIR=$IBEX_PREFIX/share/ibex/cmake"
 ```
 
-The script defaults to `.build-m02`. Multi-configuration generators place executables in `.build-m02/Release/`. After the script completes, run all 21 default regressions.
+The script defaults to `.build-m02`. Multi-configuration generators place executables in `.build-m02/Release/`. After the script completes, run the full default suite.
 
 ```bash
 cmake --build .build-m02 --config Release --parallel 2
 ctest --test-dir .build-m02 -C Release --parallel 4 --output-on-failure --no-tests=error
 ```
 
-The [test guide](../../tests/014_boundary/M02_multimaterial_eb_geometry/README.md) lists expected results for the standalone checks. Configure with `ALGOPLASMA_EB_EXTENDED_TESTS=ON` to add 33 [extended regressions](../../tests/014_boundary/M02_multimaterial_eb_geometry/Regression.cmake).
+The [test guide](../../tests/014_boundary/M02_multimaterial_eb_geometry/README.md) lists expected results for the standalone checks. Configure with `ALGOPLASMA_EB_EXTENDED_TESTS=ON` to supplement the 14 default tests with 25 [extended regressions](../../tests/014_boundary/M02_multimaterial_eb_geometry/Regression.cmake).
 
 ## Host integration
 
@@ -111,4 +143,4 @@ target_link_libraries(my_solver PRIVATE AlgoPlasma::M02_EB_Geometry)
 
 [Public headers](include/algoplasma/geometry/) · [Source groups](cmake/GeometrySources.cmake) · [GPL-3.0-only](LICENSE) · [Third-party notices](notices/THIRD_PARTY_NOTICES.md) · [File history](notices/FILE_HISTORY.md)
 
-<!-- 2026-12-21 13:36 +0800 | Kunpeng Zhong | rewrite (Codex-assisted) -->
+<!-- 2026-12-27 15:08 +0800 | Kunpeng Zhong | edit (Codex-assisted) -->

@@ -805,6 +805,7 @@ Result<CartesianMLHierarchy> build_ml_material_topology(const CheckedDefinition&
     catch(const detail::Failure& e){return detail::failure<CartesianMLHierarchy>(e);}
 }
 
+const std::vector<HierarchyLevel>& CartesianMLHierarchy::levels()const noexcept{return data_->levels;}
 Result<const HierarchyLevel*> CartesianMLHierarchy::level(unsigned ml)const{
     const auto base=data_->levels.front().layer().ml;
     if(ml>=base&&ml-base<data_->levels.size())return detail::success(&data_->levels[ml-base]);
@@ -838,4 +839,4 @@ Result<HierarchyFragmentAddress> CartesianMLHierarchy::opposite(std::size_t row,
 }
 } // namespace algoplasma::geometry::implicit
 
-// 2026-12-14 12:57 +0800 | Kunpeng Zhong | edit (Codex-assisted)
+// 2026-12-25 16:30 +0800 | Kunpeng Zhong | edit (Codex-assisted)

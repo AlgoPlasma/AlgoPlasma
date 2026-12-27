@@ -336,6 +336,8 @@ def add_m02_page_assets(app, pagename, templatename, context, doctree):
         app.add_css_file(f"M_Boundary/{module}/geometry.css")
     if pagename == root + "/analysis":
         app.add_js_file(f"M_Boundary/{module}/section.js", defer="defer")
+    if pagename in {f"{root}/{lesson}" for lesson in ("overview", "graph", "moments", "hierarchy")}:
+        app.add_js_file(f"M_Boundary/{module}/lessons.js", defer="defer")
     # The group page already loads the bundled copy through add_m01_page_assets.
     context["css_files"] = [
         css for css in context["css_files"]
@@ -389,4 +391,4 @@ def setup(app):
 # 2026-12-17 10:48 +08:00 | Zhijun Zhou | edit
 # 2026-12-18 16:57 +08:00 | Yingjie Chen | Codex-assisted
 
-# 2026-12-21 11:03 +0800 | Kunpeng Zhong | edit (Codex-assisted)
+# 2026-12-27 15:47 +0800 | Kunpeng Zhong | edit (Codex-assisted)

@@ -10,85 +10,81 @@ For a configured default build, a compact-only edit can start here.
 
 ```bash
 b=.build-m02
-cmake --build "$b" --config Release --parallel 2 --target regular_cell_section_tests material_topology_getting_started
-ctest --test-dir "$b" -C Release -N -R '^(material_connectivity|material_topology_getting_started)$'
-ctest --test-dir "$b" -C Release -j4 --no-tests=error --output-on-failure -R '^(material_connectivity|material_topology_getting_started)$'
+cmake --build "$b" --config Release --parallel 2 --target regular_cell_section_tests moment_tests
+ctest --test-dir "$b" -C Release -N -R '^(material_connectivity|moments_cartesian)$'
+ctest --test-dir "$b" -C Release -j4 --no-tests=error --output-on-failure -R '^(material_connectivity|moments_cartesian)$'
 ```
 
 Check the selected **names** against the requested list. `--no-tests=error` cannot detect a filter matching only some tests. `ctest --test-dir "$b" -C Release -N -V` shows the executable, argument and working directory. A source change requires rebuilding the test executable as well as the library.
 
-- If no build exists, use the [module build instructions](../../../M_Boundary/M02_multimaterial_eb_geometry/README.md#build-and-test-independently). The standalone [runner](../../../tests/014_boundary/M02_multimaterial_eb_geometry/run.sh) configures a Release build and runs two double-cap cases and Hall export checks. Build all targets before a full CTest run.
+- If no build exists, use the [module build instructions](../../../M_Boundary/M02_multimaterial_eb_geometry/README.md#build-and-test-independently). The standalone [runner](../../../tests/014_boundary/M02_multimaterial_eb_geometry/run.sh) configures a Release build and runs two double-cap cases, Hall export checks and the Hall moment comparison. Build all targets before a full CTest run.
 - Extended registration includes the default suite. Run `python3 "$guide/source_map.py" check` for current counts. Use a separately configured build with `-DALGOPLASMA_EB_EXTENDED_TESTS=ON` when needed. A second configure rooted at `tests/014_boundary/M02_multimaterial_eb_geometry` is also supported. Keep a distinct build directory for each CMake source root.
 - Keep compiler flags, dependency versions and CPU allocation fixed for comparisons. Respect CTest `PROCESSORS`, especially for four-worker cases. Keep external thread pools at one. The four-worker limit includes the caller. On the local development machine use at most four CPU cores in total and no GPU.
 - For a failure record the commit, input and grid, versions, selected overload, work limits, worker count, first diagnostic, failing cell/feature and exact test command. Keep large logs outside the source tree.
 
 ## Default tests
 
+Keep one small witness per failure mode. The default build has 11 test programs. The extended build adds compatibility, geometry and concurrency cases. Keep parameter sweeps and performance runs outside the regression suite. A newly reproduced defect should retain its smallest distinguishing assertion. The source map checks that each test translation unit has a registration.
+
 | CTest name | Source groups | Main comparison |
 | --- | --- | --- |
-| `geometry_input` | legacy | v1 loading, evaluation and invalid input |
 | `implicit_input` | input logic | v2 names, rules, expressions and domain behavior |
-| `topology_connectivity` | legacy | Planar fragments, openings and validation |
-| `material_topology_getting_started` | compact quadratic | One octant, two bodies, ten faces and eleven incidences |
-| `material_connectivity` | compact quadratic sweep numeric | Compact counts, neighbors, point hits, envelope cases, limits and repeatability |
-| `material_topology_fold` | snapshot piecewise logic | Piecewise material boundary and contributing branches |
-| `material_multicell_triple` | snapshot piecewise transverse | Multiple materials meeting across a grid face |
-| `finite_direction_crease` | queries piecewise | One-sided directions at a crease |
+| `geometry_host` | numeric moments | Default host controls across startup, success, failure, worker access and shutdown |
+| `numeric_failures` | numeric input moments | Setup diagnostics and full environment rollback, including partial changes before moment preparation |
 | `cell_regular_section_double_cap_graph` | cartesian boundary adaptive mother snapshot | Two cut end faces, original curve membership and publication |
 | `cell_regular_section_double_cap_controls` | cartesian mother numeric | Control inputs and failed proofs or budgets |
-| `cell_regular_section_independent_section_graph` | sweep snapshot transverse | Independent section and axial separation through the material API |
-| `adaptive_shared_face_public` | adaptive mother boundary queries | Public joins across locally refined faces |
-| `numeric_failures` | numeric input | Floating-point setup and restoration errors |
-| `cylindrical_grid` | cylindrical numeric | Grid construction, angular coordinates and seam |
-| `cylindrical_material` | cylindrical queries | Material adjacency and retained support |
-| `cylindrical_channel` | cylindrical | RZ partitions and cap openings |
-| `cylindrical_height` | cylindrical queries | Height cuts, sector membership and directions |
-| `cylindrical_external_grid` | cylindrical | Host-supplied edges and grid validation |
-| `hierarchy_ml_plane` | ml snapshot ordered | Coarse/fine ownership and finite interface pieces |
-| `hierarchy_mg_from_ml` | mg ml | MG parent graph derived from an ML layer |
-| `hierarchy_mg_cylindrical_steps` | mg cylindrical | Successive cylindrical coarsenings and ancestry |
+| `material_connectivity` | compact quadratic numeric | Union and intersection of four balls, orientation, rotated edges and comparison budget cutoff |
+| `moments_cartesian` | moments compact quadratic numeric | Thin, translated and decimal boxes, budgets, rounding and readers, sphere octants, ellipsoid envelopes and cross terms |
+| `moments_cylinder` | moments cylindrical | Axis, full turn, eighth moment of a narrow sector, curved meridian, refinement limits and analytic XYZ/RZ columns |
+| `moments_hall` | moments cylindrical ml mg | Active material index, ordinary openings, skipped layer, disconnected walls and zero-work MG inheritance |
+| `solver_geometry` | compact moments | Connected stencils, distinct openings, translated small cuts and variable-coefficient flux |
+| `solver_hierarchy` | cylindrical ml mg moments | Per-leaf balances across skipped levels, restriction and oriented immediate sources |
+| `nodal_cartesian` | compact moments | All binary corner cases, closure, flux and failure paths |
+| `nodal_meridian` | cylindrical moments | P1 meridians, sub-ulp angular openings, axial cuts, point queries and both moment families |
+| `level_set_evolution` | compact moments | Advection, normal growth, merger, stationary redistancing drift, independent sphere integrals and rollback |
 
 ## Extended tests
 
 | CTest name | Source groups | Main comparison |
 | --- | --- | --- |
-| `algebraic_planar_clipped` | planar | Restricted algebraic partitions and membership |
-| `algebraic_planar_budgets` | planar numeric | Partial evidence and work limits |
+| `geometry_input` | legacy | v1 loading, evaluation and invalid input |
+| `topology_connectivity` | legacy | Planar v1 fragments, openings, refinement and validation |
+| `geometry_host_downward` | numeric moments | A downward host policy installed before dependency constructors |
 | `numeric_propagation` | numeric snapshot | First numerical error through nested calls |
 | `native_difference_regression` | planar boundary | Exact native difference operations |
-| `single_source_material_quota_construction` | mother snapshot numeric | Piece and binding quotas during construction |
-| `native_lifetime` | numeric planar | Native owners and analysis lifetime |
-| `neighbor_handoff_Q8` | boundary adaptive | Neighbor handoff and Q8 graph checks |
-| `neighbor_handoff_capacity` | boundary numeric | Capacity boundaries and retry behavior |
-| `line_near` | logic | Nearby roots and line evidence |
-| `finite_geometry_exact` | queries planar | Exact finite support and endpoints |
-| `finite_direction_grid_and_tau` | queries snapshot | Grid orientation and source-to-face sign |
-| `piecewise_support_rule_support` | piecewise logic | Effective sources after rule filtering |
-| `material_graph_paraboloid_and_limits` | snapshot cartesian queries | Single-source curved graph and work limits |
-| `material_topology_directions` | snapshot queries | Face reference and outward directions |
-| `material_topology_limits` | snapshot numeric | Publication limits and diagnosis |
-| `material_multicell_openings` | snapshot piecewise | Distinct connected patches and their endpoints |
-| `material_multicell_contacts` | snapshot queries transverse | Lower-dimensional contacts versus ordinary faces |
-| `adaptive_shared_face_limits` | adaptive numeric | Failure during adaptive matching |
+| `adaptive_shared_face_public` | adaptive mother boundary queries numeric | Arc transport, finite joins, ordinary neighbors and publication failures |
+| `material_multicell_triple` | snapshot piecewise transverse queries | Three materials, finite shared patches and a common junction |
 | `ordered_clip_regression_tangent` | ordered queries | Clipped roots at a tangency and retained branches |
-| `cell_regular_section_curved_rims` | cartesian sweep | Nonlinear cap rims |
-| `cell_regular_section_section_sweep_neighbors` | sweep snapshot | Joined section neighbors |
-| `cell_regular_section_section_sweep_grid4` | sweep snapshot | Swept graph across a larger grid |
-| `cell_regular_section_coupled_fiber_multiple_root_public` | sweep ordered | Multiple-root fiber through a public call |
-| `topology_threads` | legacy numeric | Repeated v1 construction across task orders |
-| `algebraic_context_threads4` | planar numeric | Concurrent algebraic contexts |
-| `cylindrical_height_threads4` | cylindrical numeric | Height queries across workers |
-| `cylindrical_ml_axial_layout` | ml cylindrical | Coverage boundaries and axial layout |
-| `cylindrical_ml_active_windows` | ml cylindrical | Directly active windows and inherited support |
-| `cylindrical_ml` | ml cylindrical | Interlevel joins on full turns |
-| `hierarchy_parent_plane` | mg ml | Parent aggregation and source ownership |
-| `hierarchy_ml_cartesian_stack` | ml mg | Nested hosts, skipped levels and coarse traces |
-| `hierarchy_ml_sparse_hole` | ml | Partially populated block layouts |
-| `hierarchy_mg_stripes` | mg | Disconnected stripes inside a single parent |
+| `equivalent_field` | logic compact quadratic | Certified strict factors, original domain, orientation, labels and polynomial moments |
+| `projection_condition` | moments quadratic | Near-stationary projection, thin cap, sign reversal and mandatory point budget |
+| `smooth_section` | compact moments | Tilted and oscillating heights, shared trims and normal moments |
+| `polar_quadric` | moments cylindrical | Off-axis ellipsoids crossing the polar axis, sign reversal and point budgets |
+| `meridian` | cylindrical moments | Circular meridians, conical branches, poles, enclosed loops and revolved moments |
+| `cylindrical_external_grid` | cylindrical | Host-supplied edges and grid validation |
+| `moments_plane` | moments snapshot piecewise mother | Tetrahedron, translated fold, three openings, round and elliptic double caps |
+| `moments_section` | moments compact sweep | Line, parabola, hyperbola, near-tangent trims and saddle closure across cells |
+| `moments_tilt` | moments cylindrical | Tilted and clipped vertical planes, tangent sliver, saddle and cap fans |
+| `moments_ml_plane` | moments ml | First moments on each half of a clipped plane, including translated decimal widths |
+| `solver_angular` | cylindrical mg moments | Seam and axis flux, XYZ/RZ divergence and volume-average ranks under angular coarsening |
+| `level_set_projection` | compact cylindrical | Interval conversion, hidden cuts and cell error bounds |
+| `nodal_mg` | cylindrical mg moments | Nodal axis strata, unique seam features and inherited MG integrals |
+| `topology_resources` | compact snapshot cylindrical | Grid estimates, explicit caps, large regular and invalid inputs |
+| `rz_storage` | cylindrical snapshot queries | Endpoint walks, detached queries, independent owners, exact record and limited relation quotas |
+| `cylindrical_height_threads4` | cylindrical numeric queries | Concurrent height, chord, vertical and inherited direction queries |
+| `cylindrical_meridian_threads4` | cylindrical numeric queries | Shared nodal planes and circle queries, plus detached P1, radial wave and transverse profile vertex bounds |
 
 ## Gallery examples
 
-These examples emit JSON on standard output. They are separate from the CTest suite. Build the targets if needed.
+For [Hall moments](../../../examples/M02_multimaterial_eb_geometry/hall_channel/hall_moments.cpp), run the standalone runner above. It checks 27 unnormalised integrals against the closed forms in [moments.py](../../../examples/M02_multimaterial_eb_geometry/hall_channel/moments.py) with no plotting dependency. To regenerate the shared documentation figure from the same executable, run these commands from the root.
+
+```bash
+cmake --build "$b" --config Release --parallel 2 --target hall_moments
+"$b/hall_moments" > "$b/hall_moments.csv"
+python3 examples/M02_multimaterial_eb_geometry/hall_channel/moments.py "$b/hall_moments.csv" \
+    --plot docs/source/images/M_Boundary/M02_multimaterial_eb_geometry/hall_moments.svg
+```
+
+The two topology examples below emit JSON on standard output. They are separate from the CTest suite. Build the targets if needed.
 
 ```bash
 cmake --build "$b" --config Release --parallel 2 --target hall_levels_example four_materials_example
@@ -106,4 +102,4 @@ The executable paths assume the single-configuration build above. For multi-conf
 4. **Scheduling.** Hold the request and input fixed. Compare one worker and several workers, including repeated runs and resource failures. Compare physical results across representations, never raw IDs. For a performance change distinguish construction, traversal, validation, peak memory and cut-cell counts. [Historical measurements](../../source/rst_files/M_Boundary/M02_multimaterial_eb_geometry/implementation.rst) are context for reproductions.
 5. **Branch-specific fixes.** In particular, the transverse group has neighboring tests here. Trace the actual dispatch and add a witness selecting the changed branch when no direct assertion exists. For shared input, numeric or identity changes, broaden the selection beyond the file's primary group.
 
-<!-- 2026-12-21 14:32 +0800 | Kunpeng Zhong | edit (Codex-assisted) -->
+<!-- 2026-12-27 15:08 +0800 | Kunpeng Zhong | edit (Codex-assisted) -->

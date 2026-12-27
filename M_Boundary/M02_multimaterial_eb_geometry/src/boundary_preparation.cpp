@@ -1,5 +1,9 @@
 // SPDX-License-Identifier: GPL-3.0-only
 #include "boundary_preparation_detail.hpp"
+#include "quadratic_domain.hpp"
+#include "implicit_equivalence.hpp"
+#include "snapshot_charts.hpp"
+#include "section_height.hpp"
 #include "regular_cell_section.hpp"
 #include "regular_double_cap_mother.hpp"
 #include <algorithm>
@@ -70,8 +74,40 @@ Result<BoundaryPreparationOutcome> preparation_with_physical_edges(const Checked
         if(leaf_source)check_leaf_source_work(work);
         AnalysisScope scope(work);
         if(!request.maximum_coordinate_bits||request.maximum_coordinate_bits>4096||!request.maximum_address_characters||request.maximum_address_characters>65536)fail("BOUNDARY_INPUT_LIMITS","coordinate/address limits exceed supported [1,4096]/[1,65536]","boundary request");
-        failed.stage="face assembly";auto faces=faces_with_work(definition,request.faces,work,{},leaf_source,quota,active);if(!faces)return {std::nullopt,faces.diagnostics};out.execution_report=faces.value->execution_report;if(!faces.value->assembly){out.face_failures=faces.value->failures;fail("BOUNDARY_FACES_INCOMPLETE","complete canonical face assembly is required","boundary preparation");}
-        failed.stage="source identity";const auto& owned=FacesAccess::get(*faces.value->assembly).input->definition;auto identity=source_identity(owned,request.maximum_identity_characters);charge_record(2);auto input=std::make_shared<const PreparationInput>(PreparationInput{std::move(request),std::move(*faces.value->assembly),std::move(identity)});auto data=std::make_shared<PreparationData>();data->input=std::move(input);BoundaryBuilder builder{*data,work};
+        failed.stage="face assembly";
+        auto field=definition;
+        // The original grid has already been validated by this material
+        // route. Keep leaf and physical inventories on their own proofs.
+        if(quota&&!leaf_source&&!physical&&definition.input().coordinates==Coordinates::XYZ){
+            const auto& edges=request.faces.grid.edges;
+            std::array<std::string,3> lower,upper;
+            for(int k=0;k<3;++k){
+                if(edges[k].size()<2)fail("BOUNDARY_INPUT_LIMITS","missing full grid extent","boundary request");
+                lower[k]=edges[k].front();
+                upper[k]=edges[k].back();
+            }
+            const auto box=decimal_box(lower,upper);
+            rethrow_numeric_environment_failure(box.diagnostics);
+            if(box)field=equivalent_field(definition,request.faces.source,*box.value,work);
+        }
+        auto faces=faces_with_work(field,request.faces,work,{},leaf_source,quota,active);
+        if(!faces)return {std::nullopt,faces.diagnostics};
+        out.execution_report=faces.value->execution_report;
+        if(!faces.value->assembly){
+            out.face_failures=faces.value->failures;
+            fail("BOUNDARY_FACES_INCOMPLETE","complete canonical face assembly is required","boundary preparation");
+        }
+        failed.stage="source identity";
+        const auto& owned=FacesAccess::get(*faces.value->assembly).input->definition;
+        auto identity=source_identity(owned,request.maximum_identity_characters);
+        auto charts=std::make_shared<SnapshotCharts>();
+        charts->quadratic=certify_quadratic_domain(owned,request.faces.source,work,&*faces.value->assembly,
+                                                   &field.input()!=&definition.input());
+        if(!charts->quadratic)charts->profile=height::snapshot(owned,request.faces.source,*faces.value->assembly,work);
+        charge_record(2);
+        auto input=std::make_shared<const PreparationInput>(PreparationInput{std::move(request),
+            std::move(*faces.value->assembly),std::move(identity),std::move(charts)});
+        auto data=std::make_shared<PreparationData>();data->input=std::move(input);BoundaryBuilder builder{*data,work};
         try {
             if(physical)register_edges(builder,physical);else register_edges(builder);
             builder.location.stage="geometric faces";register_faces(builder);
@@ -96,4 +132,4 @@ const BoundaryPreparationRequest& BoundaryPreparation::request()const noexcept{r
 Result<BoundaryPreparationOutcome> prepare_cartesian_boundaries(const CheckedDefinition& d,BoundaryPreparationRequest r){detail::AnalysisWork work{r.faces.budget,{}};return detail::preparation_with_work(d,std::move(r),work);}
 } // namespace algoplasma::geometry::implicit
 
-// 2026-12-11 18:19 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
+// 2026-12-26 18:29 +0800 | Kunpeng Zhong | edit (Codex-assisted)

@@ -46,6 +46,7 @@ struct WallFlag {
 struct Vertex {
     Q polynomial; // Exact part. The common profiles cancel between branches.
     int sign;     // Certified sign including the common profiles.
+    long double profile_distance=0; // Zero means insufficient metric evidence, never a new topological zero.
     explicit Vertex(const Q& q):polynomial(q),sign(mpq_sgn(q.mpq())){}
 };
 struct Cell {
@@ -61,4 +62,4 @@ bool contains(const Tet&,const Point&,Work&);
 bool contains(const Triangle&,unsigned axis,const Point&,Work&);
 } // namespace algoplasma::geometry::implicit::detail::convex
 
-// 2026-12-20 00:28 +0800 | Kunpeng Zhong | edit (Codex-assisted)
+// 2026-12-26 17:26 +0800 | Kunpeng Zhong | edit (Codex-assisted)
