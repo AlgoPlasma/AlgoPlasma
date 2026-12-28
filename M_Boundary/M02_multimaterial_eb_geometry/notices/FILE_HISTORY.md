@@ -17,12 +17,12 @@ These entries record inclusion in the M02 change. Strict JSON has no comment syn
 | `tests/014_boundary/M02_multimaterial_eb_geometry/fixtures/normal.json` | Strict JSON input or machine-readable result | 2026-11-29 14:53 +08:00 | Kunpeng Zhong (Codex-assisted) |
 | `M_Boundary/M02_multimaterial_eb_geometry/schemas/schema-v1.json` | Strict JSON input or machine-readable result | 2026-11-29 14:53 +08:00 | Kunpeng Zhong (Codex-assisted) |
 | `tests/014_boundary/M02_multimaterial_eb_geometry/fixtures/three_materials.json` | Strict JSON input or machine-readable result | 2026-11-29 14:53 +08:00 | Kunpeng Zhong (Codex-assisted) |
-| `tests/014_boundary/M02_multimaterial_eb_geometry/neighbor_handoff_cases.json` | Strict JSON input or machine-readable result | 2026-11-29 14:53 +08:00 | Kunpeng Zhong (Codex-assisted) |
 
-The following archive records document earlier local runs. They are not required to build M02.
+The following records cover a retired test fixture and earlier local runs. M02 builds without these files.
 
 | Historical path | Reason | Edit time | Contributor |
 | --- | --- | --- | --- |
+| `tests/014_boundary/M02_multimaterial_eb_geometry/neighbor_handoff_cases.json` | Strict JSON input or machine-readable result | 2026-11-29 14:53 +08:00 | Kunpeng Zhong (Codex-assisted) |
 | `docs/construction/eb-geometry-v2/checkpoints/cartesian-double-cap/ctest-results.json` | Strict JSON input or machine-readable result | 2026-11-29 14:53 +08:00 | Kunpeng Zhong (Codex-assisted) |
 | `docs/construction/eb-geometry-v2/checkpoints/cartesian-double-cap/public-results.json` | Strict JSON input or machine-readable result | 2026-11-29 14:53 +08:00 | Kunpeng Zhong (Codex-assisted) |
 
@@ -40,4 +40,4 @@ The JSON files below moved without content changes. The first table uses current
 | `examples/normal.json` | `tests/fixtures/normal.json` | 2026-12-20 14:29 +0800 · Kunpeng Zhong |
 | `examples/implicit_w1.json` | `tests/fixtures/implicit_w1.json` | 2026-12-20 14:29 +0800 · Kunpeng Zhong |
 
-<!-- 2026-12-20 17:42 +0800 | Kunpeng Zhong | edit (Codex-assisted) -->
+<!-- 2026-12-28 12:04 +0800 | Kunpeng Zhong | edit (Codex-assisted) -->

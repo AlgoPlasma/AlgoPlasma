@@ -150,7 +150,7 @@ AlgoPlasma
          <strong>SoftwareX 36</strong>, 103176 (2026).
          <a href="https://doi.org/10.1016/j.softx.2026.103176">DOI: 10.1016/j.softx.2026.103176</a> ·
          <a href="community/citation.html">引用格式与 BibTeX</a></p>
-      <p class="ap-home-license">本项目采用 <a href="LICENSE">Apache License 2.0</a> 开源许可证；版权和归属信息见 <a href="NOTICE">NOTICE</a>。</p>
+      <p class="ap-home-license">除单独标明许可的组件外，AlgoPlasma 的原创内容采用 <a href="LICENSE">Apache License 2.0</a>。M02 多材料嵌入边界几何模块及其测试和示例采用 GPL-3.0-only。版权和归属信息见 <a href="NOTICE">NOTICE</a>。</p>
       <p class="ap-home-contact">发起人：赵隐剑 · contact@algoplasma.com · <a href="https://homepage.hit.edu.cn/zhaoyinjian" target="_blank" rel="noopener noreferrer">Homepage</a></p>
      </section>
    </div>
@@ -234,7 +234,7 @@ AlgoPlasma
          <strong>SoftwareX 36</strong>, 103176 (2026).
          <a href="https://doi.org/10.1016/j.softx.2026.103176">DOI: 10.1016/j.softx.2026.103176</a> ·
          <a href="community/citation.html">Citation and BibTeX</a></p>
-      <p class="ap-home-license">AlgoPlasma is licensed under the <a href="LICENSE">Apache License 2.0</a>; copyright and attribution information is available in <a href="NOTICE">NOTICE</a>.</p>
+      <p class="ap-home-license">Original AlgoPlasma material uses the <a href="LICENSE">Apache License 2.0</a> unless a component specifies its own license. The M02 multi-material EB geometry module and its tests and examples use GPL-3.0-only. See <a href="NOTICE">NOTICE</a> for copyright and attribution.</p>
       <p class="ap-home-contact">Initiator: Yinjian ZHAO · contact@algoplasma.com · <a href="https://homepage.hit.edu.cn/zhaoyinjian" target="_blank" rel="noopener noreferrer">Homepage</a></p>
      </section>
    </div>
@@ -252,3 +252,5 @@ AlgoPlasma
 
 .. Contributor: Yinjian Zhao (Codex-assisted) 2026-12-01 08:43 +0800
 .. Contributor: Yinjian Zhao (Codex-assisted) 2026-12-03 16:10 +0800
+
+.. 2026-12-28 12:04 +0800 | Kunpeng Zhong | edit (Codex-assisted)

@@ -126,4 +126,6 @@
 
    Next, :doc:`represent these relations in a graph <graph>`.
 
-.. 2026-12-27 15:49 +0800 | Kunpeng Zhong | edit (Codex-assisted)
+.. include:: contributors.inc
+
+.. 2026-12-28 13:49 +0800 | Kunpeng Zhong | edit (Codex-assisted)

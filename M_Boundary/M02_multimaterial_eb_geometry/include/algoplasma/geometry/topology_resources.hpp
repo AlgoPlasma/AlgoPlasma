@@ -8,9 +8,13 @@ namespace algoplasma::geometry::implicit {
 /// allows more work per cell and is the general starting point for both.
 enum class TopologyRoute { Connectivity, Snapshot };
 
-/// Prepare an owning request for a complete decimal grid. Example:
+/// Prepare an owning request for a complete decimal grid.
+/// The connectivity example also needs the following header.
+/// \code{.cpp}
+/// #include <algoplasma/geometry/material_connectivity.hpp>
 /// auto req = make_topology_request(grid, "geometry-3", "graph-7");
 /// if (req) build_material_topology(field, *req.value, ConnectivityOnly{});
+/// \endcode
 ///
 /// The optional syntax size counts function and rule nodes. The overload
 /// taking a checked definition counts these automatically. Estimates use
@@ -34,4 +38,4 @@ Result<MaterialTopologyOptions> make_topology_options(
     const CheckedDefinition&);
 } // namespace algoplasma::geometry::implicit
 
-// 2026-12-26 21:41 +0800 | Kunpeng Zhong | create (Codex-assisted)
+// 2026-12-28 12:04 +0800 | Kunpeng Zhong | create (Codex-assisted)

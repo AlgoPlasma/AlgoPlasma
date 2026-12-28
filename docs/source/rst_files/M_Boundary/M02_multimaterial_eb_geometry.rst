@@ -20,7 +20,6 @@ M02 Multi-material Embedded Boundary Geometry
    M02_multimaterial_eb_geometry/implementation
    M02_multimaterial_eb_geometry/validation
    M02_multimaterial_eb_geometry/reference
-   M02_multimaterial_eb_geometry/sources
 
 .. raw:: html
 
@@ -51,7 +50,8 @@ M02 Multi-material Embedded Boundary Geometry
    .. rubric:: 算例接入与参考资料
 
    - 网格由宿主提供，M02 可独立于 M01 使用。换一份边界数据时，先看 :doc:`11 更新几何快照 <M02_multimaterial_eb_geometry/level-set>`。构建未完成或结果有疑问时，查 :doc:`12 精度、开销与诊断 <M02_multimaterial_eb_geometry/implementation>`。
-   - :doc:`算例与验证 <M02_multimaterial_eb_geometry/validation>` 给出可复核的结果。:doc:`接口速查 <M02_multimaterial_eb_geometry/reference>` 汇总入口和适用条件。:doc:`文献与致谢 <M02_multimaterial_eb_geometry/sources>` 列出方法和软件来源。
+   - :doc:`算例与验证 <M02_multimaterial_eb_geometry/validation>` 给出可复核的结果，页末列出 :ref:`参考文献与致谢 <m02-references-zh>`。
+   - :doc:`C++ 接口速查 <M02_multimaterial_eb_geometry/reference>` 按任务列出建图入口、查询物理矩所需的标识和调用示例。
 
 .. container:: ap-lang ap-lang-en m02-lesson
 
@@ -75,6 +75,9 @@ M02 Multi-material Embedded Boundary Geometry
    .. rubric:: Mesh integration and reference material
 
    - The host supplies the mesh. M02 works independently of M01. See :doc:`11 Update a geometry snapshot <M02_multimaterial_eb_geometry/level-set>` when the boundary changes and :doc:`12 Accuracy, cost and diagnostics <M02_multimaterial_eb_geometry/implementation>` to investigate a result or an incomplete build.
-   - :doc:`Examples and validation <M02_multimaterial_eb_geometry/validation>` gives reference results. The :doc:`API guide <M02_multimaterial_eb_geometry/reference>` lists entry points and conditions. See :doc:`References and acknowledgments <M02_multimaterial_eb_geometry/sources>` for methods and software.
+   - :doc:`Examples and validation <M02_multimaterial_eb_geometry/validation>` gives expected results and ends with :ref:`references and acknowledgments <m02-references-en>`.
+   - The :doc:`C++ API quick reference <M02_multimaterial_eb_geometry/reference>` groups graph builders, moment queries and examples by task.
 
-.. 2026-12-27 16:36 +0800 | Kunpeng Zhong | edit (Codex-assisted)
+.. include:: M02_multimaterial_eb_geometry/contributors.inc
+
+.. 2026-12-28 13:49 +0800 | Kunpeng Zhong | edit (Codex-assisted)

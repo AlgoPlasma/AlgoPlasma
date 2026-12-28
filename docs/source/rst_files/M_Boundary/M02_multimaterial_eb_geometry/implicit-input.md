@@ -65,6 +65,10 @@ At an established zero a strict comparison remains unknown even after negation. 
 
 ````
 
+```{eval-rst}
+.. include:: contributors.inc
+```
+
 <!-- Contribution history
-2026-12-21 10:58 +0800 | Kunpeng Zhong | edit (Codex-assisted)
+2026-12-28 13:49 +0800 | Kunpeng Zhong | edit (Codex-assisted)
 -->

@@ -49,7 +49,7 @@
    - **紧凑图** 按网格索引和邻接规则现场给出规则格的邻居，在切割区保存重建材料体和面所需的数据。适合在大网格上遍历材料体和面，目前支持部分非周期、全域、单层的三维笛卡尔网格算例。
    - **完整快照** 显式保存材料体、面、边、点及它们的关联。需要逐条检查边和点的归属时，可从快照直接查询。
 
-   两个入口支持的几何条件各有不同。选定入口后，请核对 :doc:`适用范围 <reference>`。
+   两个入口支持的几何条件各有不同。选定入口后，请核对 :ref:`适用范围 <m02-support-zh>`。
 
    .. rubric:: 紧凑图查询
 
@@ -115,7 +115,7 @@
    - A **compact graph** derives regular neighbors from mesh indices and adjacency rules on demand. It keeps enough local data to recover fragments and faces in cut regions. This suits large traversals and currently covers selected nonperiodic, full-domain, single-level Cartesian3 cases.
    - A **full snapshot** explicitly stores fragments, faces, edges, vertices and their incidences. Use it to inspect individual edges and vertices and the entities that use them.
 
-   Each builder has its own geometric requirements. Check the :doc:`supported cases <reference>` for the entry point you choose.
+   Each builder has its own geometric requirements. Check the :ref:`supported cases <m02-support-en>` for the entry point you choose.
 
    .. rubric:: Compact graph queries
 
@@ -140,4 +140,6 @@
 
    Next, :doc:`read volume, centroid and area from moments <moments>`.
 
-.. 2026-12-27 16:36 +0800 | Kunpeng Zhong | edit (Codex-assisted)
+.. include:: contributors.inc
+
+.. 2026-12-28 13:52 +0800 | Kunpeng Zhong | edit (Codex-assisted)

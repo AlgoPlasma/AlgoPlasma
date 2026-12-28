@@ -109,7 +109,7 @@ bash examples/M02_multimaterial_eb_geometry/hall_channel/run.sh --moments
 
 ## 独立构建与测试
 
-需要 C++17、CMake ≥ 3.20、CGAL 5.6（含 Core）、Boost、GMP/GMPXX、MPFR、nlohmann JSON ≥ 3.11 和 IBEX 2.9.1。测试脚本还需要 Python 3 标准库。CMake 会核对 CGAL 版本和[指定头文件的散列值](notices/THIRD_PARTY_NOTICES.md)。
+需要 C++17、CMake ≥ 3.20、CGAL 5.6（含 Core）、Boost、GMP/GMPXX、MPFR ≥ 4.2.0、nlohmann JSON ≥ 3.11 和 IBEX 2.9.1。测试脚本还需要 Python 3 标准库。CMake 会核对 CGAL 版本和[指定头文件的散列值](notices/THIRD_PARTY_NOTICES.md)。
 
 验证配置使用 GCC 13.3、CMake 3.28.3、Ubuntu CGAL `5.6-1build3`、Boost 1.83、GMP 6.3、MPFR 4.2.1、nlohmann JSON 3.11.3，以及静态链接的 IBEX 和 GAOL（`-DINTERVAL_LIB=gaol -DLP_LIB=none`）。
 
@@ -143,4 +143,4 @@ target_link_libraries(my_solver PRIVATE AlgoPlasma::M02_EB_Geometry)
 
 [公共头文件](include/algoplasma/geometry/) · [源码分组](cmake/GeometrySources.cmake) · [GPL-3.0-only](LICENSE) · [第三方声明](notices/THIRD_PARTY_NOTICES.md) · [文件贡献记录](notices/FILE_HISTORY.md)
 
-<!-- 2026-12-27 15:08 +0800 | Kunpeng Zhong | edit (Codex-assisted) -->
+<!-- 2026-12-28 12:04 +0800 | Kunpeng Zhong | edit (Codex-assisted) -->

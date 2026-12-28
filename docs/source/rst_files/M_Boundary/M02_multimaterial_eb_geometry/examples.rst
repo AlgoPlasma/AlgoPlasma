@@ -12,7 +12,7 @@
 
    .. rubric:: 单格算例
 
-   准备 C++17、CMake ≥ 3.20、CGAL 5.6（含 Core）、Boost、GMP/GMPXX、MPFR、nlohmann JSON ≥ 3.11 和 IBEX 2.9.1（验证配置使用 GAOL）。构建会核对特定 CGAL 头文件。版本与散列要求见 :download:`模块说明 <../../../../../M_Boundary/M02_multimaterial_eb_geometry/README.zh-CN.md>` 和 :doc:`依赖说明 <sources>`。
+   准备 C++17、CMake ≥ 3.20、CGAL 5.6（含 Core）、Boost、GMP/GMPXX、MPFR ≥ 4.2.0、nlohmann JSON ≥ 3.11 和 IBEX 2.9.1（验证配置使用 GAOL）。构建会核对特定 CGAL 头文件。版本与散列要求见 :download:`模块说明 <../../../../../M_Boundary/M02_multimaterial_eb_geometry/README.zh-CN.md>` 和 :ref:`依赖说明 <m02-software-zh>`。
 
    从仓库根目录执行下面两条命令中的一条。依赖可直接发现时用第一条。若分开安装，先将 ``GEOMETRY_DEPS`` 指向包含 ``include`` 和 ``lib`` 的依赖前缀，``IBEX_PREFIX`` 指向 IBEX 的安装前缀，再用第二条。脚本同时需要 Python 3 标准库。
 
@@ -100,7 +100,7 @@
       add_subdirectory(M_Boundary/M02_multimaterial_eb_geometry)
       target_link_libraries(my_solver PRIVATE AlgoPlasma::M02_EB_Geometry)
 
-   下面三个例子都使用仓库中的配套头文件。可分别阅读 :download:`霍尔 <../../../../../examples/M02_multimaterial_eb_geometry/hall_channel/hall_channel_case.cpp>`、:download:`三层网格 <../../../../../examples/M02_multimaterial_eb_geometry/topology_gallery/hall_levels.cpp>` 和 :download:`四材料 <../../../../../examples/M02_multimaterial_eb_geometry/topology_gallery/four_materials.cpp>`。在完整仓库中运行下列命令。绘图需要 Python 3.10+、NumPy 和 Matplotlib。
+   下面三个例子都使用仓库中的配套头文件。可分别阅读 :download:`霍尔 <../../../../../examples/M02_multimaterial_eb_geometry/hall_channel/hall_channel_case.cpp>`、:download:`三层网格 <../../../../../examples/M02_multimaterial_eb_geometry/topology_gallery/hall_levels.cpp>` 和 :download:`四材料 <../../../../../examples/M02_multimaterial_eb_geometry/topology_gallery/four_materials.cpp>`。在完整仓库中运行下列命令。绘图需要 Python 3.10+、NumPy 和 Matplotlib 3.6+。
 
    .. code-block:: bash
 
@@ -120,7 +120,7 @@
 
    .. rubric:: Single-cell examples
 
-   Use C++17, CMake ≥ 3.20, CGAL 5.6 with Core, Boost, GMP/GMPXX, MPFR, nlohmann JSON ≥ 3.11 and IBEX 2.9.1 (GAOL in the tested build). Configuration checks specific CGAL headers. See the :download:`module guide <../../../../../M_Boundary/M02_multimaterial_eb_geometry/README.md>` and :doc:`dependency notes <sources>` for versions and hash checks.
+   Use C++17, CMake ≥ 3.20, CGAL 5.6 with Core, Boost, GMP/GMPXX, MPFR ≥ 4.2.0, nlohmann JSON ≥ 3.11 and IBEX 2.9.1 (GAOL in the tested build). Configuration checks specific CGAL headers. See the :download:`module guide <../../../../../M_Boundary/M02_multimaterial_eb_geometry/README.md>` and :ref:`dependency notes <m02-software-en>` for versions and hash checks.
 
    From the repository root run one of these alternatives. If the packages are discoverable, use the first command. For separate installations set ``GEOMETRY_DEPS`` to the prefix containing ``include`` and ``lib`` and ``IBEX_PREFIX`` to the IBEX install prefix, then use the second command. The script also uses the Python 3 standard library.
 
@@ -208,7 +208,7 @@
       add_subdirectory(M_Boundary/M02_multimaterial_eb_geometry)
       target_link_libraries(my_solver PRIVATE AlgoPlasma::M02_EB_Geometry)
 
-   Read the :download:`Hall <../../../../../examples/M02_multimaterial_eb_geometry/hall_channel/hall_channel_case.cpp>`, :download:`three-level <../../../../../examples/M02_multimaterial_eb_geometry/topology_gallery/hall_levels.cpp>` and :download:`four-material <../../../../../examples/M02_multimaterial_eb_geometry/topology_gallery/four_materials.cpp>` examples. Run the following in the full checkout with their companion headers. Plotting uses Python 3.10+, NumPy and Matplotlib.
+   Read the :download:`Hall <../../../../../examples/M02_multimaterial_eb_geometry/hall_channel/hall_channel_case.cpp>`, :download:`three-level <../../../../../examples/M02_multimaterial_eb_geometry/topology_gallery/hall_levels.cpp>` and :download:`four-material <../../../../../examples/M02_multimaterial_eb_geometry/topology_gallery/four_materials.cpp>` examples. Run the following in the full checkout with their companion headers. Plotting uses Python 3.10+, NumPy and Matplotlib 3.6+.
 
    .. code-block:: bash
 
@@ -224,4 +224,6 @@
 
    Next, :doc:`assign materials on either side <materials>`.
 
-.. 2026-12-27 16:36 +0800 | Kunpeng Zhong | edit (Codex-assisted)
+.. include:: contributors.inc
+
+.. 2026-12-28 13:49 +0800 | Kunpeng Zhong | edit (Codex-assisted)

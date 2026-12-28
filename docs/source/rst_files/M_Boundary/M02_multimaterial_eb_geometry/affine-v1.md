@@ -53,6 +53,10 @@ The example cuts the unit square at `x-1/3`. Top and bottom split into two segme
 
 ````
 
+```{eval-rst}
+.. include:: contributors.inc
+```
+
 <!-- Contribution history
-2026-12-21 10:58 +0800 | Kunpeng Zhong | edit (Codex-assisted)
+2026-12-28 13:49 +0800 | Kunpeng Zhong | edit (Codex-assisted)
 -->

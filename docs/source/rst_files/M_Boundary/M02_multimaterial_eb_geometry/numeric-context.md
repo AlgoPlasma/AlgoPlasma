@@ -39,6 +39,10 @@ Use `numeric_failures` to check setup failure and restoration. The extended `num
 
 ````
 
+```{eval-rst}
+.. include:: contributors.inc
+```
+
 <!-- Contribution history
-2026-12-21 10:59 +0800 | Kunpeng Zhong | edit (Codex-assisted)
+2026-12-28 13:49 +0800 | Kunpeng Zhong | edit (Codex-assisted)
 -->

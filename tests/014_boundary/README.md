@@ -9,7 +9,7 @@ This directory contains automated CTest regression suites for [M_Boundary](../..
 | Directory | Module tested | Coverage |
 | --- | --- | --- |
 | [`M01_embedded_boundary`](M01_embedded_boundary/README.md) | [`M_Boundary/M01_embedded_boundary`](../../M_Boundary/M01_embedded_boundary/README.md) | 11 base CTest cases (sampled SDF, analytic/SDF MPI geometry & halo, virtual interpolation, CEB packets) plus 2 optional Eigen high-order cases (wall flux, cubic section & quartic axis) |
-| [`M02_multimaterial_eb_geometry`](M02_multimaterial_eb_geometry/README.md) | [`M_Boundary/M02_multimaterial_eb_geometry`](../../M_Boundary/M02_multimaterial_eb_geometry/README.md) | Material connectivity, two-cap geometry, cylindrical meshes and ML/MG. 21 default checks and 33 extended checks. |
+| [`M02_multimaterial_eb_geometry`](M02_multimaterial_eb_geometry/README.md) | [`M_Boundary/M02_multimaterial_eb_geometry`](../../M_Boundary/M02_multimaterial_eb_geometry/README.md) | Material connectivity, two-cap geometry, cylindrical meshes and ML/MG. 14 default checks plus 25 additional checks in the extended suite (39 total). |
 
 ## Quick run · M01
 
@@ -31,4 +31,4 @@ With the [M02 dependencies](../../M_Boundary/M02_multimaterial_eb_geometry/READM
 bash tests/014_boundary/M02_multimaterial_eb_geometry/run.sh
 ```
 
-<!-- 2026-12-20 17:34 +0800 | Kunpeng Zhong | edit (Codex-assisted) -->
+<!-- 2026-12-28 12:04 +0800 | Kunpeng Zhong | edit (Codex-assisted) -->

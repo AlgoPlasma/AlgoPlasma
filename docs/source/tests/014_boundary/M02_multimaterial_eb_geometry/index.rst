@@ -92,4 +92,6 @@ M02 Embedded Boundary Geometry
    :doc:`Embedded boundary module </rst_files/M_Boundary>` ·
    :download:`Local runner guide <../../../../../tests/014_boundary/M02_multimaterial_eb_geometry/README.md>`
 
-.. 2026-12-27 15:49 +0800 | Kunpeng Zhong | edit (Codex-assisted)
+.. include:: /rst_files/M_Boundary/M02_multimaterial_eb_geometry/contributors.inc
+
+.. 2026-12-28 13:49 +0800 | Kunpeng Zhong | edit (Codex-assisted)

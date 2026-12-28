@@ -15,6 +15,33 @@ include(cmake/PrepareCgalNef.cmake)
 find_path(IMPLICIT_MPFR_INCLUDE_DIR mpfr.h REQUIRED)
 find_library(IMPLICIT_MPFR_LIBRARY mpfr REQUIRED)
 
+# Check the selected headers and library together, including after a prefix change.
+include(CMakePushCheckState)
+include(CheckCXXSourceCompiles)
+cmake_push_check_state(RESET)
+set(CMAKE_REQUIRED_INCLUDES "${IMPLICIT_MPFR_INCLUDE_DIR}" "${GMP_INCLUDE_DIR}")
+set(CMAKE_REQUIRED_LIBRARIES "${IMPLICIT_MPFR_LIBRARY}" ${GMP_LIBRARIES})
+unset(M02_HAS_MPFR_4_2 CACHE)
+check_cxx_source_compiles([=[
+  #include <mpfr.h>
+  #if MPFR_VERSION < MPFR_VERSION_NUM(4, 2, 0)
+  #error MPFR 4.2.0 or newer is required
+  #endif
+  int main() {
+    mpfr_t x;
+    mpfr_init2(x, 64);
+    mpfr_sinpi(x, x, MPFR_RNDN);
+    mpfr_cospi(x, x, MPFR_RNDN);
+    mpfr_acospi(x, x, MPFR_RNDN);
+    mpfr_clear(x);
+  }
+]=] M02_HAS_MPFR_4_2)
+cmake_pop_check_state()
+if(NOT M02_HAS_MPFR_4_2)
+  message(FATAL_ERROR "M02 requires MPFR >= 4.2.0 with mpfr_sinpi, mpfr_cospi and mpfr_acospi. "
+    "Check ${IMPLICIT_MPFR_INCLUDE_DIR}/mpfr.h and ${IMPLICIT_MPFR_LIBRARY}.")
+endif()
+
 # This is a build-local, audited CGAL overlay, never an installed header.
 function(m02_use_algebraic_headers target)
   target_link_libraries(${target} PRIVATE algoplasma_cgal_algebraic_overlay)
@@ -69,4 +96,4 @@ if(CMAKE_SOURCE_DIR STREQUAL CMAKE_CURRENT_SOURCE_DIR OR m02_test_driver)
   endif()
 endif()
 
-# 2026-12-27 13:59 +0800 | Kunpeng Zhong | edit (Codex-assisted)
+# 2026-12-28 12:03 +0800 | Kunpeng Zhong | edit (Codex-assisted)

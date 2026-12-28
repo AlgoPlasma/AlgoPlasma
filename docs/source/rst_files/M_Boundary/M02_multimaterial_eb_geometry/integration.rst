@@ -69,7 +69,7 @@
 
    .. rubric:: 面矩计算与局部细分
 
-   :doc:`Schwartz 等（2015）<sources>` 用散度定理把区域积分与边界积分联系起来。M02 从拓扑已经确定的有限面、裁剪范围和方向出发。矩计算沿用这些数据，不重新判定材料归属。
+   :ref:`Schwartz 等（2015） <m02-references-zh>` 用散度定理把区域积分与边界积分联系起来。M02 从拓扑已经确定的有限面、裁剪范围和方向出发。矩计算沿用这些数据，不重新判定材料归属。
 
    1. 规则箱可分方向积分。对受支持的二次高度图和旋转二次母线，可用递推降低次数并与直接求积核对。其他参数片按适用条件使用多项式求积或比较不同阶的 Gauss 求积结果。
    2. 曲率变化快时，若误差估计偏大，就在积分参数域内细分，再把各片移到共同中心求和。细分只增加积分工作量，图上的面标识和宿主网格保持不变。
@@ -138,7 +138,7 @@
 
    .. rubric:: Face integration and local subdivision
 
-   :doc:`Schwartz et al. (2015) <sources>` relate domain and boundary integrals through the divergence theorem. M02 starts with the finite patches, trims and orientations already resolved by topology. Moment preparation reuses those material assignments.
+   :ref:`Schwartz et al. (2015) <m02-references-en>` relate domain and boundary integrals through the divergence theorem. M02 starts with the finite patches, trims and orientations already resolved by topology. Moment preparation reuses those material assignments.
 
    1. Regular boxes admit separate integration along each axis. Supported quadratic height graphs and quadratic meridians of revolution admit degree reduction with a direct quadrature check. Other charts use polynomial quadrature or comparisons between Gauss orders where applicable.
    2. Rapidly varying curvature can lead to large error estimates. Split the integration parameter domain and sum the pieces at a common center. This increases integration work while keeping the host cells and face identities fixed.
@@ -146,4 +146,6 @@
 
    Next, :doc:`choose the physical measure and directions on a cylindrical mesh <cylindrical>`.
 
-.. 2026-12-27 16:36 +0800 | Kunpeng Zhong | create (Codex-assisted)
+.. include:: contributors.inc
+
+.. 2026-12-28 13:49 +0800 | Kunpeng Zhong | create (Codex-assisted)

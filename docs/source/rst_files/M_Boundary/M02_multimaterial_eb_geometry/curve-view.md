@@ -41,6 +41,10 @@ Curve, chart and endpoint handles own the data they need. Keep the view for repe
 
 ````
 
+```{eval-rst}
+.. include:: contributors.inc
+```
+
 <!-- Contribution history
-2026-12-21 13:22 +0800 | Kunpeng Zhong | edit (Codex-assisted)
+2026-12-28 13:49 +0800 | Kunpeng Zhong | edit (Codex-assisted)
 -->

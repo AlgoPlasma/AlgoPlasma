@@ -9,7 +9,7 @@
 | 目录 | 被测模块 | 覆盖内容 |
 | --- | --- | --- |
 | [`M01_embedded_boundary`](M01_embedded_boundary/README.zh-CN.md) | [`M_Boundary/M01_embedded_boundary`](../../M_Boundary/M01_embedded_boundary/README.zh-CN.md) | 11 项默认 CTest 用例（采样 SDF、解析/SDF 多进程 MPI 几何与 halo、近壁虚拟插值、CEB 数据包）以及 2 项可选 Eigen 高阶用例（CEB 壁面通量、截面三次与轴向四次权重） |
-| [`M02_multimaterial_eb_geometry`](M02_multimaterial_eb_geometry/README.zh-CN.md) | [`M_Boundary/M02_multimaterial_eb_geometry`](../../M_Boundary/M02_multimaterial_eb_geometry/README.zh-CN.md) | 材料连通、双端面、柱坐标与 ML/MG，默认 21 项，扩展 33 项。 |
+| [`M02_multimaterial_eb_geometry`](M02_multimaterial_eb_geometry/README.zh-CN.md) | [`M_Boundary/M02_multimaterial_eb_geometry`](../../M_Boundary/M02_multimaterial_eb_geometry/README.zh-CN.md) | 材料连通、双端面、柱坐标与 ML/MG，默认 14 项，扩展配置另加 25 项，共 39 项。 |
 
 ## 快速运行 · M01
 
@@ -31,4 +31,4 @@ ctest --test-dir build-m01-eb-tests --output-on-failure
 bash tests/014_boundary/M02_multimaterial_eb_geometry/run.sh
 ```
 
-<!-- 2026-12-20 17:34 +0800 | Kunpeng Zhong | edit (Codex-assisted) -->
+<!-- 2026-12-28 12:04 +0800 | Kunpeng Zhong | edit (Codex-assisted) -->

@@ -35,7 +35,7 @@
 
    计算得到的区间可能比实际值域宽。例如，取 :math:`x\in[0,1]`，函数 :math:`f(x)=x-x+1/2` 恒等于 :math:`1/2`。若把两处 x 分别代入区间计算，得到 :math:`[0,1]-[0,1]+1/2=[-1/2,3/2]`。这个区间包含零，但函数处处为正。
 
-   M02 使用 :doc:`IBEX 与 MPFR <sources>` 做区间计算和向外舍入。多材料下还必须把已知符号代回所有相关规则。对整块能证明的结果可以复用，剩余部分再检查棱、面和内部。
+   M02 使用 :ref:`IBEX 与 MPFR <m02-software-zh>` 做区间计算和向外舍入。多材料下还必须把已知符号代回所有相关规则。对整块能证明的结果可以复用，剩余部分再检查棱、面和内部。
 
    **手算一个子块。** 第一章球面的函数在 :math:`[0,1/4]^3` 上至多为 :math:`3/16-1/4=-1/16`，所以整个小立方体都在等离子体内部。在 :math:`[1/2,1]^3` 上最小值为 :math:`3/4-1/4=1/2`，可整块归为壁材。换成 :math:`[1/4,1/2]^3`，沿体对角线从坐标最小的顶点走到坐标最大的顶点，两端函数值异号，连续性保证途中有根，根的位置和连通方式还需要进一步确定。
 
@@ -67,7 +67,7 @@
 
    **可分离的截面。** 若材料划分只随 x、y 改变，沿 z 方向延伸，可以先解截面再连接各层。若有独立的轴向切面，需在切面处重新判断两侧。例如，霍尔推力器的环形通道在出口以下由内外两圈壁材围成，出口以上则全是等离子体。
 
-   **多项式与极值。** 对 :math:`f=C+p(x)+q(y)+s(z)`，若三项分别是一元二次或一次式，可用区间端点及区间内的驻点求各自最大、最小值，再相加。含交叉项的函数需要其他依据。对多个凸分支构成的包络，仍需核实哪些分支真正出现在界面上。满足适用条件时，可用 :doc:`CGAL 的代数工具 <sources>` 隔离实根，确定根的先后与交会。
+   **多项式与极值。** 对 :math:`f=C+p(x)+q(y)+s(z)`，若三项分别是一元二次或一次式，可用区间端点及区间内的驻点求各自最大、最小值，再相加。含交叉项的函数需要其他依据。对多个凸分支构成的包络，仍需核实哪些分支真正出现在界面上。满足适用条件时，可用 :ref:`CGAL 的代数工具 <m02-software-zh>` 隔离实根，确定根的先后与交会。
 
    .. rubric:: 局部细分与识别限度
 
@@ -104,7 +104,7 @@
 
    The enclosure can be wider than the actual range. For :math:`x\in[0,1]`, the function :math:`f(x)=x-x+1/2` is always :math:`1/2`. Evaluating the two occurrences of x separately gives :math:`[0,1]-[0,1]+1/2=[-1/2,3/2]`. This interval contains zero even though the function is positive everywhere.
 
-   M02 uses :doc:`IBEX and MPFR <sources>` for interval arithmetic and outward rounding. For multiple materials, apply the resulting signs to all relevant rules. Reuse conclusions valid throughout a block, then examine edges, faces and interiors where needed.
+   M02 uses :ref:`IBEX and MPFR <m02-software-en>` for interval arithmetic and outward rounding. For multiple materials, apply the resulting signs to all relevant rules. Reuse conclusions valid throughout a block, then examine edges, faces and interiors where needed.
 
    **Check a sub-box by hand.** For the sphere in Chapter 1, on :math:`[0,1/4]^3` the maximum is :math:`3/16-1/4=-1/16`, so the whole box is plasma. On :math:`[1/2,1]^3` the minimum is :math:`3/4-1/4=1/2`, giving wall throughout. On :math:`[1/4,1/2]^3` opposite corners have different signs. Continuity gives a root along the diagonal. Its location and the connectivity still need analysis.
 
@@ -136,7 +136,7 @@
 
    **Separable sections.** A partition depending only on x and y can be solved in a section and extended through z layers. An independent axial cut requires a fresh check of the two sides. For example, the annular channel of a Hall thruster has an inner and an outer wall below the exit. Above the exit the entire section is plasma.
 
-   **Polynomials and extrema.** For :math:`f=C+p(x)+q(y)+s(z)`, with each term linear or quadratic in one coordinate, evaluate endpoints and interior stationary points to bound each term, then add the extrema. Mixed terms require other evidence. An envelope of convex branches still needs a check of which branches actually reach the interface. Where applicable, :doc:`CGAL algebraic tools <sources>` isolate real roots and resolve their order and intersections.
+   **Polynomials and extrema.** For :math:`f=C+p(x)+q(y)+s(z)`, with each term linear or quadratic in one coordinate, evaluate endpoints and interior stationary points to bound each term, then add the extrema. Mixed terms require other evidence. An envelope of convex branches still needs a check of which branches actually reach the interface. Where applicable, :ref:`CGAL algebraic tools <m02-software-en>` isolate real roots and resolve their order and intersections.
 
    .. rubric:: Local subdivision and detection limits
 
@@ -146,4 +146,6 @@
 
    Next, :doc:`assemble fragments from subregions <topology>`.
 
-.. 2026-12-27 15:52 +0800 | Kunpeng Zhong | edit (Codex-assisted)
+.. include:: contributors.inc
+
+.. 2026-12-28 13:49 +0800 | Kunpeng Zhong | edit (Codex-assisted)

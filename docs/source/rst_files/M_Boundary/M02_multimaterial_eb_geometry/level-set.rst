@@ -35,7 +35,7 @@
 
    示例中的 ``checked`` 会在失败处停止。检查通过后再换用新的只读对象，从它的 ``topology()`` 重新取得体、面标识。旧表只描述旧边界。前一步成功无法保证下一步仍可解析，失败时保留上一次可用的快照，读出本次诊断。
 
-   :doc:`节点输入约定 <reference>` · 下一步看 :doc:`如何检查精度、开销和诊断 <implementation>`。
+   :ref:`节点输入约定 <m02-nodes-zh>` · 下一步看 :doc:`如何检查精度、开销和诊断 <implementation>`。
 
 .. container:: ap-lang ap-lang-en m02-lesson
 
@@ -64,6 +64,8 @@
 
    The example's ``checked`` stops at the failing operation. Switch to the new read-only object only after validation. Obtain fresh fragment and face identifiers from its ``topology()``. The old table describes only the previous boundary. A successful step cannot guarantee that the next input is resolvable. On failure, keep the last usable snapshot and read the new diagnostics.
 
-   :doc:`Nodal input conventions <reference>` · Next, :doc:`check accuracy, cost and diagnostics <implementation>`.
+   :ref:`Nodal input conventions <m02-nodes-en>` · Next, :doc:`check accuracy, cost and diagnostics <implementation>`.
 
-.. 2026-12-27 16:36 +0800 | Kunpeng Zhong | create (Codex-assisted)
+.. include:: contributors.inc
+
+.. 2026-12-28 13:52 +0800 | Kunpeng Zhong | create (Codex-assisted)

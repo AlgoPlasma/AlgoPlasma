@@ -89,7 +89,7 @@
 
    **小测**　球面换成壁材一侧，哪一项变号？同一球面上的标量积分保持不变，外向通量变号。体平均若改算壁材，积分区域也变了。
 
-   下一步看 :doc:`怎样从面矩得到体矩 <integration>`。
+   :ref:`体和面的查询接口 <m02-query-zh>` · 下一步看 :doc:`怎样从面矩得到体矩 <integration>`。
 
 .. container:: ap-lang ap-lang-en m02-lesson
 
@@ -172,6 +172,8 @@
 
    **Quick quiz.** What changes sign on the wall side? On the same spherical patch the scalar integral stays fixed and outward flux reverses. A volume mean over the wall would also change its domain.
 
-   Next, :doc:`recover volume moments from face moments <integration>`.
+   :ref:`Volume and face queries <m02-query-en>` · Next, :doc:`recover volume moments from face moments <integration>`.
 
-.. 2026-12-27 16:36 +0800 | Kunpeng Zhong | create (Codex-assisted)
+.. include:: contributors.inc
+
+.. 2026-12-28 13:52 +0800 | Kunpeng Zhong | create (Codex-assisted)

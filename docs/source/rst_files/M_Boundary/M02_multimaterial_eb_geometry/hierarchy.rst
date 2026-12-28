@@ -27,7 +27,7 @@
 
    从最细层往回处理。粗层被覆盖的部分继承细图，未覆盖部分在本层分析。图中 ML1 覆盖 0–25 mm，ML2 又覆盖 12.5–25 mm。出口上方的活动体来自 ML0，下方来自 ML2。ML1 保留拼接来源。取出口通道 :math:`35<r<50` mm，四个粗扇区各对上四个细扇区，形成 16 片同材开口。内外两段壁面另有 32 片 EB。
 
-   跨层的共用面片可能是开口，也可能是 EB。``interface_pieces()`` 用于读活动两侧。有关立即细层面和中间层的不同查询见 :doc:`层级接口 <reference>`。支持的覆盖布局随网格类型而异，不能从单层成功推断任意局部加密都可用。
+   跨层的共用面片可能是开口，也可能是 EB。``interface_pieces()`` 用于读活动两侧。有关立即细层面和中间层的不同查询见 :ref:`层级接口 <m02-levels-zh>`。支持的覆盖布局随网格类型而异，不能从单层成功推断任意局部加密都可用。
 
    .. rubric:: 粗格内的同材分区
 
@@ -38,7 +38,7 @@
 
       粗化示意。只沿父格内部的同材开口合并。中间蓝色列隔开左右两块壁材，粗格仍有 W₁、P、W₂ 三个体。
 
-   限制在每个目标父格内找连通分量。若两块壁材需要绕出父格才能相通，就保留两个体。细图已经识别出的内部封闭区域在粗化后也要保留。这沿用了 :doc:`Day 等的连通图粗化思想 <sources>`。
+   限制在每个目标父格内找连通分量。若两块壁材需要绕出父格才能相通，就保留两个体。细图已经识别出的内部封闭区域在粗化后也要保留。这沿用了 :ref:`Day 等的连通图粗化思想 <m02-references-zh>`。
 
    三层霍尔示例把 ML0 的 :math:`3\times4\times2` 个网格粗化到一个 MG 格。程序在原式求值预算为零的条件下得到三个体。这个检查直接验证了粗化使用已有图的来源。
 
@@ -96,7 +96,7 @@
 
    Work back from the finest level. Inherit the graph where a finer level covers the mesh and analyze the remaining region on its own level. ML1 covers 0–25 mm. ML2 covers 12.5–25 mm. At the exit the active regions come from ML0 above and ML2 below, with ML1 retained as provenance. In the channel :math:`35<r<50` mm, four coarse sectors each meet four fine sectors, giving 16 opening pieces. The two wall bands contribute another 32 EB pieces.
 
-   A cross-level piece can be an opening or an EB. Read the active neighbors with ``interface_pieces()``. See the :doc:`hierarchy API <reference>` for immediate fine faces and intervening levels. Supported coverage layouts depend on the mesh type. Single-level success alone cannot establish arbitrary refinement support.
+   A cross-level piece can be an opening or an EB. Read the active neighbors with ``interface_pieces()``. See the :ref:`hierarchy API <m02-levels-en>` for immediate fine faces and intervening levels. Supported coverage layouts depend on the mesh type. Single-level success alone cannot establish arbitrary refinement support.
 
    .. rubric:: Separate regions of one material in a coarse cell
 
@@ -107,7 +107,7 @@
 
       Coarsening sketch. Merge through same-material openings inside the parent. The central blue column separates two wall regions. W₁, P and W₂ survive.
 
-   Find connected components inside each target parent. If the wall regions need to leave that parent to connect, keep both. Enclosed regions already represented on the fine graph survive coarsening. See the :doc:`graph coarsening approach of Day et al. <sources>`.
+   Find connected components inside each target parent. If the wall regions need to leave that parent to connect, keep both. Enclosed regions already represented on the fine graph survive coarsening. See the :ref:`graph coarsening approach of Day et al. <m02-references-en>`.
 
    The Hall example coarsens :math:`3\times4\times2` cells of ML0 into one MG cell. It obtains three fragments with an evaluation budget of zero for the original functions. This directly tests inheritance from the existing graph.
 
@@ -146,4 +146,6 @@
 
    Next, :doc:`update the geometry when a boundary changes <level-set>`.
 
-.. 2026-12-27 16:36 +0800 | Kunpeng Zhong | edit (Codex-assisted)
+.. include:: contributors.inc
+
+.. 2026-12-28 13:52 +0800 | Kunpeng Zhong | edit (Codex-assisted)

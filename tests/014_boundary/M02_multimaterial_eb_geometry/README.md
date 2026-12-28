@@ -41,9 +41,9 @@ The 14 default tests cover input, floating-point state, double caps, four balls,
 To run the default suite, use these commands from the repository root. Add `-DALGOPLASMA_EB_EXTENDED_TESTS=ON` at configure time for all 39 tests. The standalone script covers only the double cap and example checks above.
 
 ```bash
-cmake -S tests/014_boundary/M02_multimaterial_eb_geometry -B .build-m02-tests -DCMAKE_BUILD_TYPE=Release
+cmake -S M_Boundary/M02_multimaterial_eb_geometry -B .build-m02-tests -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=ON
 cmake --build .build-m02-tests --config Release --parallel 2
 ctest --test-dir .build-m02-tests -C Release --parallel 4 --output-on-failure --no-tests=error
 ```
 
-<!-- 2026-12-27 15:08 +0800 | Kunpeng Zhong | edit (Codex-assisted) -->
+<!-- 2026-12-28 12:04 +0800 | Kunpeng Zhong | edit (Codex-assisted) -->

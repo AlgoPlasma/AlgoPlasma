@@ -136,4 +136,6 @@
 
    Next, :doc:`run the single-cell examples and check both values <examples>`.
 
-.. 2026-12-27 16:36 +0800 | Kunpeng Zhong | edit (Codex-assisted)
+.. include:: contributors.inc
+
+.. 2026-12-28 13:49 +0800 | Kunpeng Zhong | edit (Codex-assisted)

@@ -128,7 +128,8 @@ def draw_grid_graph(ax, graph, shape):
     for (i, j), faces in by_pair.items():
         a, b = points[i], points[j]
         if len(faces) == 1:
-            segments[faces[0]["eb"]].append([a, b])
+            # Line3DCollection needs the same vertex count as the bent paths below.
+            segments[faces[0]["eb"]].append([a, (a + b) / 2, b])
             continue
         # Draw separate openings between the same two fragments as separate paths.
         direction = b - a
@@ -215,7 +216,9 @@ def render(path):
                       for eb, label in [(False, "Ordinary opening"), (True, "EB face")])
     if cell is not None:
         legend.append(Patch(facecolor="none", edgecolor=CELL_OUTLINE, label="Selected cell"))
-    fig.legend(handles=legend, loc="outside lower center", ncols=len(legend), frameon=False)
+    # Reserve a bottom strip for the figure legend on Matplotlib 3.6 and later.
+    fig.get_layout_engine().set(rect=(0, .07, 1, .93))
+    fig.legend(handles=legend, loc="lower center", ncol=len(legend), frameon=False)
     output = path.with_suffix(".png")
     fig.savefig(output, dpi=160)
     plt.close(fig)
@@ -224,4 +227,4 @@ def render(path):
 if __name__ == "__main__":
     render(Path(sys.argv[1]))
 
-# 2026-12-01 23:29 +08:00 | Kunpeng Zhong | edit (Codex-assisted)
+# 2026-12-28 12:03 +0800 | Kunpeng Zhong | edit (Codex-assisted)
