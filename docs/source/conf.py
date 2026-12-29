@@ -6,6 +6,7 @@
 # -- Project information -----------------------------------------------------
 # https://www.sphinx-doc.org/en/master/usage/configuration.html#project-information
 
+import hashlib
 import os
 import re
 import subprocess
@@ -58,10 +59,32 @@ def _clean_doxygen_xml_for_sphinx(xml_dir):
             xml_file.write_text(updated, encoding="utf-8")
 
 
-subprocess.run(["doxygen", "Doxyfile"], cwd=HERE, check=True)
-_clean_doxygen_xml_for_sphinx(Path(HERE) / "_doxygen" / "xml")
+def _build_doxygen_xml(config, xml_dir, normalize=None):
+    """Regenerate API data while keeping unchanged XML stable for Breathe."""
+    xml_dir = Path(HERE) / xml_dir
+    previous = {
+        path: (path.stat().st_mtime_ns, hashlib.sha256(path.read_bytes()).digest())
+        for path in xml_dir.glob("*.xml")
+    }
+    subprocess.run(["doxygen", config], cwd=HERE, check=True)
+    if normalize is not None:
+        normalize(xml_dir)
 
-breathe_projects = {"AlgoPlasma": os.path.join("_doxygen", "xml")}
+    # Breathe marks every page using an XML file as stale when its mtime advances.
+    for path, (mtime, digest) in previous.items():
+        if path.is_file():
+            stat = path.stat()
+            if stat.st_mtime_ns != mtime and hashlib.sha256(path.read_bytes()).digest() == digest:
+                os.utime(path, ns=(stat.st_atime_ns, mtime))
+
+
+_build_doxygen_xml("Doxyfile", "_doxygen/xml", _clean_doxygen_xml_for_sphinx)
+_build_doxygen_xml("Doxyfile.m02", "_doxygen/m02/xml")
+
+breathe_projects = {
+    "AlgoPlasma": os.path.join("_doxygen", "xml"),
+    "AlgoPlasmaM02": os.path.join("_doxygen", "m02", "xml"),
+}
 breathe_default_project = "AlgoPlasma"
 nitpick_ignore_regex = [
     ("cpp:identifier", r".*"),
@@ -300,6 +323,29 @@ def add_m01_page_assets(app, pagename, templatename, context, doctree):
         app.add_js_file(base + "titles.js", defer="defer")
 
 
+def add_m02_page_assets(app, pagename, templatename, context, doctree):
+    """Keep M02 formulas legible offline using the bundled EB KaTeX fonts."""
+    module = "M02_multimaterial_eb_geometry"
+    root = f"rst_files/M_Boundary/{module}"
+    group = pagename == "rst_files/M_Boundary"
+    if not (group or pagename.startswith(root) or pagename == f"tests/014_boundary/{module}/index"):
+        return
+
+    if not group:
+        app.add_css_file("M_Boundary/M01_embedded_boundary/vendor/katex.min.css")
+        app.add_css_file(f"M_Boundary/{module}/geometry.css")
+    if pagename == root + "/analysis":
+        app.add_js_file(f"M_Boundary/{module}/section.js", defer="defer")
+    if pagename in {f"{root}/{lesson}" for lesson in ("overview", "graph", "moments", "hierarchy")}:
+        app.add_js_file(f"M_Boundary/{module}/lessons.js", defer="defer")
+    # The group page already loads the bundled copy through add_m01_page_assets.
+    context["css_files"] = [
+        css for css in context["css_files"]
+        if not (css.filename.startswith("https://cdn.jsdelivr.net/npm/katex@")
+                and css.filename.endswith("/dist/katex.min.css"))
+    ]
+
+
 def apply_api_toc_setting(app, _domain, _objtype, contentnode):
     # Breathe adds signature names to the ToC even when Sphinx disables them.
     if not app.config.toc_object_entries:
@@ -319,6 +365,7 @@ def setup(app):
     app.connect("object-description-transform", apply_api_toc_setting)
     app.connect("html-page-context", keep_g03_navigation_shallow)
     app.connect("html-page-context", add_m01_page_assets)
+    app.connect("html-page-context", add_m02_page_assets)
     app.connect("build-finished", mark_reference_links_in_html)
 
 # Plasma-wave contribution history (Git author dates; edit time includes timezone).
@@ -343,3 +390,5 @@ def setup(app):
 # 2026-12-17 02:04 +08:00 | Yingjie Chen | Codex-assisted
 # 2026-12-17 10:48 +08:00 | Zhijun Zhou | edit
 # 2026-12-18 16:57 +08:00 | Yingjie Chen | Codex-assisted
+
+# 2026-12-27 15:47 +0800 | Kunpeng Zhong | edit (Codex-assisted)

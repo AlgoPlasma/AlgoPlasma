@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="222" viewBox="0 0 800 222" role="img">
+<title>Reference orientation and opposite outward normals</title>
+<!-- 2026-12-21 11:07 +0800 | Kunpeng Zhong -->
+<defs><marker id="a" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 Z" fill="#45647a"/></marker></defs>
+<g font-family="DejaVu Sans, sans-serif" font-size="16" fill="#173550" text-anchor="middle" stroke-linecap="round" stroke-linejoin="round">
+<text x="134" y="25" font-size="18" fill="#173550" font-weight="700" text-anchor="middle">Ordinary opening</text>
+<rect x="15" y="46" width="238" height="143" rx="0" fill="#91d7ed" stroke="none" stroke-width="1"/>
+<path d="M134 46L134 189" fill="none" stroke="#006d69" stroke-width="3"/>
+<text x="70" y="83" font-size="16" fill="#173550" font-weight="400" text-anchor="middle">Left</text>
+<text x="195" y="83" font-size="16" fill="#173550" font-weight="400" text-anchor="middle">Right</text>
+<path d="M80 115L129 115" fill="none" stroke="#45647a" stroke-width="2" marker-end="url(#a)"/>
+<path d="M187 143L139 143" fill="none" stroke="#45647a" stroke-width="2" marker-end="url(#a)"/>
+<text x="68" y="120" font-size="18" fill="#173550" font-weight="400" text-anchor="middle">+</text>
+<text x="201" y="148" font-size="18" fill="#173550" font-weight="400" text-anchor="middle">−</text>
+<text x="135" y="212" font-size="16" fill="#45647a" font-weight="400" text-anchor="middle">Grid direction   +x →</text>
+<text x="398" y="25" font-size="18" fill="#173550" font-weight="700" text-anchor="middle">Material interface</text>
+<rect x="279" y="46" width="238" height="143" rx="0" fill="#91d7ed" stroke="none" stroke-width="1"/>
+<path d="M354 46H517V189H442Z" fill="#f6dbad" stroke="none" stroke-width="0"/>
+<path d="M354 46L442 189" fill="none" stroke="#006d69" stroke-width="3"/>
+<path d="M357 143L439 92" fill="none" stroke="#45647a" stroke-width="2" marker-end="url(#a)"/>
+<text x="332" y="161" font-size="16" fill="#173550" font-weight="400" text-anchor="middle">f &lt; 0</text>
+<text x="455" y="78" font-size="16" fill="#173550" font-weight="400" text-anchor="middle">f &gt; 0</text>
+<text x="398" y="212" font-size="16" fill="#45647a" font-weight="400" text-anchor="middle">Reference   ∇f</text>
+<text x="662" y="25" font-size="18" fill="#173550" font-weight="700" text-anchor="middle">Corner</text>
+<rect x="543" y="46" width="238" height="143" rx="0" fill="#91d7ed" stroke="none" stroke-width="1"/>
+<rect x="543" y="46" width="238" height="143" rx="0" fill="#f6dbad" stroke="none" stroke-width="1"/>
+<rect x="543" y="106" width="127" height="83" rx="0" fill="#91d7ed" stroke="none" stroke-width="1"/>
+<path d="M543 106H670V189" fill="none" stroke="#006d69" stroke-width="3"/>
+<path d="M670 106L670 60" fill="none" stroke="#45647a" stroke-width="2" marker-end="url(#a)"/>
+<path d="M670 106L720 106" fill="none" stroke="#45647a" stroke-width="2" marker-end="url(#a)"/>
+<circle cx="670" cy="106" r="4.5" fill="#173550" stroke="none" stroke-width="1"/>
+<text x="662" y="212" font-size="16" fill="#45647a" font-weight="400" text-anchor="middle">Two branch normals</text>
+</g></svg>

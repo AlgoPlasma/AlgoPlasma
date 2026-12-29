@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="274" viewBox="0 0 800 274" role="img">
+<title>Uniform neighbour lookup, stored cuts and orientation</title>
+<!-- 2026-12-21 11:06 +0800 | Kunpeng Zhong -->
+<defs><marker id="a" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 Z" fill="#45647a"/></marker></defs>
+<g font-family="DejaVu Sans, sans-serif" font-size="16" fill="#173550" text-anchor="middle" stroke-linecap="round" stroke-linejoin="round">
+<text x="137" y="24" font-size="18" fill="#173550" font-weight="700" text-anchor="middle">Regular grid</text>
+<text x="399" y="24" font-size="18" fill="#173550" font-weight="700" text-anchor="middle">Local exceptions</text>
+<text x="661" y="24" font-size="18" fill="#173550" font-weight="700" text-anchor="middle">Query from P₂</text>
+<rect x="30" y="44" width="210" height="168" rx="0" fill="#91d7ed" stroke="none" stroke-width="1"/>
+<path d="M30 44L30 212" fill="none" stroke="#45647a" stroke-width="1.0"/>
+<path d="M72 44L72 212" fill="none" stroke="#45647a" stroke-width="1.0"/>
+<path d="M114 44L114 212" fill="none" stroke="#45647a" stroke-width="1.0"/>
+<path d="M156 44L156 212" fill="none" stroke="#45647a" stroke-width="1.0"/>
+<path d="M198 44L198 212" fill="none" stroke="#45647a" stroke-width="1.0"/>
+<path d="M240 44L240 212" fill="none" stroke="#45647a" stroke-width="1.0"/>
+<path d="M30 44L240 44" fill="none" stroke="#45647a" stroke-width="1.0"/>
+<path d="M30 86L240 86" fill="none" stroke="#45647a" stroke-width="1.0"/>
+<path d="M30 128L240 128" fill="none" stroke="#45647a" stroke-width="1.0"/>
+<path d="M30 170L240 170" fill="none" stroke="#45647a" stroke-width="1.0"/>
+<path d="M30 212L240 212" fill="none" stroke="#45647a" stroke-width="1.0"/>
+<path d="M135 107L93 107" fill="none" stroke="#45647a" stroke-width="2" marker-end="url(#a)"/>
+<path d="M135 107L177 107" fill="none" stroke="#45647a" stroke-width="2" marker-end="url(#a)"/>
+<path d="M135 107L135 65" fill="none" stroke="#45647a" stroke-width="2" marker-end="url(#a)"/>
+<path d="M135 107L135 149" fill="none" stroke="#45647a" stroke-width="2" marker-end="url(#a)"/>
+<circle cx="135" cy="107" r="6" fill="#1e5783" stroke="none" stroke-width="1"/>
+<rect x="292" y="44" width="210" height="168" rx="0" fill="#91d7ed" stroke="none" stroke-width="1"/>
+<path d="M408 44q-14 80 25 168H502V44Z" fill="#f6dbad" stroke="none" stroke-width="0"/>
+<path d="M292 44L292 212" fill="none" stroke="#45647a" stroke-width="1.0"/>
+<path d="M334 44L334 212" fill="none" stroke="#45647a" stroke-width="1.0"/>
+<path d="M376 44L376 212" fill="none" stroke="#45647a" stroke-width="1.0"/>
+<path d="M418 44L418 212" fill="none" stroke="#45647a" stroke-width="1.0"/>
+<path d="M460 44L460 212" fill="none" stroke="#45647a" stroke-width="1.0"/>
+<path d="M502 44L502 212" fill="none" stroke="#45647a" stroke-width="1.0"/>
+<path d="M292 44L502 44" fill="none" stroke="#45647a" stroke-width="1.0"/>
+<path d="M292 86L502 86" fill="none" stroke="#45647a" stroke-width="1.0"/>
+<path d="M292 128L502 128" fill="none" stroke="#45647a" stroke-width="1.0"/>
+<path d="M292 170L502 170" fill="none" stroke="#45647a" stroke-width="1.0"/>
+<path d="M292 212L502 212" fill="none" stroke="#45647a" stroke-width="1.0"/>
+<path d="M408 44q-14 80 25 168" fill="none" stroke="#006d69" stroke-width="3"/>
+<text x="355" y="154" font-size="14" fill="#173550" font-weight="700" text-anchor="middle">P₁</text>
+<text x="391" y="154" font-size="14" fill="#173550" font-weight="700" text-anchor="middle">P₂</text>
+<text x="439" y="154" font-size="14" fill="#173550" font-weight="700" text-anchor="middle">W</text>
+<rect x="376" y="128" width="42" height="42" rx="0" fill="none" stroke="#ba4428" stroke-width="2.2"/>
+<path d="M558 130L741 130" fill="none" stroke="#1e5783" stroke-width="3"/>
+<path d="M663 130L741 130" fill="none" stroke="#ba4428" stroke-width="3"/>
+<circle cx="558" cy="130" r="24" fill="#91d7ed" stroke="#173550" stroke-width="1.5"/>
+<text x="558" y="136" font-size="16" fill="#173550" font-weight="700" text-anchor="middle">P₁</text>
+<circle cx="650" cy="130" r="24" fill="#91d7ed" stroke="#173550" stroke-width="1.5"/>
+<text x="650" y="136" font-size="16" fill="#173550" font-weight="700" text-anchor="middle">P₂</text>
+<circle cx="742" cy="130" r="24" fill="#f6dbad" stroke="#173550" stroke-width="1.5"/>
+<text x="742" y="136" font-size="16" fill="#173550" font-weight="700" text-anchor="middle">W</text>
+<text x="605" y="91" font-size="15" fill="#1e5783" font-weight="700" text-anchor="middle">Opening</text>
+<text x="697" y="91" font-size="15" fill="#ba4428" font-weight="700" text-anchor="middle">EB</text>
+<text x="650" y="193" font-size="15" fill="#173550" font-weight="400" text-anchor="middle">Two selected incidences</text>
+<text x="135" y="248" font-size="17" fill="#45647a" font-weight="400" text-anchor="middle">Index offsets</text>
+<text x="398" y="248" font-size="17" fill="#45647a" font-weight="400" text-anchor="middle">Store the cut</text>
+<text x="650" y="248" font-size="17" fill="#45647a" font-weight="400" text-anchor="middle">Same traversal</text>
+</g></svg>

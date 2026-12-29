@@ -1,0 +1,6 @@
+// SPDX-License-Identifier: GPL-3.0-only
+#pragma once
+// One out-of-line project bridge; no per-translation-unit TLS registry.
+namespace algoplasma::geometry::implicit::detail {
+template<class Owner> void retain_native_analysis(const Owner&);
+}

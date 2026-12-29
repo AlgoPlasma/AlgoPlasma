@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "coordinates": {
+    "kind": "Cartesian2",
+    "length_unit": "m"
+  },
+  "materials": [
+    "fluid",
+    "solid"
+  ],
+  "regions": [
+    {
+      "id": "A",
+      "material": "fluid"
+    },
+    {
+      "id": "B",
+      "material": "solid"
+    }
+  ],
+  "sources": [
+    {
+      "id": "x",
+      "op": "affine",
+      "a": [
+        "1",
+        "0"
+      ],
+      "b": "0"
+    },
+    {
+      "id": "y",
+      "op": "affine",
+      "a": [
+        "0",
+        "1"
+      ],
+      "b": "0"
+    },
+    {
+      "id": "corner",
+      "op": "max",
+      "operands": [
+        "x",
+        "y"
+      ]
+    }
+  ],
+  "partition": {
+    "root": "cut",
+    "nodes": [
+      {
+        "id": "cut",
+        "source": "corner",
+        "negative": "a",
+        "positive": "b"
+      },
+      {
+        "id": "a",
+        "region": "A"
+      },
+      {
+        "id": "b",
+        "region": "B"
+      }
+    ]
+  },
+  "surfaces": [
+    {
+      "id": "wall_surface",
+      "use": "cut"
+    }
+  ]
+}

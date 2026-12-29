@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "coordinates": {
+    "kind": "Cartesian2",
+    "length_unit": "m"
+  },
+  "materials": [
+    "plasma",
+    "dielectric_B",
+    "dielectric_C"
+  ],
+  "regions": [
+    {
+      "id": "A",
+      "material": "plasma"
+    },
+    {
+      "id": "B",
+      "material": "dielectric_B"
+    },
+    {
+      "id": "C",
+      "material": "dielectric_C"
+    }
+  ],
+  "sources": [
+    {
+      "id": "plane_x",
+      "op": "affine",
+      "a": [
+        "1",
+        "0"
+      ],
+      "b": "0"
+    },
+    {
+      "id": "plane_y",
+      "op": "affine",
+      "a": [
+        "0",
+        "1"
+      ],
+      "b": "0"
+    }
+  ],
+  "partition": {
+    "root": "first",
+    "nodes": [
+      {
+        "id": "first",
+        "source": "plane_x",
+        "negative": "leaf_A",
+        "positive": "outside"
+      },
+      {
+        "id": "outside",
+        "source": "plane_y",
+        "negative": "leaf_B",
+        "positive": "leaf_C"
+      },
+      {
+        "id": "leaf_A",
+        "region": "A"
+      },
+      {
+        "id": "leaf_B",
+        "region": "B"
+      },
+      {
+        "id": "leaf_C",
+        "region": "C"
+      }
+    ]
+  },
+  "surfaces": [
+    {
+      "id": "wall_B",
+      "use": "first",
+      "negative_region": "A",
+      "positive_region": "B"
+    },
+    {
+      "id": "wall_C",
+      "use": "first",
+      "negative_region": "A",
+      "positive_region": "C"
+    },
+    {
+      "id": "B_C",
+      "use": "outside"
+    }
+  ]
+}

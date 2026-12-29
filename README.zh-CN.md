@@ -148,9 +148,11 @@ AlgoPlasma v1.0.1 已存档于 Zenodo：[https://doi.org/10.5281/zenodo.23227612
 
 ## 许可证
 
-AlgoPlasma 的原创内容采用 [Apache License 2.0](LICENSE) 开源许可证。版权和归属信息见 [NOTICE](NOTICE)。第三方依赖，以及仓库中再分发的第三方代码或数据，仍受各自许可证约束。
+除单独标明许可的组件外，AlgoPlasma 的原创内容采用 [Apache License 2.0](LICENSE) 开源许可证。版权和归属信息见 [NOTICE](NOTICE)。第三方依赖，以及仓库中再分发的第三方代码或数据，仍受各自许可证约束。
 
 源码文件尚未统一配置逐文件许可头；未单独标注的项目原创文件适用仓库顶层的 `LICENSE` 和 `NOTICE`。
+
+[M02 多材料嵌入边界几何模块](M_Boundary/M02_multimaterial_eb_geometry/README.zh-CN.md) 及其测试和示例采用 [GPL-3.0-only](M_Boundary/M02_multimaterial_eb_geometry/LICENSE)，详见[依赖声明](M_Boundary/M02_multimaterial_eb_geometry/notices/THIRD_PARTY_NOTICES.md)。
 
 `D_Poisson/D01_hypre_3Dxyz/fun_D01_hypre_3Dxyz_bc.c` 包含改编自 HYPRE Struct 接口示例的内容，文件头保留了上游版权归属、标明了 AlgoPlasma 的改动，并采用上游双重许可中的 Apache-2.0 选项。相关上游声明保留在 `NOTICE` 中。
 
@@ -166,3 +168,5 @@ AlgoPlasma 的原创内容采用 [Apache License 2.0](LICENSE) 开源许可证�
 
 <!-- Contributor: Yinjian Zhao (Codex-assisted) 2026-12-01 08:43 +0800 -->
 <!-- Contributor: Yinjian Zhao (Codex-assisted) 2026-12-03 16:10 +0800 -->
+
+<!-- 2026-12-20 17:34 +0800 | Kunpeng Zhong | edit (Codex-assisted) -->

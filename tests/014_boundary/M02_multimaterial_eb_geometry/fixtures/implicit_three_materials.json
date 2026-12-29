@@ -1,0 +1,20 @@
+{
+  "schema_version": 2,
+  "coordinates": {"kind": "xyz", "length_unit": "m", "angle_unit": "rad"},
+  "parameters": [{"name": "R", "value": "1"}, {"name": "H", "value": "0.5"}],
+  "functions": [
+    {"id": "cylinder", "expression": "x^2 + y^2 - R^2"},
+    {"id": "plane", "expression": "z - H"}
+  ],
+  "materials": ["A", "B", "C"],
+  "rules": [
+    {"region": "inside", "material": "A", "expression": "cylinder < 0"},
+    {"region": "outside_below", "material": "B", "expression": "cylinder > 0 and plane < 0"},
+    {"region": "outside_above", "material": "C", "expression": "cylinder > 0 and plane > 0"}
+  ],
+  "surfaces": [
+    {"tag": "cylinder_ab", "source": "cylinder", "negative_material": "A", "positive_material": "B"},
+    {"tag": "cylinder_ac", "source": "cylinder", "negative_material": "A", "positive_material": "C"},
+    {"tag": "outside_plane", "source": "plane", "negative_material": "B", "positive_material": "C"}
+  ]
+}

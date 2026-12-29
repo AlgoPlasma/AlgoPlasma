@@ -1,0 +1,8 @@
+# Keep the M02 overlay inputs byte-exact and the two Bash entry points executable under WSL.
+M_Boundary/M02_multimaterial_eb_geometry/cmake/NativeAnalysisLifetimeCA.inc text eol=lf
+M_Boundary/M02_multimaterial_eb_geometry/cmake/NativeAnalysisLifetimeCPA.inc text eol=lf
+M_Boundary/M02_multimaterial_eb_geometry/cmake/NativeAnalysisLifetimeHook.hpp.in text eol=lf
+tests/014_boundary/M02_multimaterial_eb_geometry/run.sh text eol=lf
+examples/M02_multimaterial_eb_geometry/hall_channel/run.sh text eol=lf
+
+# 2026-12-28 12:03 +0800 | Kunpeng Zhong | create (Codex-assisted)

@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="246" viewBox="0 0 800 246" role="img">
+<title>Median build speedup with different worker limits</title>
+<!-- 2026-12-21 11:06 +0800 | Kunpeng Zhong -->
+<defs><marker id="a" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 Z" fill="#45647a"/></marker></defs>
+<g font-family="DejaVu Sans, sans-serif" font-size="16" fill="#173550" text-anchor="middle" stroke-linecap="round" stroke-linejoin="round">
+<text x="138" y="26" font-size="18" fill="#173550" font-weight="700" text-anchor="middle">Hall 128³</text>
+<text x="41" y="68" font-size="15" fill="#45647a" font-weight="400" text-anchor="end">1</text>
+<rect x="53" y="52" width="148" height="20" rx="4" fill="#eff5f8" stroke="none" stroke-width="1"/>
+<rect x="53" y="52" width="18.5" height="20" rx="4" fill="#91d7ed" stroke="none" stroke-width="1"/>
+<text x="203" y="68" font-size="15" fill="#173550" font-weight="700" text-anchor="start">1.000×</text>
+<text x="41" y="116" font-size="15" fill="#45647a" font-weight="400" text-anchor="end">16</text>
+<rect x="53" y="100" width="148" height="20" rx="4" fill="#eff5f8" stroke="none" stroke-width="1"/>
+<rect x="53" y="100" width="22.459" height="20" rx="4" fill="#006d69" stroke="none" stroke-width="1"/>
+<text x="203" y="116" font-size="15" fill="#173550" font-weight="700" text-anchor="start">1.214×</text>
+<text x="41" y="164" font-size="15" fill="#45647a" font-weight="400" text-anchor="end">256</text>
+<rect x="53" y="148" width="148" height="20" rx="4" fill="#eff5f8" stroke="none" stroke-width="1"/>
+<rect x="53" y="148" width="22.348" height="20" rx="4" fill="#91d7ed" stroke="none" stroke-width="1"/>
+<text x="203" y="164" font-size="15" fill="#173550" font-weight="700" text-anchor="start">1.208×</text>
+<text x="398" y="26" font-size="18" fill="#173550" font-weight="700" text-anchor="middle">Intersection 1024³</text>
+<text x="301" y="68" font-size="15" fill="#45647a" font-weight="400" text-anchor="end">1</text>
+<rect x="313" y="52" width="148" height="20" rx="4" fill="#eff5f8" stroke="none" stroke-width="1"/>
+<rect x="313" y="52" width="18.5" height="20" rx="4" fill="#91d7ed" stroke="none" stroke-width="1"/>
+<text x="463" y="68" font-size="15" fill="#173550" font-weight="700" text-anchor="start">1.000×</text>
+<text x="301" y="116" font-size="15" fill="#45647a" font-weight="400" text-anchor="end">64</text>
+<rect x="313" y="100" width="148" height="20" rx="4" fill="#eff5f8" stroke="none" stroke-width="1"/>
+<rect x="313" y="100" width="58.238" height="20" rx="4" fill="#006d69" stroke="none" stroke-width="1"/>
+<text x="463" y="116" font-size="15" fill="#173550" font-weight="700" text-anchor="start">3.148×</text>
+<text x="301" y="164" font-size="15" fill="#45647a" font-weight="400" text-anchor="end">256</text>
+<rect x="313" y="148" width="148" height="20" rx="4" fill="#eff5f8" stroke="none" stroke-width="1"/>
+<rect x="313" y="148" width="53.428" height="20" rx="4" fill="#91d7ed" stroke="none" stroke-width="1"/>
+<text x="463" y="164" font-size="15" fill="#173550" font-weight="700" text-anchor="start">2.888×</text>
+<text x="658" y="26" font-size="18" fill="#173550" font-weight="700" text-anchor="middle">Union 1024³</text>
+<text x="561" y="68" font-size="15" fill="#45647a" font-weight="400" text-anchor="end">1</text>
+<rect x="573" y="52" width="148" height="20" rx="4" fill="#eff5f8" stroke="none" stroke-width="1"/>
+<rect x="573" y="52" width="18.5" height="20" rx="4" fill="#91d7ed" stroke="none" stroke-width="1"/>
+<text x="723" y="68" font-size="15" fill="#173550" font-weight="700" text-anchor="start">1.000×</text>
+<text x="561" y="116" font-size="15" fill="#45647a" font-weight="400" text-anchor="end">64</text>
+<rect x="573" y="100" width="148" height="20" rx="4" fill="#eff5f8" stroke="none" stroke-width="1"/>
+<rect x="573" y="100" width="140.3225" height="20" rx="4" fill="#006d69" stroke="none" stroke-width="1"/>
+<text x="723" y="116" font-size="15" fill="#173550" font-weight="700" text-anchor="start">7.585×</text>
+<text x="561" y="164" font-size="15" fill="#45647a" font-weight="400" text-anchor="end">256</text>
+<rect x="573" y="148" width="148" height="20" rx="4" fill="#eff5f8" stroke="none" stroke-width="1"/>
+<rect x="573" y="148" width="129.796" height="20" rx="4" fill="#91d7ed" stroke="none" stroke-width="1"/>
+<text x="723" y="164" font-size="15" fill="#173550" font-weight="700" text-anchor="start">7.016×</text>
+<text x="400" y="218" font-size="16" fill="#45647a" font-weight="400" text-anchor="middle">Worker limit (left)   ·   speedup relative to one worker (right)</text>
+</g></svg>

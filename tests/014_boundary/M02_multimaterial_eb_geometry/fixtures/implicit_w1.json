@@ -1,0 +1,12 @@
+{
+  "schema_version": 2,
+  "coordinates": {"kind": "xyz", "length_unit": "m", "angle_unit": "rad"},
+  "parameters": [{"name": "L", "value": "1"}],
+  "functions": [{"id": "w1", "expression": "z + L/8*sin(z/L) - L/4*sin(4*pi*x/L)*cos(pi*y/L)"}],
+  "materials": ["minus", "plus"],
+  "rules": [
+    {"region": "negative", "material": "minus", "expression": "w1 < 0"},
+    {"region": "positive", "material": "plus", "expression": "w1 > 0"}
+  ],
+  "surfaces": [{"tag": "wall_interface", "source": "w1", "negative_material": "minus", "positive_material": "plus"}]
+}

@@ -46,3 +46,8 @@ INCLUDE_PATH += ../../tests/001_poisson/test00
 # 标准输出进度信息
 QUIET = YES
 WARNINGS = YES
+
+# Keep the separate M02 API and local working notes out of the Fortran inventory.
+EXCLUDE_PATTERNS += */M02_multimaterial_eb_geometry/* */docs/design/* */docs/construction/*
+
+# 2026-12-20 17:34 +0800 | Kunpeng Zhong | edit (Codex-assisted)

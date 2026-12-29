@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="256" viewBox="0 0 800 256" role="img">
+<title>A host mesh, a connected pair of fragments and a moment table</title>
+<!-- 2026-12-27 15:52 +0800 | Kunpeng Zhong -->
+<defs>
+  <marker id="arrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto-start-reverse"><path d="M0 0L6 3 0 6Z" fill="#176189"/></marker>
+  <style>
+    text { font: 17px 'DejaVu Sans', sans-serif; fill: #173550; text-anchor: middle }
+    .head { font-size: 18px; font-weight: bold }
+    .note { font-size: 15px }
+    .edge { stroke: #506e82; stroke-width: 1.7; fill: none }
+    .arrow { marker-end: url(#arrow); stroke: #176189; stroke-width: 2.4; fill: none }
+    .blue { stroke: #176189; stroke-width: 3; fill: none }
+  </style>
+</defs>
+<g stroke-linecap="round" stroke-linejoin="round">
+<text class="head" x="125" y="28">Mesh and materials</text>
+<text class="head" x="400" y="28">Topology</text>
+<text class="head" x="675" y="28">Physical moments</text>
+<g transform="translate(57 53)">
+  <rect width="136" height="136" fill="#f8e7d1"/>
+  <path d="M0 136V56A80 80 0 0 1 80 136Z" fill="#c7e8f7"/>
+  <path d="M0 56A80 80 0 0 1 80 136" fill="none" stroke="#00826b" stroke-width="3"/>
+  <rect class="edge" width="136" height="136"/>
+  <text x="29" y="112">P</text><text x="98" y="45">W</text>
+  <path d="M55 78L85 67" stroke="#00826b" stroke-width="1.5"/>
+  <text x="104" y="70" class="note">EB</text>
+</g>
+<path d="M209 121H278 " class="arrow"/><path d="M522 121H564" class="arrow"/>
+<path d="M356 121H444" class="arrow"/>
+<text x="400" y="101" class="note">EB</text>
+<circle cx="324" cy="121" r="30" stroke="#176189" stroke-width="2" fill="#c7e8f7"/>
+<circle cx="476" cy="121" r="30" stroke="#b66c2b" stroke-width="2" fill="#f8e7d1"/>
+<text x="324" y="127">P</text><text x="476" y="127">W</text>
+<text x="400" y="178" class="note">One shared face</text>
+<rect x="580" y="53" width="190" height="40" fill="#dbeff9" rx="4"/>
+<rect x="580" y="101" width="190" height="40" fill="#e0f4ed" rx="4"/>
+<rect x="580" y="149" width="190" height="40" fill="#e0f4ed" rx="4"/>
+<text x="675" y="79">M   ·   Volume</text>
+<text x="675" y="127">S   ·   Area</text>
+<text x="675" y="175">N   ·   Normal</text>
+<text x="125" y="229">f &lt; 0 or f &gt; 0</text>
+<text x="400" y="229">build_material_topology</text>
+<text x="675" y="229">prepare_moments</text>
+</g>
+</svg>
