@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="292" viewBox="0 0 800 292" role="img">
+<title>The sphere octant cuts three of the six original faces</title>
+<!-- 2026-12-21 11:07 +0800 | Kunpeng Zhong -->
+<defs><marker id="a" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 Z" fill="#45647a"/></marker></defs>
+<g font-family="DejaVu Sans, sans-serif" font-size="16" fill="#173550" text-anchor="middle" stroke-linecap="round" stroke-linejoin="round">
+<text x="133" y="28" font-size="18" fill="#173550" font-weight="700" text-anchor="middle">Octant in one cell</text>
+<text x="398" y="28" font-size="18" fill="#173550" font-weight="700" text-anchor="middle">Six box faces</text>
+<text x="662" y="28" font-size="18" fill="#173550" font-weight="700" text-anchor="middle">Two fragments</text>
+<path d="M225.00,214.00 129.00,269.00 33.00,214.00 33.00,104.00 129.00,49.00 225.00,104.00Z" fill="#fcf1de" stroke="#7495a5" stroke-width="1.6"/>
+<path d="M129 159L225 214" fill="none" stroke="#45647a" stroke-width="1.5" stroke-dasharray="4 4"/>
+<path d="M129 159L33 214" fill="none" stroke="#45647a" stroke-width="1.5" stroke-dasharray="4 4"/>
+<path d="M129 159L129 49" fill="none" stroke="#45647a" stroke-width="1.5" stroke-dasharray="4 4"/>
+<path d="M129.00,159.00 177.00,186.50 174.59,187.82 172.06,189.06 169.44,190.24 166.71,191.34 163.90,192.36 161.00,193.30 158.02,194.16 154.98,194.93 151.87,195.62 148.71,196.22 145.49,196.73 142.24,197.14 138.96,197.47 135.65,197.70 132.33,197.84 129.00,197.89 125.67,197.84 122.35,197.70 119.04,197.47 115.76,197.14 112.51,196.73 109.29,196.22 106.13,195.62 103.02,194.93 99.98,194.16 97.00,193.30 94.10,192.36 91.29,191.34 88.56,190.24 85.94,189.06 83.41,187.82 81.00,186.50Z" fill="#91d7ed" stroke="#1e5783" stroke-width="1.3"/>
+<path d="M129.00,159.00 81.00,186.50 81.06,183.77 81.23,180.98 81.52,178.13 81.92,175.24 82.44,172.31 83.07,169.35 83.81,166.36 84.65,163.36 85.61,160.34 86.67,157.33 87.83,154.31 89.09,151.31 90.45,148.32 91.90,145.37 93.43,142.44 95.06,139.55 96.77,136.72 98.55,133.93 100.41,131.21 102.33,128.55 104.32,125.96 106.37,123.46 108.48,121.04 110.63,118.71 112.83,116.48 115.07,114.35 117.34,112.33 119.64,110.42 121.96,108.63 124.30,106.96 126.64,105.42 129.00,104.00Z" fill="#91d7ed" stroke="#1e5783" stroke-width="1.3"/>
+<path d="M129.00,159.00 129.00,104.00 131.36,105.42 133.70,106.96 136.04,108.63 138.36,110.42 140.66,112.33 142.93,114.35 145.17,116.48 147.37,118.71 149.52,121.04 151.63,123.46 153.68,125.96 155.67,128.55 157.59,131.21 159.45,133.93 161.23,136.72 162.94,139.55 164.57,142.44 166.10,145.37 167.55,148.32 168.91,151.31 170.17,154.31 171.33,157.33 172.39,160.34 173.35,163.36 174.19,166.36 174.93,169.35 175.56,172.31 176.08,175.24 176.48,178.13 176.77,180.98 176.94,183.77 177.00,186.50Z" fill="#91d7ed" stroke="#1e5783" stroke-width="1.3"/>
+<path d="M177.00,186.50 174.59,187.82 172.06,189.06 169.44,190.24 166.71,191.34 163.90,192.36 161.00,193.30 158.02,194.16 154.98,194.93 151.87,195.62 148.71,196.22 145.49,196.73 142.24,197.14 138.96,197.47 135.65,197.70 132.33,197.84 129.00,197.89 125.67,197.84 122.35,197.70 119.04,197.47 115.76,197.14 112.51,196.73 109.29,196.22 106.13,195.62 103.02,194.93 99.98,194.16 97.00,193.30 94.10,192.36 91.29,191.34 88.56,190.24 85.94,189.06 83.41,187.82 81.00,186.50 81.00,186.50 81.06,183.77 81.23,180.98 81.52,178.13 81.92,175.24 82.44,172.31 83.07,169.35 83.81,166.36 84.65,163.36 85.61,160.34 86.67,157.33 87.83,154.31 89.09,151.31 90.45,148.32 91.90,145.37 93.43,142.44 95.06,139.55 96.77,136.72 98.55,133.93 100.41,131.21 102.33,128.55 104.32,125.96 106.37,123.46 108.48,121.04 110.63,118.71 112.83,116.48 115.07,114.35 117.34,112.33 119.64,110.42 121.96,108.63 124.30,106.96 126.64,105.42 129.00,104.00 129.00,104.00 131.36,105.42 133.70,106.96 136.04,108.63 138.36,110.42 140.66,112.33 142.93,114.35 145.17,116.48 147.37,118.71 149.52,121.04 151.63,123.46 153.68,125.96 155.67,128.55 157.59,131.21 159.45,133.93 161.23,136.72 162.94,139.55 164.57,142.44 166.10,145.37 167.55,148.32 168.91,151.31 170.17,154.31 171.33,157.33 172.39,160.34 173.35,163.36 174.19,166.36 174.93,169.35 175.56,172.31 176.08,175.24 176.48,178.13 176.77,180.98 176.94,183.77 177.00,186.50Z" fill="#a4deca" stroke="#006d69" stroke-width="2"/>
+<text x="129" y="166" font-size="16" fill="#006d69" font-weight="700" text-anchor="middle">EB</text>
+<text x="191" y="128" font-size="15" fill="#173550" font-weight="400" text-anchor="middle">Wall</text>
+<text x="237" y="220" font-size="16" fill="#173550" font-weight="400" text-anchor="middle">x</text>
+<text x="21" y="220" font-size="16" fill="#173550" font-weight="400" text-anchor="middle">y</text>
+<text x="141" y="57" font-size="16" fill="#173550" font-weight="400" text-anchor="middle">z</text>
+<rect x="277" y="51" width="73" height="73" rx="0" fill="#f6dbad" stroke="#7495a5" stroke-width="1"/>
+<path d="M277 87.5A36.5 36.5 0 0 1 313.5 124H277Z" fill="#91d7ed" stroke="#1e5783" stroke-width="1.6"/>
+<text x="313" y="145" font-size="14" fill="#173550" font-weight="400" text-anchor="middle">x = 0 m</text>
+<rect x="277" y="166" width="73" height="73" rx="0" fill="#f6dbad" stroke="#7495a5" stroke-width="1"/>
+<text x="313" y="260" font-size="14" fill="#173550" font-weight="400" text-anchor="middle">x = 1 m</text>
+<rect x="362" y="51" width="73" height="73" rx="0" fill="#f6dbad" stroke="#7495a5" stroke-width="1"/>
+<path d="M362 87.5A36.5 36.5 0 0 1 398.5 124H362Z" fill="#91d7ed" stroke="#1e5783" stroke-width="1.6"/>
+<text x="398" y="145" font-size="14" fill="#173550" font-weight="400" text-anchor="middle">y = 0 m</text>
+<rect x="362" y="166" width="73" height="73" rx="0" fill="#f6dbad" stroke="#7495a5" stroke-width="1"/>
+<text x="398" y="260" font-size="14" fill="#173550" font-weight="400" text-anchor="middle">y = 1 m</text>
+<rect x="447" y="51" width="73" height="73" rx="0" fill="#f6dbad" stroke="#7495a5" stroke-width="1"/>
+<path d="M447 87.5A36.5 36.5 0 0 1 483.5 124H447Z" fill="#91d7ed" stroke="#1e5783" stroke-width="1.6"/>
+<text x="483" y="145" font-size="14" fill="#173550" font-weight="400" text-anchor="middle">z = 0 m</text>
+<rect x="447" y="166" width="73" height="73" rx="0" fill="#f6dbad" stroke="#7495a5" stroke-width="1"/>
+<text x="483" y="260" font-size="14" fill="#173550" font-weight="400" text-anchor="middle">z = 1 m</text>
+<path d="M541 143L569 143" fill="none" stroke="#45647a" stroke-width="2" marker-end="url(#a)"/>
+<circle cx="608" cy="143" r="31" fill="#91d7ed" stroke="#173550" stroke-width="1.5"/>
+<text x="608" y="149" font-size="16" fill="#173550" font-weight="700" text-anchor="middle">P</text>
+<circle cx="732" cy="143" r="31" fill="#f6dbad" stroke="#173550" stroke-width="1.5"/>
+<text x="732" y="149" font-size="16" fill="#173550" font-weight="700" text-anchor="middle">W</text>
+<path d="M640 143L700 143" fill="none" stroke="#006d69" stroke-width="3"/>
+<text x="670" y="131" font-size="15" fill="#006d69" font-weight="700" text-anchor="middle">EB</text>
+<text x="608" y="92" font-size="16" fill="#173550" font-weight="400" text-anchor="middle">Plasma</text>
+<text x="732" y="92" font-size="16" fill="#173550" font-weight="400" text-anchor="middle">Wall</text>
+<text x="608" y="205" font-size="18" fill="#173550" font-weight="700" text-anchor="middle">3 + 1</text>
+<text x="732" y="205" font-size="18" fill="#173550" font-weight="700" text-anchor="middle">6 + 1</text>
+<text x="670" y="239" font-size="16" fill="#45647a" font-weight="400" text-anchor="middle">11 face incidences</text>
+</g></svg>

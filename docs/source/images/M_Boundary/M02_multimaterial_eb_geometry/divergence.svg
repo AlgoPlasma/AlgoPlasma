@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="266" viewBox="0 0 800 266" role="img">
+<title>Boundary contributions to length, area and volume about the origin</title>
+
+<defs>
+  <marker id="arrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto-start-reverse"><path d="M0 0L6 3 0 6Z" fill="#176189"/></marker>
+  <style>
+    text { font: 17px 'DejaVu Sans', sans-serif; fill: #173550; text-anchor: middle }
+    .head { font-size: 18px; font-weight: bold }
+    .note { font-size: 15px }
+    .edge { stroke: #506e82; stroke-width: 1.7; fill: none }
+    .arrow { marker-end: url(#arrow); stroke: #176189; stroke-width: 2.4; fill: none }
+    .blue { stroke: #176189; stroke-width: 3; fill: none }
+  </style>
+</defs>
+<g stroke-linecap="round" stroke-linejoin="round">
+<text x="131" y="28" class="head">1D · Segment</text>
+<text x="393" y="28" class="head">2D · Triangle</text>
+<text x="665" y="28" class="head">3D · Octant</text>
+<path d="M266 48V246 M526 48V246" stroke="#cdd9e1"/>
+<path d="M23 145H228" class="edge"/>
+<path d="M89 145H178" stroke="#8aafc1" stroke-width="8"/>
+<g fill="#176189"><circle cx="89" cy="145" r="6"/><circle cx="178" cy="145" r="6"/></g>
+<path d="M85 145H49 " class="arrow"/><path d="M182 145H218" class="arrow"/>
+<text x="89" y="173">a</text><text x="178" y="173">b</text>
+<text x="62" y="125">−1</text><text x="205" y="125">+1</text>
+<path d="M324 67V193H450Z" fill="#eaf2f8"/>
+<path d="M324 58V193H470" class="edge"/>
+<path d="M324 67L450 193" class="blue"/>
+<path d="M387 130L423 94" class="arrow"/>
+<text x="443" y="86">n</text>
+<text x="303" y="73">1</text><text x="450" y="215">1</text>
+<text x="353" y="164">T</text>
+<path d="M649 171L591 202A118 118 0 0 1 649 57A114 114 0 0 1 763 171Z" fill="#eaf2f8"/>
+<path d="M591 202C580 147 597 82 649 57A114 114 0 0 1 763 171C761 200 670 224 591 202Z" fill="#c7e8f7" stroke="#176189" stroke-width="2.7"/>
+<path d="M591 202L649 171V57M649 171H763" stroke-dasharray="5 5" class="edge"/>
+<path d="M649 171L725 86" class="edge"/>
+<path d="M725 86L753 55" class="arrow"/>
+<text x="670" y="125">R</text><text x="768" y="53">n</text>
+<text x="131" y="248">L = b − a</text>
+<text x="393" y="248">2 A = 1</text><text x="665" y="248">3 V = R A<tspan baseline-shift="sub" font-size="13">EB</tspan></text>
+</g>
+</svg>

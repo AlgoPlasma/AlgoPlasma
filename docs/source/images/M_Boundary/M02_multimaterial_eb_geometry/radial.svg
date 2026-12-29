@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="302" viewBox="0 0 800 302" role="img">
+<title>Radial normals in fixed XYZ axes and in the rotating local frame</title>
+
+<defs>
+  <marker id="arrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto-start-reverse"><path d="M0 0L6 3 0 6Z" fill="#176189"/></marker>
+  <style>
+    text { font: 17px 'DejaVu Sans', sans-serif; fill: #173550; text-anchor: middle }
+    .head { font-size: 18px; font-weight: bold }
+    .note { font-size: 15px }
+    .edge { stroke: #506e82; stroke-width: 1.7; fill: none }
+    .arrow { marker-end: url(#arrow); stroke: #176189; stroke-width: 2.4; fill: none }
+    .blue { stroke: #176189; stroke-width: 3; fill: none }
+  </style>
+</defs>
+<g stroke-linecap="round" stroke-linejoin="round">
+<text x="187" y="27" class="head">Fixed XYZ axes</text>
+<text x="584" y="27" class="head">Pointwise cylindrical axes</text>
+<path d="M364 46V284" stroke="#cdd9e1"/>
+<circle cx="182" cy="150" r="68" fill="#eff6fa" stroke="#176189" stroke-width="2"/>
+<path d="M60 150H304 M182 47V245" class="edge" stroke-dasharray="4 5"/>
+<text x="315" y="156">x</text><text x="199" y="55">y</text>
+<path d="M250 150H286 " class="arrow"/><path d="M114 150H78 " class="arrow"/><path d="M182 82V46 " class="arrow"/><path d="M182 218V254" class="arrow"/>
+<g fill="#c46322"><circle cx="250" cy="150" r="5"/><circle cx="114" cy="150" r="5"/><circle cx="182" cy="82" r="5"/><circle cx="182" cy="218" r="5"/></g>
+<text x="259" y="135">A</text><text x="207" y="79">B</text>
+<text x="104" y="135">C</text><text x="207" y="233">D</text>
+<text x="450" y="70" class="note">Point</text>
+<text x="573" y="70" class="note">n in XYZ</text>
+<text x="710" y="70" class="note">n in (r, φ, z)</text>
+<path d="M410 80H768 M410 241H768" stroke="#a3b6c2"/>
+<rect x="650" y="85" width="117" height="151" fill="#e1f4ed" rx="5"/>
+<text x="450" y="109">A</text><text x="573" y="109">(1, 0, 0)</text><text x="710" y="109">(1, 0, 0)</text>
+<text x="450" y="147">B</text><text x="573" y="147">(0, 1, 0)</text><text x="710" y="147">(1, 0, 0)</text>
+<text x="450" y="185">C</text><text x="573" y="185">(−1, 0, 0)</text><text x="710" y="185">(1, 0, 0)</text>
+<text x="450" y="223">D</text><text x="573" y="223">(0, −1, 0)</text><text x="710" y="223">(1, 0, 0)</text>
+<text x="182" y="286">Opposite normals cancel</text>
+<text x="584" y="286">Radial components add</text>
+</g>
+</svg>

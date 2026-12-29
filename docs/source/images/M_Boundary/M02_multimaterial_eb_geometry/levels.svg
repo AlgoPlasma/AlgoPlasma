@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="321" viewBox="0 0 800 321" role="img">
+<title>The same physical mesh represented in r-z and along phi</title>
+<!-- 2026-12-21 11:06 +0800 | Kunpeng Zhong -->
+<defs><marker id="a" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 Z" fill="#45647a"/></marker></defs>
+<g font-family="DejaVu Sans, sans-serif" font-size="16" fill="#173550" text-anchor="middle" stroke-linecap="round" stroke-linejoin="round">
+<text x="183" y="25" font-size="18" fill="#173550" font-weight="700" text-anchor="middle">Active levels in r–z</text>
+<text x="558" y="25" font-size="18" fill="#173550" font-weight="700" text-anchor="middle">Angular sectors at fixed r</text>
+<rect x="65.0" y="55.0" width="112.0" height="144.0" rx="0" fill="#91d7ed" stroke="#173550" stroke-width="1.2"/>
+<rect x="177.0" y="55.0" width="48.0" height="144.0" rx="0" fill="#91d7ed" stroke="#173550" stroke-width="1.2"/>
+<rect x="225.0" y="55.0" width="64.0" height="144.0" rx="0" fill="#91d7ed" stroke="#173550" stroke-width="1.2"/>
+<rect x="65.0" y="239.0" width="112.0" height="40.0" rx="0" fill="#f6dbad" stroke="#173550" stroke-width="1.2"/>
+<rect x="177.0" y="239.0" width="48.0" height="40.0" rx="0" fill="#91d7ed" stroke="#173550" stroke-width="1.2"/>
+<rect x="225.0" y="239.0" width="64.0" height="40.0" rx="0" fill="#f6dbad" stroke="#173550" stroke-width="1.2"/>
+<rect x="65.0" y="219.0" width="112.0" height="20.0" rx="0" fill="#f6dbad" stroke="#173550" stroke-width="1.2"/>
+<rect x="65.0" y="199.0" width="112.0" height="20.0" rx="0" fill="#f6dbad" stroke="#173550" stroke-width="1.2"/>
+<rect x="177.0" y="219.0" width="48.0" height="20.0" rx="0" fill="#91d7ed" stroke="#173550" stroke-width="1.2"/>
+<rect x="177.0" y="199.0" width="48.0" height="20.0" rx="0" fill="#91d7ed" stroke="#173550" stroke-width="1.2"/>
+<rect x="225.0" y="219.0" width="64.0" height="20.0" rx="0" fill="#f6dbad" stroke="#173550" stroke-width="1.2"/>
+<rect x="225.0" y="199.0" width="64.0" height="20.0" rx="0" fill="#f6dbad" stroke="#173550" stroke-width="1.2"/>
+<text x="65.0" y="298" font-size="14" fill="#173550" font-weight="400" text-anchor="middle">0</text>
+<text x="177.0" y="298" font-size="14" fill="#173550" font-weight="400" text-anchor="middle">35</text>
+<text x="225.0" y="298" font-size="14" fill="#173550" font-weight="400" text-anchor="middle">50</text>
+<text x="289.0" y="298" font-size="14" fill="#173550" font-weight="400" text-anchor="middle">70</text>
+<text x="57" y="284.0" font-size="14" fill="#45647a" font-weight="400" text-anchor="end">0</text>
+<text x="57" y="244.0" font-size="14" fill="#45647a" font-weight="400" text-anchor="end">12.5</text>
+<text x="57" y="204.0" font-size="14" fill="#45647a" font-weight="400" text-anchor="end">25</text>
+<text x="57" y="60.0" font-size="14" fill="#45647a" font-weight="400" text-anchor="end">70</text>
+<text x="177" y="317" font-size="15" fill="#173550" font-weight="400" text-anchor="middle">r (mm)</text>
+<text x="55" y="45" font-size="15" fill="#173550" font-weight="400" text-anchor="middle">z (mm)</text>
+<text x="121" y="138" font-size="15" fill="#173550" font-weight="700" text-anchor="middle">ML0</text>
+<text x="121" y="214" font-size="15" fill="#173550" font-weight="700" text-anchor="middle">ML2</text>
+<text x="121" y="264" font-size="15" fill="#173550" font-weight="700" text-anchor="middle">ML1</text>
+<path d="M65 199L289 199" fill="none" stroke="#ba4428" stroke-width="3"/>
+<text x="385" y="94" font-size="15" fill="#173550" font-weight="700" text-anchor="middle">ML0</text>
+<rect x="414.0" y="63" width="89.0" height="54" rx="0" fill="#91d7ed" stroke="#173550" stroke-width="1"/>
+<rect x="503.0" y="63" width="89.0" height="54" rx="0" fill="#91d7ed" stroke="#173550" stroke-width="1"/>
+<rect x="592.0" y="63" width="89.0" height="54" rx="0" fill="#91d7ed" stroke="#173550" stroke-width="1"/>
+<rect x="681.0" y="63" width="89.0" height="54" rx="0" fill="#91d7ed" stroke="#173550" stroke-width="1"/>
+<text x="781" y="94" font-size="14" fill="#45647a" font-weight="400" text-anchor="middle">4</text>
+<text x="385" y="150" font-size="15" fill="#173550" font-weight="700" text-anchor="middle">ML2</text>
+<rect x="414.0" y="119" width="22.25" height="54" rx="0" fill="#cebff1" stroke="#173550" stroke-width="1"/>
+<rect x="436.25" y="119" width="22.25" height="54" rx="0" fill="#cebff1" stroke="#173550" stroke-width="1"/>
+<rect x="458.5" y="119" width="22.25" height="54" rx="0" fill="#cebff1" stroke="#173550" stroke-width="1"/>
+<rect x="480.75" y="119" width="22.25" height="54" rx="0" fill="#cebff1" stroke="#173550" stroke-width="1"/>
+<rect x="503.0" y="119" width="22.25" height="54" rx="0" fill="#cebff1" stroke="#173550" stroke-width="1"/>
+<rect x="525.25" y="119" width="22.25" height="54" rx="0" fill="#cebff1" stroke="#173550" stroke-width="1"/>
+<rect x="547.5" y="119" width="22.25" height="54" rx="0" fill="#cebff1" stroke="#173550" stroke-width="1"/>
+<rect x="569.75" y="119" width="22.25" height="54" rx="0" fill="#cebff1" stroke="#173550" stroke-width="1"/>
+<rect x="592.0" y="119" width="22.25" height="54" rx="0" fill="#cebff1" stroke="#173550" stroke-width="1"/>
+<rect x="614.25" y="119" width="22.25" height="54" rx="0" fill="#cebff1" stroke="#173550" stroke-width="1"/>
+<rect x="636.5" y="119" width="22.25" height="54" rx="0" fill="#cebff1" stroke="#173550" stroke-width="1"/>
+<rect x="658.75" y="119" width="22.25" height="54" rx="0" fill="#cebff1" stroke="#173550" stroke-width="1"/>
+<rect x="681.0" y="119" width="22.25" height="54" rx="0" fill="#cebff1" stroke="#173550" stroke-width="1"/>
+<rect x="703.25" y="119" width="22.25" height="54" rx="0" fill="#cebff1" stroke="#173550" stroke-width="1"/>
+<rect x="725.5" y="119" width="22.25" height="54" rx="0" fill="#cebff1" stroke="#173550" stroke-width="1"/>
+<rect x="747.75" y="119" width="22.25" height="54" rx="0" fill="#cebff1" stroke="#173550" stroke-width="1"/>
+<text x="781" y="150" font-size="14" fill="#45647a" font-weight="400" text-anchor="middle">16</text>
+<text x="385" y="206" font-size="15" fill="#173550" font-weight="700" text-anchor="middle">ML1</text>
+<rect x="414.0" y="175" width="44.5" height="54" rx="0" fill="#a4deca" stroke="#173550" stroke-width="1"/>
+<rect x="458.5" y="175" width="44.5" height="54" rx="0" fill="#a4deca" stroke="#173550" stroke-width="1"/>
+<rect x="503.0" y="175" width="44.5" height="54" rx="0" fill="#a4deca" stroke="#173550" stroke-width="1"/>
+<rect x="547.5" y="175" width="44.5" height="54" rx="0" fill="#a4deca" stroke="#173550" stroke-width="1"/>
+<rect x="592.0" y="175" width="44.5" height="54" rx="0" fill="#a4deca" stroke="#173550" stroke-width="1"/>
+<rect x="636.5" y="175" width="44.5" height="54" rx="0" fill="#a4deca" stroke="#173550" stroke-width="1"/>
+<rect x="681.0" y="175" width="44.5" height="54" rx="0" fill="#a4deca" stroke="#173550" stroke-width="1"/>
+<rect x="725.5" y="175" width="44.5" height="54" rx="0" fill="#a4deca" stroke="#173550" stroke-width="1"/>
+<text x="781" y="206" font-size="14" fill="#45647a" font-weight="400" text-anchor="middle">8</text>
+<path d="M414 118L770 118" fill="none" stroke="#ba4428" stroke-width="3"/>
+<text x="414" y="252" font-size="16" fill="#173550" font-weight="400" text-anchor="middle">0</text>
+<text x="770" y="252" font-size="16" fill="#173550" font-weight="400" text-anchor="middle">2π</text>
+<text x="590" y="252" font-size="15" fill="#173550" font-weight="400" text-anchor="middle">φ (rad)</text>
+<text x="589" y="286" font-size="17" fill="#ba4428" font-weight="700" text-anchor="middle">ML0 ↔ ML2 at the exit</text>
+</g></svg>

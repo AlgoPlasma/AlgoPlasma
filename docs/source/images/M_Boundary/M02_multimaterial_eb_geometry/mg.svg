@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="218" viewBox="0 0 800 218" role="img">
+<title>A merge preserves disconnected fragments inside the coarse cell</title>
+<!-- 2026-12-21 11:06 +0800 | Kunpeng Zhong -->
+<defs><marker id="a" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 Z" fill="#45647a"/></marker></defs>
+<g font-family="DejaVu Sans, sans-serif" font-size="16" fill="#173550" text-anchor="middle" stroke-linecap="round" stroke-linejoin="round">
+<text x="135" y="23" font-size="18" fill="#173550" font-weight="700" text-anchor="middle">Fine graph</text>
+<text x="401" y="23" font-size="18" fill="#173550" font-weight="700" text-anchor="middle">Connected components</text>
+<text x="667" y="23" font-size="18" fill="#173550" font-weight="700" text-anchor="middle">One coarse cell</text>
+<rect x="23" y="51" width="220" height="116" rx="0" fill="#f6dbad" stroke="none" stroke-width="1"/>
+<rect x="96" y="51" width="74" height="116" rx="0" fill="#91d7ed" stroke="none" stroke-width="1"/>
+<rect x="23" y="51" width="220" height="116" rx="0" fill="none" stroke="#173550" stroke-width="1.6"/>
+<path d="M96.33 51L96.33 167" fill="none" stroke="#006d69" stroke-width="2"/>
+<path d="M169.66 51L169.66 167" fill="none" stroke="#006d69" stroke-width="2"/>
+<path d="M23 109L243 109" fill="none" stroke="#45647a" stroke-width="1.5"/>
+<text x="60.0" y="194" font-size="17" fill="#173550" font-weight="700" text-anchor="middle">W₁</text>
+<text x="133.3" y="194" font-size="17" fill="#173550" font-weight="700" text-anchor="middle">P</text>
+<text x="206.6" y="194" font-size="17" fill="#173550" font-weight="700" text-anchor="middle">W₂</text>
+<rect x="555" y="51" width="220" height="116" rx="0" fill="#f6dbad" stroke="none" stroke-width="1"/>
+<rect x="628" y="51" width="74" height="116" rx="0" fill="#91d7ed" stroke="none" stroke-width="1"/>
+<rect x="555" y="51" width="220" height="116" rx="0" fill="none" stroke="#173550" stroke-width="1.6"/>
+<path d="M628.33 51L628.33 167" fill="none" stroke="#006d69" stroke-width="2"/>
+<path d="M701.66 51L701.66 167" fill="none" stroke="#006d69" stroke-width="2"/>
+<text x="592.0" y="194" font-size="17" fill="#173550" font-weight="700" text-anchor="middle">W₁</text>
+<text x="665.3" y="194" font-size="17" fill="#173550" font-weight="700" text-anchor="middle">P</text>
+<text x="738.6" y="194" font-size="17" fill="#173550" font-weight="700" text-anchor="middle">W₂</text>
+<path d="M333 75L333 151" fill="none" stroke="#006d69" stroke-width="3"/>
+<circle cx="333" cy="75" r="21" fill="#f6dbad" stroke="#173550" stroke-width="1.5"/>
+<text x="333" y="81" font-size="16" fill="#173550" font-weight="700" text-anchor="middle">W</text>
+<circle cx="333" cy="151" r="21" fill="#f6dbad" stroke="#173550" stroke-width="1.5"/>
+<text x="333" y="157" font-size="16" fill="#173550" font-weight="700" text-anchor="middle">W</text>
+<path d="M400 75L400 151" fill="none" stroke="#006d69" stroke-width="3"/>
+<circle cx="400" cy="75" r="21" fill="#91d7ed" stroke="#173550" stroke-width="1.5"/>
+<text x="400" y="81" font-size="16" fill="#173550" font-weight="700" text-anchor="middle">P</text>
+<circle cx="400" cy="151" r="21" fill="#91d7ed" stroke="#173550" stroke-width="1.5"/>
+<text x="400" y="157" font-size="16" fill="#173550" font-weight="700" text-anchor="middle">P</text>
+<path d="M467 75L467 151" fill="none" stroke="#006d69" stroke-width="3"/>
+<circle cx="467" cy="75" r="21" fill="#f6dbad" stroke="#173550" stroke-width="1.5"/>
+<text x="467" y="81" font-size="16" fill="#173550" font-weight="700" text-anchor="middle">W</text>
+<circle cx="467" cy="151" r="21" fill="#f6dbad" stroke="#173550" stroke-width="1.5"/>
+<text x="467" y="157" font-size="16" fill="#173550" font-weight="700" text-anchor="middle">W</text>
+<path d="M259 109L299 109" fill="none" stroke="#45647a" stroke-width="2" marker-end="url(#a)"/>
+<path d="M498 109L538 109" fill="none" stroke="#45647a" stroke-width="2" marker-end="url(#a)"/>
+<text x="400" y="194" font-size="16" fill="#006d69" font-weight="700" text-anchor="middle">3 components</text>
+</g></svg>
